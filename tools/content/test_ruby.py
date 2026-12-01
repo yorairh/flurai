@@ -150,6 +150,11 @@ class TextTest(unittest.TestCase):
         self.assertEqual("{何|なに}を", ruby.text_markup(READER, "何を"))
         self.assertEqual("{何|なん}で", ruby.text_markup(READER, "何で"))
 
+    def test_time_after_a_number_is_the_counter(self):
+        self.assertEqual([("十", "じゅう"), ("時", "じ"), ("から", None)],
+                         ruby.adjust_time([("十", "じゅう"), ("時", "とき"), ("から", None)]))
+        self.assertEqual([("その", None), ("時", "とき")], ruby.adjust_time([("その", None), ("時", "とき")]))
+
     def test_rain_falls_and_people_get_off(self):
         self.assertEqual("{雨|あめ}が{降|ふ}りました", ruby.text_markup(READER, "雨が降りました"))
         self.assertEqual("{降|お}りました", ruby.text_markup(READER, "降りました"))

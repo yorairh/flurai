@@ -454,6 +454,19 @@ def adjust_nani(parts: list[tuple[str, str | None]]) -> list[tuple[str, str | No
     return out
 
 
+_NUMERALS = set("一二三四五六七八九十百千何０１２３４５６７８９0123456789")
+
+
+def adjust_time(parts: list[tuple[str, str | None]]) -> list[tuple[str, str | None]]:
+    """時 after a number is the counter じ (十時 じゅうじ, "ten o'clock"), never とき "time"."""
+    out = list(parts)
+    for i in range(1, len(out)):
+        text, reading = out[i]
+        if text == "時" and reading == "とき" and out[i - 1][0][-1:] in _NUMERALS:
+            out[i] = (text, "じ")
+    return out
+
+
 def _gap(reader: Reader, text: str) -> list[tuple[str, str | None]]:
     """Text the index has no token for (a name, say): read from the dictionary alone."""
     return text_parts(reader, text) if any(is_kanji(c) for c in text) else [(text, None)]
@@ -462,7 +475,7 @@ def _gap(reader: Reader, text: str) -> list[tuple[str, str | None]]:
 def _finish(text: str, parts: list[tuple[str, str | None]]) -> str | None:
     if "".join(t for t, _ in parts) != text:
         return None
-    parts = adjust_nani(parts)
+    parts = adjust_time(adjust_nani(parts))
     merged: list[tuple[str, str | None]] = []
     for part in parts:  # neighbouring plain pieces join up
         if merged and merged[-1][1] is None and part[1] is None:

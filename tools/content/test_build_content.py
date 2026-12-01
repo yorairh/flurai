@@ -108,6 +108,36 @@ class SentenceMatchingTest(unittest.TestCase):
         bc.pick_sentences([n5], indexed, japanese, {100: "a", 101: "b"}, grades)
         self.assertEqual([11, 10], n5.sentence_ids)  # the N5 sentence first, although it is farther from the ideal length
 
+    def test_an_unmarked_token_belongs_to_the_usual_reading(self):
+        juu = word("十", "じゅう", id=1)
+        too = word("十", "とお", id=2)
+        for w in (juu, too):
+            w.jmdict_id, w.jmdict_kana = 7, ["じゅう", "とお"]
+        indexed = [bc.IndexedSentence(10, 100, [bc.parse_index_token("十")])]
+        bc.pick_sentences([juu, too], indexed, {10: "十時です。"}, {100: "a"})
+        self.assertEqual([10], juu.sentence_ids)
+        self.assertEqual([], too.sentence_ids)  # 十時 is じゅうじ, no example of とお
+
+    def test_a_kana_spelling_of_another_reading_is_not_an_example(self):
+        asu = word("明日", "あす")
+        asu.jmdict_id, asu.jmdict_kana = 7, ["あした", "あす", "みょうにち"]
+        indexed = [bc.IndexedSentence(10, 100, [bc.parse_index_token("明日{あした}")]),
+                   bc.IndexedSentence(11, 101, [bc.parse_index_token("明日{あす}")])]
+        bc.pick_sentences([asu], indexed, {10: "あしたは雨だ。", 11: "あすは雨だ。"}, {100: "a", 101: "b"})
+        self.assertEqual([11], asu.sentence_ids)
+
+    def test_katakana_of_the_same_reading_is_an_example(self):
+        cedar = word("杉", "すぎ")
+        cedar.jmdict_id, cedar.jmdict_kana = 7, ["すぎ", "スギ"]
+        indexed = [bc.IndexedSentence(10, 100, [bc.parse_index_token("杉{スギ}")])]
+        bc.pick_sentences([cedar], indexed, {10: "スギの木だ。"}, {100: "a"})
+        self.assertEqual([10], cedar.sentence_ids)
+
+    def test_broken_list_entries_are_fixed(self):
+        ten = word("十", "(〜を) とお", meanings="ten (~)")
+        bc.fix_words([ten])
+        self.assertEqual(("とお", "ten (when counting things)"), (ten.reading, ten.meanings))
+
     def test_affixes_get_no_examples(self):
         counter = word("～人", "～じん")
         bc.pick_sentences([counter], [bc.IndexedSentence(1, 2, [bc.parse_index_token("人")])], {1: "人"}, {2: "x"})
