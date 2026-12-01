@@ -1,5 +1,6 @@
 {
   "id": 720,
+  "format": 1,
   "number": "72",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,24 +8,32 @@
   "summary": "The い-stem is the verb's connecting form: it takes ます, helper adjectives like やすい, compounds, joins clauses and makes a noun.",
   "video": "https://www.youtube.com/watch?v=_qj9ZkAC2tE",
   "related": [402, 457, 458, 406],
-  "blocks": [
-    {"type": "text", "text": "Take a verb's う-row ending and shift it to the い-row (読む → 読み, 食べる → 食べ). That is the **い-stem**, the \"connective use form\" (連用形). The course calls it **the great connector**, because it does so many different joining jobs. It is not the \"base form\": ます is just one helper attached to it."},
-    {"type": "diagram", "cars": [{"text": "読む", "role": "plain", "label": "う-ending"}, {"text": "読み", "role": "engine", "label": "い-stem"}, {"text": "読みやすい", "role": "plain", "label": "helper adjective"}, {"text": "読みながら", "role": "plain", "label": "while doing"}, {"text": "読み方", "role": "plain", "label": "noun"}], "text": "The い-stem is the hub: 読む turns into 読み, and 読み connects to many things."},
-    {"type": "heading", "text": "What it connects"},
-    {"type": "text", "text": "It takes **ます**, plenty of dedicated helper adjectives and nouns, and it joins verbs into compounds, much as the て-form does."},
-    {"type": "table", "rows": [["Job", "Example"], ["Helper adjective", "読みやすい (easy to read), 読みにくい"], ["While doing", "歩きながら読む"], ["Looks like", "雨が降りそうだ"], ["Compound verb", "読み始める, 読み込む"], ["Joining clauses", "店に行き、パンを買った (the て-form says the same: 店に行って、パンを買った)"], ["Noun form", "休む → 休み, 読む → 読み"]]},
-    {"type": "example", "jp": "この本は読みやすい。", "en": "This book is easy to read."},
-    {"type": "example", "jp": "歩きながらスマホを見ないでください。", "en": "Please don't look at your phone while walking."},
-    {"type": "example", "jp": "店に行き、パンを買った。", "en": "I went to the store and bought bread."},
-    {"type": "heading", "text": "The noun form"},
-    {"type": "text", "text": "English does the same: \"I need to rest\" uses the verb, and \"I need a rest\" uses the noun. In Japanese the noun is the い-stem itself: 休む → 休み, 痛む (to hurt) → 痛み (pain)."},
-    {"type": "example", "jp": "夏休みは楽しかった。", "en": "The summer vacation was fun."},
-    {"type": "example", "jp": "足の痛みが少し楽になった。", "en": "The pain in my leg got a little better."},
-    {"type": "text", "text": "Because the い-stem is a noun, a particle can mark it. That is why 公園に遊びに行く works: lesson 8's に marks 遊び, a noun, as the purpose."},
-    {"type": "diagram", "cars": [{"text": "公園に", "role": "white"}, {"text": "遊びに", "role": "white", "label": "for play (noun)"}, {"text": "行く", "role": "engine"}], "text": "遊び is a noun, so に can mark it."},
-    {"type": "text", "text": "The い-stem can also join with a noun to make a new noun: 泣き + 虫 = 泣き虫 (a crybaby), 読み + 方 = 読み方 (way of reading). A compound takes on the character of its last element, so 読み込み中 is a noun."},
-    {"type": "table", "rows": [["い-stem + noun", "New word", "Meaning"], ["泣き + 虫", "泣き虫", "crybaby"], ["読み + 方", "読み方", "way of reading"], ["読み込み + 中", "読み込み中", "loading (a noun)"]]},
-    {"type": "keypoints", "items": ["い-stem = う-ending shifted to the い-row (読む → 読み).", "It connects ます, やすい / にくい, ながら, そう, and compounds.", "It can join two clauses like the て-form: 行き、買った.", "It is also the **noun form** of a verb: 休む → 休み."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "plain", "text": "読む", "label": "う-ending"}, {"role": "b", "text": "読み", "engine": "verb", "label": "い-stem"}, {"role": "plain", "text": "読みやすい", "label": "helper adjective"}, {"role": "plain", "text": "読みながら", "label": "while doing"}, {"role": "plain", "text": "読み方", "label": "noun"}], "caption": "The い-stem is the hub: 読む turns into 読み, and 読み connects to many things."},
+    "s2": {"segments": [{"role": "white", "text": "公園", "particle": "に"}, {"role": "white", "text": "遊び", "particle": "に", "label": "for play (noun)"}, {"role": "b", "text": "行く", "engine": "verb"}], "caption": "遊び is a noun, so に can mark it."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Take a verb's う-row ending and shift it to the い-row (読む → 読み, 食べる → 食べ). That is the **い-stem**, the \"connective use form\" (連用形). The course calls it **the great connector**, because it does so many different joining jobs. It is not the \"base form\": ます is just one helper attached to it."},
+      {"type": "train", "sentence": "s1"}
+    ]},
+    {"title": "What it connects", "blocks": [
+      {"type": "text", "text": "It takes **ます**, plenty of dedicated helper adjectives and nouns, and it joins verbs into compounds, much as the て-form does."},
+      {"type": "table", "rows": [["Job", "Example"], ["Helper adjective", "読みやすい (easy to read), 読みにくい"], ["While doing", "歩きながら読む"], ["Looks like", "雨が降りそうだ"], ["Compound verb", "読み始める, 読み込む"], ["Joining clauses", "店に行き、パンを買った (the て-form says the same: 店に行って、パンを買った)"], ["Noun form", "休む → 休み, 読む → 読み"]]},
+      {"type": "example", "jp": "この本は読みやすい。", "en": "This book is easy to read."},
+      {"type": "example", "jp": "歩きながらスマホを見ないでください。", "en": "Please don't look at your phone while walking."},
+      {"type": "example", "jp": "店に行き、パンを買った。", "en": "I went to the store and bought bread."}
+    ]},
+    {"title": "The noun form", "blocks": [
+      {"type": "text", "text": "English does the same: \"I need to rest\" uses the verb, and \"I need a rest\" uses the noun. In Japanese the noun is the い-stem itself: 休む → 休み, 痛む (to hurt) → 痛み (pain)."},
+      {"type": "example", "jp": "夏休みは楽しかった。", "en": "The summer vacation was fun."},
+      {"type": "example", "jp": "足の痛みが少し楽になった。", "en": "The pain in my leg got a little better."},
+      {"type": "text", "text": "Because the い-stem is a noun, a particle can mark it. That is why 公園に遊びに行く works: lesson 8's に marks 遊び, a noun, as the purpose."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "text", "text": "The い-stem can also join with a noun to make a new noun: 泣き + 虫 = 泣き虫 (a crybaby), 読み + 方 = 読み方 (way of reading). A compound takes on the character of its last element, so 読み込み中 is a noun."},
+      {"type": "table", "rows": [["い-stem + noun", "New word", "Meaning"], ["泣き + 虫", "泣き虫", "crybaby"], ["読み + 方", "読み方", "way of reading"], ["読み込み + 中", "読み込み中", "loading (a noun)"]]},
+      {"type": "keypoints", "items": ["い-stem = う-ending shifted to the い-row (読む → 読み).", "It connects ます, やすい / にくい, ながら, そう, and compounds.", "It can join two clauses like the て-form: 行き、買った.", "It is also the **noun form** of a verb: 休む → 休み."]}
+    ]}
   ],
   "questions": [
     {"id": 101, "type": "choice", "instruction": "What is the い-stem of 飲む?", "prompt": "", "options": ["飲ま", "飲め", "飲み", "飲も"], "answer": 2, "note": "Shift the う-row ending to the い-row: む becomes み."},

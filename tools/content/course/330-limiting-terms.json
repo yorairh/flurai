@@ -1,5 +1,6 @@
 {
   "id": 330,
+  "format": 1,
   "number": "33",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,30 +8,38 @@
   "summary": "Four ways to say \"only\", each with its own mood: だけ is neutral, しか feels too little, ばかり feels a lot, のみ is formal.",
   "video": "https://www.youtube.com/watch?v=OoJLexUR_o0",
   "related": [567, 488, 328],
-  "blocks": [
-    {"type": "text", "text": "All four mean \"only\" in English, which is why they confuse people. In Japanese each one has a character."},
-    {"type": "heading", "text": "だけ: the limit"},
-    {"type": "text", "text": "**だけ** is a noun meaning \"limit\". It adds no feeling: just where something stops."},
-    {"type": "example", "jp": "千円だけ持っている。", "en": "I have a thousand yen, no more (a plain fact)."},
-    {"type": "text", "text": "Two common phrases: **できるだけ** (to the limit of what is possible: as much as I can) and **だけあって** (precisely because of that limit)."},
-    {"type": "example", "jp": "できるだけ勉強します。", "en": "I will study as much as I can."},
-    {"type": "example", "jp": "留学しただけあって、英語がうまい。", "en": "Precisely because she studied abroad, her English is good."},
-    {"type": "example", "jp": "安いだけあって、すぐに壊れてしまった。", "en": "Precisely because it was cheap, it broke right away."},
-    {"type": "text", "text": "The textbook gloss \"no wonder\" only fits the good result. The second sentence shows the real meaning: the result matches the cause, good or bad."},
-    {"type": "heading", "text": "しか: nothing beyond (always negative)"},
-    {"type": "text", "text": "**しか** means \"more than\" and is used with a **negative** ending, so the sentence says \"not more than\". It feels like \"too little\"."},
-    {"type": "example", "jp": "千円しか持っていない。", "en": "I have only a thousand yen (that is not much)."},
-    {"type": "example", "jp": "もう逃げるしかない。", "en": "There is nothing to do but run."},
-    {"type": "heading", "text": "ばかり: so much of one thing"},
-    {"type": "text", "text": "**ばかり** exaggerates the other way: \"just that\", with a feel of abundance (lesson 27)."},
-    {"type": "example", "jp": "この店はパンばかり売っている。", "en": "This shop sells nothing but bread (so much bread)."},
-    {"type": "heading", "text": "のみ: written and formal"},
-    {"type": "text", "text": "**のみ** means the same as だけ but belongs to signs, rules and writing. Recognize it; you will rarely say it."},
-    {"type": "example", "jp": "会員のみ入場できます。", "en": "Members only may enter."},
-    {"type": "heading", "text": "Side by side"},
-    {"type": "text", "text": "The same shop and the same bread, with four different feelings."},
-    {"type": "table", "rows": [["Sentence", "Feel"], ["パンだけ売る", "Only bread; neutral"], ["パンしか売らない", "Only bread; that is too little"], ["パンばかり売る", "Only bread; so much of it"], ["パンのみ販売", "Only bread; formal sign"]]},
-    {"type": "keypoints", "items": ["**だけ**: neutral limit.", "**しか + negative**: not more than; feels scarce.", "**ばかり**: just that, abundance.", "**のみ**: formal だけ."]}
+  "sentences": {},
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "All four mean \"only\" in English, which is why they confuse people. In Japanese each one has a character."}
+    ]},
+    {"title": "だけ: the limit", "blocks": [
+      {"type": "text", "text": "**だけ** is a noun meaning \"limit\". It adds no feeling: just where something stops."},
+      {"type": "example", "jp": "千円だけ持っている。", "en": "I have a thousand yen, no more (a plain fact)."},
+      {"type": "text", "text": "Two common phrases: **できるだけ** (to the limit of what is possible: as much as I can) and **だけあって** (precisely because of that limit)."},
+      {"type": "example", "jp": "できるだけ勉強します。", "en": "I will study as much as I can."},
+      {"type": "example", "jp": "留学しただけあって、英語がうまい。", "en": "Precisely because she studied abroad, her English is good."},
+      {"type": "example", "jp": "安いだけあって、すぐに壊れてしまった。", "en": "Precisely because it was cheap, it broke right away."},
+      {"type": "text", "text": "The textbook gloss \"no wonder\" only fits the good result. The second sentence shows the real meaning: the result matches the cause, good or bad."}
+    ]},
+    {"title": "しか: nothing beyond (always negative)", "blocks": [
+      {"type": "text", "text": "**しか** means \"more than\" and is used with a **negative** ending, so the sentence says \"not more than\". It feels like \"too little\"."},
+      {"type": "example", "jp": "千円しか持っていない。", "en": "I have only a thousand yen (that is not much)."},
+      {"type": "example", "jp": "もう逃げるしかない。", "en": "There is nothing to do but run."}
+    ]},
+    {"title": "ばかり: so much of one thing", "blocks": [
+      {"type": "text", "text": "**ばかり** exaggerates the other way: \"just that\", with a feel of abundance (lesson 27)."},
+      {"type": "example", "jp": "この店はパンばかり売っている。", "en": "This shop sells nothing but bread (so much bread)."}
+    ]},
+    {"title": "のみ: written and formal", "blocks": [
+      {"type": "text", "text": "**のみ** means the same as だけ but belongs to signs, rules and writing. Recognize it; you will rarely say it."},
+      {"type": "example", "jp": "会員のみ入場できます。", "en": "Members only may enter."}
+    ]},
+    {"title": "Side by side", "blocks": [
+      {"type": "text", "text": "The same shop and the same bread, with four different feelings."},
+      {"type": "table", "rows": [["Sentence", "Feel"], ["パンだけ売る", "Only bread; neutral"], ["パンしか売らない", "Only bread; that is too little"], ["パンばかり売る", "Only bread; so much of it"], ["パンのみ販売", "Only bread; formal sign"]]},
+      {"type": "keypoints", "items": ["**だけ**: neutral limit.", "**しか + negative**: not more than; feels scarce.", "**ばかり**: just that, abundance.", "**のみ**: formal だけ."]}
+    ]}
   ],
   "questions": [
     {"type": "choice", "instruction": "What feeling does this have?", "prompt": "ケーキを一つだけ食べた。", "options": ["Far too little", "A neutral fact: just one", "A great deal of cake", "A formal sign"], "answer": 1, "note": "だけ is a plain limit.", "en": "I ate just one cake.", "id": 21},

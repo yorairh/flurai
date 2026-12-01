@@ -255,10 +255,76 @@ class CourseTest {
 
     @Test
     fun aLessonBodyIsReadFromItsJson() {
-        val blocks = parseBody("""[{"type":"text","text":"hi"},{"type":"diagram","cars":[{"text":"さくら","role":"carriage"}]},{"type":"future-thing","extra":1}]""")
-        assertEquals(3, blocks.size)
-        assertEquals("carriage", blocks[1].cars!!.single().role)
-        assertEquals(emptyList<CourseBlock>(), parseBody("not json"))
+        val pages = parsePages(
+            """[{"title":"Every sentence is a train","train":{"key":"s1","segments":[{"role":"a","text":"さくら","particle":"が"},""" +
+                """{"role":"b","text":"あるく","engine":"verb"}],"gloss":"Sakura-が walks.","en":"Sakura walks."},""" +
+                """"blocks":[{"type":"text","text":"hi"},{"type":"future-thing","extra":1}]}]""",
+        )
+        val page = pages.single()
+        assertEquals("Every sentence is a train", page.title)
+        assertEquals(listOf("a", "b"), page.train!!.segments.map { it.role })
+        assertEquals("さくらがあるく。", page.train.text)
+        assertEquals(2, page.blocks.size)
+        assertEquals(emptyList<CoursePage>(), parsePages("not json"))
+    }
+
+    // -- the new question kinds ---------------------------------------------------------------------------
+
+    private val sakura = """{"key":"s1","segments":[{"role":"a","text":"さくら","particle":"が"},{"role":"b","text":"あるく","engine":"verb"}],"en":"Sakura walks."}"""
+
+    @Test
+    fun aGapQuestionCarriesItsSentenceBlankAndReasons() {
+        val entity = CourseQuestionEntity(
+            10, 1, "gap", "Fill the gap", "さくら＿＿あるく。", null, """["が","だ","い"]""", 0, "が couples A to B", en = "Sakura walks.",
+            data = """{"sentence":$sakura,"blank":{"segment":0,"part":"particle"},"why":{"だ":"だ belongs to the engine."}}""",
+        )
+        val q = courseQuestion(entity, 5, Random(2))!!
+        assertEquals(QuestionKind.CourseGap, q.kind)
+        assertEquals("が", q.correctOption)
+        assertEquals(GapBlank(0, "particle"), q.blank)
+        assertEquals("だ belongs to the engine.", q.why["だ"])
+        assertEquals(listOf("さくら", "", "あるく"), gapPieces(q.sentence!!, q.blank!!).map { it.text })
+    }
+
+    @Test
+    fun aSentenceQuestionWithoutItsSentenceIsSkipped() {
+        assertNull(courseQuestion(CourseQuestionEntity(10, 1, "gap", "Fill", "x", null, """["が","だ"]""", 0, "n"), 5, Random(1)))
+        assertNull(courseQuestion(CourseQuestionEntity(10, 1, "train", "Build", "x", null, "[]", 0, "n"), 5, Random(1)))
+    }
+
+    @Test
+    fun aTrainBuilderOffersTheAnswersPiecesAndTheDistractors() {
+        val entity = CourseQuestionEntity(
+            10, 1, "train", "Build the train", "Sakura walks.", null, "[]", 0, "n",
+            data = """{"sentence":$sakura,"distractors":[{"role":"white","text":"ペン","particle":"を"},{"role":"b","text":"赤い","engine":"adjective"}]}""",
+        )
+        val q = courseQuestion(entity, 5, Random(4))!!
+        assertEquals(QuestionKind.CourseTrain, q.kind)
+        assertEquals(setOf("さくら", "が", "あるく", "ペン", "を", "赤い"), q.pieces!!.map { it.text }.toSet())
+        assertEquals(PieceKind.Particle, q.pieces.first { it.text == "が" }.kind)
+        assertEquals(PieceKind.Engine, q.pieces.first { it.text == "赤い" }.kind)
+    }
+
+    // -- check my mistakes ----------------------------------------------------------------------------------
+
+    @Test
+    fun mistakesAreTheMissedQuestionsThatStillExistOldestLessonFirst() {
+        val rows = listOf(
+            progress(20, missed = "3").copy(lastAt = 500L),
+            progress(10, missed = "2,1").copy(lastAt = 100L),
+            progress(30, missed = "9").copy(lastAt = 300L),
+        )
+        val existing = setOf(10 to 1, 10 to 2, 20 to 3)
+        assertEquals(listOf(10 to 1, 10 to 2, 20 to 3), mistakeKeys(rows, existing))
+    }
+
+    @Test
+    fun aMistakesTestAsksOnlyThoseQuestionsAtMostTwenty() {
+        val pool = (1..30).map { question(10, it) }
+        val keys = (1..30).map { 10 to it }
+        val test = mistakesTest(pool, keys, { 5 }, Random(1))
+        assertEquals(MISTAKES_SIZE, test.size)
+        assertTrue(test.all { it.courseQuestion!! <= MISTAKES_SIZE })
     }
 
     // -- furigana -----------------------------------------------------------------------------------------
@@ -342,7 +408,7 @@ class CourseTest {
     @Test
     fun aDialogueBlockIsParsed() {
         val body = """[{"type":"dialogue","lines":[{"who":"A","jp":"こんにちは。","en":"Hello."},{"who":"B","jp":"やあ。","en":"Hi."}]}]"""
-        val block = parseBody(body).single()
+        val block = parsePages("""[{"title":"t","blocks":$body}]""").single().blocks.single()
         assertEquals("dialogue", block.type)
         assertEquals(listOf("A", "B"), block.lines!!.map { it.who })
     }

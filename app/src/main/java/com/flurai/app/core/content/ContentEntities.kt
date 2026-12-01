@@ -135,8 +135,10 @@ data class CourseLessonEntity(
 
 /**
  * A hand-written test question of a course lesson. [type] is "choice" (pick one of [options]), "tap"
- * (tap one word of the sentence in [options]) or "order" ([options] are the pieces of the answer in
- * the right order and the app shuffles them). [options] is a JSON array of strings.
+ * (tap one word of the sentence in [options]), "order" ([options] are the pieces of the answer in
+ * the right order and the app shuffles them), "train" (build the train of a lesson sentence), "gap"
+ * (fill the blank in a lesson sentence) or "unmask" (who the zero car stands for). [options] is a JSON
+ * array of strings.
  */
 @Entity(tableName = "course_question", primaryKeys = ["lesson_id", "id"])
 data class CourseQuestionEntity(
@@ -157,6 +159,11 @@ data class CourseQuestionEntity(
     val en: String? = null,
     /** Order questions: other arrangements of the pieces that are also right, a JSON array of arrays of pieces; null when none. */
     val alt: String? = null,
+    /**
+     * JSON object with what a question built on a lesson sentence needs ("train", "gap", "unmask"): the `sentence`, a gap's
+     * `blank`, a train builder's `distractors`; and for any question `why`, the reason each wrong option is wrong. Null when none.
+     */
+    val data: String? = null,
 )
 
 /** Build metadata: data versions, build date, row counts. */

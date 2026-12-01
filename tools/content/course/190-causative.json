@@ -1,5 +1,6 @@
 {
   "id": 190,
+  "format": 1,
   "number": "19",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,27 +8,38 @@
   "summary": "せる / させる makes someone or something do an action. Add られる and you get \"was made to\". Each verb in the chain has its own doer.",
   "video": "https://www.youtube.com/watch?v=LCvGHWbhDKw",
   "related": [431, 717, 718],
-  "blocks": [
-    {"type": "text", "text": "The causative means **cause someone to do something**. You attach **せる / させる** to a verb, and the person who actually does the action is not the person who speaks. So every causative sentence has **two verbs and two doers**."},
-    {"type": "heading", "text": "How to make it"},
-    {"type": "text", "text": "The helpers attach to the **あ-stem**. Godan verbs take **せる**, ichidan verbs take **させる**. Add **られる** after that and you get \"was made to\". The helper せる is the relative of する (\"do\"), the father of other-move verbs, just as れる / られる (lesson 13) is the relative of ある."},
-    {"type": "table", "rows": [["Plain", "Causative", "Causative receptive"], ["飲む", "飲ませる", "飲ませられる"], ["食べる", "食べさせる", "食べさせられる"], ["行く", "行かせる", "行かせられる"], ["する", "させる", "させられる"], ["来る", "来させる", "来させられる"]]},
-    {"type": "heading", "text": "Causative: せる / させる"},
-    {"type": "text", "text": "The causative means \"to cause X to happen\" by any means. \"Make\" and \"let\" are only partial translations: you may have forced it, allowed it, or simply arranged things so it happened."},
-    {"type": "text", "text": "Look at the two doers. The inner sentence is what the dog does. The outer sentence adds what I do: I set it up."},
-    {"type": "diagram", "cars": [{"text": "Øが", "role": "zero", "label": "me"}, {"text": "犬に", "role": "white", "label": "the dog"}, {"text": "肉を", "role": "white"}, {"text": "食べさせた", "role": "engine", "label": "my action: cause"}], "text": "犬に肉を食べさせた。 I fed the dog meat."},
-    {"type": "diagram", "cars": [{"text": "犬が", "role": "carriage", "label": "the dog"}, {"text": "肉を", "role": "white"}, {"text": "食べた", "role": "engine", "label": "the dog's action"}], "text": "犬が肉を食べた。 The dog ate meat."},
-    {"type": "example", "jp": "（私が）犬に肉を食べさせた。", "en": "(I) fed the dog meat. I did not force it and did not just allow it: I set it up."},
-    {"type": "example", "jp": "母は子供に野菜を食べさせた。", "en": "The mother made her child eat vegetables."},
-    {"type": "heading", "text": "Who takes を and who takes に"},
-    {"type": "text", "text": "The one who actually does the action (the **causee**) takes **を** or **に**. Using を treats them as an object, with no will of their own, which fits compulsion. Using に treats them as a target and suggests more cooperation. But when the attached verb already has its own を, the causee must take **に**, so there are not two を in the sentence."},
-    {"type": "example", "jp": "（私が）犬を歩かせた。", "en": "(I) made the dog walk."},
-    {"type": "example", "jp": "先生は私たちに歌を歌わせた。", "en": "The teacher had us sing a song."},
-    {"type": "heading", "text": "Causative receptive: made to"},
-    {"type": "text", "text": "Drop る from せる / させる and add **られる**. It is an ichidan helper, so you get 食べさせられる: \"to receive being made to eat\". A sentence like this has **three verbs and two doers**: the first and the last verb share the person who was forced, and the middle verb belongs to the person who forced them."},
-    {"type": "diagram", "cars": [{"text": "私は", "role": "topic"}, {"text": "ブロッコリーを", "role": "white"}, {"text": "食べ", "role": "plain", "label": "eat: me"}, {"text": "させ", "role": "plain", "label": "make: them"}, {"text": "られた", "role": "engine", "label": "receive: me"}], "text": "私はブロッコリーを食べさせられた。 I was made to eat broccoli."},
-    {"type": "example", "jp": "私はブロッコリーを食べさせられた。", "en": "I was made to eat broccoli."},
-    {"type": "keypoints", "items": ["**あ-stem + せる** (godan), **させる** (ichidan): make / let / cause.", "Two doers: the one who causes it, and the one who does it.", "The causee takes **を** or **に**; if the verb has its own **を**, use **に**.", "**させ + られる** = **させられる**: \"was made to\"."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "zero", "particle": "が", "label": "me"}, {"role": "white", "text": "犬", "particle": "に", "label": "the dog"}, {"role": "white", "text": "肉", "particle": "を"}, {"role": "b", "text": "食べさせた", "engine": "verb", "label": "my action: cause"}], "jp": "犬に肉を食べさせた。", "caption": "I fed the dog meat."},
+    "s2": {"segments": [{"role": "a", "text": "犬", "particle": "が", "label": "the dog"}, {"role": "white", "text": "肉", "particle": "を"}, {"role": "b", "text": "食べた", "engine": "verb", "label": "the dog's action"}], "jp": "犬が肉を食べた。", "caption": "The dog ate meat."},
+    "s3": {"segments": [{"role": "flag", "text": "私", "particle": "は"}, {"role": "white", "text": "ブロッコリー", "particle": "を"}, {"role": "plain", "text": "食べ", "label": "eat: me"}, {"role": "plain", "text": "させ", "label": "make: them"}, {"role": "b", "text": "られた", "engine": "verb", "label": "receive: me"}], "jp": "私はブロッコリーを食べさせられた。", "caption": "I was made to eat broccoli."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "The causative means **cause someone to do something**. You attach **せる / させる** to a verb, and the person who actually does the action is not the person who speaks. So every causative sentence has **two verbs and two doers**."}
+    ]},
+    {"title": "How to make it", "blocks": [
+      {"type": "text", "text": "The helpers attach to the **あ-stem**. Godan verbs take **せる**, ichidan verbs take **させる**. Add **られる** after that and you get \"was made to\". The helper せる is the relative of する (\"do\"), the father of other-move verbs, just as れる / られる (lesson 13) is the relative of ある."},
+      {"type": "table", "rows": [["Plain", "Causative", "Causative receptive"], ["飲む", "飲ませる", "飲ませられる"], ["食べる", "食べさせる", "食べさせられる"], ["行く", "行かせる", "行かせられる"], ["する", "させる", "させられる"], ["来る", "来させる", "来させられる"]]}
+    ]},
+    {"title": "Causative: せる / させる", "blocks": [
+      {"type": "text", "text": "The causative means \"to cause X to happen\" by any means. \"Make\" and \"let\" are only partial translations: you may have forced it, allowed it, or simply arranged things so it happened."},
+      {"type": "text", "text": "Look at the two doers. The inner sentence is what the dog does. The outer sentence adds what I do: I set it up."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "train", "sentence": "s2"},
+      {"type": "example", "jp": "（私が）犬に肉を食べさせた。", "en": "(I) fed the dog meat. I did not force it and did not just allow it: I set it up."},
+      {"type": "example", "jp": "母は子供に野菜を食べさせた。", "en": "The mother made her child eat vegetables."}
+    ]},
+    {"title": "Who takes を and who takes に", "blocks": [
+      {"type": "text", "text": "The one who actually does the action (the **causee**) takes **を** or **に**. Using を treats them as an object, with no will of their own, which fits compulsion. Using に treats them as a target and suggests more cooperation. But when the attached verb already has its own を, the causee must take **に**, so there are not two を in the sentence."},
+      {"type": "example", "jp": "（私が）犬を歩かせた。", "en": "(I) made the dog walk."},
+      {"type": "example", "jp": "先生は私たちに歌を歌わせた。", "en": "The teacher had us sing a song."}
+    ]},
+    {"title": "Causative receptive: made to", "blocks": [
+      {"type": "text", "text": "Drop る from せる / させる and add **られる**. It is an ichidan helper, so you get 食べさせられる: \"to receive being made to eat\". A sentence like this has **three verbs and two doers**: the first and the last verb share the person who was forced, and the middle verb belongs to the person who forced them."},
+      {"type": "train", "sentence": "s3"},
+      {"type": "example", "jp": "私はブロッコリーを食べさせられた。", "en": "I was made to eat broccoli."},
+      {"type": "keypoints", "items": ["**あ-stem + せる** (godan), **させる** (ichidan): make / let / cause.", "Two doers: the one who causes it, and the one who does it.", "The causee takes **を** or **に**; if the verb has its own **を**, use **に**.", "**させ + られる** = **させられる**: \"was made to\"."]}
+    ]}
   ],
   "questions": [
     {"id": 20, "type": "choice", "instruction": "Pick the causative", "prompt": "読む", "options": ["読まれる", "読める", "読ませる", "読もう"], "answer": 2, "note": "あ-stem 読ま + せる."},

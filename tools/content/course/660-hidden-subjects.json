@@ -1,5 +1,6 @@
 {
   "id": 660,
+  "format": 1,
   "number": "66",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,21 +8,29 @@
   "summary": "When no main carriage is visible, work out the clauses: the subject needs が, and an unnamed doer is just an undefined zero pronoun, like English \"they\".",
   "video": "https://www.youtube.com/watch?v=GN_tGX0W-LE",
   "related": [424],
-  "blocks": [
-    {"type": "text", "text": "Every sentence says that A is B or that A does B, so every sentence has a **main carriage**. Sometimes you cannot see it, and the reason is usually that Japanese expresses an idea differently from English. 好きだ is built on an adjectival noun, so in コーヒー**が**好きだ the **coffee** is the one being liked and is the subject; English \"I like coffee\" has a different structure."},
-    {"type": "heading", "text": "Method: find the clauses first"},
-    {"type": "text", "text": "Use two checks, as in lesson 34. A clause that ends a sentence (with a full stop, a connector like から, a て-form or an い-stem) is a real logical clause. A clause sitting **directly before a noun** is only a describer of that noun, whatever が it contains. The subject of the whole sentence must carry **が** and belong to the main engine."},
-    {"type": "heading", "text": "The default: the zero carriage is \"I\""},
-    {"type": "text", "text": "With no other clue, the invisible carriage is the speaker. Both of these sentences hide an \"I\"."},
-    {"type": "example", "jp": "先生に作文を直してもらった。", "en": "I had the teacher correct my composition."},
-    {"type": "example", "jp": "友達に道を教えてもらった。", "en": "I had a friend tell me the way."},
-    {"type": "heading", "text": "An undefined zero pronoun"},
-    {"type": "text", "text": "Sometimes the invisible carriage is simply **unnamed**, like English \"they\" in \"I hear they're putting a statue in the park\". Nobody in particular is meant. Japanese does the same, and the sentence below shows how to find it."},
-    {"type": "example", "jp": "お客さんが食べる料理を店の人に選んでもらう。", "en": "(They) have the shop staff choose the dishes the customers eat."},
-    {"type": "diagram", "cars": [{"text": "Ø", "role": "zero", "label": "they: unnamed"}, {"text": "お客さんが食べる", "role": "white", "label": "describes 料理"}, {"text": "料理を", "role": "white"}, {"text": "店の人に", "role": "white"}, {"text": "選んでもらう", "role": "engine"}], "text": "お客さんが is inside the describer, 料理を and 店の人に cannot be the subject, so the main carriage is an unnamed zero."},
-    {"type": "text", "text": "お客さんが belongs to the clause that describes 料理. 料理 has を and 店の人 has に, so neither is the subject. The engine もらう means that someone **had** the shop staff do something for them, and the subject is not the customers."},
-    {"type": "example", "jp": "みんなに意見を教えてもらう。", "en": "(They) are getting everyone to tell them their opinions."},
-    {"type": "keypoints", "items": ["Every sentence has a main carriage; if you cannot see it, it is a zero pronoun.", "A clause directly before a noun only describes that noun.", "The subject needs **が** and belongs to the main engine.", "**〜てもらう**: the zero subject gets someone else (に) to do it. With no context, the zero subject defaults to I; sometimes it is simply unnamed."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "zero", "particle": "が", "label": "they: unnamed"}, {"role": "whiteEngine", "text": "お客さんが食べる", "label": "describes 料理"}, {"role": "white", "text": "料理", "particle": "を"}, {"role": "white", "text": "店の人", "particle": "に"}, {"role": "b", "text": "選んでもらう", "engine": "verb"}], "caption": "お客さんが is inside the describer, 料理を and 店の人に cannot be the subject, so the main carriage is an unnamed zero."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Every sentence says that A is B or that A does B, so every sentence has a **main carriage**. Sometimes you cannot see it, and the reason is usually that Japanese expresses an idea differently from English. 好きだ is built on an adjectival noun, so in コーヒー**が**好きだ the **coffee** is the one being liked and is the subject; English \"I like coffee\" has a different structure."}
+    ]},
+    {"title": "Method: find the clauses first", "blocks": [
+      {"type": "text", "text": "Use two checks, as in lesson 34. A clause that ends a sentence (with a full stop, a connector like から, a て-form or an い-stem) is a real logical clause. A clause sitting **directly before a noun** is only a describer of that noun, whatever が it contains. The subject of the whole sentence must carry **が** and belong to the main engine."}
+    ]},
+    {"title": "The default: the zero carriage is \"I\"", "blocks": [
+      {"type": "text", "text": "With no other clue, the invisible carriage is the speaker. Both of these sentences hide an \"I\"."},
+      {"type": "example", "jp": "先生に作文を直してもらった。", "en": "I had the teacher correct my composition."},
+      {"type": "example", "jp": "友達に道を教えてもらった。", "en": "I had a friend tell me the way."}
+    ]},
+    {"title": "An undefined zero pronoun", "blocks": [
+      {"type": "text", "text": "Sometimes the invisible carriage is simply **unnamed**, like English \"they\" in \"I hear they're putting a statue in the park\". Nobody in particular is meant. Japanese does the same, and the sentence below shows how to find it."},
+      {"type": "example", "jp": "お客さんが食べる料理を店の人に選んでもらう。", "en": "(They) have the shop staff choose the dishes the customers eat."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "text", "text": "お客さんが belongs to the clause that describes 料理. 料理 has を and 店の人 has に, so neither is the subject. The engine もらう means that someone **had** the shop staff do something for them, and the subject is not the customers."},
+      {"type": "example", "jp": "みんなに意見を教えてもらう。", "en": "(They) are getting everyone to tell them their opinions."},
+      {"type": "keypoints", "items": ["Every sentence has a main carriage; if you cannot see it, it is a zero pronoun.", "A clause directly before a noun only describes that noun.", "The subject needs **が** and belongs to the main engine.", "**〜てもらう**: the zero subject gets someone else (に) to do it. With no context, the zero subject defaults to I; sometimes it is simply unnamed."]}
+    ]}
   ],
   "questions": [
     {"id": 101, "type": "choice", "instruction": "Who is the carriage of the main engine 食べた?", "prompt": "兄が作った料理を食べた。", "options": ["兄", "料理", "A zero pronoun (I)", "Nobody"], "answer": 2, "en": "(I) ate the dish my older brother made.", "note": "兄が belongs to the clause describing 料理; the main subject is a zero."},

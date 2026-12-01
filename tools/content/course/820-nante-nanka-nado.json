@@ -1,155 +1,45 @@
 {
   "id": 820,
+  "format": 1,
   "number": "82",
   "kind": "lesson",
   "jlpt": 3,
   "title": "なんて, なんか and など",
   "summary": "Three small words that mean \"and so on\" or \"things like\": など is neutral, なんて and なんか add surprise or a belittling tone.",
   "video": "https://www.youtube.com/watch?v=OlUG9ym-b4Y",
-  "related": [
-    711,
-    712,
-    454
-  ],
-  "blocks": [
-    {
-      "type": "text",
-      "text": "These three words overlap, so a dictionary list of meanings feels random. Think of them as a scale from neutral to casual."
-    },
-    {
-      "type": "table",
-      "rows": [
-        [
-          "Word",
-          "Feel",
-          "Main jobs"
-        ],
-        [
-          "など",
-          "neutral, fine in formal writing",
-          "\"and so on\"; mildly downplays"
-        ],
-        [
-          "なんて",
-          "in the middle",
-          "\"what a ...\", surprise, downplaying, a vague という"
-        ],
-        [
-          "なんか",
-          "very casual",
-          "downplaying, \"something\", \"sort of\""
-        ]
-      ]
-    },
-    {
-      "type": "heading",
-      "text": "など: and so on"
-    },
-    {
-      "type": "text",
-      "text": "**など** is not a cop-out like \"etc.\" can be in English. It lists examples and sits right after the noun, even before other particles."
-    },
-    {
-      "type": "example",
-      "jp": "机の上に本やペンなどがある。",
-      "en": "On the desk there are books, pens and so on."
-    },
-    {
-      "type": "text",
-      "text": "Because it is neutral, **など** also fits formal and written Japanese."
-    },
-    {
-      "type": "example",
-      "jp": "電車やバスなどの交通は便利だ。",
-      "en": "Transport such as trains and buses is convenient."
-    },
-    {
-      "type": "text",
-      "text": "In casual speech it can also make light of a noun: the speaker rejects \"things like that\"."
-    },
-    {
-      "type": "example",
-      "jp": "お世辞など言わない。",
-      "en": "(I) don't say flattery or the like."
-    },
-    {
-      "type": "example",
-      "jp": "宿題などしたくない。",
-      "en": "I don't want to do homework or things like that. (など replaces を)"
-    },
-    {
-      "type": "heading",
-      "text": "なんか: things like, something, somehow"
-    },
-    {
-      "type": "text",
-      "text": "なんか is a squashed 何か (something). Its first and plainest job is exactly that: \"something\". From there it grows: **vague** (なんか変だ), **for some reason** (なんか眠い), and in sloppy talk a filler like \"kinda\". Attached to a noun it belittles it, often with real feeling, and it is common with oneself."
-    },
-    {
-      "type": "example",
-      "jp": "なんか食べる？",
-      "en": "Want to eat something? (なんか = 何か)"
-    },
-    {
-      "type": "example",
-      "jp": "兄なんか大嫌い。",
-      "en": "I can't stand a person like my big brother."
-    },
-    {
-      "type": "example",
-      "jp": "私なんかには無理です。",
-      "en": "Someone like me can't do that."
-    },
-    {
-      "type": "example",
-      "jp": "なんか寒いね。",
-      "en": "Somehow it's cold, isn't it."
-    },
-    {
-      "type": "text",
-      "text": "A warning: a filler なんか… なんか… in every sentence sounds sloppy, so use it sparingly."
-    },
-    {
-      "type": "heading",
-      "text": "なんて: a squashed なんと / 何という"
-    },
-    {
-      "type": "text",
-      "text": "なんて asks \"what?\" (なんて言ったの？), but it is also the exclamation **\"what a ...!\"**, a belittling marker after a noun, and a surprise marker after a whole clause."
-    },
-    {
-      "type": "example",
-      "jp": "なんて広い部屋なんだ。",
-      "en": "What a big room!"
-    },
-    {
-      "type": "example",
-      "jp": "もう一度、なんて言った？",
-      "en": "What did you say, once more? (the natural casual question)"
-    },
-    {
-      "type": "example",
-      "jp": "勉強なんて嫌いだ。",
-      "en": "I hate studying and things like it."
-    },
-    {
-      "type": "example",
-      "jp": "雪が降るなんて信じられない。",
-      "en": "I can't believe it's snowing! (of all things)"
-    },
-    {
-      "type": "example",
-      "jp": "田中なんて人は知らない。",
-      "en": "I don't know anybody called Tanaka. (and I doubt there is one)"
-    },
-    {
-      "type": "keypoints",
-      "items": [
-        "**など** is neutral, **なんて** is in the middle, **なんか** is the most casual.",
-        "After a noun, なんか and なんて belittle it and replace が and を.",
-        "After a whole clause, **なんて** shows surprise or disbelief; なんか never does that."
-      ]
-    }
+  "related": [711, 712, 454],
+  "sentences": {},
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "These three words overlap, so a dictionary list of meanings feels random. Think of them as a scale from neutral to casual."},
+      {"type": "table", "rows": [["Word", "Feel", "Main jobs"], ["など", "neutral, fine in formal writing", "\"and so on\"; mildly downplays"], ["なんて", "in the middle", "\"what a ...\", surprise, downplaying, a vague という"], ["なんか", "very casual", "downplaying, \"something\", \"sort of\""]]}
+    ]},
+    {"title": "など: and so on", "blocks": [
+      {"type": "text", "text": "**など** is not a cop-out like \"etc.\" can be in English. It lists examples and sits right after the noun, even before other particles."},
+      {"type": "example", "jp": "机の上に本やペンなどがある。", "en": "On the desk there are books, pens and so on."},
+      {"type": "text", "text": "Because it is neutral, **など** also fits formal and written Japanese."},
+      {"type": "example", "jp": "電車やバスなどの交通は便利だ。", "en": "Transport such as trains and buses is convenient."},
+      {"type": "text", "text": "In casual speech it can also make light of a noun: the speaker rejects \"things like that\"."},
+      {"type": "example", "jp": "お世辞など言わない。", "en": "(I) don't say flattery or the like."},
+      {"type": "example", "jp": "宿題などしたくない。", "en": "I don't want to do homework or things like that. (など replaces を)"}
+    ]},
+    {"title": "なんか: things like, something, somehow", "blocks": [
+      {"type": "text", "text": "なんか is a squashed 何か (something). Its first and plainest job is exactly that: \"something\". From there it grows: **vague** (なんか変だ), **for some reason** (なんか眠い), and in sloppy talk a filler like \"kinda\". Attached to a noun it belittles it, often with real feeling, and it is common with oneself."},
+      {"type": "example", "jp": "なんか食べる？", "en": "Want to eat something? (なんか = 何か)"},
+      {"type": "example", "jp": "兄なんか大嫌い。", "en": "I can't stand a person like my big brother."},
+      {"type": "example", "jp": "私なんかには無理です。", "en": "Someone like me can't do that."},
+      {"type": "example", "jp": "なんか寒いね。", "en": "Somehow it's cold, isn't it."},
+      {"type": "text", "text": "A warning: a filler なんか… なんか… in every sentence sounds sloppy, so use it sparingly."}
+    ]},
+    {"title": "なんて: a squashed なんと / 何という", "blocks": [
+      {"type": "text", "text": "なんて asks \"what?\" (なんて言ったの？), but it is also the exclamation **\"what a ...!\"**, a belittling marker after a noun, and a surprise marker after a whole clause."},
+      {"type": "example", "jp": "なんて広い部屋なんだ。", "en": "What a big room!"},
+      {"type": "example", "jp": "もう一度、なんて言った？", "en": "What did you say, once more? (the natural casual question)"},
+      {"type": "example", "jp": "勉強なんて嫌いだ。", "en": "I hate studying and things like it."},
+      {"type": "example", "jp": "雪が降るなんて信じられない。", "en": "I can't believe it's snowing! (of all things)"},
+      {"type": "example", "jp": "田中なんて人は知らない。", "en": "I don't know anybody called Tanaka. (and I doubt there is one)"},
+      {"type": "keypoints", "items": ["**など** is neutral, **なんて** is in the middle, **なんか** is the most casual.", "After a noun, なんか and なんて belittle it and replace が and を.", "After a whole clause, **なんて** shows surprise or disbelief; なんか never does that."]}
+    ]}
   ],
   "questions": [
     {"id": 13, "type": "choice", "instruction": "Fill the gap", "prompt": "かばんの中に本＿＿ノートなどがある。", "options": ["を", "が", "や", "に"], "answer": 2, "note": "や lists examples, and など closes the list.", "en": "In the bag there are books, notebooks and so on."},

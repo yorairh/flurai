@@ -1,5 +1,6 @@
 {
   "id": 730,
+  "format": 1,
   "number": "73",
   "kind": "lesson",
   "jlpt": 3,
@@ -7,36 +8,47 @@
   "summary": "気 is a flowing spirit. The particle shows who does what: 気になる (it occupies my spirit), 気にする (I make it so), 気がする (a feeling is active).",
   "video": "https://www.youtube.com/watch?v=ZHHd3nHkFb0",
   "related": [496],
-  "blocks": [
-    {"type": "text", "text": "**気** is the flowing spirit in a person, close to breath, energy or mind. One end is the steady energy: **元気** (original vigor), **病気** (sick spirit). The other end is a particular will: **やる気** (a doing-spirit). 気を付ける literally attaches your spirit to something: pay attention."},
-    {"type": "text", "text": "Japanese lets a person \"become\" a feeling: こんな気持ちになる, or 悲しい顔になる. That is what makes \"X turns into my spirit\" make sense in the phrases below."},
-    {"type": "example", "jp": "彼は急に悲しい顔になった。", "en": "He suddenly got a sad face."},
-    {"type": "heading", "text": "Same word, different particles"},
-    {"type": "text", "text": "The expressions are confusing until you notice that **the particles tell you who does what**."},
-    {"type": "table", "rows": [["Phrase", "What it really says"], ["Xが気になる", "X turns into my spirit: it occupies my mind"], ["Xを気にする", "I turn X into my spirit: I worry about it (on purpose)"], ["気がする", "a feeling is active, like a smell or a sound"], ["Xが気に入る", "X enters my spirit: I like it"]]},
-    {"type": "heading", "text": "気になる: it occupies my mind"},
-    {"type": "text", "text": "Picture the thing walking into your spirit by itself. **気になる** is something happening to you, and it can range from intrigued to worried."},
-    {"type": "example", "jp": "あの人が気になる。", "en": "I can't stop thinking about that person."},
-    {"type": "diagram", "cars": [{"text": "あの人が", "role": "carriage", "label": "it happens to me"}, {"text": "気に", "role": "white"}, {"text": "なる", "role": "engine"}], "text": "The thing is the carriage: it turns into my spirit."},
-    {"type": "heading", "text": "気にする: I make it my concern"},
-    {"type": "text", "text": "Now you do the turning. **気にする** is you doing it, so it tends to mean worried, and 気にしないで is a request to control it."},
-    {"type": "example", "jp": "小さなことを気にしないで。", "en": "Don't worry about small things."},
-    {"type": "diagram", "cars": [{"text": "Ø", "role": "zero", "label": "I"}, {"text": "小さなことを", "role": "white"}, {"text": "気に", "role": "white"}, {"text": "する", "role": "engine"}], "text": "I am the unseen carriage, and the thing takes を."},
-    {"type": "heading", "text": "気がする: a feeling is active"},
-    {"type": "text", "text": "Start with smells and sounds. In いい匂いがする, a good smell is active, and the smell is the carriage. 気がする works the same way: the feeling itself acts."},
-    {"type": "example", "jp": "いい匂いがする。", "en": "It smells good."},
-    {"type": "example", "jp": "外で変な音がする。", "en": "There is a strange sound outside."},
-    {"type": "example", "jp": "変な気がする。", "en": "I have a strange feeling."},
-    {"type": "example", "jp": "強くなった気がする。", "en": "I feel like I've gotten stronger."},
-    {"type": "text", "text": "It is a hunch about a whole clause (雨が降りそうな気がする), not a feeling about one noun. And when the 気 is a will to do something, 気がある means \"I am inclined to\"."},
-    {"type": "example", "jp": "留学する気がある。", "en": "I'm inclined to study abroad."},
-    {"type": "heading", "text": "気に入る: it enters my spirit"},
-    {"type": "text", "text": "The picture is that the thing enters your spirit, so you like it. Both が and を occur in real Japanese: この部屋が気に入った (the room enters me) and この部屋を気に入った (I let it in). Neither is the only right picture."},
-    {"type": "example", "jp": "この部屋が気に入った。", "en": "I like this room."},
-    {"type": "example", "jp": "この部屋を気に入った。", "en": "I liked this room. (I let it in)"},
-    {"type": "text", "text": "気に入る is also the polite way to talk about OTHER people's likes, because it avoids saying \"you like\" or \"I want\" directly."},
-    {"type": "example", "jp": "プレゼントを気に入ってくれてうれしい。", "en": "I'm glad you liked the present."},
-    {"type": "keypoints", "items": ["気: the spirit, energy or mind.", "**気になる**: it occupies my mind; **気にする**: I make it my concern.", "**気がする**: a feeling is active; I sense it.", "**気に入る**: it enters my spirit, I like it."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "a", "text": "あの人", "particle": "が", "label": "it happens to me"}, {"role": "white", "text": "気", "particle": "に"}, {"role": "b", "text": "なる", "engine": "verb"}], "caption": "The thing is the carriage: it turns into my spirit."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "label": "I"}, {"role": "white", "text": "小さなこと", "particle": "を"}, {"role": "white", "text": "気", "particle": "に"}, {"role": "b", "text": "する", "engine": "verb"}], "caption": "I am the unseen carriage, and the thing takes を."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "**気** is the flowing spirit in a person, close to breath, energy or mind. One end is the steady energy: **元気** (original vigor), **病気** (sick spirit). The other end is a particular will: **やる気** (a doing-spirit). 気を付ける literally attaches your spirit to something: pay attention."},
+      {"type": "text", "text": "Japanese lets a person \"become\" a feeling: こんな気持ちになる, or 悲しい顔になる. That is what makes \"X turns into my spirit\" make sense in the phrases below."},
+      {"type": "example", "jp": "彼は急に悲しい顔になった。", "en": "He suddenly got a sad face."}
+    ]},
+    {"title": "Same word, different particles", "blocks": [
+      {"type": "text", "text": "The expressions are confusing until you notice that **the particles tell you who does what**."},
+      {"type": "table", "rows": [["Phrase", "What it really says"], ["Xが気になる", "X turns into my spirit: it occupies my mind"], ["Xを気にする", "I turn X into my spirit: I worry about it (on purpose)"], ["気がする", "a feeling is active, like a smell or a sound"], ["Xが気に入る", "X enters my spirit: I like it"]]}
+    ]},
+    {"title": "気になる: it occupies my mind", "blocks": [
+      {"type": "text", "text": "Picture the thing walking into your spirit by itself. **気になる** is something happening to you, and it can range from intrigued to worried."},
+      {"type": "example", "jp": "あの人が気になる。", "en": "I can't stop thinking about that person."},
+      {"type": "train", "sentence": "s1"}
+    ]},
+    {"title": "気にする: I make it my concern", "blocks": [
+      {"type": "text", "text": "Now you do the turning. **気にする** is you doing it, so it tends to mean worried, and 気にしないで is a request to control it."},
+      {"type": "example", "jp": "小さなことを気にしないで。", "en": "Don't worry about small things."},
+      {"type": "train", "sentence": "s2"}
+    ]},
+    {"title": "気がする: a feeling is active", "blocks": [
+      {"type": "text", "text": "Start with smells and sounds. In いい匂いがする, a good smell is active, and the smell is the carriage. 気がする works the same way: the feeling itself acts."},
+      {"type": "example", "jp": "いい匂いがする。", "en": "It smells good."},
+      {"type": "example", "jp": "外で変な音がする。", "en": "There is a strange sound outside."},
+      {"type": "example", "jp": "変な気がする。", "en": "I have a strange feeling."},
+      {"type": "example", "jp": "強くなった気がする。", "en": "I feel like I've gotten stronger."},
+      {"type": "text", "text": "It is a hunch about a whole clause (雨が降りそうな気がする), not a feeling about one noun. And when the 気 is a will to do something, 気がある means \"I am inclined to\"."},
+      {"type": "example", "jp": "留学する気がある。", "en": "I'm inclined to study abroad."}
+    ]},
+    {"title": "気に入る: it enters my spirit", "blocks": [
+      {"type": "text", "text": "The picture is that the thing enters your spirit, so you like it. Both が and を occur in real Japanese: この部屋が気に入った (the room enters me) and この部屋を気に入った (I let it in). Neither is the only right picture."},
+      {"type": "example", "jp": "この部屋が気に入った。", "en": "I like this room."},
+      {"type": "example", "jp": "この部屋を気に入った。", "en": "I liked this room. (I let it in)"},
+      {"type": "text", "text": "気に入る is also the polite way to talk about OTHER people's likes, because it avoids saying \"you like\" or \"I want\" directly."},
+      {"type": "example", "jp": "プレゼントを気に入ってくれてうれしい。", "en": "I'm glad you liked the present."},
+      {"type": "keypoints", "items": ["気: the spirit, energy or mind.", "**気になる**: it occupies my mind; **気にする**: I make it my concern.", "**気がする**: a feeling is active; I sense it.", "**気に入る**: it enters my spirit, I like it."]}
+    ]}
   ],
   "questions": [
     {"id": 55, "type": "choice", "instruction": "Fill the gap", "prompt": "テストの点＿＿気になる。", "options": ["が", "を", "に", "で"], "answer": 0, "note": "Something that happens to you: the thing is the main carriage, が.", "en": "I keep thinking about my test score."},

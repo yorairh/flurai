@@ -1,28 +1,29 @@
 package com.flurai.app.ui.grammar
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,102 +31,95 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.AssistChip
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.flurai.app.core.content.CourseLessonEntity
 import com.flurai.app.core.course.CourseBlock
+import com.flurai.app.core.course.CoursePage
 import com.flurai.app.core.course.CourseStatus
 import com.flurai.app.core.course.SELF_TEST_SIZES
-import com.flurai.app.core.course.TrainCar
 import com.flurai.app.core.course.isNote
 import com.flurai.app.core.course.tableLayout
 import com.flurai.app.ui.components.BackTopAppBar
 import com.flurai.app.ui.components.ExampleSentence
 import com.flurai.app.ui.components.FuriganaText
 import com.flurai.app.ui.components.MissingVoiceBanner
+import com.flurai.app.ui.components.ScrollFade
 import com.flurai.app.ui.components.SentenceSpeakButton
-import com.flurai.app.ui.components.rememberStudyScroll
+import com.flurai.app.ui.components.SentenceTrain
+import com.flurai.app.ui.components.StudyClockEffects
 import com.flurai.app.ui.theme.japanese
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.launch
 
 private const val CREDIT = "Written for FluRai after Cure Dolly's Organic Japanese video course."
 
 // -- the Course tab --------------------------------------------------------------------------------
 
-/** The recommended course: progress, the next lesson, "Test yourself" and every entry in order. */
+/** The recommended course: progress, the next lesson, Test yourself, Check my mistakes and every entry in order. */
 @Composable
 fun CourseTab(
     onOpenLesson: (Int) -> Unit,
     onSelfTest: (count: Int) -> Unit,
     onCheckup: (lastLessonId: Int) -> Unit,
+    onMistakes: () -> Unit,
     viewModel: CourseListViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     // Nothing until the lessons are loaded (a list that starts with only its footer opens scrolled to the bottom).
     if (!state.loaded) return
-    LazyColumn(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp), modifier = Modifier.fillMaxSize()) {
-        item(key = "header") {
-            Column(Modifier.padding(vertical = 6.dp)) {
-                Text("Recommended course", style = MaterialTheme.typography.titleLarge)
-                Text(
-                    "${state.passed} of ${state.lessons} lessons passed",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-        item(key = "next") { NextEntryCard(state, onOpenLesson) }
-        if (state.checkups.isNotEmpty()) item(key = "checkups") { CheckupsCard(state.checkups, onCheckup) }
-        item(key = "self") { SelfTestCard(state.canSelfTest, onSelfTest) }
+    LazyColumn(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp), modifier = Modifier.fillMaxSize()) {
+        item(key = "header") { CourseProgressHeader(state) }
+        item(key = "next") { NextLessonHero(state, onOpenLesson) }
+        item(key = "practice") { PracticeCards(state, onSelfTest, onMistakes) }
         item(key = "all") {
             Text(
-                "All lessons, in course order",
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 10.dp, bottom = 6.dp),
+                "All lessons",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(top = 20.dp, bottom = 4.dp),
             )
         }
-        // The rows look like one card: round only the first and last.
-        items(state.items.size, key = { state.items[it].lesson.id }) { index ->
-            val item = state.items[index]
-            val top = if (index == 0) 12.dp else 0.dp
-            val bottom = if (index == state.items.lastIndex) 12.dp else 0.dp
-            Box(Modifier.padding(bottom = bottom)) {
-                Surface(shape = RoundedCornerShape(top, top, bottom, bottom), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-                    Column {
-                        if (index > 0) HorizontalDivider()
-                        CourseRow(item) { onOpenLesson(item.lesson.id) }
-                    }
-                }
+        items(state.rows, key = { it.key }) { row ->
+            when (row) {
+                is CourseRow.Entry -> LessonRow(row.item) { onOpenLesson(row.item.lesson.id) }
+                is CourseRow.Checkup -> CheckupRow(row.item) { onCheckup(row.item.id) }
             }
         }
         item(key = "footer") {
@@ -133,222 +127,357 @@ fun CourseTab(
                 CREDIT,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 12.dp),
+                modifier = Modifier.padding(top = 16.dp),
             )
         }
     }
 }
 
 @Composable
-private fun NextEntryCard(state: CourseListState, onOpenLesson: (Int) -> Unit) {
-    val next = state.next
-    Card(
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
-    ) {
-        Column(Modifier.padding(16.dp)) {
-            if (next == null) {
-                Text("You have finished the course", style = MaterialTheme.typography.titleMedium)
-                Spacer(Modifier.height(4.dp))
-                Text("Use Test yourself to keep it fresh.", style = MaterialTheme.typography.bodyMedium)
-            } else {
-                Text(
-                    if (state.passed == 0) "Start here" else "Next · ${if (next.isNote()) "note" else "lesson"} ${next.number}",
-                    style = MaterialTheme.typography.labelLarge,
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(next.title, style = MaterialTheme.typography.titleLarge.japanese())
-                Text(next.summary, style = MaterialTheme.typography.bodyMedium, maxLines = 3)
-                Spacer(Modifier.height(12.dp))
-                Button(onClick = { onOpenLesson(next.id) }, modifier = Modifier.fillMaxWidth()) {
-                    Text(if (state.passed == 0) "Start the first lesson" else "Continue")
-                }
-            }
-        }
-    }
-}
-
-/** A checkup of 20 questions after every five lessons; each opens when its five lessons are passed. */
-@Composable
-private fun CheckupsCard(checkups: List<CheckupItem>, onCheckup: (Int) -> Unit) {
-    Card(
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
-    ) {
-        Column(Modifier.padding(16.dp)) {
-            Text("Checkups", style = MaterialTheme.typography.titleMedium)
-            Text(
-                "20 questions about the last five lessons, after every fifth lesson.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            checkups.forEach { item ->
-                Row(
-                    Modifier.fillMaxWidth().clickable(enabled = item.unlocked) { onCheckup(item.id) }.padding(top = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Text("Lessons ${item.first} to ${item.last}", style = MaterialTheme.typography.titleSmall)
-                        Text(
-                            when {
-                                !item.unlocked -> "Opens when you have passed these five lessons."
-                                item.best != null -> "Best ${item.best}"
-                                else -> "Ready"
-                            },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    if (item.status == CourseStatus.Done) Icon(Icons.Filled.Check, contentDescription = "Passed", tint = MaterialTheme.colorScheme.primary)
-                    if (item.unlocked) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
-                }
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun SelfTestCard(enabled: Boolean, onSelfTest: (Int) -> Unit) {
-    Card(
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
-    ) {
-        Column(Modifier.padding(16.dp)) {
-            Text("Test yourself", style = MaterialTheme.typography.titleMedium)
-            Text(
-                if (enabled) "Pick how many questions: random ones from every lesson you passed, favoring the ones you missed." else "Opens after you pass your first lesson.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SELF_TEST_SIZES.forEach { size ->
-                    AssistChip(onClick = { onSelfTest(size) }, enabled = enabled, label = { Text("$size") })
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun CourseRow(item: CourseItem, onClick: () -> Unit) {
-    val lesson = item.lesson
-    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+private fun CourseProgressHeader(state: CourseListState) {
+    Column(Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
+        Text("Recommended course", style = MaterialTheme.typography.titleLarge)
         Text(
-            lesson.number,
-            style = MaterialTheme.typography.titleMedium,
+            "After Cure Dolly's Organic Japanese · ${state.passed} of ${state.lessons} lessons passed",
+            style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.width(40.dp),
         )
+        Spacer(Modifier.height(10.dp))
+        LinearProgressIndicator(
+            progress = { if (state.lessons == 0) 0f else state.passed.toFloat() / state.lessons },
+            modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
+            color = MaterialTheme.colorScheme.primary,
+            trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+            gapSize = 0.dp,
+            drawStopIndicator = {},
+        )
+    }
+}
+
+@Composable
+private fun NextLessonHero(state: CourseListState, onOpenLesson: (Int) -> Unit) {
+    val next = state.next
+    Surface(
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+    ) {
+        Column(Modifier.padding(20.dp)) {
+            if (next == null) {
+                Text("You have finished the course", style = MaterialTheme.typography.headlineSmall)
+                Spacer(Modifier.height(6.dp))
+                Text("Test yourself now and then to keep it fresh.", style = MaterialTheme.typography.bodyLarge)
+                return@Column
+            }
+            Text(
+                when {
+                    state.passed == 0 && next.position == 1 -> "START HERE"
+                    next.isNote() -> "NEXT · NOTE ${next.number}"
+                    else -> "NEXT · LESSON ${next.number}"
+                },
+                style = MaterialTheme.typography.labelLarge.copy(letterSpacing = 1.sp),
+                color = MaterialTheme.colorScheme.secondary,
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(next.title, style = MaterialTheme.typography.headlineSmall.japanese().copy(fontWeight = FontWeight.Bold))
+            Spacer(Modifier.height(6.dp))
+            Text(next.summary, style = MaterialTheme.typography.bodyLarge, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            Spacer(Modifier.height(16.dp))
+            Button(onClick = { onOpenLesson(next.id) }, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+                Text(if (state.passed == 0 && next.position == 1) "Start the first lesson" else if (next.isNote()) "Read the note" else "Start the lesson")
+            }
+        }
+    }
+}
+
+/** Test yourself and Check my mistakes, side by side (Test yourself alone while there are no mistakes). */
+@Composable
+private fun PracticeCards(state: CourseListState, onSelfTest: (Int) -> Unit, onMistakes: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Card(
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+            modifier = Modifier.weight(1f),
+        ) {
+            Column(Modifier.padding(16.dp)) {
+                Text("Test yourself", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    if (state.canSelfTest) "Questions from the lessons you passed." else "Opens after your first passed lesson.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 2.dp, bottom = 10.dp),
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    SELF_TEST_SIZES.forEach { size ->
+                        FilledTonalButton(
+                            onClick = { onSelfTest(size) },
+                            enabled = state.canSelfTest,
+                            contentPadding = PaddingValues(horizontal = 10.dp),
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                        ) { Text("$size") }
+                    }
+                }
+            }
+        }
+        if (state.mistakes > 0) {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+                modifier = Modifier.weight(1f).clickable(onClick = onMistakes),
+            ) {
+                Column(Modifier.padding(16.dp)) {
+                    Text("Check my mistakes", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "${state.mistakes} ${if (state.mistakes == 1) "question" else "questions"} to answer again.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(top = 2.dp, bottom = 10.dp),
+                    )
+                    Button(onClick = onMistakes, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Start") }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LessonRow(item: CourseItem, onClick: () -> Unit) {
+    val lesson = item.lesson
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick).padding(vertical = 10.dp, horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        StatusRing(lesson.number, item.status, note = lesson.isNote())
+        Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(lesson.title, style = MaterialTheme.typography.titleMedium.japanese())
             Text(
                 listOfNotNull(
-                    if (lesson.isNote()) "Study note" else lesson.jlpt?.let { "N$it" },
+                    if (lesson.isNote()) "Note ${lesson.number}" else "Lesson ${lesson.number}",
+                    if (lesson.isNote()) null else lesson.jlpt?.let { "N$it" },
                     item.best?.let { "best $it" },
                 ).joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        when (item.status) {
-            CourseStatus.Done -> Icon(Icons.Filled.Check, contentDescription = "Done", tint = MaterialTheme.colorScheme.primary)
-            CourseStatus.Tried -> Text("Tried", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            CourseStatus.New -> {}
+    }
+}
+
+/** The lesson's number in a ring: an open ring when new, half filled when tried, full with a check when passed. */
+@Composable
+private fun StatusRing(number: String, status: CourseStatus, note: Boolean) {
+    val track = MaterialTheme.colorScheme.outlineVariant
+    val fill = MaterialTheme.colorScheme.primary
+    val description = when (status) {
+        CourseStatus.Done -> if (note) "read" else "passed"
+        CourseStatus.Tried -> "tried"
+        CourseStatus.New -> "new"
+    }
+    Box(Modifier.size(48.dp).semantics { contentDescription = description }, contentAlignment = Alignment.Center) {
+        if (status == CourseStatus.Done) {
+            Box(Modifier.size(48.dp).clip(CircleShape).background(fill), contentAlignment = Alignment.Center) {
+                Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary)
+            }
+            return@Box
         }
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+        Canvas(Modifier.size(48.dp)) {
+            val stroke = 3.dp.toPx()
+            val inset = stroke / 2
+            drawArc(track, 0f, 360f, false, Offset(inset, inset), Size(size.width - stroke, size.height - stroke), style = Stroke(stroke))
+            if (status == CourseStatus.Tried) {
+                drawArc(fill, -90f, 180f, false, Offset(inset, inset), Size(size.width - stroke, size.height - stroke), style = Stroke(stroke, cap = StrokeCap.Round))
+            }
+        }
+        Text(number, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
+    }
+}
+
+@Composable
+private fun CheckupRow(item: CheckupItem, onClick: () -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().clickable(enabled = item.unlocked, onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                when {
+                    item.status == CourseStatus.Done -> Icons.Filled.Check
+                    item.unlocked -> Icons.AutoMirrored.Filled.KeyboardArrowRight
+                    else -> Icons.Filled.Lock
+                },
+                contentDescription = null,
+                tint = if (item.unlocked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text("Checkup · lessons ${item.first} to ${item.last}", style = MaterialTheme.typography.titleSmall)
+                Text(
+                    when {
+                        !item.unlocked -> "20 questions. Opens when you have passed these five lessons."
+                        item.best != null -> "Best ${item.best}"
+                        else -> "20 questions about these five lessons. Ready."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
     }
 }
 
 // -- a lesson --------------------------------------------------------------------------------------
 
+/**
+ * A lesson: its number and title on top, then one page per section of the original lesson (swipe, or Next). The last
+ * page ends with "Take the test" (a lesson) or "Done" (a note, which marks it read).
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CourseLessonScreen(
     onBack: () -> Unit,
     onTakeTest: (lessonId: Int) -> Unit,
     onOpenPoint: (grammarId: Int) -> Unit,
-    onNext: (lessonId: Int) -> Unit,
     viewModel: CourseLessonViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val scroll = rememberStudyScroll(viewModel.clock)
+    StudyClockEffects(onResume = viewModel.clock::resume, onPause = viewModel.clock::pause)
     val lesson = state.lesson
     val context = androidx.compose.ui.platform.LocalContext.current
     Column(Modifier.fillMaxSize()) {
         BackTopAppBar(
-            title = { Text(lesson?.let { (if (it.isNote()) "Note " else "Lesson ") + it.number } ?: "Course") },
+            title = {},
             onBack = onBack,
             actions = {
-                // the test is one tap away without scrolling to the end of the lesson
+                // the test is one tap away on every page
                 if (lesson != null && !lesson.isNote()) TextButton(onClick = { onTakeTest(lesson.id) }) { Text("Test") }
             },
         )
         MissingVoiceBanner(viewModel.speaker)
         if (lesson == null) return@Column
-        Column(
-            Modifier.verticalScroll(scroll).padding(horizontal = 20.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            // a title is short enough to read without furigana
-            Text(lesson.title, style = MaterialTheme.typography.headlineSmall.japanese())
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (lesson.isNote()) {
-                    Badge("Study note")
-                } else {
-                    lesson.jlpt?.let { Badge("N$it") }
-                }
+        Column(Modifier.padding(horizontal = 20.dp)) {
+            Text(
+                (if (lesson.isNote()) "NOTE " else "LESSON ") + lesson.number,
+                style = MaterialTheme.typography.labelLarge.copy(letterSpacing = 1.5.sp),
+                color = MaterialTheme.colorScheme.secondary,
+            )
+            Text(
+                lesson.title,
+                style = MaterialTheme.typography.headlineMedium.japanese().copy(fontWeight = FontWeight.Bold),
+                modifier = Modifier.padding(top = 2.dp),
+            )
+            Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (!lesson.isNote()) lesson.jlpt?.let { Badge("N$it") }
                 if (state.status == CourseStatus.Done && !lesson.isNote()) Badge("Passed")
                 state.best?.let { Text("Best $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
-            state.blocks.forEach { block -> BlockView(block, viewModel::speak) }
-
-            if (state.related.isNotEmpty()) {
-                Text("See also in the grammar reference", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    state.related.forEach { point ->
-                        FilterChip(selected = false, onClick = { onOpenPoint(point.id) }, label = { Text(point.pattern, style = MaterialTheme.typography.labelLarge.japanese()) })
+        }
+        val pages = state.pages
+        if (pages.isEmpty()) return@Column
+        val pager = rememberPagerState { pages.size }
+        val scope = rememberCoroutineScope()
+        LaunchedEffect(pager) { snapshotFlow { pager.currentPage }.drop(1).collect { viewModel.pageTurned() } }
+        HorizontalPager(
+            state = pager,
+            contentPadding = PaddingValues(horizontal = 16.dp),
+            pageSpacing = 10.dp,
+            modifier = Modifier.weight(1f).padding(top = 12.dp),
+        ) { index ->
+            val page = pages[index]
+            PageCard(page, viewModel::speak) {
+                if (index == pages.lastIndex) {
+                    LessonEnd(state, onOpenPoint) {
+                        lesson.video?.let { video -> context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(video))) }
                     }
                 }
             }
+        }
+        PageDots(pages.size, pager.currentPage)
+        val last = pager.currentPage == pages.lastIndex
+        Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp)) {
+            Button(
+                onClick = {
+                    when {
+                        !last -> scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
+                        lesson.isNote() -> { viewModel.markRead(); onBack() }
+                        else -> onTakeTest(lesson.id)
+                    }
+                },
+                modifier = Modifier.fillMaxWidth().height(56.dp),
+            ) {
+                Text(
+                    when {
+                        !last -> "Next"
+                        lesson.isNote() -> "Done"
+                        state.status == CourseStatus.Done -> "Take the test again"
+                        else -> "Take the test"
+                    },
+                )
+            }
+        }
+    }
+}
 
-            if (!lesson.isNote()) {
-                Button(onClick = { onTakeTest(lesson.id) }, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                    Text(if (state.status == CourseStatus.Done) "Take the test again" else "Take the test")
-                }
+/** One page: its title, the sentence it is about drawn as a train, then its blocks. A long page scrolls. */
+@Composable
+private fun PageCard(page: CoursePage, speak: (String, Boolean) -> Unit, footer: @Composable () -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier.fillMaxSize(),
+    ) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            // the play button sits by the title, so it never covers the train
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(page.title, style = MaterialTheme.typography.headlineSmall.japanese().copy(fontWeight = FontWeight.Bold), modifier = Modifier.weight(1f))
+                page.train?.let { train -> SentenceSpeakButton(onSpeak = { slow -> speak(train.spoken, slow) }) }
             }
-            val next = state.next
-            if (next != null) {
-                OutlinedButton(onClick = { onNext(next.id) }, modifier = Modifier.fillMaxWidth()) {
-                    Text(
-                        "Next: ${next.title}",
-                        maxLines = 1,
-                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                        style = MaterialTheme.typography.labelLarge.japanese(),
-                    )
-                }
-            }
-            state.resume?.let { resume ->
-                TextButton(onClick = { onNext(resume.id) }, modifier = Modifier.fillMaxWidth()) {
-                    Text(
-                        "Continue where you left off: ${resume.title}",
-                        maxLines = 1,
-                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                        style = MaterialTheme.typography.labelLarge.japanese(),
-                    )
-                }
-            }
-            lesson.video?.let { video -> VideoCredit(video) { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(video))) } }
-            Text(CREDIT, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.height(16.dp))
+            page.train?.let { train -> SentenceTrain(train) }
+            page.blocks.forEach { block -> BlockView(block, speak) }
+            footer()
         }
     }
 }
 
 @Composable
-private fun VideoCredit(video: String, onOpen: () -> Unit) {
-    OutlinedButton(onClick = onOpen, modifier = Modifier.fillMaxWidth()) { Text("Watch the original lesson") }
+private fun PageDots(count: Int, current: Int) {
+    if (count < 2) return
+    Row(
+        Modifier.fillMaxWidth().padding(top = 12.dp).semantics { contentDescription = "Page ${current + 1} of $count" },
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+    ) {
+        repeat(count) { i ->
+            Box(
+                Modifier.size(if (i == current) 10.dp else 8.dp).clip(CircleShape)
+                    .background(if (i == current) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outlineVariant),
+            )
+        }
+    }
+}
+
+/** At the end of the last page: the reference points, the original video, the credit. */
+@Composable
+private fun LessonEnd(state: CourseLessonState, onOpenPoint: (Int) -> Unit, onOpenVideo: () -> Unit) {
+    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        HorizontalDivider()
+        if (state.related.isNotEmpty()) {
+            Text("See also in the grammar reference", style = MaterialTheme.typography.titleSmall)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                state.related.forEach { point ->
+                    FilterChip(selected = false, onClick = { onOpenPoint(point.id) }, label = { Text(point.pattern, style = MaterialTheme.typography.labelLarge.japanese()) })
+                }
+            }
+        }
+        if (state.lesson?.video != null) {
+            OutlinedButton(onClick = onOpenVideo, modifier = Modifier.fillMaxWidth()) { Text("Watch the original lesson") }
+        }
+        Text(CREDIT, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
 }
 
 @Composable
@@ -368,11 +497,11 @@ internal fun boldMarkup(text: String): AnnotatedString = buildAnnotatedString {
 @Composable
 private fun BlockView(block: CourseBlock, speak: (String, Boolean) -> Unit) {
     when (block.type) {
-        "heading" -> Text(block.text.orEmpty().replace("**", ""), style = MaterialTheme.typography.titleMedium.japanese(), modifier = Modifier.padding(top = 8.dp))
+        "heading" -> Text(block.text.orEmpty().replace("**", ""), style = MaterialTheme.typography.titleMedium.japanese(), modifier = Modifier.padding(top = 4.dp))
         "text" -> FuriganaText(block.text.orEmpty(), block.ruby, MaterialTheme.typography.bodyLarge.japanese())
-        "example" -> Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
-            // the sentence takes the whole card width; the English line and the play button share the row under it
-            Column(Modifier.fillMaxWidth().padding(start = 16.dp, top = 16.dp, end = 8.dp, bottom = 8.dp)) {
+        "example" -> Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+            // the sentence takes the whole width; the English line and the play button share the row under it
+            Column(Modifier.fillMaxWidth().padding(start = 16.dp, top = 14.dp, end = 8.dp, bottom = 8.dp)) {
                 ExampleSentence(block.jp.orEmpty(), block.ruby, MaterialTheme.typography.titleLarge.japanese())
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(block.en.orEmpty(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
@@ -382,11 +511,13 @@ private fun BlockView(block: CourseBlock, speak: (String, Boolean) -> Unit) {
             }
         }
         "dialogue" -> DialogueView(block, speak)
-        "diagram" -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            TrainDiagram(block.cars.orEmpty())
-            block.text?.let { FuriganaText(it, block.ruby, MaterialTheme.typography.bodyMedium.japanese(), color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        }
-        "keypoints" -> Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer), modifier = Modifier.fillMaxWidth()) {
+        "train" -> block.sentence?.let { SentenceTrain(it) }
+        "keypoints" -> Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.primaryContainer,
+            border = BorderStroke(0.dp, MaterialTheme.colorScheme.primaryContainer),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(block.title ?: "Key points", style = MaterialTheme.typography.labelLarge)
                 block.items.orEmpty().forEachIndexed { i, item ->
@@ -411,7 +542,8 @@ private fun TableView(block: CourseBlock) {
             // columns sized to their content and stretched to the full width; a wider table scrolls, with a hint
             val layout = remember(rows, maxWidth.value) { tableLayout(rows, maxWidth.value) }
             val scroll = rememberScrollState()
-            Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+            val background = MaterialTheme.colorScheme.surfaceContainerHigh
+            Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = background) {
                 Box {
                     Column(Modifier.horizontalScroll(scroll)) {
                         rows.forEachIndexed { index, row ->
@@ -429,28 +561,16 @@ private fun TableView(block: CourseBlock) {
                             }
                         }
                     }
-                    if (layout.scrolls) ScrollHint(scroll, MaterialTheme.colorScheme.surfaceContainerHigh, Modifier.align(Alignment.CenterEnd))
+                    if (layout.scrolls) ScrollFade(scroll, Modifier.align(Alignment.CenterEnd), background)
                 }
             }
         }
     }
 }
 
-/** A fade and an arrow at the right edge while there is more to scroll to, so nothing is cut off silently. */
-@Composable
-private fun ScrollHint(scroll: ScrollState, background: Color, modifier: Modifier = Modifier) {
-    if (!scroll.canScrollForward) return
-    Box(
-        modifier.fillMaxHeight().width(40.dp).background(Brush.horizontalGradient(listOf(background.copy(alpha = 0f), background))),
-        contentAlignment = Alignment.CenterEnd,
-    ) {
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Scroll for more", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
-
 @Composable
 private fun DialogueView(block: CourseBlock, speak: (String, Boolean) -> Unit) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh), modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             block.lines.orEmpty().forEach { line ->
                 Row(verticalAlignment = Alignment.Top) {
@@ -465,117 +585,6 @@ private fun DialogueView(block: CourseBlock, speak: (String, Boolean) -> Unit) {
                     SentenceSpeakButton(onSpeak = { slow -> speak(spokenText(line.jp), slow) })
                 }
             }
-        }
-    }
-}
-
-/**
- * The course's train, drawn as a train: an engine (chimney, smoke, headlight) pulling carriages on a
- * rail, with wheels and couplings. The main carriage (the subject) is dark, the engine is the colored
- * one, a topic is green, and the zero pronoun is an empty, outlined car.
- */
-@Composable
-fun TrainDiagram(cars: List<TrainCar>) {
-    val rail = MaterialTheme.colorScheme.outline
-    val scroll = rememberScrollState()
-    Box {
-    Row(
-        Modifier
-            .horizontalScroll(scroll)
-            .drawBehind {
-                val railY = size.height - 6.dp.toPx()
-                drawLine(rail, Offset(0f, railY), Offset(size.width, railY), 3.dp.toPx())
-                var x = 4.dp.toPx()
-                while (x < size.width) {
-                    drawLine(rail, Offset(x, railY), Offset(x, railY + 5.dp.toPx()), 2.dp.toPx())
-                    x += 14.dp.toPx()
-                }
-            }
-            .padding(horizontal = 4.dp)
-            // every car as tall as the tallest (a car with furigana is taller), so the couplings meet
-            .height(IntrinsicSize.Max),
-        verticalAlignment = Alignment.Bottom,
-    ) {
-        val anyLabel = cars.any { it.label != null }
-        cars.forEachIndexed { index, car ->
-            if (index > 0) {
-                Box(
-                    Modifier.padding(bottom = 20.dp).width(12.dp).height(4.dp)
-                        .background(MaterialTheme.colorScheme.onSurfaceVariant),
-                )
-            }
-            Car(car, reserveLabel = anyLabel)
-        }
-    }
-    ScrollHint(scroll, MaterialTheme.colorScheme.background, Modifier.align(Alignment.CenterEnd))
-    }
-}
-
-private val TrainBlack = Color(0xFF1F1F26)
-private val TrainWhite = Color(0xFFF6F3EC)
-
-@Composable
-private fun Car(car: TrainCar, reserveLabel: Boolean) {
-    val scheme = MaterialTheme.colorScheme
-    val (background, content, border) = when (car.role) {
-        "engine" -> Triple(scheme.primary, scheme.onPrimary, null)
-        // the black carriage stays black and the white one white in both themes (as in the course's pictures)
-        "carriage" -> Triple(TrainBlack, TrainWhite, BorderStroke(1.dp, TrainWhite.copy(alpha = 0.5f)))
-        "topic" -> Triple(scheme.tertiaryContainer, scheme.onTertiaryContainer, null)
-        "zero" -> Triple(scheme.surface, scheme.onSurfaceVariant, BorderStroke(1.dp, scheme.outline))
-        "white" -> Triple(TrainWhite, TrainBlack, BorderStroke(1.dp, TrainBlack))
-        "particle" -> Triple(scheme.secondaryContainer, scheme.onSecondaryContainer, null)
-        else -> Triple(scheme.surfaceContainerHighest, scheme.onSurface, null)
-    }
-    val engine = car.role == "engine"
-    val smoke = scheme.outlineVariant
-    val chimney = scheme.onSurfaceVariant
-    val lamp = Color(0xFFFFC83D)
-    val wheel = scheme.onSurface
-    val shape = if (engine) {
-        RoundedCornerShape(topStart = 8.dp, topEnd = 26.dp, bottomEnd = 8.dp, bottomStart = 6.dp)
-    } else {
-        RoundedCornerShape(8.dp)
-    }
-    Column(
-        Modifier.fillMaxHeight().drawBehind {
-            if (engine) {
-                // chimney and smoke above the boiler
-                val cx = 22.dp.toPx()
-                drawRect(chimney, Offset(cx - 5.dp.toPx(), 12.dp.toPx()), Size(10.dp.toPx(), 12.dp.toPx()))
-                drawCircle(smoke, 4.dp.toPx(), Offset(cx + 2.dp.toPx(), 8.dp.toPx()))
-                drawCircle(smoke, 5.dp.toPx(), Offset(cx + 9.dp.toPx(), 3.dp.toPx()))
-            }
-        },
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Spacer(Modifier.height(16.dp))
-        Box(Modifier.weight(1f)) {
-            Surface(Modifier.fillMaxHeight(), shape = shape, color = background, contentColor = content, border = border) {
-                // the text sits at the bottom, so cars without furigana line up with the ones that have it
-                Column(
-                    Modifier.fillMaxHeight().padding(start = 12.dp, end = if (engine) 20.dp else 12.dp, top = 8.dp, bottom = 8.dp),
-                    verticalArrangement = Arrangement.Bottom,
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    FuriganaText(car.text, car.ruby, MaterialTheme.typography.titleMedium.japanese())
-                    // a car without a label keeps the line, so the cars of a train are equally tall and the couplings meet
-                    if (car.label != null) Text(car.label, style = MaterialTheme.typography.labelSmall)
-                    else if (reserveLabel) Text(" ", style = MaterialTheme.typography.labelSmall)
-                }
-            }
-            if (engine) {
-                Box(
-                    Modifier.align(Alignment.CenterEnd).padding(end = 6.dp).size(8.dp)
-                        .clip(CircleShape).background(lamp),
-                )
-            }
-        }
-        Row(
-            Modifier.offset(y = (-6).dp),
-            horizontalArrangement = Arrangement.spacedBy(if (engine) 28.dp else 22.dp),
-        ) {
-            repeat(2) { Box(Modifier.size(12.dp).clip(CircleShape).background(wheel)) }
         }
     }
 }

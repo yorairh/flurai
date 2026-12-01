@@ -1,104 +1,106 @@
 ---
 name: flurai-course-lesson
-description: How to write, fix or extend a lesson (or study note) of the FluRai grammar course (tools/content/course/*.json). Use whenever the user wants a new course lesson or note, wants to change a lesson's text, train diagram, table or test questions, or reports a bug in a course lesson (furigana, layout, wrong question), even if they only say "lesson 5", "add a lesson about X" or "fix the course test". Covers the file format, the writing and question rules, the checks, and how the rebuilt content reaches phones (no version bump needed).
+description: How to write, rewrite, fix or extend a lesson (or study note) of the FluRai grammar course (tools/content/course/*.json), which follows Cure Dolly's Organic Japanese lessons. Use whenever the user wants a new course lesson or note, wants to rewrite a batch of lessons against the original, wants to change a lesson's pages, trains, tables or test questions (train builder, gap, who is ∅, choice, tap, order), or reports a bug in a course lesson (furigana, layout, wrong question, wrong train), even if they only say "lesson 5", "rewrite lessons 11-22" or "fix the course test". Covers the file format, following the transcript, the train roles, the question rules, the checks, and how the rebuilt content reaches phones.
 ---
 
 # Writing a FluRai grammar-course lesson
 
-The course is one JSON file per entry in `tools/content/course/NNN-slug.json`; file name order is the course order. `tools/content/course.py` validates them and the pipeline turns them into `course_lesson` / `course_question` rows of `content.db`. `CLAUDE.md` ("Grammar course") has the rules in short; this skill is the working procedure. The finished example to copy is `050-verb-groups-te-form.json` (lesson 5); read it first, together with one lesson of a different kind (for example `930-kuse-ni.json`) so you do not copy one lesson's quirks.
+The course is one JSON file per entry in `tools/content/course/NNN-slug.json`; file name order is the course order. `tools/content/course.py` validates them and the pipeline turns them into `course_lesson` / `course_question` rows of `content.db`. `CLAUDE.md` ("Grammar course") has the rules in short; this skill is the working procedure. Copy from a rewritten lesson (`"format": 2`): `010-basic-sentences.json` (lesson 1) for the basics, `030-topic-wa.json` (lesson 3) for flags and zero cars, `090-subject-and-desire.json` (lesson 9) for a long lesson. The plan and the batches are in `docs/course-2.2/PLAN.md`.
 
-**A course change is JSON only.** Edit the lesson file, run the pipeline, build. No Kotlin change, no `ContentDatabase.version` bump and no new `app/schemas` file: the pipeline writes `content.db.stamp` and the app copies the new content by itself when the stamp changes.
+**A course change is JSON only.** Edit the lesson file, run the pipeline, build. No Kotlin change and no `ContentDatabase.version` bump: the pipeline writes `content.db.stamp` and the app copies the new content by itself.
 
-## 1. Before writing
+## 1. Follow the original lesson
 
-- The text is written for FluRai after Cure Dolly's *Organic Japanese*. **Start from the summarized lessons at https://kellenok.github.io/cure-script/** (read the page of the lesson you are writing, and the ones just before it so the order of ideas and the terms match). Take the order of ideas and the video link (`video`) from the original lesson, but never copy its wording: that site and the video have no license for reuse.
-- Decide the entry's `id`, `number` and file name. `id` = number x 10 (7.5 is 75, 8b is 85), file name is `<id padded to 3>-<slug>.json`, and an entry slips between two others by choosing an id between theirs. Ids of entries and questions are stored in learners' progress, so they never change once released.
-- A **lesson** has `kind: "lesson"`, `jlpt` (1-5) and at least 20 questions. A **note** has `kind: "note"`, no `jlpt` and no questions.
-- `related` lists ids of reference `grammar_point`s (`tools/content/grammar.json`) the lesson covers; each must exist.
-- **Titles must be correct.** The `title` is the first thing a learner reads and it promises what the lesson teaches, so check it against the finished lesson, not against the original video alone:
-  - It names what the lesson actually teaches, and every part of it is covered by the text and tested by the questions. A title that promises more than the lesson delivers (lesson 10 was "Helper verbs and the potential" but teaches only the potential) is wrong; shorten the title or add the missing teaching.
-  - **It states the lesson's idea, not the textbook category.** A bare grammar word ("Adjectives", "Particles", "Verb tenses") is a warning sign: lesson 6 was called "Adjectives" but teaches how any engine turns white and goes before a noun, so it is now "Describing a noun: words before a noun". Ask "what can the learner do or see after this lesson?" and put that in the title. The original lesson's title is only a hint, because the course teaches its own picture (train, stems, detectives); never keep it just because the original used it. Use the course's own terms (main carriage, engine, い-stem), not textbook terms the lesson never uses.
-  - It is short (about 3-8 words), in American English, in sentence case, with no number in it (`number` shows separately) and no trailing period.
-  - Titles of neighboring lessons are distinct and read as a sequence; two lessons never share a title (use "…, part 2" style only when the original does).
-  - The `summary` matches the title and the lesson: one or two sentences, same terms, and no claim the text does not make (no "you saw with 好き" unless that lesson came earlier and the text says so).
-  - Every `heading` is checked the same way: it describes the block under it, is numbered when the lesson has several, and does not repeat the lesson title.
-  - Re-check all of this at the end (section 6), because the lesson often changes while you write it, and the title must change with it.
+The course follows Cure Dolly's lessons, transcribed at **https://kellenok.github.io/cure-script/** (source: github.com/Kellenok/cure-script, `config/docs/en/<n>-<slug>.md`, with the original pictures in `config/docs/media`). Clone it once and read the whole page of the lesson, and the one before it.
 
-## 2. Lesson text (`blocks`)
+- **Same order of ideas, same examples, same terms and images** as the transcript: A-car / main carriage, B-engine, zero (∅が), flags (は, も), white cars, white engines, logical particles, detectives, sticky stems, "is-red", the one-way equals sign. If the transcript has an example, use it; never invent one in its place. Add a sentence only where the transcript has none for a point, and keep it as simple as the transcript's.
+- **Write it in your own short sentences.** The transcript and the video have no license, so never paste its wording. Short paragraphs, plain words, American English (practice, favor, license).
+- **Teach only what the transcript teaches in that lesson.** A question may not test a rule or a word use the lesson never shows (lesson 8.5 teaches と only as "and", so no "together with" questions). Notes in the transcript by its editor (the `::: info` boxes) are not Cure Dolly's lesson: don't teach them.
+- Where the transcript's model and everyday Japanese differ (水が飲みたい vs 水を飲みたい), teach the model and never mark the everyday form wrong: leave it out of the options.
+- **Title** = the original lesson's title, cut of YouTube tails ("Helper verbs & the potential helper verb" → "Helper Verbs and the Potential Helper Verb"). `source` = the transcript's file name. Keep `video` (the credit) and `related`.
 
-Block types: `heading`, `text`, `example` (`jp`, `en`), `diagram` (the train), `keypoints` (`title`, `items`), `table` (`title`, `rows`, first row is the header), `dialogue` (`lines` of `who`, `jp`, `en`, two speakers). Text supports only `**bold**` (no italics).
+## 2. The file
 
-Write in this order, as lesson 5 now does:
+```json
+{
+  "id": 10, "format": 2, "number": "1", "kind": "lesson", "jlpt": 5,
+  "title": "...", "summary": "...", "video": "https://www.youtube.com/watch?v=...",
+  "source": "1-the-basic-types-of-sentences.md", "related": [526],
+  "sentences": {"s1": {"segments": [...], "gloss": "Sakura-が walks.", "en": "Sakura walks."}},
+  "pages": [{"title": "Every sentence is a train", "train": "s1", "blocks": [...]}],
+  "questions": [...]
+}
+```
 
-1. **Say what the thing is for before how it is made.** A learner who is told the recipe first does not know why to care. Open with the purpose and one example they already know, then the recipe.
-2. Every heading is followed by a sentence that explains, then the examples or table.
-   **When a lesson has several headings, number them**: main sections `1.`, `2.`, `3.` and sub-sections `1.1`, `1.2`, `2.1`, written into the heading text (`"2. Godan verbs"`, `"2.1 Godan verbs that look ichidan"`). The numbers restart at 1 in each lesson, count every section in order without skipping or repeating, and a sub-heading is numbered after its parent. The intro paragraph before the first heading is not numbered. A lesson with only one or two headings can skip numbering.
-3. **Teach only what this lesson is about.** Every word, verb, example and table row must be used by the lesson's own explanation or tested by its questions. Do not add "common words to get to know", extra vocabulary lists, or a table of items the lesson never explains (lesson 4 once had a table of 11 verbs in three forms; the learner only needed three of them, and the rest were noise that a later lesson teaches properly). Before keeping any list, table or example, ask: does the learner need this to understand this lesson's idea? If not, cut it, and leave it to the lesson that teaches it. The same goes for background facts and side remarks: say them in the lesson they belong to.
-4. **Show each example once.** If a table lists the examples, do not repeat the same words in the paragraph above it (lesson 5's ichidan section did, and it read as clutter).
-5. **Every rule gets at least one example sentence.** A rule is anything the learner must apply: a form (ない on the あ-stem), a change (a potential verb is ichidan, so 話せない), a use (い-stem + 方 = "the way of doing it"), an exception (いい → よくない). Each one needs its own `example` block (a whole sentence with `en`) right after the text that states it; a word in the paragraph (話し方) or a row in a table is not enough. Lesson 7.5 once said 方 makes "way of doing" with no sentence, and never said the potential is ichidan, yet its test asked for 読めない: a rule with no example is easy to miss, and a rule that is only tested and never stated is a bug. When you add or change a rule, add its example in the same edit, and make sure no question relies on a rule the text does not state and show.
-6. A rule with exceptions or look-alikes gets its **own sub-heading** (lesson 5: "Godan verbs that look ichidan"). An aside tucked at the end of a paragraph is missed.
-7. Do not add mnemonic "memory hooks" unless they are clearly simpler than the rule. Confusing sound stories were removed from lesson 5 because the learner could not follow them; "Remember" keypoints at the end are enough.
-8. Tables: short headers and short cells so each row stays on one line at phone width (a table that does not fit scrolls sideways, with a hint). Put a verb and its form in one cell like `買う→買って` only when the column is wide enough; otherwise use separate columns.
-9. American English (practice, favor, license).
+- `id` = number x 10 (7.5 is 75, 8.5 is 85); file name `<id padded to 3>-<slug>.json`. **Entry ids and question ids are stored in learners' progress and never change.** In a rewrite, keep the id of every question that survives (same idea, maybe reworded) and give new questions new, never-used ids.
+- A lesson has `kind: "lesson"`, `jlpt` and at least 20 questions; a note has `kind: "note"`, no `jlpt`, no questions.
+- `format: 2` = rewritten against the transcript (strict checks). `format: 1` = an old entry moved to pages as it was; it is rewritten in its batch.
 
-**Furigana is added by the pipeline.** Never write ruby markup yourself except in `readings` (below). Two traps:
-- **Never bold part of a word** (`食べ**て**いる`). It splits the word, and the dictionary then reads 食 alone as しょく. Bold the whole word (`**食べて**いる`) or none of it.
-- If a spelling still gets the wrong reading, add it to the entry's `readings`: `{"行いて": "{行|い}いて"}`. The markup must spell exactly the key text.
+### Pages
 
-### The train (`diagram`)
+**One page per `##` section of the transcript, in order** (an intro before the first `##` is a page too). A long section stays one page: the page scrolls; never split a section awkwardly. Each page: a `title` (the section's idea), an optional `train` (the key of the sentence the page is about, drawn at the top), then `blocks`:
 
-A `diagram` has `cars` (each `text`, `role`, optional `label`) and a `text` caption. Roles: `carriage`, `engine`, `topic`, `zero`, `white`, `particle`, `plain`.
+`text` (`**bold**` only), `example` (`jp`, `en`), `train` (`sentence`: another sentence on the same page), `table` (`title`, `rows`, first row the header; short cells), `keypoints` (`title`, `items`; one "Remember" box on the last page), `dialogue` (`lines` of `who`, `jp`, `en`), `heading` (rarely needed).
 
-- Say "main carriage" and "engine", never "A-car"/"B-engine". The main carriage is the が-subject (`carriage`, or `zero` written `Øが` when it is not said). A topic is a `topic` car and is never the zero carriage. Noun + だ/です is one `engine`. A clause or word in front of a noun is a `white` describer, never the engine.
-- The particle belongs to its noun car (`水を`, not 水 + を). Do not drop it: an object needs its を car.
-- Each engine is one car; if a helper matters (食べ + たい) say so in its label or the caption.
-- **Keep it small: 3-5 cars.** Car width comes from text plus label, so give a label only where it teaches something. A `zero` car needs none (the caption's `（私が）…` explains it). If it still runs past the screen the app shows a fade and an arrow, which usually means too many labels or too many cars.
-- The caption starts with the full sentence, including the unspoken subject in brackets: `（私が）水を飲んでいる。`
+Give most pages a featured train: it is what the learner sees first. Explain the idea before its recipe, and every rule the learner must apply gets an example (a train, an `example` or a table row from the transcript).
 
-## 3. Test questions (`questions`)
+### Sentences and the train
 
-Types: `choice` (`options` 2-5, `answer` is an index; options are shuffled unless there are only two), `tap` (tap one word of `options`, `answer` is its index), `order` (`options` are the pieces **in the right order**, the app shuffles them; other natural orders go in `alt`). Every question needs `instruction`, `note` (the one-line why) and, when it shows a Japanese sentence, `en` (shown after answering). `prompt` is "" when there is none. Question ids are unique inside the entry (existing lessons start anywhere, so just pick unused numbers).
+A sentence is a list of `segments`, drawn as the transcript draws its trains:
 
-Rules that `course.py` enforces (a failure stops the build):
-- At least 20 questions per lesson, none in a note.
-- **A question must use a new sentence.** One that repeats a lesson `example` (also with a gap, or as joined pieces) fails. Test the idea, not memory.
-- Kanji above N4 that the lesson does not show fail; add `extraKanji` only when it is justified.
-- A Japanese sentence needs `en`; an `order` question needs a `prompt` and 3+ pieces.
+| role | what | fields |
+|---|---|---|
+| `a` | A-car, the main carriage (black, big A over it) | `text`, `particle` (が) |
+| `b` | B-engine, last car (black, big B) | `text`, `engine`: `verb` / `copula` / `adjective` |
+| `zero` | the invisible carriage ∅ (dashed) | `particle` (usually が; ∅を exists), `stands` ("I", "it, the dish") |
+| `flag` | は or も, a flag on a pole over the noun | `text`, `particle` (は/も) |
+| `white` | a white car: a noun with another logical particle (or none, like a time word) | `text`, `particle` |
+| `whiteEngine` | an engine that only describes (あかい before ペン, たべて before いる) | `text` |
+| `linked` | a linked engine | `text` |
+| `plain`, `particle` | loose pieces (stems, helpers) | `text` |
 
-Rules from experience, not enforced:
-- **Never ask a learner to produce a form of a verb or word they were not given.** A gap question like `友達を待＿＿いる` needs the dictionary form in the instruction: "Fill the gap with the て-form of 待つ". Questions that offer the full word as an option are fine.
-- **Use only verbs and words the lesson itself shows or explains.** A question may not rely on a word that only a deleted table or a later lesson covers (when lesson 4's extra verb table was cut, its questions about 会う and 走る changed to 飲む and 食べる, which the lesson text shows).
-- Wrong options should be plausible mistakes of the same shape (て-form endings among て-form endings), never nonsense.
-- Mix the types and cover each rule, each exception and the irregular cases; add a few true/false and tap questions so it is not all multiple choice.
-- The lesson test asks 10 of the questions at random, so every question must stand alone and be answerable from the lesson text alone.
+Any car may have `unseen: true` (understood, not said; drawn dashed, written in brackets) and a short `label`. The particle is a field of its car, never part of `text`. A noun + だ is one `b` (`日本人だ`, `copula`); a negative engine (ない, なかった, ではない) is an `adjective` engine, as the transcript says. Every sentence has a `gloss` in the transcript's literal style ("Pen-が is-red.", "As for me, (∅が) = eel.") and natural `en`. In `format: 2` the train must end with exactly one `b`.
+
+## 3. Questions
+
+All questions have `id`, `instruction` (one short line), `note` (the one-line why, shown under "Why"). Types:
+
+- **`train`** (train builder): `sentence` + `distractors` (1-3 segments whose pieces tempt a real mistake: the wrong particle, the bare noun without だ, the wrong form like `あるく` for `あるいて`, `いる` where `ある` belongs). The learner builds the train from words, particles, flags and engines; the app accepts word+particle cars in another order unless the train has a white engine, and says what is wrong. Make one for each key sentence of the lesson (about 6).
+- **`gap`**: `sentence` + `blank` (`{"segment": i, "part": "particle"}`, `"text"`, or `"end"` with `"chars": n` for the end of a word like the い of 赤い or the って of 待って) + `options` + `answer` (its option must be exactly what the blank hides) + `why`.
+- **`unmask`**: a `sentence` with a `zero` car; `instruction` gives the context ("At a café your friend says:"); `options` are who ∅ is; `why`.
+- **`choice`**: `prompt` (may be ""), `options` 2-5, `answer` index, `why`; `en` when the prompt is a Japanese sentence.
+- **`tap`**: `options` are the words of a sentence, `answer` the one to tap, `en`.
+- **`order`**: `prompt` (what to build), `options` = pieces in the right order (3+), optional `alt`, `en`.
+
+**`why` is required in format 2**: for every wrong option of a choice, gap or unmask question, one sentence saying why *that* option is wrong, in the lesson's own terms ("だ belongs to the engine: it is the equals sign. It cannot link a carriage to an engine."). It is shown in the red banner when the learner picks it.
+
+Rules (`course.py` enforces the first four):
+- At least 20 questions per lesson (about 6 train, 5-7 gap, a few unmask where the lesson has zero cars, the rest choice/tap/order).
+- `train`, `gap` and `unmask` drill the lesson's own sentences on purpose. **choice, tap and order must use new sentences**: repeating a lesson example or train sentence fails.
+- Kanji above N4 that the lesson does not show fail (`extraKanji` only when justified). A Japanese sentence needs `en`.
+- Never ask for a form of a word the learner wasn't given or a rule the lesson doesn't state (no godan て-forms before lesson 5; give the verb in the instruction when asking for its form).
+- Wrong options are plausible mistakes of the same shape (particles among particles, endings among endings), never nonsense.
+- The test asks 10 at random and missed ones come back once at the end, so every question must stand alone.
 
 ## 4. Check
 
-Run from the repo root:
-
 ```bash
 python -X utf8 tools/content/check_course.py <id>     # one entry, no rebuild; prints every problem
-python -X utf8 tools/content/build_content.py         # rebuilds content.db AND content.db.stamp (takes minutes)
-python -X utf8 -m unittest discover tools/content     # incl. test_course.py, and a check that the stamp matches content.db
+python -X utf8 tools/content/build_content.py         # rebuilds content.db AND content.db.stamp (minutes)
+python -X utf8 -m unittest discover tools/content     # incl. test_course.py and the stamp check
 ```
-
-`content.db.stamp` is the SHA-256 of `content.db`. If the unit tests say the stamp does not match, the pipeline was not re-run after the last change.
 
 ## 5. Get it to a phone
 
-Installed apps compare `content.db.stamp` with the stamp saved at their last copy of `content.db`; when it is new they delete the old copy and copy the shipped one (`core/content/ContentCopy.kt`). So nothing in Kotlin changes for a lesson:
+1. Run the pipeline and the tests. Commit the lesson JSON, `app/src/main/assets/content.db` and `content.db.stamp` together (plus `tools/content/word_ids.tsv` if it changed).
+2. Build with Android Studio's JDK (`CLAUDE.md`), `./gradlew assembleRelease`, `adb install -r` the APK.
+3. On the emulator open Learn → Grammar → the lesson: swipe through every page, then take the test and answer some questions wrong on purpose.
+4. Old text still showing? The stamp was not regenerated: re-run the pipeline.
 
-1. Run the pipeline and the tests (section 4). Commit the lesson JSON, `app/src/main/assets/content.db` and `app/src/main/assets/content.db.stamp` together (plus `tools/content/word_ids.tsv` if it changed).
-2. Build with Android Studio's JDK (see `CLAUDE.md`): `./gradlew assembleRelease`, then `adb install -r ~/.flurai-build/app/outputs/apk/release/app-release.apk`. This also works over an earlier build of the same version: no uninstall, no downgrade, no `adb shell run-as ... rm`.
-3. On the emulator open Learn -> Grammar -> the lesson, scroll through every block and open "Test".
-4. **Old text still showing?** The stamp was not regenerated: re-run the pipeline, and check that `git status` lists both `content.db` and `content.db.stamp` as changed.
-
-For a release also bump `versionCode`/`versionName` and add `docs/releases/<version>.md` (see `CLAUDE.md`, Workflow).
-
-**Only if a table changes** (a new column in `ContentEntities.kt`; a lesson never needs this): bump `ContentDatabase.version`, run `./gradlew kspDebugKotlin` **before** the pipeline (the pipeline stamps the database with the newest schema file's number, and a mismatch makes Room wipe the content tables, so the course shows 0 lessons), delete the previous schema file in `app/schemas/com.flurai.app.core.content.ContentDatabase/`, then run the pipeline.
+For a release also bump `versionCode`/`versionName` and add `docs/releases/<version>.md`. Only a change to a content table (a new column) needs a `ContentDatabase.version` bump: run `./gradlew kspDebugKotlin` **before** the pipeline and delete the previous schema file.
 
 ## 6. Looking at the result
 
-**Rule-by-rule pass.** Before calling a lesson done, list every rule its text states (each form, change, use and exception, including ones in a "Remember" box) and check each one has an `example` sentence of its own, then go through the questions and check each answer follows from a rule on that list. Fix a missing example or a missing rule in the lesson, not by changing the question. The validator does not check this.
+Go through the transcript section by section next to the pages: every idea and example of the transcript is on a page, in the same order, and nothing is there that the transcript doesn't teach. Then the questions: each answer follows from something a page shows, and each `why` is true for its option.
 
-Check these on screen, because the validator cannot: the train fits without scrolling, every table row is one line, furigana reads correctly (especially on words you bolded or that start with a kanji with several readings), the purpose is explained before the recipe, nothing is shown twice, and the title, summary and headings still match what the lesson ended up teaching.
+On screen (light and dark): every train fits or scrolls with the fade, the A and B line up, the gloss reads well, furigana is right (bold only whole words: `**食べて**いる`, never `食べ**て**`; fix a wrong reading with `readings`: `{"行いて": "{行|い}いて"}`), tables keep one line per row, and the title and summary match what the lesson ended up teaching.

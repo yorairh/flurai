@@ -1,124 +1,38 @@
 {
   "id": 960,
+  "format": 1,
   "number": "96",
   "kind": "lesson",
   "jlpt": 3,
   "title": "通り and せっかく",
   "summary": "通り is a road of agreement (\"just as\"), and せっかく marks something precious or gained with effort.",
   "video": "https://www.youtube.com/watch?v=G3qc0esEbvE",
-  "related": [
-    474
-  ],
-  "blocks": [
-    {
-      "type": "text",
-      "text": "Two everyday words with one idea each. **通り** is a road you follow, so it means \"just as\". **せっかく** marks something precious, so it asks you to make use of it, or to feel the pity of losing it."
-    },
-    {
-      "type": "heading",
-      "text": "通り: the road you follow"
-    },
-    {
-      "type": "text",
-      "text": "**通り** is the い-stem noun of 通る (pass through): a road, a way. **Modifier + 通り** means \"following the way of ...\", i.e. \"just as ...\". After a noun it is read どおり."
-    },
-    {
-      "type": "table",
-      "rows": [
-        [
-          "Comes before 通り",
-          "Reading",
-          "Example"
-        ],
-        [
-          "a verb (modifier)",
-          "とおり",
-          "あなたの言う通り"
-        ],
-        [
-          "a noun",
-          "どおり",
-          "予定通り, 思い通り"
-        ],
-        [
-          "その",
-          "とおり",
-          "その通り"
-        ]
-      ]
-    },
-    {
-      "type": "example",
-      "jp": "あなたの言う通りだ。",
-      "en": "It's just as you say."
-    },
-    {
-      "type": "example",
-      "jp": "ご覧の通り、店は閉まっている。",
-      "en": "As you can see, the shop is closed. (ご覧 is the honorific \"seeing\")"
-    },
-    {
-      "type": "example",
-      "jp": "計画通りに進んだ。",
-      "en": "It went according to plan."
-    },
-    {
-      "type": "text",
-      "text": "その通り (\"that road\") means \"exactly right\": you are thinking along the right road."
-    },
-    {
-      "type": "example",
-      "jp": "その通り！",
-      "en": "Exactly!"
-    },
-    {
-      "type": "text",
-      "text": "思い通り is \"the way I wanted\", the same idea as 思いのまま (lesson 42). Things that do not go my way are 思い通りにならない."
-    },
-    {
-      "type": "example",
-      "jp": "人生は思い通りにならない。",
-      "en": "Life doesn't go the way I want."
-    },
-    {
-      "type": "heading",
-      "text": "せっかく: precious and hard to replace"
-    },
-    {
-      "type": "text",
-      "text": "The dictionary offers many meanings (with effort, precious, especially), but all come from one idea: this thing is valuable and not easily replaced, so something should be done with it, or it is a pity it is lost."
-    },
-    {
-      "type": "example",
-      "jp": "せっかく京都に来たのだから、お寺に行こう。",
-      "en": "Since we've come all the way to Kyoto, let's go to a temple."
-    },
-    {
-      "type": "example",
-      "jp": "せっかくの休日が雨で台無しだ。",
-      "en": "My precious day off is ruined by rain."
-    },
-    {
-      "type": "example",
-      "jp": "せっかくの努力が水の泡だ。",
-      "en": "All my effort has come to nothing."
-    },
-    {
-      "type": "text",
-      "text": "With のに (lesson 93) it names an effort that came to nothing."
-    },
-    {
-      "type": "example",
-      "jp": "せっかく作ったのに、誰も食べない。",
-      "en": "I went to the trouble of making it, but nobody eats it."
-    },
-    {
-      "type": "keypoints",
-      "items": [
-        "**Modifier + 通り** = just as ...; その通り = exactly.",
-        "**せっかく** = a rare chance or effort, so make use of it (or what a pity)."
-      ]
-    }
+  "related": [474],
+  "sentences": {},
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Two everyday words with one idea each. **通り** is a road you follow, so it means \"just as\". **せっかく** marks something precious, so it asks you to make use of it, or to feel the pity of losing it."}
+    ]},
+    {"title": "通り: the road you follow", "blocks": [
+      {"type": "text", "text": "**通り** is the い-stem noun of 通る (pass through): a road, a way. **Modifier + 通り** means \"following the way of ...\", i.e. \"just as ...\". After a noun it is read どおり."},
+      {"type": "table", "rows": [["Comes before 通り", "Reading", "Example"], ["a verb (modifier)", "とおり", "あなたの言う通り"], ["a noun", "どおり", "予定通り, 思い通り"], ["その", "とおり", "その通り"]]},
+      {"type": "example", "jp": "あなたの言う通りだ。", "en": "It's just as you say."},
+      {"type": "example", "jp": "ご覧の通り、店は閉まっている。", "en": "As you can see, the shop is closed. (ご覧 is the honorific \"seeing\")"},
+      {"type": "example", "jp": "計画通りに進んだ。", "en": "It went according to plan."},
+      {"type": "text", "text": "その通り (\"that road\") means \"exactly right\": you are thinking along the right road."},
+      {"type": "example", "jp": "その通り！", "en": "Exactly!"},
+      {"type": "text", "text": "思い通り is \"the way I wanted\", the same idea as 思いのまま (lesson 42). Things that do not go my way are 思い通りにならない."},
+      {"type": "example", "jp": "人生は思い通りにならない。", "en": "Life doesn't go the way I want."}
+    ]},
+    {"title": "せっかく: precious and hard to replace", "blocks": [
+      {"type": "text", "text": "The dictionary offers many meanings (with effort, precious, especially), but all come from one idea: this thing is valuable and not easily replaced, so something should be done with it, or it is a pity it is lost."},
+      {"type": "example", "jp": "せっかく京都に来たのだから、お寺に行こう。", "en": "Since we've come all the way to Kyoto, let's go to a temple."},
+      {"type": "example", "jp": "せっかくの休日が雨で台無しだ。", "en": "My precious day off is ruined by rain."},
+      {"type": "example", "jp": "せっかくの努力が水の泡だ。", "en": "All my effort has come to nothing."},
+      {"type": "text", "text": "With のに (lesson 93) it names an effort that came to nothing."},
+      {"type": "example", "jp": "せっかく作ったのに、誰も食べない。", "en": "I went to the trouble of making it, but nobody eats it."},
+      {"type": "keypoints", "items": ["**Modifier + 通り** = just as ...; その通り = exactly.", "**せっかく** = a rare chance or effort, so make use of it (or what a pity)."]}
+    ]}
   ],
   "questions": [
     {"id": 1, "type": "choice", "instruction": "What does その通り mean?", "prompt": "", "options": ["Exactly right", "That road", "Go through", "Not that way"], "answer": 0, "note": "Following the same road of thought."},

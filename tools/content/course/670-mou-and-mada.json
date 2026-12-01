@@ -1,5 +1,6 @@
 {
   "id": 670,
+  "format": 1,
   "number": "67",
   "kind": "lesson",
   "jlpt": 5,
@@ -7,34 +8,43 @@
   "summary": "まだ means a state still holds and a change is expected; もう means the change has already happened. Both are ways of saying now.",
   "video": "https://www.youtube.com/watch?v=sBhD_Z5_pHw",
   "related": [581],
-  "blocks": [
-    {"type": "text", "text": "Both words are about **now**, seen against a point where things change. **まだ** (still, not yet) says: we are inside a stretch of time that began in the past and is expected to end. **もう** (already) says: the change has happened and we are in the new stretch."},
-    {"type": "heading", "text": "まだ: still, not yet"},
-    {"type": "text", "text": "**まだ** says that now is still inside the old stretch of time. The change has not come yet."},
-    {"type": "diagram", "cars": [{"text": "old stretch", "role": "plain", "label": "began in the past"}, {"text": "now", "role": "engine", "label": "まだ: still here"}, {"text": "change", "role": "plain", "label": "not yet"}, {"text": "new stretch", "role": "plain", "label": "later"}], "text": "まだ: the change comes after now."},
-    {"type": "example", "jp": "さくらはまだ若い。", "en": "Sakura is still young."},
-    {"type": "example", "jp": "宿題はまだしていない。", "en": "I haven't done my homework yet."},
-    {"type": "text", "text": "With a negative, まだ becomes \"not yet\", but Japanese really says \"still not\"."},
-    {"type": "example", "jp": "さくらはまだ大人ではない。", "en": "Sakura is not an adult yet. (still not)"},
-    {"type": "text", "text": "On its own, **まだまだ** is the modest reply to a compliment: \"I still have a long way to go.\" Denying a compliment is the polite thing to do."},
-    {"type": "example", "jp": "いえ、まだまだです。", "en": "No, not yet (I'm still far from good)."},
-    {"type": "heading", "text": "もう: already, now"},
-    {"type": "text", "text": "**もう** says that the change has already happened, and now is inside the new stretch."},
-    {"type": "diagram", "cars": [{"text": "old stretch", "role": "plain", "label": "before"}, {"text": "change", "role": "plain", "label": "already happened"}, {"text": "now", "role": "engine", "label": "もう: new stretch"}, {"text": "future", "role": "plain", "label": "later"}], "text": "もう: the change came before now."},
-    {"type": "dialogue", "lines": [{"who": "A", "jp": "宿題をしなさい。", "en": "Do your homework."}, {"who": "B", "jp": "もうやったよ。", "en": "I already did it."}]},
-    {"type": "example", "jp": "もう大丈夫です。", "en": "I'm all right now (no more time needed)."},
-    {"type": "text", "text": "Compare 今大丈夫 (fine at this moment) with もう大丈夫 (fine now, no more time needed): もう carries the nuance that something was different before."},
-    {"type": "example", "jp": "今は大丈夫です。", "en": "I'm all right at the moment."},
-    {"type": "text", "text": "Because もう is also a kind of now, dictionaries sometimes translate it as \"now\". It carries the nuance that something was different before. A standalone **もう!** is exasperation, like \"Enough already!\""},
-    {"type": "heading", "text": "もう: one more, soon, a little more"},
-    {"type": "text", "text": "There is a second もう, meaning \"another\" or \"more\". It sits in front of a number or an amount, and it is used all the time."},
-    {"type": "example", "jp": "もう一度、ゆっくり話してください。", "en": "Please speak slowly once more."},
-    {"type": "example", "jp": "もう一つ食べたい。", "en": "I want to eat one more."},
-    {"type": "text", "text": "It also builds two time words: **もうすぐ** (soon) and **もう少し** (a little more)."},
-    {"type": "example", "jp": "もうすぐ春です。", "en": "Spring is coming soon."},
-    {"type": "example", "jp": "もう少しだけ待って。", "en": "Wait just a little longer."},
-    {"type": "table", "rows": [["Word", "Where \"now\" sits", "English"], ["まだ", "inside the old stretch", "still / not yet"], ["もう (change)", "inside the new stretch", "already / now"], ["もう (more)", "in front of an amount", "another / one more"], ["もうすぐ", "just before a change", "soon"]]},
-    {"type": "keypoints", "items": ["**まだ**: the present is still inside the old stretch; change is expected later.", "**まだ + negative** = not yet; **まだ + positive** = still.", "**もう**: the change has already happened; also \"now\" with a sense of contrast.", "**まだまだ**: humble reply; **もう!**: exasperation."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "plain", "text": "old stretch", "label": "began in the past"}, {"role": "b", "text": "now", "engine": "verb", "label": "まだ: still here"}, {"role": "plain", "text": "change", "label": "not yet"}, {"role": "plain", "text": "new stretch", "label": "later"}], "caption": "まだ: the change comes after now."},
+    "s2": {"segments": [{"role": "plain", "text": "old stretch", "label": "before"}, {"role": "plain", "text": "change", "label": "already happened"}, {"role": "b", "text": "now", "engine": "verb", "label": "もう: new stretch"}, {"role": "plain", "text": "future", "label": "later"}], "caption": "もう: the change came before now."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Both words are about **now**, seen against a point where things change. **まだ** (still, not yet) says: we are inside a stretch of time that began in the past and is expected to end. **もう** (already) says: the change has happened and we are in the new stretch."}
+    ]},
+    {"title": "まだ: still, not yet", "blocks": [
+      {"type": "text", "text": "**まだ** says that now is still inside the old stretch of time. The change has not come yet."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "example", "jp": "さくらはまだ若い。", "en": "Sakura is still young."},
+      {"type": "example", "jp": "宿題はまだしていない。", "en": "I haven't done my homework yet."},
+      {"type": "text", "text": "With a negative, まだ becomes \"not yet\", but Japanese really says \"still not\"."},
+      {"type": "example", "jp": "さくらはまだ大人ではない。", "en": "Sakura is not an adult yet. (still not)"},
+      {"type": "text", "text": "On its own, **まだまだ** is the modest reply to a compliment: \"I still have a long way to go.\" Denying a compliment is the polite thing to do."},
+      {"type": "example", "jp": "いえ、まだまだです。", "en": "No, not yet (I'm still far from good)."}
+    ]},
+    {"title": "もう: already, now", "blocks": [
+      {"type": "text", "text": "**もう** says that the change has already happened, and now is inside the new stretch."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "dialogue", "lines": [{"who": "A", "jp": "宿題をしなさい。", "en": "Do your homework."}, {"who": "B", "jp": "もうやったよ。", "en": "I already did it."}]},
+      {"type": "example", "jp": "もう大丈夫です。", "en": "I'm all right now (no more time needed)."},
+      {"type": "text", "text": "Compare 今大丈夫 (fine at this moment) with もう大丈夫 (fine now, no more time needed): もう carries the nuance that something was different before."},
+      {"type": "example", "jp": "今は大丈夫です。", "en": "I'm all right at the moment."},
+      {"type": "text", "text": "Because もう is also a kind of now, dictionaries sometimes translate it as \"now\". It carries the nuance that something was different before. A standalone **もう!** is exasperation, like \"Enough already!\""}
+    ]},
+    {"title": "もう: one more, soon, a little more", "blocks": [
+      {"type": "text", "text": "There is a second もう, meaning \"another\" or \"more\". It sits in front of a number or an amount, and it is used all the time."},
+      {"type": "example", "jp": "もう一度、ゆっくり話してください。", "en": "Please speak slowly once more."},
+      {"type": "example", "jp": "もう一つ食べたい。", "en": "I want to eat one more."},
+      {"type": "text", "text": "It also builds two time words: **もうすぐ** (soon) and **もう少し** (a little more)."},
+      {"type": "example", "jp": "もうすぐ春です。", "en": "Spring is coming soon."},
+      {"type": "example", "jp": "もう少しだけ待って。", "en": "Wait just a little longer."},
+      {"type": "table", "rows": [["Word", "Where \"now\" sits", "English"], ["まだ", "inside the old stretch", "still / not yet"], ["もう (change)", "inside the new stretch", "already / now"], ["もう (more)", "in front of an amount", "another / one more"], ["もうすぐ", "just before a change", "soon"]]},
+      {"type": "keypoints", "items": ["**まだ**: the present is still inside the old stretch; change is expected later.", "**まだ + negative** = not yet; **まだ + positive** = still.", "**もう**: the change has already happened; also \"now\" with a sense of contrast.", "**まだまだ**: humble reply; **もう!**: exasperation."]}
+    ]}
   ],
   "questions": [
     {"id": 101, "type": "choice", "instruction": "Fill the gap", "prompt": "「晩ごはんは食べましたか。」「いいえ、＿＿食べていません。」", "options": ["まだ", "もう", "よく", "とても"], "answer": 0, "en": "\"Have you eaten dinner?\" \"No, not yet.\"", "note": "まだ + negative = not yet."},

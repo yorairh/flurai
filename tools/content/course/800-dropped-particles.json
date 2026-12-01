@@ -1,183 +1,42 @@
 {
   "id": 800,
+  "format": 1,
   "number": "80",
   "kind": "lesson",
   "jlpt": 3,
   "title": "Dropped particles and casual omissions",
   "summary": "Casual Japanese leaves out particles, だ and parts of words. It is not random: know the three kinds of omission and what to look for.",
   "video": "https://www.youtube.com/watch?v=wamt3AAJI6M",
-  "related": [
-    740,
-    739,
-    741
-  ],
-  "blocks": [
-    {
-      "type": "text",
-      "text": "Real, casual Japanese seems to leave out half of what is said. It is less of a problem than it looks, because the omissions are of a few kinds. Some are **legal** in every style. Others are **casual shortcuts** that would be wrong in formal writing."
-    },
-    {
-      "type": "table",
-      "rows": [
-        [
-          "Kind",
-          "What goes missing",
-          "Example"
-        ],
-        [
-          "Legal",
-          "The zero pronoun",
-          "疲れた"
-        ],
-        [
-          "Casual",
-          "Parts of words",
-          "している → してる"
-        ],
-        [
-          "Casual",
-          "Markers: が, を, は, だ",
-          "私、学生"
-        ]
-      ]
-    },
-    {
-      "type": "heading",
-      "text": "Legal omission: the zero pronoun"
-    },
-    {
-      "type": "text",
-      "text": "You already know the invisible carriage. When the が-subject is clear, you can leave it out in any style, even in the most formal writing. English does this too, in \"the night (that) we met\": the \"that\" is optional even in formal English."
-    },
-    {
-      "type": "example",
-      "jp": "疲れた。",
-      "en": "(I'm) tired."
-    },
-    {
-      "type": "diagram",
-      "cars": [
-        {
-          "text": "Ø",
-          "role": "zero",
-          "label": "I"
-        },
-        {
-          "text": "疲れた",
-          "role": "engine"
-        }
-      ],
-      "text": "疲れた。 The invisible carriage is always legal."
-    },
-    {
-      "type": "heading",
-      "text": "Casual omission 1: parts of words"
-    },
-    {
-      "type": "text",
-      "text": "Some words get shorter in casual speech. These are as regular as \"shouldn't\" in English, and you will hear them all the time."
-    },
-    {
-      "type": "table",
-      "rows": [
-        [
-          "Full form",
-          "Casual",
-          "Pattern"
-        ],
-        [
-          "している",
-          "してる",
-          "い drops out"
-        ],
-        [
-          "しておく",
-          "しとく",
-          "ておく → とく"
-        ],
-        [
-          "分からない",
-          "分かんない",
-          "らない → んない"
-        ],
-        [
-          "つまらない",
-          "つまんない",
-          "らない → んない"
-        ],
-        [
-          "してしまう",
-          "しちゃう",
-          "てしまう → ちゃう"
-        ]
-      ]
-    },
-    {
-      "type": "example",
-      "jp": "この本、つまんない。",
-      "en": "This book is boring."
-    },
-    {
-      "type": "example",
-      "jp": "窓を開けとく。",
-      "en": "I'll leave the window open."
-    },
-    {
-      "type": "example",
-      "jp": "もう宿題やってる？",
-      "en": "Are you doing your homework already?"
-    },
-    {
-      "type": "heading",
-      "text": "Casual omission 2: dropped markers"
-    },
-    {
-      "type": "text",
-      "text": "The markers attached to nouns, **が, を, は**, can disappear when the role is clear from context. Short pauses (、) take their place."
-    },
-    {
-      "type": "example",
-      "jp": "ご飯、食べた？",
-      "en": "Did you eat?"
-    },
-    {
-      "type": "text",
-      "text": "The copula だ drops most easily of all. A sentence can only end in a verb, an adjective, or a noun plus the copula, so a bare noun at the end can only mean \"noun + だ\"."
-    },
-    {
-      "type": "example",
-      "jp": "私、学生。",
-      "en": "I'm a student. (は and だ dropped)"
-    },
-    {
-      "type": "diagram",
-      "cars": [
-        {
-          "text": "私",
-          "role": "topic",
-          "label": "は dropped"
-        },
-        {
-          "text": "Ø",
-          "role": "zero"
-        },
-        {
-          "text": "学生",
-          "role": "engine",
-          "label": "だ dropped"
-        }
-      ],
-      "text": "私、学生。 Full form: 私は学生だ。"
-    },
-    {
-      "type": "keypoints",
-      "items": [
-        "Words shorten: ている → てる, ておく → とく, らない → んない.",
-        "Markers drop: が, を, は and だ vanish when the role is clear.",
-        "Zero pronouns are always legal; shortcuts are for casual speech.",
-        "Not in formal writing, essays or legal documents."
-      ]
-    }
+  "related": [740, 739, 741],
+  "sentences": {
+    "s1": {"segments": [{"role": "zero", "particle": "が", "label": "I"}, {"role": "b", "text": "疲れた", "engine": "verb"}], "jp": "疲れた。", "caption": "The invisible carriage is always legal."},
+    "s2": {"segments": [{"role": "white", "text": "私", "label": "は dropped"}, {"role": "zero", "particle": "が"}, {"role": "b", "text": "学生", "engine": "verb", "label": "だ dropped"}], "jp": "私、学生。", "caption": "Full form: 私は学生だ。"}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Real, casual Japanese seems to leave out half of what is said. It is less of a problem than it looks, because the omissions are of a few kinds. Some are **legal** in every style. Others are **casual shortcuts** that would be wrong in formal writing."},
+      {"type": "table", "rows": [["Kind", "What goes missing", "Example"], ["Legal", "The zero pronoun", "疲れた"], ["Casual", "Parts of words", "している → してる"], ["Casual", "Markers: が, を, は, だ", "私、学生"]]}
+    ]},
+    {"title": "Legal omission: the zero pronoun", "blocks": [
+      {"type": "text", "text": "You already know the invisible carriage. When the が-subject is clear, you can leave it out in any style, even in the most formal writing. English does this too, in \"the night (that) we met\": the \"that\" is optional even in formal English."},
+      {"type": "example", "jp": "疲れた。", "en": "(I'm) tired."},
+      {"type": "train", "sentence": "s1"}
+    ]},
+    {"title": "Casual omission 1: parts of words", "blocks": [
+      {"type": "text", "text": "Some words get shorter in casual speech. These are as regular as \"shouldn't\" in English, and you will hear them all the time."},
+      {"type": "table", "rows": [["Full form", "Casual", "Pattern"], ["している", "してる", "い drops out"], ["しておく", "しとく", "ておく → とく"], ["分からない", "分かんない", "らない → んない"], ["つまらない", "つまんない", "らない → んない"], ["してしまう", "しちゃう", "てしまう → ちゃう"]]},
+      {"type": "example", "jp": "この本、つまんない。", "en": "This book is boring."},
+      {"type": "example", "jp": "窓を開けとく。", "en": "I'll leave the window open."},
+      {"type": "example", "jp": "もう宿題やってる？", "en": "Are you doing your homework already?"}
+    ]},
+    {"title": "Casual omission 2: dropped markers", "blocks": [
+      {"type": "text", "text": "The markers attached to nouns, **が, を, は**, can disappear when the role is clear from context. Short pauses (、) take their place."},
+      {"type": "example", "jp": "ご飯、食べた？", "en": "Did you eat?"},
+      {"type": "text", "text": "The copula だ drops most easily of all. A sentence can only end in a verb, an adjective, or a noun plus the copula, so a bare noun at the end can only mean \"noun + だ\"."},
+      {"type": "example", "jp": "私、学生。", "en": "I'm a student. (は and だ dropped)"},
+      {"type": "train", "sentence": "s2"},
+      {"type": "keypoints", "items": ["Words shorten: ている → てる, ておく → とく, らない → んない.", "Markers drop: が, を, は and だ vanish when the role is clear.", "Zero pronouns are always legal; shortcuts are for casual speech.", "Not in formal writing, essays or legal documents."]}
+    ]}
   ],
   "questions": [
     {"id": 13, "type": "choice", "instruction": "Which is the casual form of 食べている?", "prompt": "", "options": ["食べてる", "食べとく", "食べんない", "食べちゃう"], "answer": 0, "note": "ている becomes てる in casual speech."},

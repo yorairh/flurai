@@ -4,6 +4,7 @@ import com.flurai.app.core.activity.StudyClock
 import com.flurai.app.core.course.COURSE_PASS_FRACTION
 import com.flurai.app.core.course.CourseAnswer
 import com.flurai.app.core.course.CourseRepository
+import com.flurai.app.core.course.checkTrain
 import com.flurai.app.core.grammar.GrammarRepository
 import com.flurai.app.core.model.JlptLevel
 import com.flurai.app.core.profile.StudyProfile
@@ -54,6 +55,12 @@ sealed class QuizKind(
     /** "Test yourself": [count] random questions over every course lesson passed. */
     data class CourseReview(val count: Int) : QuizKind(TestType.Course)
 
+    /** "Check my mistakes": the course questions answered wrong and not yet answered right since. */
+    data object CourseMistakes : QuizKind(TestType.Course)
+
+    /** A test of the grammar course: a question missed comes back once at the end, unscored. */
+    val isCourse: Boolean get() = this is CourseLesson || this is CourseCheckup || this is CourseReview || this == CourseMistakes
+
     /** Round-trips through navigation arguments. */
     fun encode(): String = when (this) {
         Placement -> "placement"
@@ -65,6 +72,7 @@ sealed class QuizKind(
         is CourseLesson -> "course-$lessonId"
         is CourseReview -> "courseself-$count"
         is CourseCheckup -> "coursecheck-$lastLessonId"
+        CourseMistakes -> "coursemistakes"
     }
 
     val title: String
@@ -78,6 +86,7 @@ sealed class QuizKind(
             is CourseLesson -> "Lesson test"
             is CourseReview -> "Test yourself"
             is CourseCheckup -> "Checkup"
+            CourseMistakes -> "Check my mistakes"
         }
 
     /**
@@ -100,6 +109,7 @@ sealed class QuizKind(
         fun decode(value: String): QuizKind = when {
             value == "placement" -> Placement
             value == "listening" -> Listening
+            value == "coursemistakes" -> CourseMistakes
             value.startsWith("checkpoint-") -> Checkpoint(value.removePrefix("checkpoint-").toInt())
             value.startsWith("grammar-") -> value.removePrefix("grammar-").split("-").let { Grammar(it[0].toInt(), it[1].toInt()) }
             value.startsWith("reading-") -> Reading(value.removePrefix("reading-").toInt())
@@ -159,11 +169,12 @@ class RepositoryQuizBackend @Inject constructor(
         is QuizKind.CourseLesson -> course.lessonTest(uid, kind.lessonId)
         is QuizKind.CourseReview -> course.selfTest(uid, kind.count)
         is QuizKind.CourseCheckup -> course.checkupTest(uid, kind.lastLessonId)
+        QuizKind.CourseMistakes -> course.mistakesTest(uid)
     }
 
     override suspend fun recordCourse(uid: String, kind: QuizKind, answers: List<CourseAnswer>, at: Long): Int? = when (kind) {
         is QuizKind.CourseLesson -> course.recordLessonTest(uid, kind.lessonId, answers, at)
-        is QuizKind.CourseReview -> { course.recordSelfTest(uid, answers, at); null }
+        is QuizKind.CourseReview, QuizKind.CourseMistakes -> { course.recordSelfTest(uid, answers, at); null }
         is QuizKind.CourseCheckup -> { course.recordCheckup(uid, kind.lastLessonId, answers, at); null }
         else -> null
     }
@@ -239,6 +250,14 @@ data class QuizRunState(
     val error: String? = null,
     /** Goes up by one each time a question is put on screen (so a listening question's audio plays once). */
     val shown: Int = 0,
+    /** Whether the answer just given was right; null before answering. */
+    val right: Boolean? = null,
+    /** A train builder that was answered: the ids of the pieces put on the track, in order. */
+    val built: List<Int>? = null,
+    /** A train builder answered wrong: what is wrong with the train. */
+    val trainMessage: String? = null,
+    /** A course question missed earlier in this test, asked again at the end (unscored). */
+    val retry: Boolean = false,
 )
 
 /**
@@ -260,6 +279,11 @@ class QuizRun(
 
     private val queue = ArrayDeque<Question>()
     private val answered = mutableListOf<Answered>()
+
+    /** Course tests: the questions missed on the first pass, asked once more at the end; [retrying] while they are. */
+    private val retries = mutableListOf<Question>()
+    private var retrying = false
+    private var retryCount = 0
     private val placement = PlacementTest()
     private val profileLevel = profile?.level ?: JlptLevel.N5
     private var advancing = false
@@ -279,11 +303,34 @@ class QuizRun(
         val current = _state.value.question ?: return
         if (_state.value.selected != null || index !in current.options.indices) return
         val correct = index == current.answer
-        answered += Answered(current, correct, current.options[index])
+        record(current, correct, current.options[index])
         if (kind.adaptive) placement.answer(correct)
+        _state.update { it.copy(selected = index, right = correct) }
+        if (!retrying) current.grammarId?.let { backend.recordGrammar(uid, it, correct, now().toEpochMilli()) }
+    }
+
+    /**
+     * Answers a train builder: [pieceIds] are the ids of the pieces in the order the learner put them on the track
+     * (not every piece is used: some are distractors).
+     */
+    suspend fun buildTrain(pieceIds: List<Int>) {
+        val current = _state.value.question ?: return
+        val pieces = current.pieces ?: return
+        val sentence = current.sentence ?: return
+        if (_state.value.selected != null || pieceIds.isEmpty() || pieceIds.distinct() != pieceIds) return
+        val byId = pieces.associateBy { it.id }
+        val texts = pieceIds.map { byId[it]?.text ?: return }
+        val check = checkTrain(sentence, texts)
+        record(current, check.right, texts.joinToString(""))
+        _state.update { it.copy(selected = 0, right = check.right, built = pieceIds, trainMessage = check.message) }
+    }
+
+    /** Counts an answer: on the first pass it is scored (and a missed course question will come back); a retry is not. */
+    private fun record(question: Question, correct: Boolean, chosen: String) {
         clock.tap(reviews = 1)
-        _state.update { it.copy(selected = index) }
-        current.grammarId?.let { backend.recordGrammar(uid, it, correct, now().toEpochMilli()) }
+        if (retrying) return
+        answered += Answered(question, correct, chosen)
+        if (!correct && kind.isCourse) retries += question
     }
 
     /** Answers an order question: [order] holds the indexes of its tiles in the order the learner put them. */
@@ -292,9 +339,9 @@ class QuizRun(
         val tiles = current.tiles ?: return
         if (_state.value.selected != null || order.sorted() != tiles.indices.toList()) return
         val text = order.joinToString("") { tiles[it] }
-        answered += Answered(current, current.isArrangementRight(text), text)
-        clock.tap(reviews = 1)
-        _state.update { it.copy(selected = 0, arranged = text) }
+        val correct = current.isArrangementRight(text)
+        record(current, correct, text)
+        _state.update { it.copy(selected = 0, arranged = text, right = correct) }
     }
 
     suspend fun next() {
@@ -302,6 +349,14 @@ class QuizRun(
         advancing = true // a second tap while the result saves must not finish the test twice
         clock.tap()
         if (queue.isNotEmpty()) return showNext(_state.value.total)
+        if (!retrying && retries.isNotEmpty()) {
+            // the missed ones once more, in a new order, before the result
+            retrying = true
+            queue.addAll(retries.shuffled())
+            retryCount = retries.size
+            retries.clear()
+            return showNext(retryCount)
+        }
         if (kind.adaptive && !placement.finished) {
             _state.update { it.copy(loading = true) }
             queue.addAll(backend.questions(uid, kind, profileLevel, placement.level))
@@ -333,8 +388,12 @@ class QuizRun(
     private fun showNext(total: Int?) {
         advancing = false
         val question = queue.removeFirst()
+        val number = if (retrying) retryCount - queue.size else answered.size + 1
         _state.update {
-            it.copy(loading = false, question = question, number = answered.size + 1, total = total, selected = null, arranged = null, shown = it.shown + 1)
+            it.copy(
+                loading = false, question = question, number = number, total = total, selected = null, arranged = null,
+                shown = it.shown + 1, right = null, built = null, trainMessage = null, retry = retrying,
+            )
         }
     }
 

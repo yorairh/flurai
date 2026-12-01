@@ -1,5 +1,6 @@
 {
   "id": 620,
+  "format": 1,
   "number": "62",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,30 +8,37 @@
   "summary": "Japanese uses many specific helper verbs where English uses up and out. ておく puts an action in place for a purpose; てしまう says it just happened.",
   "video": "https://www.youtube.com/watch?v=q6vDkjv4ac0",
   "related": [421, 463, 739, 740],
-  "blocks": [
-    {"type": "text", "text": "English leans on little words like **up** and **out**: eat up, think up, cry out, lose out. Japanese has no prepositions at all. It uses **helper verbs** instead, and since there are many more of them, each one is more precise. So when you meet a helper verb you do not recognize, ask what picture its own verb carries."},
-    {"type": "text", "text": "Here is a puzzle sentence. Nothing is being put down anywhere, so why does it have おく?"},
-    {"type": "example", "jp": "先生には、私から話しておきます。", "en": "I will tell the teacher myself (so it is taken care of)."},
-    {"type": "text", "text": "The answer is the picture of おく: you do something now and **leave it in place** for later. Keep that picture in mind through the lesson."},
-    {"type": "heading", "text": "ておく: put the action in place"},
-    {"type": "text", "text": "**おく** means to put or set something down. A **て-form + おく** puts an action in place, usually **for a purpose**, so that the situation will then be the way you want. (As lesson 21 showed, it can also just leave the result in place.) It feels like the work of a careful workman, with no exclamation mark."},
-    {"type": "example", "jp": "窓を開けておく。", "en": "(I) open the window (and leave it so the room gets air)."},
-    {"type": "example", "jp": "先に皆に説明しておきます。", "en": "I will explain to everyone beforehand (so nobody is in the dark)."},
-    {"type": "example", "jp": "旅行の前に切符を買っておいた。", "en": "I bought the ticket before the trip (to be ready)."},
-    {"type": "heading", "text": "てしまう: it ended up done"},
-    {"type": "text", "text": "**しまう** means to finish or put away, and the helper adds an **exclamation mark**: it happened, whether or not you expected or wanted it (\"I done fell over\"). It is often unwelcome, but not always."},
-    {"type": "example", "jp": "財布を忘れてしまった。", "en": "Oops, I forgot my wallet."},
-    {"type": "example", "jp": "ケーキを全部食べてしまった。", "en": "I ate the whole cake."},
-    {"type": "heading", "text": "Compare them"},
-    {"type": "text", "text": "The same verb with each helper tells a different story. 説明しておく is careful preparation. 説明してしまう is going ahead and explaining regardless, perhaps at length and unasked."},
-    {"type": "example", "jp": "さくらには、私が説明しておく。", "en": "I will explain it to Sakura (so she is prepared)."},
-    {"type": "example", "jp": "質問しないで。さくらが長く説明してしまうから。", "en": "Don't ask her. Sakura will go on and explain at length."},
-    {"type": "table", "rows": [["", "ておく", "てしまう"], ["Picture", "Put it in place", "Finish it, with an exclamation mark"], ["Feel", "Careful and planned", "It happened, there it is"], ["Example", "切符を買っておく。", "切符をなくしてしまった。"]]},
-    {"type": "heading", "text": "Casual forms"},
-    {"type": "text", "text": "In casual speech both helpers shrink: **〜とく** for ておく, **〜ちゃう / 〜じゃう** for てしまう."},
-    {"type": "table", "rows": [["Full form", "Casual form"], ["見ておく", "見とく"], ["読んでおく", "読んどく"], ["食べてしまった", "食べちゃった"], ["飲んでしまった", "飲んじゃった"]]},
-    {"type": "example", "jp": "明日までに、この本を読んどく。", "en": "I will read this book by tomorrow (to be ready)."},
-    {"type": "keypoints", "items": ["**ておく**: do it ahead, for a purpose, to set things up.", "**てしまう**: it got done or happened, with a feeling of \"there, it happened\".", "Casual: 見ておく → 見とく; 食べてしまった → 食べちゃった.", "Learn helper verbs as pictures, not as English words."]}
+  "sentences": {},
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "English leans on little words like **up** and **out**: eat up, think up, cry out, lose out. Japanese has no prepositions at all. It uses **helper verbs** instead, and since there are many more of them, each one is more precise. So when you meet a helper verb you do not recognize, ask what picture its own verb carries."},
+      {"type": "text", "text": "Here is a puzzle sentence. Nothing is being put down anywhere, so why does it have おく?"},
+      {"type": "example", "jp": "先生には、私から話しておきます。", "en": "I will tell the teacher myself (so it is taken care of)."},
+      {"type": "text", "text": "The answer is the picture of おく: you do something now and **leave it in place** for later. Keep that picture in mind through the lesson."}
+    ]},
+    {"title": "ておく: put the action in place", "blocks": [
+      {"type": "text", "text": "**おく** means to put or set something down. A **て-form + おく** puts an action in place, usually **for a purpose**, so that the situation will then be the way you want. (As lesson 21 showed, it can also just leave the result in place.) It feels like the work of a careful workman, with no exclamation mark."},
+      {"type": "example", "jp": "窓を開けておく。", "en": "(I) open the window (and leave it so the room gets air)."},
+      {"type": "example", "jp": "先に皆に説明しておきます。", "en": "I will explain to everyone beforehand (so nobody is in the dark)."},
+      {"type": "example", "jp": "旅行の前に切符を買っておいた。", "en": "I bought the ticket before the trip (to be ready)."}
+    ]},
+    {"title": "てしまう: it ended up done", "blocks": [
+      {"type": "text", "text": "**しまう** means to finish or put away, and the helper adds an **exclamation mark**: it happened, whether or not you expected or wanted it (\"I done fell over\"). It is often unwelcome, but not always."},
+      {"type": "example", "jp": "財布を忘れてしまった。", "en": "Oops, I forgot my wallet."},
+      {"type": "example", "jp": "ケーキを全部食べてしまった。", "en": "I ate the whole cake."}
+    ]},
+    {"title": "Compare them", "blocks": [
+      {"type": "text", "text": "The same verb with each helper tells a different story. 説明しておく is careful preparation. 説明してしまう is going ahead and explaining regardless, perhaps at length and unasked."},
+      {"type": "example", "jp": "さくらには、私が説明しておく。", "en": "I will explain it to Sakura (so she is prepared)."},
+      {"type": "example", "jp": "質問しないで。さくらが長く説明してしまうから。", "en": "Don't ask her. Sakura will go on and explain at length."},
+      {"type": "table", "rows": [["", "ておく", "てしまう"], ["Picture", "Put it in place", "Finish it, with an exclamation mark"], ["Feel", "Careful and planned", "It happened, there it is"], ["Example", "切符を買っておく。", "切符をなくしてしまった。"]]}
+    ]},
+    {"title": "Casual forms", "blocks": [
+      {"type": "text", "text": "In casual speech both helpers shrink: **〜とく** for ておく, **〜ちゃう / 〜じゃう** for てしまう."},
+      {"type": "table", "rows": [["Full form", "Casual form"], ["見ておく", "見とく"], ["読んでおく", "読んどく"], ["食べてしまった", "食べちゃった"], ["飲んでしまった", "飲んじゃった"]]},
+      {"type": "example", "jp": "明日までに、この本を読んどく。", "en": "I will read this book by tomorrow (to be ready)."},
+      {"type": "keypoints", "items": ["**ておく**: do it ahead, for a purpose, to set things up.", "**てしまう**: it got done or happened, with a feeling of \"there, it happened\".", "Casual: 見ておく → 見とく; 食べてしまった → 食べちゃった.", "Learn helper verbs as pictures, not as English words."]}
+    ]}
   ],
   "questions": [
     {"id": 101, "type": "choice", "instruction": "What does おく add?", "prompt": "試験の前に、ノートを読んでおく。", "options": ["It happened unexpectedly", "Doing it in a hurry", "Doing it ahead, for a purpose", "Nobody did it"], "answer": 2, "en": "(I) read my notes before the exam (to be prepared).", "note": "ておく puts the action in place so things are ready."},

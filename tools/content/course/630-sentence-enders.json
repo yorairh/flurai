@@ -1,5 +1,6 @@
 {
   "id": 630,
+  "format": 1,
   "number": "63",
   "kind": "lesson",
   "jlpt": 3,
@@ -7,33 +8,39 @@
   "summary": "The informal enders you meet in anime and manga: かい, だい, ちょうだい, ぜ, ぞ, さ, plus から and し left hanging.",
   "video": "https://www.youtube.com/watch?v=CVJ4jTlxyno",
   "related": [579, 738],
-  "blocks": [
-    {"type": "text", "text": "Real, casual Japanese ends sentences in more ways than ね, よ and な. Here are the common ones outside the walled garden. You cannot learn the exact feel from structure alone, but knowing what each one is makes immersion much easier."},
-    {"type": "heading", "text": "かい, だい, どうだい, ちょうだい"},
-    {"type": "text", "text": "**かい** is a softened, rather folksy version of the question か, often heard from men and older speakers. Plain か at the end of casual speech sounds rough, and that is why かい exists: it is the friendly way to ask."},
-    {"type": "example", "jp": "最近、元気かい。", "en": "Have you been well lately?"},
-    {"type": "text", "text": "**だい** is だ + かい, used after nouns and な-adjectives. The set phrase **どうだい** (\"how is it?\") is widely used."},
-    {"type": "example", "jp": "そこにいるのは誰だい。", "en": "Who is that over there?"},
-    {"type": "example", "jp": "この料理はどうだい。", "en": "How is this dish?"},
-    {"type": "text", "text": "**ちょうだい** is an informal equivalent of ください, added to a て-form."},
-    {"type": "example", "jp": "ちょっと待ってちょうだい。", "en": "Wait a moment, please."},
-    {"type": "heading", "text": "ぜ, ぞ, さ"},
-    {"type": "text", "text": "**ぜ** and **ぞ** are verbal exclamation marks. They are rough and masculine and you will meet them mostly in anime and manga."},
-    {"type": "example", "jp": "俺が行くぞ。", "en": "I'm going!"},
-    {"type": "text", "text": "**さ** is gentler and heard in real life from all kinds of people. Do not confuse the ender **さ** with **さあ** at the start of a sentence, a pause for thought."},
-    {"type": "example", "jp": "そんなの簡単さ。", "en": "That's easy, you know."},
-    {"type": "heading", "text": "から and し left hanging"},
-    {"type": "text", "text": "**から** is a conjunction. First the full sentence, with the reason and the result:"},
-    {"type": "example", "jp": "さくらが来ないから、帰ります。", "en": "Sakura isn't coming, so I'm going home."},
-    {"type": "text", "text": "Speakers often stop after から and leave the rest unsaid. Tone decides what is left over: it can soften (an explanation) or harden (\"you ought to understand\")."},
-    {"type": "example", "jp": "さくらが来ないから。", "en": "Because Sakura isn't coming. (the rest is obvious)"},
-    {"type": "example", "jp": "自転車に乗るのは禁止ですから。", "en": "Because riding a bicycle is not allowed. (Soft if you are explaining, stern if you are insisting.)"},
-    {"type": "text", "text": "**し** lists reasons. The standard use gives two or more:"},
-    {"type": "example", "jp": "遅くなったし、さくらも来ないし、帰ります。", "en": "It has gotten late, and Sakura isn't coming either, so I'm going home."},
-    {"type": "text", "text": "With one reason, し hints that there are others. That takes the pressure off and sounds friendlier. It can soften even a plain rule, as in 禁止だし (\"it's not allowed, you know\")."},
-    {"type": "example", "jp": "遅くなったし、帰ります。", "en": "It has gotten late (and other things too), so I'm going home."},
-    {"type": "table", "rows": [["Ender", "Built from", "Who uses it", "Feel"], ["かい", "か", "men, older speakers", "friendly, folksy question"], ["だい", "だ + かい", "men, older speakers", "question after a noun or な-adjective"], ["ちょうだい", "ください", "anyone, casual", "informal \"please\" after a て-form"], ["ぜ / ぞ", "a sound of emphasis", "men, anime and manga", "rough exclamation"], ["さ", "a sound of emphasis", "all kinds of people", "mild, \"you know\""], ["から / し", "conjunctions", "anyone", "left hanging, they imply more"]]},
-    {"type": "keypoints", "items": ["**かい / だい**: soft, folksy question enders; **どうだい** is very common.", "**ちょうだい**: informal ください after a て-form.", "**ぜ / ぞ**: rough masculine exclamation marks; **さ** is milder and widely used.", "**から / し**: left hanging, they imply more; し hints at other reasons."]}
+  "sentences": {},
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Real, casual Japanese ends sentences in more ways than ね, よ and な. Here are the common ones outside the walled garden. You cannot learn the exact feel from structure alone, but knowing what each one is makes immersion much easier."}
+    ]},
+    {"title": "かい, だい, どうだい, ちょうだい", "blocks": [
+      {"type": "text", "text": "**かい** is a softened, rather folksy version of the question か, often heard from men and older speakers. Plain か at the end of casual speech sounds rough, and that is why かい exists: it is the friendly way to ask."},
+      {"type": "example", "jp": "最近、元気かい。", "en": "Have you been well lately?"},
+      {"type": "text", "text": "**だい** is だ + かい, used after nouns and な-adjectives. The set phrase **どうだい** (\"how is it?\") is widely used."},
+      {"type": "example", "jp": "そこにいるのは誰だい。", "en": "Who is that over there?"},
+      {"type": "example", "jp": "この料理はどうだい。", "en": "How is this dish?"},
+      {"type": "text", "text": "**ちょうだい** is an informal equivalent of ください, added to a て-form."},
+      {"type": "example", "jp": "ちょっと待ってちょうだい。", "en": "Wait a moment, please."}
+    ]},
+    {"title": "ぜ, ぞ, さ", "blocks": [
+      {"type": "text", "text": "**ぜ** and **ぞ** are verbal exclamation marks. They are rough and masculine and you will meet them mostly in anime and manga."},
+      {"type": "example", "jp": "俺が行くぞ。", "en": "I'm going!"},
+      {"type": "text", "text": "**さ** is gentler and heard in real life from all kinds of people. Do not confuse the ender **さ** with **さあ** at the start of a sentence, a pause for thought."},
+      {"type": "example", "jp": "そんなの簡単さ。", "en": "That's easy, you know."}
+    ]},
+    {"title": "から and し left hanging", "blocks": [
+      {"type": "text", "text": "**から** is a conjunction. First the full sentence, with the reason and the result:"},
+      {"type": "example", "jp": "さくらが来ないから、帰ります。", "en": "Sakura isn't coming, so I'm going home."},
+      {"type": "text", "text": "Speakers often stop after から and leave the rest unsaid. Tone decides what is left over: it can soften (an explanation) or harden (\"you ought to understand\")."},
+      {"type": "example", "jp": "さくらが来ないから。", "en": "Because Sakura isn't coming. (the rest is obvious)"},
+      {"type": "example", "jp": "自転車に乗るのは禁止ですから。", "en": "Because riding a bicycle is not allowed. (Soft if you are explaining, stern if you are insisting.)"},
+      {"type": "text", "text": "**し** lists reasons. The standard use gives two or more:"},
+      {"type": "example", "jp": "遅くなったし、さくらも来ないし、帰ります。", "en": "It has gotten late, and Sakura isn't coming either, so I'm going home."},
+      {"type": "text", "text": "With one reason, し hints that there are others. That takes the pressure off and sounds friendlier. It can soften even a plain rule, as in 禁止だし (\"it's not allowed, you know\")."},
+      {"type": "example", "jp": "遅くなったし、帰ります。", "en": "It has gotten late (and other things too), so I'm going home."},
+      {"type": "table", "rows": [["Ender", "Built from", "Who uses it", "Feel"], ["かい", "か", "men, older speakers", "friendly, folksy question"], ["だい", "だ + かい", "men, older speakers", "question after a noun or な-adjective"], ["ちょうだい", "ください", "anyone, casual", "informal \"please\" after a て-form"], ["ぜ / ぞ", "a sound of emphasis", "men, anime and manga", "rough exclamation"], ["さ", "a sound of emphasis", "all kinds of people", "mild, \"you know\""], ["から / し", "conjunctions", "anyone", "left hanging, they imply more"]]},
+      {"type": "keypoints", "items": ["**かい / だい**: soft, folksy question enders; **どうだい** is very common.", "**ちょうだい**: informal ください after a て-form.", "**ぜ / ぞ**: rough masculine exclamation marks; **さ** is milder and widely used.", "**から / し**: left hanging, they imply more; し hints at other reasons."]}
+    ]}
   ],
   "questions": [
     {"id": 101, "type": "choice", "instruction": "Which ender is a softened, folksy version of the question か?", "prompt": "", "options": ["ぞ", "かい", "ぜ", "さ"], "answer": 1, "note": "かい is a folksy question ender."},

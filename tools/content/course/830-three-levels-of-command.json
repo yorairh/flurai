@@ -1,210 +1,47 @@
 {
   "id": 830,
+  "format": 1,
   "number": "83",
   "kind": "lesson",
   "jlpt": 4,
   "title": "Three levels of command",
   "summary": "From the gentle て-form request through なさい to the blunt command form, plus the two meanings of な.",
   "video": "https://www.youtube.com/watch?v=zayeW4AQ0Is",
-  "related": [
-    516,
-    459,
-    460,
-    461
-  ],
-  "blocks": [
-    {
-      "type": "text",
-      "text": "Japanese has several ways to tell someone to do something. Think of them as a ladder from soft to hard."
-    },
-    {
-      "type": "table",
-      "rows": [
-        [
-          "Level",
-          "Form and example",
-          "Feel"
-        ],
-        [
-          "1",
-          "て-form: 待って, 泣かないで",
-          "least harsh, still casual"
-        ],
-        [
-          "2",
-          "い-stem + なさい: 寝なさい",
-          "parent to child, teacher to class"
-        ],
-        [
-          "2.5",
-          "い-stem + な: 準備しな",
-          "short なさい"
-        ],
-        [
-          "3",
-          "command form (命令形): 黙れ, 食べろ",
-          "forceful, rough"
-        ]
-      ]
-    },
-    {
-      "type": "heading",
-      "text": "1. The て-form"
-    },
-    {
-      "type": "text",
-      "text": "A bare **て-form** is a shortened \"... please\": 待って is 待ってください with the ください dropped. A request to **stay in a state** uses いる: **待っていて** (shortened 待ってて) means \"stay waiting\", with the feeling that it will not be for long. To forbid, use the special て-form **ないで**, short for ないでください."
-    },
-    {
-      "type": "example",
-      "jp": "ここで待っていて。",
-      "en": "Stay waiting here. (just for a moment)"
-    },
-    {
-      "type": "example",
-      "jp": "心配しないで。",
-      "en": "Don't worry."
-    },
-    {
-      "type": "text",
-      "text": "Careful: ないで also has a second job, \"without doing\". Then it joins two actions in one sentence and is not a request."
-    },
-    {
-      "type": "example",
-      "jp": "何も言わないで帰った。",
-      "en": "(He) went home without saying anything."
-    },
-    {
-      "type": "heading",
-      "text": "2. なさい and な"
-    },
-    {
-      "type": "text",
-      "text": "**なさい** goes on the い-stem and is a firm but legitimate order from someone with the right to give it. A short form **な** on the い-stem means the same thing."
-    },
-    {
-      "type": "example",
-      "jp": "早く寝なさい。",
-      "en": "Go to bed early."
-    },
-    {
-      "type": "example",
-      "jp": "ちゃんと説明しな。",
-      "en": "Explain properly."
-    },
-    {
-      "type": "text",
-      "text": "Do not mix it up with the **negative な**, which goes on the whole clause (the dictionary form), and means \"don't\"."
-    },
-    {
-      "type": "table",
-      "rows": [
-        [
-          "Looks like",
-          "Attached to",
-          "Meaning"
-        ],
-        [
-          "食べな",
-          "い-stem 食べ",
-          "Eat! (short なさい)"
-        ],
-        [
-          "食べるな",
-          "whole verb 食べる",
-          "Don't eat!"
-        ]
-      ]
-    },
-    {
-      "type": "heading",
-      "text": "3. The real command form"
-    },
-    {
-      "type": "text",
-      "text": "The 命令形 uses the え-stem of a godan verb and ろ for an ichidan verb. It is rough: friends, anger, sports, emergencies, or someone who really has the authority."
-    },
-    {
-      "type": "table",
-      "rows": [
-        [
-          "Verb",
-          "Command",
-          "How"
-        ],
-        [
-          "行く",
-          "行け",
-          "え-stem"
-        ],
-        [
-          "食べる",
-          "食べろ",
-          "ろ"
-        ],
-        [
-          "する",
-          "しろ",
-          "irregular"
-        ],
-        [
-          "来る",
-          "来い",
-          "irregular"
-        ],
-        [
-          "くれる",
-          "くれ",
-          "irregular"
-        ]
-      ]
-    },
-    {
-      "type": "example",
-      "jp": "早く逃げろ！",
-      "en": "Run away, quick!"
-    },
-    {
-      "type": "example",
-      "jp": "こっちに来い。",
-      "en": "Come here."
-    },
-    {
-      "type": "example",
-      "jp": "助けてくれ！",
-      "en": "Help me! (an urgent plea, still a demand)"
-    },
-    {
-      "type": "example",
-      "jp": "来ないで！",
-      "en": "Don't come! (the scared plea: ないで, not a command form)"
-    },
-    {
-      "type": "heading",
-      "text": "Two more ways"
-    },
-    {
-      "type": "text",
-      "text": "Two ordinary-looking endings can also work as commands. **のだ** after the dictionary form says \"you will do it\", and **ように** (lesson 28) gives an instruction to make sure of something."
-    },
-    {
-      "type": "example",
-      "jp": "宿題をするのだ。",
-      "en": "You will do your homework."
-    },
-    {
-      "type": "example",
-      "jp": "廊下を走らないように。",
-      "en": "Make sure not to run in the halls."
-    },
-    {
-      "type": "keypoints",
-      "items": [
-        "The softest is the **て-form**; **なさい** is a parent's order; the **command form** is the hardest.",
-        "A な on the い-stem means \"do\"; a な after the whole verb means \"don't\".",
-        "のだ and ように can also work as commands."
-      ]
-    }
+  "related": [516, 459, 460, 461],
+  "sentences": {},
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Japanese has several ways to tell someone to do something. Think of them as a ladder from soft to hard."},
+      {"type": "table", "rows": [["Level", "Form and example", "Feel"], ["1", "て-form: 待って, 泣かないで", "least harsh, still casual"], ["2", "い-stem + なさい: 寝なさい", "parent to child, teacher to class"], ["2.5", "い-stem + な: 準備しな", "short なさい"], ["3", "command form (命令形): 黙れ, 食べろ", "forceful, rough"]]}
+    ]},
+    {"title": "1. The て-form", "blocks": [
+      {"type": "text", "text": "A bare **て-form** is a shortened \"... please\": 待って is 待ってください with the ください dropped. A request to **stay in a state** uses いる: **待っていて** (shortened 待ってて) means \"stay waiting\", with the feeling that it will not be for long. To forbid, use the special て-form **ないで**, short for ないでください."},
+      {"type": "example", "jp": "ここで待っていて。", "en": "Stay waiting here. (just for a moment)"},
+      {"type": "example", "jp": "心配しないで。", "en": "Don't worry."},
+      {"type": "text", "text": "Careful: ないで also has a second job, \"without doing\". Then it joins two actions in one sentence and is not a request."},
+      {"type": "example", "jp": "何も言わないで帰った。", "en": "(He) went home without saying anything."}
+    ]},
+    {"title": "2. なさい and な", "blocks": [
+      {"type": "text", "text": "**なさい** goes on the い-stem and is a firm but legitimate order from someone with the right to give it. A short form **な** on the い-stem means the same thing."},
+      {"type": "example", "jp": "早く寝なさい。", "en": "Go to bed early."},
+      {"type": "example", "jp": "ちゃんと説明しな。", "en": "Explain properly."},
+      {"type": "text", "text": "Do not mix it up with the **negative な**, which goes on the whole clause (the dictionary form), and means \"don't\"."},
+      {"type": "table", "rows": [["Looks like", "Attached to", "Meaning"], ["食べな", "い-stem 食べ", "Eat! (short なさい)"], ["食べるな", "whole verb 食べる", "Don't eat!"]]}
+    ]},
+    {"title": "3. The real command form", "blocks": [
+      {"type": "text", "text": "The 命令形 uses the え-stem of a godan verb and ろ for an ichidan verb. It is rough: friends, anger, sports, emergencies, or someone who really has the authority."},
+      {"type": "table", "rows": [["Verb", "Command", "How"], ["行く", "行け", "え-stem"], ["食べる", "食べろ", "ろ"], ["する", "しろ", "irregular"], ["来る", "来い", "irregular"], ["くれる", "くれ", "irregular"]]},
+      {"type": "example", "jp": "早く逃げろ！", "en": "Run away, quick!"},
+      {"type": "example", "jp": "こっちに来い。", "en": "Come here."},
+      {"type": "example", "jp": "助けてくれ！", "en": "Help me! (an urgent plea, still a demand)"},
+      {"type": "example", "jp": "来ないで！", "en": "Don't come! (the scared plea: ないで, not a command form)"}
+    ]},
+    {"title": "Two more ways", "blocks": [
+      {"type": "text", "text": "Two ordinary-looking endings can also work as commands. **のだ** after the dictionary form says \"you will do it\", and **ように** (lesson 28) gives an instruction to make sure of something."},
+      {"type": "example", "jp": "宿題をするのだ。", "en": "You will do your homework."},
+      {"type": "example", "jp": "廊下を走らないように。", "en": "Make sure not to run in the halls."},
+      {"type": "keypoints", "items": ["The softest is the **て-form**; **なさい** is a parent's order; the **command form** is the hardest.", "A な on the い-stem means \"do\"; a な after the whole verb means \"don't\".", "のだ and ように can also work as commands."]}
+    ]}
   ],
   "questions": [
     {"id": 13, "type": "choice", "instruction": "Which level of command is the softest?", "prompt": "", "options": ["The て-form", "い-stem + なさい", "The command form", "のだ"], "answer": 0, "note": "A bare て-form is a shortened \"please\"."},

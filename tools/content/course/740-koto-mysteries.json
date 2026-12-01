@@ -1,5 +1,6 @@
 {
   "id": 740,
+  "format": 1,
   "number": "74",
   "kind": "lesson",
   "jlpt": 3,
@@ -7,27 +8,35 @@
   "summary": "こと is an agile word for what concerns someone: あなたのことが好き, 田中さんのこと, そういうこと, どういうこと.",
   "video": "https://www.youtube.com/watch?v=aoP6sFyTsIk",
   "related": [604, 605],
-  "blocks": [
-    {"type": "text", "text": "**こと** is a very agile word. It means a thing that happens or a matter, and Japanese puts it to many uses that English cannot translate neatly."},
-    {"type": "heading", "text": "のこと: the matter of someone"},
-    {"type": "text", "text": "**あなたのことが好きだ** is a gentle way of saying \"I like you\". It is not quite \"I like you\" but \"I like things about you\": your laugh, your way of walking. It avoids a direct, physical feel and suggests love grown through knowing someone. The same goes for dislike: you react to what you observe of a person, not to their very being."},
-    {"type": "text", "text": "There is a reason. Few people say 愛してる (\"I love you\") out loud, so the usual way to tell someone is あなたのことが好き. The same goes for a feeling about someone else: you cannot know their inner being, only the things you observe, \"my こと\". That is why 私のことが嫌いらしい is the natural way to guess how someone feels about you."},
-    {"type": "example", "jp": "あなたのことが好きだ。", "en": "I like you (the things about you)."},
-    {"type": "diagram", "cars": [{"text": "(私は)", "role": "topic", "label": "unseen topic"}, {"text": "あなたのことが", "role": "carriage", "label": "the things about you"}, {"text": "好きだ", "role": "engine"}], "text": "The carriage is not you, but the things about you."},
-    {"type": "example", "jp": "私のことが嫌いらしい。", "en": "(They) seem to dislike me."},
-    {"type": "example", "jp": "田中さんのことを考えている。", "en": "I'm thinking about Tanaka (and his situation)."},
-    {"type": "heading", "text": "ということ, そういうこと, どういうこと"},
-    {"type": "text", "text": "言う and こと belong together: a こと is a matter that needs explaining. **Xということ** means \"the matter that X\": \"it means that...\". That is why you hear **そういうこと** (\"that's how it is\") and **どういうこと** (\"what do you mean?\")."},
-    {"type": "example", "jp": "どういうことですか。", "en": "What do you mean?"},
-    {"type": "example", "jp": "なるほど、そういうことか。", "en": "I see, so that's what it is."},
-    {"type": "example", "jp": "彼が来ないということは、忙しいのだろう。", "en": "The fact that he isn't coming probably means he is busy."},
-    {"type": "text", "text": "When the detective finally understands, he says it in the past: そういうことでした, \"so that's how it was\". The matching phrase with わけ is in lesson 68."},
-    {"type": "example", "jp": "なるほど、そういうことでした。", "en": "I see, so that was it."},
-    {"type": "heading", "text": "そんなこと: no, not at all"},
-    {"type": "text", "text": "**そんなこと** is \"that sort of thing\" (そんな from lesson 20, + こと). With ない it is the polite way to reject a compliment."},
-    {"type": "dialogue", "lines": [{"who": "A", "jp": "日本語が上手ですね。", "en": "Your Japanese is good."}, {"who": "B", "jp": "いえ、そんなことないです。", "en": "No, not at all."}]},
-    {"type": "text", "text": "Said sharply, a single **そんな！** is a protest: \"No way!\" or \"How could you!\""},
-    {"type": "keypoints", "items": ["**Xのこと**: the matter of X, things about X.", "**Xのことが好き**: I like X and the things about X; it is why 愛してる is rarely said.", "**そういうこと / どういうこと**: that's how it is / what do you mean?", "**ということ**: the fact that / it means that.", "**そんなことない**: the polite way to say \"not at all\"."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "flag", "text": "私", "particle": "は", "unseen": true, "label": "unseen topic"}, {"role": "a", "text": "あなたのこと", "particle": "が", "label": "the things about you"}, {"role": "b", "text": "好きだ", "engine": "copula"}], "caption": "The carriage is not you, but the things about you."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "**こと** is a very agile word. It means a thing that happens or a matter, and Japanese puts it to many uses that English cannot translate neatly."}
+    ]},
+    {"title": "のこと: the matter of someone", "blocks": [
+      {"type": "text", "text": "**あなたのことが好きだ** is a gentle way of saying \"I like you\". It is not quite \"I like you\" but \"I like things about you\": your laugh, your way of walking. It avoids a direct, physical feel and suggests love grown through knowing someone. The same goes for dislike: you react to what you observe of a person, not to their very being."},
+      {"type": "text", "text": "There is a reason. Few people say 愛してる (\"I love you\") out loud, so the usual way to tell someone is あなたのことが好き. The same goes for a feeling about someone else: you cannot know their inner being, only the things you observe, \"my こと\". That is why 私のことが嫌いらしい is the natural way to guess how someone feels about you."},
+      {"type": "example", "jp": "あなたのことが好きだ。", "en": "I like you (the things about you)."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "example", "jp": "私のことが嫌いらしい。", "en": "(They) seem to dislike me."},
+      {"type": "example", "jp": "田中さんのことを考えている。", "en": "I'm thinking about Tanaka (and his situation)."}
+    ]},
+    {"title": "ということ, そういうこと, どういうこと", "blocks": [
+      {"type": "text", "text": "言う and こと belong together: a こと is a matter that needs explaining. **Xということ** means \"the matter that X\": \"it means that...\". That is why you hear **そういうこと** (\"that's how it is\") and **どういうこと** (\"what do you mean?\")."},
+      {"type": "example", "jp": "どういうことですか。", "en": "What do you mean?"},
+      {"type": "example", "jp": "なるほど、そういうことか。", "en": "I see, so that's what it is."},
+      {"type": "example", "jp": "彼が来ないということは、忙しいのだろう。", "en": "The fact that he isn't coming probably means he is busy."},
+      {"type": "text", "text": "When the detective finally understands, he says it in the past: そういうことでした, \"so that's how it was\". The matching phrase with わけ is in lesson 68."},
+      {"type": "example", "jp": "なるほど、そういうことでした。", "en": "I see, so that was it."}
+    ]},
+    {"title": "そんなこと: no, not at all", "blocks": [
+      {"type": "text", "text": "**そんなこと** is \"that sort of thing\" (そんな from lesson 20, + こと). With ない it is the polite way to reject a compliment."},
+      {"type": "dialogue", "lines": [{"who": "A", "jp": "日本語が上手ですね。", "en": "Your Japanese is good."}, {"who": "B", "jp": "いえ、そんなことないです。", "en": "No, not at all."}]},
+      {"type": "text", "text": "Said sharply, a single **そんな！** is a protest: \"No way!\" or \"How could you!\""},
+      {"type": "keypoints", "items": ["**Xのこと**: the matter of X, things about X.", "**Xのことが好き**: I like X and the things about X; it is why 愛してる is rarely said.", "**そういうこと / どういうこと**: that's how it is / what do you mean?", "**ということ**: the fact that / it means that.", "**そんなことない**: the polite way to say \"not at all\"."]}
+    ]}
   ],
   "questions": [
     {"id": 53, "type": "choice", "instruction": "Fill the gap", "prompt": "私は妹＿＿ことが心配だ。", "options": ["が", "の", "を", "に"], "answer": 1, "note": "Xのこと: the matter of X, things about X.", "en": "I worry about my younger sister."},

@@ -1,5 +1,6 @@
 {
   "id": 760,
+  "format": 1,
   "number": "76",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,27 +8,35 @@
   "summary": "Four words for opening that show how flexible self-move and other-move are: あく / あける for open and shut, ひらく for unfolding.",
   "video": "https://www.youtube.com/watch?v=QEInorgR6Rs",
   "related": [465],
-  "blocks": [
-    {"type": "text", "text": "開く and 開ける look like two pairs of self-move / other-move verbs, and up to a point they are: **あく** (self-move) and **あける** (other-move). The kanji is the same for ひらく and ひらける, so the writer uses hiragana when she specifically wants ひらく."},
-    {"type": "heading", "text": "あく and あける"},
-    {"type": "text", "text": "Rule of thumb: **あく** is self-move (the door opens by itself) and **あける** is other-move (I open it), the same pair as lesson 15."},
-    {"type": "example", "jp": "ドアが開く。", "en": "The door opens."},
-    {"type": "example", "jp": "瓶を開ける。", "en": "(I) open the bottle."},
-    {"type": "diagram", "cars": [{"text": "ドアが", "role": "carriage"}, {"text": "開く", "role": "engine", "label": "self-move"}], "text": "ドアが開く: the door does it."},
-    {"type": "diagram", "cars": [{"text": "Ø", "role": "zero", "label": "I"}, {"text": "瓶を", "role": "white"}, {"text": "開ける", "role": "engine", "label": "other-move"}], "text": "瓶を開ける: I open the bottle."},
-    {"type": "text", "text": "Japanese speakers sometimes use 開く in an other-move way, as in 目を開く. The advice is to stay safe: **あける** is always right for other-move, whether the object is a door, a mouth or a bottle."},
-    {"type": "heading", "text": "ひらく and ひらける"},
-    {"type": "text", "text": "**ひらく** is about the kind of opening: something that **unfolds or spreads out**, like a flower or a hand. It is both self-move and other-move. **あく / あける** is simply becoming open instead of closed, like a lid. For an umbrella the usual verb is **さす**. **ひらける** is closer to a state: 運がひらける means your luck opens and stays open from then on."},
-    {"type": "example", "jp": "朝九時に店をあける。", "en": "(I) open the shop at nine in the morning. (for the day)"},
-    {"type": "example", "jp": "店をひらく。", "en": "(I) open a shop."},
-    {"type": "text", "text": "Compare the two shops. 店をあける is opening up for business today. 店をひらく is opening a new shop for the first time."},
-    {"type": "example", "jp": "駅の前に新しい店をひらく。", "en": "(I) open a new shop in front of the station."},
-    {"type": "example", "jp": "手をむすんで、ひらく。", "en": "(I) close my hand into a fist, then open it like a flower."},
-    {"type": "example", "jp": "目をひらくと、朝だった。", "en": "When I opened my eyes, it was morning."},
-    {"type": "example", "jp": "花がひらく。", "en": "The flower opens."},
-    {"type": "example", "jp": "運がひらける。", "en": "One's luck opens up (and stays that way)."},
-    {"type": "table", "rows": [["Verb", "Self or other", "The kind of opening", "Example"], ["あく", "self-move", "open instead of closed", "ドアが開く"], ["あける", "other-move", "open it up", "瓶を開ける"], ["ひらく", "both", "unfold, spread out", "花がひらく"], ["ひらける", "self-move", "stays opened out", "運がひらける"]]},
-    {"type": "keypoints", "items": ["**あく / あける**: simply become open or open it (doors, bottles, mouths).", "**ひらく**: unfold, spread out (flowers, hands); both self- and other-move.", "**ひらける**: a state of being opened out (luck, a view).", "If unsure, あける is a safe other-move verb."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "a", "text": "ドア", "particle": "が"}, {"role": "b", "text": "開く", "engine": "verb", "label": "self-move"}], "caption": "ドアが開く: the door does it."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "label": "I"}, {"role": "white", "text": "瓶", "particle": "を"}, {"role": "b", "text": "開ける", "engine": "verb", "label": "other-move"}], "caption": "瓶を開ける: I open the bottle."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "開く and 開ける look like two pairs of self-move / other-move verbs, and up to a point they are: **あく** (self-move) and **あける** (other-move). The kanji is the same for ひらく and ひらける, so the writer uses hiragana when she specifically wants ひらく."}
+    ]},
+    {"title": "あく and あける", "blocks": [
+      {"type": "text", "text": "Rule of thumb: **あく** is self-move (the door opens by itself) and **あける** is other-move (I open it), the same pair as lesson 15."},
+      {"type": "example", "jp": "ドアが開く。", "en": "The door opens."},
+      {"type": "example", "jp": "瓶を開ける。", "en": "(I) open the bottle."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "train", "sentence": "s2"},
+      {"type": "text", "text": "Japanese speakers sometimes use 開く in an other-move way, as in 目を開く. The advice is to stay safe: **あける** is always right for other-move, whether the object is a door, a mouth or a bottle."}
+    ]},
+    {"title": "ひらく and ひらける", "blocks": [
+      {"type": "text", "text": "**ひらく** is about the kind of opening: something that **unfolds or spreads out**, like a flower or a hand. It is both self-move and other-move. **あく / あける** is simply becoming open instead of closed, like a lid. For an umbrella the usual verb is **さす**. **ひらける** is closer to a state: 運がひらける means your luck opens and stays open from then on."},
+      {"type": "example", "jp": "朝九時に店をあける。", "en": "(I) open the shop at nine in the morning. (for the day)"},
+      {"type": "example", "jp": "店をひらく。", "en": "(I) open a shop."},
+      {"type": "text", "text": "Compare the two shops. 店をあける is opening up for business today. 店をひらく is opening a new shop for the first time."},
+      {"type": "example", "jp": "駅の前に新しい店をひらく。", "en": "(I) open a new shop in front of the station."},
+      {"type": "example", "jp": "手をむすんで、ひらく。", "en": "(I) close my hand into a fist, then open it like a flower."},
+      {"type": "example", "jp": "目をひらくと、朝だった。", "en": "When I opened my eyes, it was morning."},
+      {"type": "example", "jp": "花がひらく。", "en": "The flower opens."},
+      {"type": "example", "jp": "運がひらける。", "en": "One's luck opens up (and stays that way)."},
+      {"type": "table", "rows": [["Verb", "Self or other", "The kind of opening", "Example"], ["あく", "self-move", "open instead of closed", "ドアが開く"], ["あける", "other-move", "open it up", "瓶を開ける"], ["ひらく", "both", "unfold, spread out", "花がひらく"], ["ひらける", "self-move", "stays opened out", "運がひらける"]]},
+      {"type": "keypoints", "items": ["**あく / あける**: simply become open or open it (doors, bottles, mouths).", "**ひらく**: unfold, spread out (flowers, hands); both self- and other-move.", "**ひらける**: a state of being opened out (luck, a view).", "If unsure, あける is a safe other-move verb."]}
+    ]}
   ],
   "questions": [
     {"id": 13, "type": "choice", "instruction": "Fill the gap", "prompt": "風で窓＿＿開いた。", "options": ["を", "が", "に", "へ"], "answer": 1, "note": "あく is self-move: the window is the main carriage, が.", "en": "The window opened in the wind."},

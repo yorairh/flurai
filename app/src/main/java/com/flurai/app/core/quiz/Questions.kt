@@ -1,10 +1,17 @@
 package com.flurai.app.core.quiz
 
 import com.flurai.app.core.content.WordEntity
+import com.flurai.app.core.course.GapBlank
+import com.flurai.app.core.course.Sentence
+import com.flurai.app.core.course.TrainPiece
 import com.flurai.app.core.model.JlptLevel
 import kotlin.random.Random
 
-enum class QuestionKind { WordMeaning, KanjiReading, GrammarBlank, SentenceMeaning, WordListening, CourseChoice, CourseTap, CourseOrder }
+enum class QuestionKind { WordMeaning, KanjiReading, GrammarBlank, SentenceMeaning, WordListening, CourseChoice, CourseTap, CourseOrder, CourseTrain, CourseGap, CourseUnmask;
+
+    /** A question of the grammar course (drawn by the course's own question screen). */
+    val isCourse: Boolean get() = name.startsWith("Course")
+}
 
 /**
  * A multiple-choice question. [wordId] is set for vocabulary questions so a missed word can be
@@ -43,6 +50,14 @@ data class Question(
     val translation: String? = null,
     /** Order questions: other arrangements (the pieces joined) that are also right besides [correctText]. */
     val alsoCorrect: Set<String> = emptySet(),
+    /** Course questions built on a lesson sentence (train, gap, unmask): the sentence, drawn as a train after answering. */
+    val sentence: Sentence? = null,
+    /** Gap questions: what the blank hides. */
+    val blank: GapBlank? = null,
+    /** Train builder: every piece on offer, the answer's and the distractors', shuffled. */
+    val pieces: List<TrainPiece>? = null,
+    /** Course questions: why each wrong option is wrong, by option text. */
+    val why: Map<String, String> = emptyMap(),
 ) {
     val correctOption: String get() = correctText ?: options[answer]
 

@@ -1,161 +1,43 @@
 {
   "id": 930,
+  "format": 1,
   "number": "93",
   "kind": "lesson",
   "jlpt": 3,
   "title": "くせに: even though (with blame)",
   "summary": "くせに is a contrastive connector like のに, but sharper: it blames someone for acting against what they are.",
   "video": "https://www.youtube.com/watch?v=QvuNXIYqFNM",
-  "related": [
-    316,
-    443
-  ],
-  "blocks": [
-    {
-      "type": "text",
-      "text": "Two small words say \"even though\": **のに** and **くせに**. のに is the plain one, so we start there. くせに is its sharper cousin, and it comes second."
-    },
-    {
-      "type": "heading",
-      "text": "First, のに: even though"
-    },
-    {
-      "type": "text",
-      "text": "**のに** joins two clauses that clash: what you would expect did not happen. It is added to a plain clause, and after a noun or な-noun it becomes **なのに**. The feeling is regret or disappointment."
-    },
-    {
-      "type": "example",
-      "jp": "毎日練習したのに、上手にならなかった。",
-      "en": "I practiced every day, and yet I didn't get good."
-    },
-    {
-      "type": "example",
-      "jp": "休みなのに、会社に行く。",
-      "en": "Although it's a day off, (I) go to the office."
-    },
-    {
-      "type": "text",
-      "text": "のに can also end a sentence, with the second clause unsaid: \"if only ...\", \"and yet ...\"."
-    },
-    {
-      "type": "example",
-      "jp": "あんなに頑張ったのに。",
-      "en": "And I tried so hard... (it didn't work out)"
-    },
-    {
-      "type": "heading",
-      "text": "Now くせに: even though, with blame"
-    },
-    {
-      "type": "text",
-      "text": "**くせに** means \"even though / despite\", like のに, but with a harsh edge. It takes a person's status or character and says their behavior is the opposite of what you would expect. The 癖 (habit) meaning is not helpful here."
-    },
-    {
-      "type": "table",
-      "rows": [
-        [
-          "Word",
-          "Feel"
-        ],
-        [
-          "のに",
-          "regret, disappointment"
-        ],
-        [
-          "くせに",
-          "blame, criticism, contempt"
-        ]
-      ]
-    },
-    {
-      "type": "heading",
-      "text": "Attaching it"
-    },
-    {
-      "type": "text",
-      "text": "くせ is a noun, so what comes before it modifies it in the usual way."
-    },
-    {
-      "type": "table",
-      "rows": [
-        [
-          "Before くせに",
-          "Joined with",
-          "Example"
-        ],
-        [
-          "noun",
-          "の",
-          "金持ちのくせに"
-        ],
-        [
-          "な-noun",
-          "な",
-          "下手なくせに"
-        ],
-        [
-          "い-adjective",
-          "nothing",
-          "若いくせに"
-        ],
-        [
-          "verb",
-          "dictionary / plain form",
-          "知っているくせに"
-        ]
-      ]
-    },
-    {
-      "type": "example",
-      "jp": "お金持ちのくせにケチだ。",
-      "en": "Though (he) is rich, (he) is stingy."
-    },
-    {
-      "type": "example",
-      "jp": "知っているくせに教えてくれない。",
-      "en": "(You) know it, and yet you won't tell me."
-    },
-    {
-      "type": "example",
-      "jp": "男のくせに泣いている。",
-      "en": "(He) is a man, and yet he is crying."
-    },
-    {
-      "type": "text",
-      "text": "The direction can be reversed too: the blame can fall on someone who is bad at something yet keen."
-    },
-    {
-      "type": "example",
-      "jp": "下手なくせに威張っている。",
-      "en": "(He) is bad at it, and yet he swaggers."
-    },
-    {
-      "type": "example",
-      "jp": "下手なくせに熱心だ。",
-      "en": "(He) is bad at it, yet keen. (still a criticism)"
-    },
-    {
-      "type": "text",
-      "text": "The second clause is often dropped, as an insult that trails off. Be careful: what follows is a separate sentence, not part of the くせに clause."
-    },
-    {
-      "type": "example",
-      "jp": "大人のくせに。泣かないでよ。",
-      "en": "And you call yourself an adult. Stop crying."
-    },
-    {
-      "type": "example",
-      "jp": "男のくせに！",
-      "en": "And you call yourself a man!"
-    },
-    {
-      "type": "keypoints",
-      "items": [
-        "のに = even though, with regret; くせに = even though, with blame.",
-        "Noun の / な-noun な / adjective / verb + くせに.",
-        "Usually rude; don't use it with people above you."
-      ]
-    }
+  "related": [316, 443],
+  "sentences": {},
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Two small words say \"even though\": **のに** and **くせに**. のに is the plain one, so we start there. くせに is its sharper cousin, and it comes second."}
+    ]},
+    {"title": "First, のに: even though", "blocks": [
+      {"type": "text", "text": "**のに** joins two clauses that clash: what you would expect did not happen. It is added to a plain clause, and after a noun or な-noun it becomes **なのに**. The feeling is regret or disappointment."},
+      {"type": "example", "jp": "毎日練習したのに、上手にならなかった。", "en": "I practiced every day, and yet I didn't get good."},
+      {"type": "example", "jp": "休みなのに、会社に行く。", "en": "Although it's a day off, (I) go to the office."},
+      {"type": "text", "text": "のに can also end a sentence, with the second clause unsaid: \"if only ...\", \"and yet ...\"."},
+      {"type": "example", "jp": "あんなに頑張ったのに。", "en": "And I tried so hard... (it didn't work out)"}
+    ]},
+    {"title": "Now くせに: even though, with blame", "blocks": [
+      {"type": "text", "text": "**くせに** means \"even though / despite\", like のに, but with a harsh edge. It takes a person's status or character and says their behavior is the opposite of what you would expect. The 癖 (habit) meaning is not helpful here."},
+      {"type": "table", "rows": [["Word", "Feel"], ["のに", "regret, disappointment"], ["くせに", "blame, criticism, contempt"]]}
+    ]},
+    {"title": "Attaching it", "blocks": [
+      {"type": "text", "text": "くせ is a noun, so what comes before it modifies it in the usual way."},
+      {"type": "table", "rows": [["Before くせに", "Joined with", "Example"], ["noun", "の", "金持ちのくせに"], ["な-noun", "な", "下手なくせに"], ["い-adjective", "nothing", "若いくせに"], ["verb", "dictionary / plain form", "知っているくせに"]]},
+      {"type": "example", "jp": "お金持ちのくせにケチだ。", "en": "Though (he) is rich, (he) is stingy."},
+      {"type": "example", "jp": "知っているくせに教えてくれない。", "en": "(You) know it, and yet you won't tell me."},
+      {"type": "example", "jp": "男のくせに泣いている。", "en": "(He) is a man, and yet he is crying."},
+      {"type": "text", "text": "The direction can be reversed too: the blame can fall on someone who is bad at something yet keen."},
+      {"type": "example", "jp": "下手なくせに威張っている。", "en": "(He) is bad at it, and yet he swaggers."},
+      {"type": "example", "jp": "下手なくせに熱心だ。", "en": "(He) is bad at it, yet keen. (still a criticism)"},
+      {"type": "text", "text": "The second clause is often dropped, as an insult that trails off. Be careful: what follows is a separate sentence, not part of the くせに clause."},
+      {"type": "example", "jp": "大人のくせに。泣かないでよ。", "en": "And you call yourself an adult. Stop crying."},
+      {"type": "example", "jp": "男のくせに！", "en": "And you call yourself a man!"},
+      {"type": "keypoints", "items": ["のに = even though, with regret; くせに = even though, with blame.", "Noun の / な-noun な / adjective / verb + くせに.", "Usually rude; don't use it with people above you."]}
+    ]}
   ],
   "questions": [
     {"id": 1, "type": "choice", "instruction": "What is くせに?", "prompt": "", "options": ["A harsh contrastive connector", "A polite thanks", "A question marker", "A noun"], "answer": 0, "note": "Like のに, but accusing."},

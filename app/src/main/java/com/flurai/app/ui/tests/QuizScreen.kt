@@ -97,12 +97,14 @@ fun QuizScreen(
         BackTopAppBar(title = { Text(state.title) }, onBack = { if (inProgress) confirmLeave = true else onBack() }, backDescription = "Close")
         val question = state.question
         val result = state.result
-        if (viewModel.kind is QuizKind.CourseLesson || viewModel.kind is QuizKind.CourseReview || viewModel.kind is QuizKind.CourseCheckup) MissingVoiceBanner(viewModel.speaker)
+        if (viewModel.kind.isCourse) MissingVoiceBanner(viewModel.speaker)
         when {
             state.error != null -> Message(state.error.orEmpty(), onBack)
             state.loading -> LoadingBox()
             result != null -> ResultView(result, viewModel, onBack, onTakeCheckpoint, { onRetry(viewModel.kind.encode()) }, onOpenLesson)
-            question != null -> QuestionView(state, question, viewModel::choose, viewModel::arrange, viewModel::next, viewModel::replay, viewModel::speak)
+            question != null && question.kind.isCourse ->
+                CourseQuestionView(state, question, viewModel::choose, viewModel::arrange, viewModel::buildTrain, viewModel::next, viewModel::speak)
+            question != null -> QuestionView(state, question, viewModel::choose, viewModel::next, viewModel::replay)
         }
     }
 }
@@ -121,15 +123,10 @@ private fun QuestionView(
     state: QuizRunState,
     question: Question,
     onChoose: (Int) -> Unit,
-    onArrange: (List<Int>) -> Unit,
     onNext: () -> Unit,
     onReplay: () -> Unit,
-    onSpeak: (String, Boolean) -> Unit,
 ) {
     val answered = state.selected != null
-    val isOrder = question.kind == QuestionKind.CourseOrder
-    var placed by remember(question) { mutableStateOf(listOf<Int>()) }
-    val tileCount = question.tiles?.size ?: 0
     val last = state.total != null && state.number >= state.total
     Column(Modifier.fillMaxSize()) {
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp)) {
@@ -141,34 +138,22 @@ private fun QuestionView(
             Text("Question ${state.number}", style = MaterialTheme.typography.labelLarge)
         }
         Spacer(Modifier.height(24.dp))
-        val course = question.kind == QuestionKind.CourseChoice || question.kind == QuestionKind.CourseTap || question.kind == QuestionKind.CourseOrder
-        if (course) {
-            question.instruction?.let {
-                QText(it, question, MaterialTheme.typography.titleMedium, Modifier.fillMaxWidth(), centered = true)
-                Spacer(Modifier.height(12.dp))
-            }
-        }
         if (question.kind == QuestionKind.WordListening) {
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 FilledTonalIconButton(onClick = onReplay, modifier = Modifier.size(96.dp)) {
                     Icon(Icons.Filled.PlayArrow, contentDescription = "Play the word again", modifier = Modifier.size(56.dp))
                 }
             }
-        } else if (question.kind != QuestionKind.CourseTap && question.prompt.isNotBlank()) {
+        } else if (question.prompt.isNotBlank()) {
             val promptStyle = (
                 when {
-                    course -> MaterialTheme.typography.headlineSmall
                     question.kind == QuestionKind.GrammarBlank || question.kind == QuestionKind.SentenceMeaning -> MaterialTheme.typography.headlineMedium
                     else -> MaterialTheme.typography.displayMedium
                 }
                 ).japanese()
-            if (!course && question.furigana && (question.kind == QuestionKind.GrammarBlank || question.kind == QuestionKind.SentenceMeaning)) {
+            if (question.furigana && (question.kind == QuestionKind.GrammarBlank || question.kind == QuestionKind.SentenceMeaning)) {
                 // a whole sentence: the readings come from the app's own word list
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { ExampleSentence(question.prompt, null, promptStyle) }
-            } else if (answered && course && filledGap(question) != null) {
-                // the gap shows the right answer once the question is answered
-                val (plain, markup) = filledGap(question)!!
-                FuriganaText(plain, markup, promptStyle, Modifier.fillMaxWidth(), show = LocalFurigana.current && question.furigana, centered = true)
             } else {
                 QText(question.prompt, question, promptStyle, Modifier.fillMaxWidth(), centered = true)
             }
@@ -180,7 +165,7 @@ private fun QuestionView(
                 color = MaterialTheme.colorScheme.onSurfaceVariant, centered = true,
             )
         }
-        if (question.kind != QuestionKind.KanjiReading && !course) {
+        if (question.kind != QuestionKind.KanjiReading) {
             Text(
                 when (question.kind) {
                     QuestionKind.GrammarBlank -> "Which part fits the gap?"
@@ -194,23 +179,13 @@ private fun QuestionView(
             )
         }
         Spacer(Modifier.height(24.dp))
-        when (question.kind) {
-            QuestionKind.CourseTap -> TapSentence(question, state.selected, onChoose)
-            QuestionKind.CourseOrder -> OrderTiles(question, answered, placed) { placed = it }
-            else -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                question.options.forEachIndexed { index, option ->
-                    OptionButton(option, index, question, state.selected, onChoose)
-                }
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            question.options.forEachIndexed { index, option ->
+                OptionButton(option, index, question, state.selected, onChoose)
             }
         }
         if (answered) {
-            val right = if (isOrder) state.arranged != null && question.isArrangementRight(state.arranged) else state.selected == question.answer
-            val sentence = if (course) spokenSentence(question) else null
-            Row(Modifier.fillMaxWidth().padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Verdict(right, Modifier.weight(1f))
-                if (sentence != null) SentenceSpeakButton(onSpeak = { slow -> onSpeak(sentence, slow) })
-            }
-            if (isOrder) OrderRightAnswer(question, right, state.arranged)
+            Verdict(state.selected == question.answer, Modifier.fillMaxWidth().padding(top = 16.dp))
             question.translation?.let {
                 Text(
                     it,
@@ -229,14 +204,10 @@ private fun QuestionView(
             Spacer(Modifier.height(16.dp))
         }
     }
-    // One main button, always in the same place: Check (before an order question is answered), then Next / See result.
-    if (answered || (isOrder && tileCount > 0)) {
+    // One main button, always in the same place: Next / See result.
+    if (answered) {
         Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp)) {
-            if (answered) {
-                Button(onClick = onNext, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text(if (last) "See result" else "Next") }
-            } else {
-                Button(onClick = { onArrange(placed) }, enabled = placed.size == tileCount, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Check") }
-            }
+            Button(onClick = onNext, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text(if (last) "See result" else "Next") }
         }
     }
     }
@@ -252,121 +223,9 @@ private fun Verdict(correct: Boolean, modifier: Modifier = Modifier) {
     }
 }
 
-/** The sentence of a "fill the gap" question with the gap filled: plain text with **bold** around the answer, and its markup. */
-private fun filledGap(question: Question): Pair<String, String?>? {
-    if (question.kind != QuestionKind.CourseChoice || '＿' !in question.prompt) return null
-    val answer = question.options.getOrNull(question.answer) ?: return null
-    val gap = Regex("＿+")
-    val plain = question.prompt.replace(gap, Regex.escapeReplacement("**$answer**"))
-    val markup = question.ruby[question.prompt]?.replace(gap, Regex.escapeReplacement("**${question.ruby[answer] ?: answer}**"))
-    return plain to markup
-}
-
-/** The whole Japanese sentence of an answered course question (for the audio), or null when there is none. */
-private fun spokenSentence(question: Question): String? {
-    val text = when (question.kind) {
-        QuestionKind.CourseOrder -> question.correctText
-        QuestionKind.CourseTap -> question.prompt
-        QuestionKind.CourseChoice -> filledGap(question)?.first?.replace("**", "")
-        else -> null
-    } ?: return null
-    return spokenText(text).takeIf { s -> s.any { it.code >= 0x3040 } }
-}
-
-/** After an order question: the usual order when another one was accepted, or the right answer when it was wrong. */
-@Composable
-private fun OrderRightAnswer(question: Question, right: Boolean, arranged: String?) {
-    val correct = question.correctText.orEmpty()
-    if (right && arranged == correct) return
-    val color = if (right) MaterialTheme.colorScheme.onSurfaceVariant else CorrectGreen
-    Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(if (right) "The usual order: " else "Right answer: ", style = MaterialTheme.typography.titleMedium, color = color)
-        QText(correct, question, MaterialTheme.typography.titleMedium.japanese(), Modifier.weight(1f), color = color)
-    }
-}
-
-/** Tap the one word of a sentence that answers the question. */
-@Composable
-private fun TapSentence(question: Question, selected: Int?, onChoose: (Int) -> Unit) {
-    androidx.compose.foundation.layout.FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        question.options.forEachIndexed { index, word ->
-            val color = when {
-                selected == null -> null
-                index == question.answer -> CorrectGreen
-                index == selected -> WrongRed
-                else -> null
-            }
-            androidx.compose.material3.Surface(
-                shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
-                color = color ?: MaterialTheme.colorScheme.surfaceContainerHigh,
-                contentColor = if (color != null) Color.White else MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.androidxClickable(enabled = selected == null) { onChoose(index) },
-            ) {
-                QText(word, question, MaterialTheme.typography.headlineSmall.japanese(), Modifier.padding(horizontal = 14.dp, vertical = 10.dp))
-            }
-        }
-    }
-}
-
-private fun Modifier.androidxClickable(enabled: Boolean, onClick: () -> Unit): Modifier =
-    this.then(Modifier.clickable(enabled = enabled, onClick = onClick))
-
-/**
- * Build the sentence from its pieces: tap a piece to place it, tap a placed piece to take it back; the Check
- * button is the screen's bottom button. A placed piece leaves an empty slot in the bank, so the others stay put.
- */
-@Composable
-private fun OrderTiles(question: Question, answered: Boolean, placed: List<Int>, onPlaced: (List<Int>) -> Unit) {
-    val tiles = question.tiles.orEmpty()
-    val right = answered && placed.size == tiles.size && question.isArrangementRight(placed.joinToString("") { tiles[it] })
-    val border = when {
-        !answered -> MaterialTheme.colorScheme.outline
-        right -> CorrectGreen
-        else -> WrongRed
-    }
-    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        androidx.compose.material3.Surface(
-            shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerLow,
-            border = androidx.compose.foundation.BorderStroke(1.dp, border),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            androidx.compose.foundation.layout.FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(10.dp),
-            ) {
-                placed.forEach { i -> Tile(tiles[i], question) { if (!answered) onPlaced(placed - i) } }
-            }
-        }
-        // Once answered the empty bank goes away; before that every piece keeps its slot.
-        if (!answered) androidx.compose.foundation.layout.FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            tiles.indices.forEach { i ->
-                val used = i in placed
-                Tile(tiles[i], question, enabled = !used, modifier = Modifier.alpha(if (used) 0f else 1f)) { onPlaced(placed + i) }
-            }
-        }
-    }
-}
-
-@Composable
-private fun Tile(text: String, question: Question, enabled: Boolean = true, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    OutlinedButton(onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 60.dp)) {
-        QText(text, question, MaterialTheme.typography.titleMedium.japanese())
-    }
-}
-
 /** A text of [question] with the furigana the database has for it, unless the setting is off or the question tests the reading. */
 @Composable
-private fun QText(
+internal fun QText(
     text: String,
     question: Question,
     style: androidx.compose.ui.text.TextStyle,

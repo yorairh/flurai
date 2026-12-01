@@ -1,5 +1,6 @@
 {
   "id": 260,
+  "format": 1,
   "number": "26",
   "kind": "lesson",
   "jlpt": 3,
@@ -7,31 +8,42 @@
   "summary": "ようだ is the far end of the scale: it makes metaphors and similes, with まるで for emphasis; みたい is its casual partner.",
   "video": "https://www.youtube.com/watch?v=Ft_zw0mdeyI",
   "related": [442, 352, 278],
-  "blocks": [
-    {"type": "text", "text": "Think of a sliding scale. **そうだ** says how something looks. **らしい** compares it to a quality. **ようだ** goes furthest: it says \"it is like this\", and can build a full metaphor. All three can also end a whole sentence to mean \"it seems\"."},
-    {"type": "heading", "text": "The shapes of ようだ"},
-    {"type": "text", "text": "**よう** is a noun meaning \"form, likeness\", and ようだ behaves like any adjectival noun: **ようだ** at the end, **ように** as an adverb, **ような** before a noun. A noun before it takes **の**."},
-    {"type": "table", "rows": [["Use", "Form", "Example"], ["End of sentence", "ようだ", "夢のようだ"], ["Adverb", "ように", "風のように走る"], ["Before a noun", "ような", "夢のような話"]]},
-    {"type": "example", "jp": "彼女は風のように走った。", "en": "She ran like the wind."},
-    {"type": "example", "jp": "それは夢のような話だ。", "en": "That is a story like a dream."},
-    {"type": "heading", "text": "ようだ after a whole sentence"},
-    {"type": "text", "text": "After a whole plain sentence, ようだ means \"it seems that\": you judge from what you can see or hear."},
-    {"type": "example", "jp": "誰かが来たようだ。", "en": "It seems someone has come."},
-    {"type": "heading", "text": "Why ようだ is the furthest"},
-    {"type": "text", "text": "Think of a wrestler. We know he is not really a mountain, so we only borrow one quality of a mountain: it is big and heavy. That is a simile: ようだ borrows one quality, and it never claims the two are the same."},
-    {"type": "example", "jp": "あの力士は山のようだ。", "en": "That wrestler is like a mountain."},
-    {"type": "heading", "text": "まるで: here comes a simile"},
-    {"type": "text", "text": "**まるで** (from 丸, \"round, whole\") announces an exaggerated comparison: \"completely as if\". It goes with ようだ and みたい, not with そうだ or らしい."},
-    {"type": "example", "jp": "彼女はまるで人形のようだ。", "en": "She is just like a doll."},
-    {"type": "heading", "text": "A whole clause: かのようだ"},
-    {"type": "text", "text": "To compare something with a whole situation, attach **か** to the clause first. The か turns the clause into an \"if\": she did not really see a ghost, it is only pretend. That whole pretend clause then acts like a noun, so it can take の and ような."},
-    {"type": "diagram", "cars": [{"text": "ゆうれいを見た", "role": "white", "label": "the pretend clause"}, {"text": "か", "role": "particle", "label": "as if"}, {"text": "のような", "role": "white"}, {"text": "顔を", "role": "white"}, {"text": "した", "role": "engine"}], "text": "まるでゆうれいを見たかのような顔をした。 She made a face as if she had seen a ghost."},
-    {"type": "example", "jp": "まるでゆうれいを見たかのような顔をした。", "en": "She made a face as if she had seen a ghost."},
-    {"type": "heading", "text": "みたい: the casual partner"},
-    {"type": "text", "text": "**みたい** is casual and an adjectival noun: みたいに, みたいな, みたいだ. It follows a noun directly, without の, and in speech the だ is often dropped: 羊みたい. It cannot do the かのよう trick, and it is not for essays. Do not mix it up with 見たい (\"want to see\")."},
-    {"type": "example", "jp": "まるで夢みたいだ。", "en": "It is just like a dream."},
-    {"type": "example", "jp": "まるで羊みたい。", "en": "She is just like a sheep."},
-    {"type": "keypoints", "items": ["**Noun + の + ようだ / ように / ような**; casual: **noun + みたい**.", "**Sentence + ようだ**: it seems that.", "**まるで** marks a vivid comparison.", "**Clause + かのように / かのような** compares with a pretend situation.", "ようだ is the strongest of そうだ, らしい, ようだ for similes."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "whiteEngine", "text": "ゆうれいを見た", "label": "the pretend clause"}, {"role": "particle", "text": "か", "label": "as if"}, {"role": "whiteEngine", "text": "のような"}, {"role": "white", "text": "顔", "particle": "を"}, {"role": "b", "text": "した", "engine": "verb"}], "jp": "まるでゆうれいを見たかのような顔をした。", "caption": "She made a face as if she had seen a ghost."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Think of a sliding scale. **そうだ** says how something looks. **らしい** compares it to a quality. **ようだ** goes furthest: it says \"it is like this\", and can build a full metaphor. All three can also end a whole sentence to mean \"it seems\"."}
+    ]},
+    {"title": "The shapes of ようだ", "blocks": [
+      {"type": "text", "text": "**よう** is a noun meaning \"form, likeness\", and ようだ behaves like any adjectival noun: **ようだ** at the end, **ように** as an adverb, **ような** before a noun. A noun before it takes **の**."},
+      {"type": "table", "rows": [["Use", "Form", "Example"], ["End of sentence", "ようだ", "夢のようだ"], ["Adverb", "ように", "風のように走る"], ["Before a noun", "ような", "夢のような話"]]},
+      {"type": "example", "jp": "彼女は風のように走った。", "en": "She ran like the wind."},
+      {"type": "example", "jp": "それは夢のような話だ。", "en": "That is a story like a dream."}
+    ]},
+    {"title": "ようだ after a whole sentence", "blocks": [
+      {"type": "text", "text": "After a whole plain sentence, ようだ means \"it seems that\": you judge from what you can see or hear."},
+      {"type": "example", "jp": "誰かが来たようだ。", "en": "It seems someone has come."}
+    ]},
+    {"title": "Why ようだ is the furthest", "blocks": [
+      {"type": "text", "text": "Think of a wrestler. We know he is not really a mountain, so we only borrow one quality of a mountain: it is big and heavy. That is a simile: ようだ borrows one quality, and it never claims the two are the same."},
+      {"type": "example", "jp": "あの力士は山のようだ。", "en": "That wrestler is like a mountain."}
+    ]},
+    {"title": "まるで: here comes a simile", "blocks": [
+      {"type": "text", "text": "**まるで** (from 丸, \"round, whole\") announces an exaggerated comparison: \"completely as if\". It goes with ようだ and みたい, not with そうだ or らしい."},
+      {"type": "example", "jp": "彼女はまるで人形のようだ。", "en": "She is just like a doll."}
+    ]},
+    {"title": "A whole clause: かのようだ", "blocks": [
+      {"type": "text", "text": "To compare something with a whole situation, attach **か** to the clause first. The か turns the clause into an \"if\": she did not really see a ghost, it is only pretend. That whole pretend clause then acts like a noun, so it can take の and ような."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "example", "jp": "まるでゆうれいを見たかのような顔をした。", "en": "She made a face as if she had seen a ghost."}
+    ]},
+    {"title": "みたい: the casual partner", "blocks": [
+      {"type": "text", "text": "**みたい** is casual and an adjectival noun: みたいに, みたいな, みたいだ. It follows a noun directly, without の, and in speech the だ is often dropped: 羊みたい. It cannot do the かのよう trick, and it is not for essays. Do not mix it up with 見たい (\"want to see\")."},
+      {"type": "example", "jp": "まるで夢みたいだ。", "en": "It is just like a dream."},
+      {"type": "example", "jp": "まるで羊みたい。", "en": "She is just like a sheep."},
+      {"type": "keypoints", "items": ["**Noun + の + ようだ / ように / ような**; casual: **noun + みたい**.", "**Sentence + ようだ**: it seems that.", "**まるで** marks a vivid comparison.", "**Clause + かのように / かのような** compares with a pretend situation.", "ようだ is the strongest of そうだ, らしい, ようだ for similes."]}
+    ]}
   ],
   "questions": [
     {"id": 20, "type": "choice", "instruction": "Fill the gap", "prompt": "彼女の声は鳥＿＿ようだ。", "options": ["が", "に", "の", "は"], "answer": 2, "note": "A noun before the formal simile word takes the particle の.", "en": "Her voice is like a bird's."},

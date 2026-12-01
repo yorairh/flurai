@@ -1,160 +1,47 @@
 {
   "id": 970,
+  "format": 1,
   "number": "97",
   "kind": "lesson",
   "jlpt": 3,
   "title": "うち: inside the boundary",
   "summary": "うち is an enclosure defined by its contents: home, our group, a span of time, and a pool to choose from.",
   "video": "https://www.youtube.com/watch?v=56sy0qfY0Js",
-  "related": [
-    476
-  ],
-  "blocks": [
-    {
-      "type": "text",
-      "text": "**うち** is an enclosure, defined by what is inside it. Every meaning comes from that one picture."
-    },
-    {
-      "type": "table",
-      "rows": [
-        [
-          "Meaning",
-          "Example"
-        ],
-        [
-          "home (family life, not just the building)",
-          "うちに来て"
-        ],
-        [
-          "our group, me",
-          "うちの母"
-        ],
-        [
-          "the in-group vs. outsiders (うち / そと)",
-          "うちとそと"
-        ],
-        [
-          "a group to choose from",
-          "三つのうちから選ぶ"
-        ],
-        [
-          "a span of time",
-          "若いうちに"
-        ]
-      ]
-    },
-    {
-      "type": "heading",
-      "text": "Home and our group"
-    },
-    {
-      "type": "text",
-      "text": "いえ is the building; **うち** is the family life inside it. Compare the two."
-    },
-    {
-      "type": "example",
-      "jp": "新しい家を建てた。",
-      "en": "(We) built a new house. (the building)"
-    },
-    {
-      "type": "example",
-      "jp": "うちに帰る。",
-      "en": "(I) go home. (the family life)"
-    },
-    {
-      "type": "text",
-      "text": "Japanese often says うちの to mean \"our\": うちの母, even with no big difference between self and group. This is the **うち / そと** (in-group / out-group) split that shapes language, including くれる, which gives **down to** our group (lesson 11)."
-    },
-    {
-      "type": "example",
-      "jp": "うちの犬はよく吠える。",
-      "en": "Our dog barks a lot."
-    },
-    {
-      "type": "heading",
-      "text": "うち as \"me\""
-    },
-    {
-      "type": "text",
-      "text": "In Kansai speech, and for girls in anime, うち can mean \"I\" itself. A noun + んち is a casual \"someone's place\", short for うち."
-    },
-    {
-      "type": "example",
-      "jp": "うち、もう帰るわ。",
-      "en": "I'm heading home now. (Kansai-style うち = I)"
-    },
-    {
-      "type": "example",
-      "jp": "さくらんちに行こう。",
-      "en": "Let's go to Sakura's place. (さくらんち = さくらのうち)"
-    },
-    {
-      "type": "heading",
-      "text": "A group to choose from"
-    },
-    {
-      "type": "text",
-      "text": "The enclosure can be a group, and うち then means \"among\". Use it to pick one or several out of the group."
-    },
-    {
-      "type": "example",
-      "jp": "三つのうち一つだけ選んでください。",
-      "en": "Please choose just one of the three."
-    },
-    {
-      "type": "example",
-      "jp": "多くの本のうちから、これを選んだ。",
-      "en": "I chose this one from among many books."
-    },
-    {
-      "type": "heading",
-      "text": "Enclosures of time"
-    },
-    {
-      "type": "text",
-      "text": "A noun or clause + うちに means \"while it lasts\": the time is an enclosure defined by its contents."
-    },
-    {
-      "type": "example",
-      "jp": "温かいうちにどうぞ。",
-      "en": "Please enjoy it while it's warm."
-    },
-    {
-      "type": "example",
-      "jp": "今のうちに勉強しよう。",
-      "en": "Let's study while we still can."
-    },
-    {
-      "type": "text",
-      "text": "With a negative, ないうちに means \"before it happens\". With a verb in the ている form, ているうちに means \"while doing it, before I knew it\"."
-    },
-    {
-      "type": "example",
-      "jp": "暗くならないうちに帰ろう。",
-      "en": "Let's go home before it gets dark."
-    },
-    {
-      "type": "example",
-      "jp": "歩いているうちに、道がわからなくなった。",
-      "en": "While I was walking, I lost my way before I knew it."
-    },
-    {
-      "type": "text",
-      "text": "今のうち means \"while the present situation lasts\". そのうち is \"in that enclosure\", something vaguely coming in the near future."
-    },
-    {
-      "type": "example",
-      "jp": "そのうち会えるよ。",
-      "en": "We'll meet sooner or later."
-    },
-    {
-      "type": "keypoints",
-      "items": [
-        "うち = an enclosure defined by its contents.",
-        "**うちに** = while a condition lasts.",
-        "**今のうち** = while we still can; **そのうち** = sooner or later."
-      ]
-    }
+  "related": [476],
+  "sentences": {},
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "**うち** is an enclosure, defined by what is inside it. Every meaning comes from that one picture."},
+      {"type": "table", "rows": [["Meaning", "Example"], ["home (family life, not just the building)", "うちに来て"], ["our group, me", "うちの母"], ["the in-group vs. outsiders (うち / そと)", "うちとそと"], ["a group to choose from", "三つのうちから選ぶ"], ["a span of time", "若いうちに"]]}
+    ]},
+    {"title": "Home and our group", "blocks": [
+      {"type": "text", "text": "いえ is the building; **うち** is the family life inside it. Compare the two."},
+      {"type": "example", "jp": "新しい家を建てた。", "en": "(We) built a new house. (the building)"},
+      {"type": "example", "jp": "うちに帰る。", "en": "(I) go home. (the family life)"},
+      {"type": "text", "text": "Japanese often says うちの to mean \"our\": うちの母, even with no big difference between self and group. This is the **うち / そと** (in-group / out-group) split that shapes language, including くれる, which gives **down to** our group (lesson 11)."},
+      {"type": "example", "jp": "うちの犬はよく吠える。", "en": "Our dog barks a lot."}
+    ]},
+    {"title": "うち as \"me\"", "blocks": [
+      {"type": "text", "text": "In Kansai speech, and for girls in anime, うち can mean \"I\" itself. A noun + んち is a casual \"someone's place\", short for うち."},
+      {"type": "example", "jp": "うち、もう帰るわ。", "en": "I'm heading home now. (Kansai-style うち = I)"},
+      {"type": "example", "jp": "さくらんちに行こう。", "en": "Let's go to Sakura's place. (さくらんち = さくらのうち)"}
+    ]},
+    {"title": "A group to choose from", "blocks": [
+      {"type": "text", "text": "The enclosure can be a group, and うち then means \"among\". Use it to pick one or several out of the group."},
+      {"type": "example", "jp": "三つのうち一つだけ選んでください。", "en": "Please choose just one of the three."},
+      {"type": "example", "jp": "多くの本のうちから、これを選んだ。", "en": "I chose this one from among many books."}
+    ]},
+    {"title": "Enclosures of time", "blocks": [
+      {"type": "text", "text": "A noun or clause + うちに means \"while it lasts\": the time is an enclosure defined by its contents."},
+      {"type": "example", "jp": "温かいうちにどうぞ。", "en": "Please enjoy it while it's warm."},
+      {"type": "example", "jp": "今のうちに勉強しよう。", "en": "Let's study while we still can."},
+      {"type": "text", "text": "With a negative, ないうちに means \"before it happens\". With a verb in the ている form, ているうちに means \"while doing it, before I knew it\"."},
+      {"type": "example", "jp": "暗くならないうちに帰ろう。", "en": "Let's go home before it gets dark."},
+      {"type": "example", "jp": "歩いているうちに、道がわからなくなった。", "en": "While I was walking, I lost my way before I knew it."},
+      {"type": "text", "text": "今のうち means \"while the present situation lasts\". そのうち is \"in that enclosure\", something vaguely coming in the near future."},
+      {"type": "example", "jp": "そのうち会えるよ。", "en": "We'll meet sooner or later."},
+      {"type": "keypoints", "items": ["うち = an enclosure defined by its contents.", "**うちに** = while a condition lasts.", "**今のうち** = while we still can; **そのうち** = sooner or later."]}
+    ]}
   ],
   "questions": [
     {"id": 1, "type": "choice", "instruction": "Which word means the family life inside a house?", "prompt": "", "options": ["うち", "いえ", "やね", "へや"], "answer": 0, "note": "うち is the interior; いえ is the building."},

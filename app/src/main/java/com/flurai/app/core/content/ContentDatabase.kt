@@ -18,7 +18,7 @@ import kotlinx.coroutines.flow.Flow
         CourseQuestionEntity::class,
         ContentInfoEntity::class,
     ],
-    version = 27,
+    version = 28,
     exportSchema = true,
 )
 abstract class ContentDatabase : RoomDatabase() {
@@ -170,6 +170,12 @@ interface ContentDao {
     @Query("SELECT * FROM course_question WHERE lesson_id IN (:lessonIds) ORDER BY lesson_id, id")
     suspend fun courseQuestionsOf(lessonIds: List<Int>): List<CourseQuestionEntity>
 
+    @Query("SELECT lesson_id AS lessonId, id FROM course_question")
+    suspend fun courseQuestionKeys(): List<CourseQuestionKey>
+
     @Query("SELECT * FROM content_info")
     fun info(): Flow<List<ContentInfoEntity>>
 }
+
+/** The key of a course question: its lesson and its id. */
+data class CourseQuestionKey(val lessonId: Int, val id: Int)

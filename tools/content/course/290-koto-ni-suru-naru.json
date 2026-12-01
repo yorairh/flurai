@@ -1,5 +1,6 @@
 {
   "id": 290,
+  "format": 1,
   "number": "29",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,24 +8,33 @@
   "summary": "こと turns a verb clause into a noun so に can attach: ことにする is a deliberate decision, ことになる is a situation that has come about.",
   "video": "https://www.youtube.com/watch?v=sH3iGBkA93w",
   "related": [422, 426],
-  "blocks": [
-    {"type": "text", "text": "Lesson 28 gave you noun + **になる** (turn into) and noun + **にする** (turn something into). This lesson applies it to whole actions."},
-    {"type": "example", "jp": "さくらがカエルになった。", "en": "Sakura turned into a frog."},
-    {"type": "example", "jp": "魔女がさくらをカエルにした。", "en": "The witch turned Sakura into a frog."},
-    {"type": "heading", "text": "Why こと?"},
-    {"type": "text", "text": "A logical particle such as に needs a **noun** in front of it. **こと** is an abstract \"thing\": a situation, an affair (compare **もの**, a concrete object). Put a verb clause in front of こと and the whole clause becomes a noun."},
-    {"type": "heading", "text": "ことにする: I settle it"},
-    {"type": "text", "text": "Literally: \"turn the situation into the one in which ...\". Someone makes this happen on purpose, so it is a **decision**. The doer is usually you, the invisible main carriage."},
-    {"type": "diagram", "cars": [{"text": "Øが", "role": "zero", "label": "I"}, {"text": "来年結婚することに", "role": "white", "label": "clause + こと + に"}, {"text": "した", "role": "engine", "label": "decided"}], "text": "来年、結婚することにした。 I decided to get married next year."},
-    {"type": "example", "jp": "来年、結婚することにした。", "en": "I decided to get married next year."},
-    {"type": "example", "jp": "今日から毎朝走ることにした。", "en": "I decided to run every morning from today."},
-    {"type": "heading", "text": "ことになる: it has come about"},
-    {"type": "text", "text": "Literally: \"the situation became the one in which ...\". Nobody is named. The hidden main carriage here is the situation itself: \"the situation became one where I work in Osaka\". Often someone did decide, so you hear it as \"it has been decided\", but the grammar itself never says so."},
-    {"type": "diagram", "cars": [{"text": "Øが", "role": "zero", "label": "the situation"}, {"text": "大阪で働くことに", "role": "white", "label": "clause + こと + に"}, {"text": "なった", "role": "engine", "label": "came about"}], "text": "来月、大阪で働くことになった。 It has turned out that I will work in Osaka next month."},
-    {"type": "example", "jp": "来月、大阪で働くことになった。", "en": "It has turned out that I will work in Osaka next month."},
-    {"type": "example", "jp": "大変なことになった。", "en": "Things have turned into a serious matter."},
-    {"type": "text", "text": "Because ことになる hides the decider, people often prefer it to ことにする: 結婚することになりました sounds softer and less self-centered than 結婚することにしました."},
-    {"type": "keypoints", "items": ["**Verb + こと + にする**: a deliberate decision.", "**Verb + こと + になる**: a situation arises or has been arranged.", "こと = an abstract thing; the clause before it becomes a noun.", "大変なことになった: ことになる does not always involve a decision."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "zero", "particle": "が", "label": "I"}, {"role": "white", "text": "来年結婚すること", "particle": "に", "label": "clause + こと + に"}, {"role": "b", "text": "した", "engine": "verb", "label": "decided"}], "jp": "来年、結婚することにした。", "caption": "I decided to get married next year."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "label": "the situation"}, {"role": "white", "text": "大阪で働くこと", "particle": "に", "label": "clause + こと + に"}, {"role": "b", "text": "なった", "engine": "verb", "label": "came about"}], "jp": "来月、大阪で働くことになった。", "caption": "It has turned out that I will work in Osaka next month."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Lesson 28 gave you noun + **になる** (turn into) and noun + **にする** (turn something into). This lesson applies it to whole actions."},
+      {"type": "example", "jp": "さくらがカエルになった。", "en": "Sakura turned into a frog."},
+      {"type": "example", "jp": "魔女がさくらをカエルにした。", "en": "The witch turned Sakura into a frog."}
+    ]},
+    {"title": "Why こと?", "blocks": [
+      {"type": "text", "text": "A logical particle such as に needs a **noun** in front of it. **こと** is an abstract \"thing\": a situation, an affair (compare **もの**, a concrete object). Put a verb clause in front of こと and the whole clause becomes a noun."}
+    ]},
+    {"title": "ことにする: I settle it", "blocks": [
+      {"type": "text", "text": "Literally: \"turn the situation into the one in which ...\". Someone makes this happen on purpose, so it is a **decision**. The doer is usually you, the invisible main carriage."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "example", "jp": "来年、結婚することにした。", "en": "I decided to get married next year."},
+      {"type": "example", "jp": "今日から毎朝走ることにした。", "en": "I decided to run every morning from today."}
+    ]},
+    {"title": "ことになる: it has come about", "blocks": [
+      {"type": "text", "text": "Literally: \"the situation became the one in which ...\". Nobody is named. The hidden main carriage here is the situation itself: \"the situation became one where I work in Osaka\". Often someone did decide, so you hear it as \"it has been decided\", but the grammar itself never says so."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "example", "jp": "来月、大阪で働くことになった。", "en": "It has turned out that I will work in Osaka next month."},
+      {"type": "example", "jp": "大変なことになった。", "en": "Things have turned into a serious matter."},
+      {"type": "text", "text": "Because ことになる hides the decider, people often prefer it to ことにする: 結婚することになりました sounds softer and less self-centered than 結婚することにしました."},
+      {"type": "keypoints", "items": ["**Verb + こと + にする**: a deliberate decision.", "**Verb + こと + になる**: a situation arises or has been arranged.", "こと = an abstract thing; the clause before it becomes a noun.", "大変なことになった: ことになる does not always involve a decision."]}
+    ]}
   ],
   "questions": [
     {"type": "choice", "instruction": "What does this mean?", "prompt": "毎朝ジョギングすることにした。", "options": ["It turned out that I jog every morning", "I decided to jog every morning", "I used to jog every morning", "I wish to jog every morning"], "answer": 1, "note": "ことにする: your own deliberate decision.", "en": "I decided to jog every morning.", "id": 21},

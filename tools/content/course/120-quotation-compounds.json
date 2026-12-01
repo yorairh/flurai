@@ -1,5 +1,6 @@
 {
   "id": 120,
+  "format": 1,
   "number": "12",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,35 +8,46 @@
   "summary": "と closes whatever came before it into a single quoted unit. Verbs and nouns can also be glued together to make new words.",
   "video": "https://www.youtube.com/watch?v=7dYT6Xf1BkA",
   "related": [570, 451, 450, 483],
-  "blocks": [
-    {"type": "text", "text": "This lesson continues the cat's story from lesson 11. It covers two words for \"thing\", the quotation と that wraps up speech and thought, and two ways of gluing words together: compound verbs and compound nouns."},
-    {"type": "heading", "text": "もの and こと"},
-    {"type": "text", "text": "Two words for \"thing\". **もの** is a concrete object (a hat, a book, a mountain). **こと** is an abstract matter or circumstance: something that happens or is the case."},
-    {"type": "example", "jp": "箱に何かものがある？", "en": "Is there something (a thing) in the box?"},
-    {"type": "example", "jp": "面白いことがない。", "en": "Nothing interesting is happening. (no interesting matter exists)"},
-    {"type": "heading", "text": "The quotation と"},
-    {"type": "text", "text": "This と is a different particle from the \"and\" と. It works like a spoken quotation mark. It follows speech or thought, usually with **言う** (say) or **思う** (think). Whatever comes before it, a single word or an entire clause with its own grammar, is wrapped up into one unit, and that unit describes the verb after it."},
-    {"type": "diagram", "cars": [{"text": "「遅い！」と", "role": "white", "label": "the whole quote"}, {"text": "言った", "role": "engine", "label": "engine"}], "text": "「遅い！」と言った。 The quote is one white car."},
-    {"type": "example", "jp": "猫は「面白いことがない」と言った。", "en": "The cat said, \"Nothing interesting is happening.\""},
-    {"type": "text", "text": "The one who speaks can be shared with the first clause: the same cat who sees, says and then runs."},
-    {"type": "example", "jp": "兄は「遅い！」と言って、走り出した。", "en": "My brother said \"I'm late!\" and burst into a run."},
-    {"type": "text", "text": "The same idea carries to sounds and manner: ぴょんぴょんと is a hopping \"quote\" that describes how someone moves. にこにこと (smiling) works the same way."},
-    {"type": "example", "jp": "うさぎはぴょんぴょんと走り続けた。", "en": "The rabbit kept running, hopping along."},
-    {"type": "text", "text": "Another small tip: そのとき (\"at that time\") works like a relative time word, so it takes no に."},
-    {"type": "heading", "text": "Compound verbs"},
-    {"type": "text", "text": "Stick the **い-stem** of one verb onto another verb and you get a new meaning. 出す adds \"suddenly begin\", 続ける adds \"keep doing\", 過ぎる adds \"pass\", and 込む adds \"into, with force\"."},
-    {"type": "diagram", "cars": [{"text": "走り", "role": "white", "label": "い-stem"}, {"text": "出した", "role": "engine", "label": "burst into"}], "text": "走り出す = run + begin suddenly."},
-    {"type": "table", "title": "Compound verbs", "rows": [["Compound", "Meaning"], ["走り出す", "burst into running"], ["泣き出す", "burst into tears"], ["走り続ける", "keep running"], ["通り過ぎる", "pass by"], ["飛び込む", "jump into"]]},
-    {"type": "example", "jp": "子供が笑い出した。", "en": "The child burst out laughing."},
-    {"type": "example", "jp": "バスが家の前を通り過ぎた。", "en": "The bus passed by the house."},
-    {"type": "example", "jp": "猫が穴に飛び込んだ。", "en": "The cat jumped into the hole."},
-    {"type": "heading", "text": "Compound nouns"},
-    {"type": "text", "text": "Two nouns can simply be placed side by side, with no の. The first sound of the second noun often turns voiced (a **か** becomes **が**, a **そ** becomes **ぞ**, a **と** becomes **ど**). This is called 連濁. As a rough rule it happens often with native (kun) readings: 青 + 空 = 青空, 懐中 + 時計 = 懐中時計."},
-    {"type": "text", "text": "Watch out for look-alike words: 読んだ (read) and 呼んだ (called) both look the same in kana, よんだ. Context tells you which one it is."},
-    {"type": "heading", "text": "Asking politely: 〜てください"},
-    {"type": "text", "text": "A て-form plus **ください** is a polite request, and ください can be dropped: ちょっと待って(ください). The word comes from くれる in lesson 11: ください means \"please give down to me\", so 待ってください is \"give me the waiting\"."},
-    {"type": "example", "jp": "ちょっと待ってください。", "en": "Please wait a moment."},
-    {"type": "keypoints", "title": "Remember", "items": ["**もの** = concrete thing; **こと** = abstract matter.", "**…と言う / 思う**: と wraps what comes before it into a quote.", "Compound verb: **い-stem + another verb** (走り出す, 飛び込む).", "Compound noun: two nouns side by side, the second often voiced (**青空**).", "**て-form + ください** = polite request."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "white", "text": "「遅い！」", "particle": "と", "label": "the whole quote"}, {"role": "b", "text": "言った", "engine": "verb", "label": "engine"}], "jp": "「遅い！", "caption": "」と言った。 The quote is one white car."},
+    "s2": {"segments": [{"role": "whiteEngine", "text": "走り", "label": "い-stem"}, {"role": "b", "text": "出した", "engine": "verb", "label": "burst into"}], "caption": "走り出す = run + begin suddenly."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "This lesson continues the cat's story from lesson 11. It covers two words for \"thing\", the quotation と that wraps up speech and thought, and two ways of gluing words together: compound verbs and compound nouns."}
+    ]},
+    {"title": "もの and こと", "blocks": [
+      {"type": "text", "text": "Two words for \"thing\". **もの** is a concrete object (a hat, a book, a mountain). **こと** is an abstract matter or circumstance: something that happens or is the case."},
+      {"type": "example", "jp": "箱に何かものがある？", "en": "Is there something (a thing) in the box?"},
+      {"type": "example", "jp": "面白いことがない。", "en": "Nothing interesting is happening. (no interesting matter exists)"}
+    ]},
+    {"title": "The quotation と", "blocks": [
+      {"type": "text", "text": "This と is a different particle from the \"and\" と. It works like a spoken quotation mark. It follows speech or thought, usually with **言う** (say) or **思う** (think). Whatever comes before it, a single word or an entire clause with its own grammar, is wrapped up into one unit, and that unit describes the verb after it."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "example", "jp": "猫は「面白いことがない」と言った。", "en": "The cat said, \"Nothing interesting is happening.\""},
+      {"type": "text", "text": "The one who speaks can be shared with the first clause: the same cat who sees, says and then runs."},
+      {"type": "example", "jp": "兄は「遅い！」と言って、走り出した。", "en": "My brother said \"I'm late!\" and burst into a run."},
+      {"type": "text", "text": "The same idea carries to sounds and manner: ぴょんぴょんと is a hopping \"quote\" that describes how someone moves. にこにこと (smiling) works the same way."},
+      {"type": "example", "jp": "うさぎはぴょんぴょんと走り続けた。", "en": "The rabbit kept running, hopping along."},
+      {"type": "text", "text": "Another small tip: そのとき (\"at that time\") works like a relative time word, so it takes no に."}
+    ]},
+    {"title": "Compound verbs", "blocks": [
+      {"type": "text", "text": "Stick the **い-stem** of one verb onto another verb and you get a new meaning. 出す adds \"suddenly begin\", 続ける adds \"keep doing\", 過ぎる adds \"pass\", and 込む adds \"into, with force\"."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "table", "title": "Compound verbs", "rows": [["Compound", "Meaning"], ["走り出す", "burst into running"], ["泣き出す", "burst into tears"], ["走り続ける", "keep running"], ["通り過ぎる", "pass by"], ["飛び込む", "jump into"]]},
+      {"type": "example", "jp": "子供が笑い出した。", "en": "The child burst out laughing."},
+      {"type": "example", "jp": "バスが家の前を通り過ぎた。", "en": "The bus passed by the house."},
+      {"type": "example", "jp": "猫が穴に飛び込んだ。", "en": "The cat jumped into the hole."}
+    ]},
+    {"title": "Compound nouns", "blocks": [
+      {"type": "text", "text": "Two nouns can simply be placed side by side, with no の. The first sound of the second noun often turns voiced (a **か** becomes **が**, a **そ** becomes **ぞ**, a **と** becomes **ど**). This is called 連濁. As a rough rule it happens often with native (kun) readings: 青 + 空 = 青空, 懐中 + 時計 = 懐中時計."},
+      {"type": "text", "text": "Watch out for look-alike words: 読んだ (read) and 呼んだ (called) both look the same in kana, よんだ. Context tells you which one it is."}
+    ]},
+    {"title": "Asking politely: 〜てください", "blocks": [
+      {"type": "text", "text": "A て-form plus **ください** is a polite request, and ください can be dropped: ちょっと待って(ください). The word comes from くれる in lesson 11: ください means \"please give down to me\", so 待ってください is \"give me the waiting\"."},
+      {"type": "example", "jp": "ちょっと待ってください。", "en": "Please wait a moment."},
+      {"type": "keypoints", "title": "Remember", "items": ["**もの** = concrete thing; **こと** = abstract matter.", "**…と言う / 思う**: と wraps what comes before it into a quote.", "Compound verb: **い-stem + another verb** (走り出す, 飛び込む).", "Compound noun: two nouns side by side, the second often voiced (**青空**).", "**て-form + ください** = polite request."]}
+    ]}
   ],
   "questions": [
     {"id": 37, "type": "choice", "instruction": "Fill the gap", "prompt": "兄は「おなかがすいた」＿＿言った。", "options": ["と", "を", "に", "で"], "answer": 0, "note": "The quotation と wraps what was said.", "en": "My older brother said, 'I'm hungry.'"},

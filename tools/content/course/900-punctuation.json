@@ -1,5 +1,6 @@
 {
   "id": 900,
+  "format": 1,
   "number": "90",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,134 +8,31 @@
   "summary": "Most Japanese punctuation is a modern import with loose rules; only the full stop is structural.",
   "video": "https://www.youtube.com/watch?v=LDQlGnqElTU",
   "related": [],
-  "blocks": [
-    {
-      "type": "text",
-      "text": "Japanese marks like 、 and ？ mostly arrived about 150 years ago, partly to translate Western books. So, unlike in English, they have few firm rules. The exception is the full stop."
-    },
-    {
-      "type": "table",
-      "rows": [
-        [
-          "Mark",
-          "Name",
-          "What it does"
-        ],
-        [
-          "。",
-          "maru (full stop)",
-          "ends a sentence; structural"
-        ],
-        [
-          "、",
-          "comma",
-          "a pause, wherever you like; no rules"
-        ],
-        [
-          "？",
-          "question mark",
-          "shows rising intonation; optional"
-        ],
-        [
-          "「 」",
-          "quotation marks",
-          "what someone says (not thinks)"
-        ],
-        [
-          "『 』",
-          "double quotes",
-          "a quote inside a quote"
-        ]
-      ]
-    },
-    {
-      "type": "heading",
-      "text": "The full stop tells you where a sentence ends"
-    },
-    {
-      "type": "text",
-      "text": "Japanese uses long modifiers: whole clauses that describe a noun. A clause that ends in a noun is a **modifier**, not a sentence. A real logical clause ends in one of two ways: with 。, or with a connector like て, から or けど."
-    },
-    {
-      "type": "text",
-      "text": "First, a noun with a long modifier. It ends in a noun, so it says nothing yet."
-    },
-    {
-      "type": "example",
-      "jp": "昨日駅で拾った傘。",
-      "en": "the umbrella I picked up at the station yesterday (not a sentence)"
-    },
-    {
-      "type": "text",
-      "text": "Now add a topic and an engine, and it becomes a sentence."
-    },
-    {
-      "type": "example",
-      "jp": "昨日駅で拾って交番に届けた財布は、まだ見つかっていない。",
-      "en": "The wallet that I picked up at the station yesterday and took to the police box has not been claimed yet."
-    },
-    {
-      "type": "diagram",
-      "cars": [
-        {
-          "text": "昨日駅で拾って交番に届けた",
-          "role": "white",
-          "label": "describer"
-        },
-        {
-          "text": "財布は",
-          "role": "topic"
-        },
-        {
-          "text": "Ø",
-          "role": "zero"
-        },
-        {
-          "text": "見つかっていない",
-          "role": "engine"
-        }
-      ],
-      "text": "Only 見つかっていない is the engine; 拾って and 届けた just describe 財布."
-    },
-    {
-      "type": "text",
-      "text": "Here 拾って and 届けた do not make statements: they just describe 財布. Only the final 見つかっていない (before 。) is the sentence's engine."
-    },
-    {
-      "type": "heading",
-      "text": "Commas, question marks and quotes"
-    },
-    {
-      "type": "text",
-      "text": "The comma has no grammar: schools even discourage too many, because commas should not carry your meaning. Questions and statements have the same structure, so か, an ending の or a rising voice marks a question; ？ just shows that rising tone in text. Here the same words become a question by the mark alone."
-    },
-    {
-      "type": "example",
-      "jp": "コーヒー、熱い。",
-      "en": "The coffee is hot."
-    },
-    {
-      "type": "example",
-      "jp": "コーヒー、熱い？",
-      "en": "Is the coffee hot? (the ？ shows the rising voice)"
-    },
-    {
-      "type": "text",
-      "text": "「 」 mark speech (not thoughts). Dots beside a word in vertical text mean emphasis, like italics."
-    },
-    {
-      "type": "example",
-      "jp": "「早く行こう」と友達が言った。",
-      "en": "\"Let's go quickly,\" my friend said."
-    },
-    {
-      "type": "keypoints",
-      "items": [
-        "**。** is the only structural mark: a logical clause ends before it or before a clause connector.",
-        "**、** is just a pause.",
-        "**？** marks a rising tone; **か** is not required to use it."
-      ]
-    }
+  "sentences": {
+    "s1": {"segments": [{"role": "whiteEngine", "text": "昨日駅で拾って交番に届けた", "label": "describer"}, {"role": "flag", "text": "財布", "particle": "は"}, {"role": "zero", "particle": "が"}, {"role": "b", "text": "見つかっていない", "engine": "adjective"}], "caption": "Only 見つかっていない is the engine; 拾って and 届けた just describe 財布."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Japanese marks like 、 and ？ mostly arrived about 150 years ago, partly to translate Western books. So, unlike in English, they have few firm rules. The exception is the full stop."},
+      {"type": "table", "rows": [["Mark", "Name", "What it does"], ["。", "maru (full stop)", "ends a sentence; structural"], ["、", "comma", "a pause, wherever you like; no rules"], ["？", "question mark", "shows rising intonation; optional"], ["「 」", "quotation marks", "what someone says (not thinks)"], ["『 』", "double quotes", "a quote inside a quote"]]}
+    ]},
+    {"title": "The full stop tells you where a sentence ends", "blocks": [
+      {"type": "text", "text": "Japanese uses long modifiers: whole clauses that describe a noun. A clause that ends in a noun is a **modifier**, not a sentence. A real logical clause ends in one of two ways: with 。, or with a connector like て, から or けど."},
+      {"type": "text", "text": "First, a noun with a long modifier. It ends in a noun, so it says nothing yet."},
+      {"type": "example", "jp": "昨日駅で拾った傘。", "en": "the umbrella I picked up at the station yesterday (not a sentence)"},
+      {"type": "text", "text": "Now add a topic and an engine, and it becomes a sentence."},
+      {"type": "example", "jp": "昨日駅で拾って交番に届けた財布は、まだ見つかっていない。", "en": "The wallet that I picked up at the station yesterday and took to the police box has not been claimed yet."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "text", "text": "Here 拾って and 届けた do not make statements: they just describe 財布. Only the final 見つかっていない (before 。) is the sentence's engine."}
+    ]},
+    {"title": "Commas, question marks and quotes", "blocks": [
+      {"type": "text", "text": "The comma has no grammar: schools even discourage too many, because commas should not carry your meaning. Questions and statements have the same structure, so か, an ending の or a rising voice marks a question; ？ just shows that rising tone in text. Here the same words become a question by the mark alone."},
+      {"type": "example", "jp": "コーヒー、熱い。", "en": "The coffee is hot."},
+      {"type": "example", "jp": "コーヒー、熱い？", "en": "Is the coffee hot? (the ？ shows the rising voice)"},
+      {"type": "text", "text": "「 」 mark speech (not thoughts). Dots beside a word in vertical text mean emphasis, like italics."},
+      {"type": "example", "jp": "「早く行こう」と友達が言った。", "en": "\"Let's go quickly,\" my friend said."},
+      {"type": "keypoints", "items": ["**。** is the only structural mark: a logical clause ends before it or before a clause connector.", "**、** is just a pause.", "**？** marks a rising tone; **か** is not required to use it."]}
+    ]}
   ],
   "questions": [
     {"id": 1, "type": "choice", "instruction": "Which punctuation mark is structural?", "prompt": "", "options": ["。", "、", "？", "『 』"], "answer": 0, "note": "The full stop ends a sentence."},

@@ -16,6 +16,7 @@ import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
@@ -169,18 +170,14 @@ fun noteRead(uid: String, lessonId: Int, at: Long) =
 
 // -- lesson text -----------------------------------------------------------------------------------
 
-/** One car of a train diagram: [role] is "engine", "carriage", "topic", "zero" or "plain". */
-@Serializable
-data class TrainCar(val text: String, val role: String = "plain", val label: String? = null, val ruby: String? = null)
-
 /** One line of a dialogue block: who says it ("A", "B"), the Japanese, its English and the furigana markup of the Japanese. */
 @Serializable
 data class DialogueLine(val who: String, val jp: String, val en: String, val ruby: String? = null)
 
 /**
- * One block of a lesson. [type]: "heading" ([text]), "text" ([text]; **bold** marks emphasis), "example"
- * ([jp], [en], [ruby]), "diagram" ([cars], [text] as caption), "keypoints" ([title], [items]),
- * "table" ([title], [rows], the first row is the header) and "dialogue" ([lines], two or more speakers).
+ * One block of a lesson page. [type]: "heading" ([text]), "text" ([text]; **bold** marks emphasis), "example"
+ * ([jp], [en], [ruby]), "train" ([sentence]), "keypoints" ([title], [items]), "table" ([title], [rows], the
+ * first row is the header) and "dialogue" ([lines], two or more speakers).
  */
 @Serializable
 data class CourseBlock(
@@ -191,7 +188,7 @@ data class CourseBlock(
     val en: String? = null,
     val ruby: String? = null,
     val items: List<String>? = null,
-    val cars: List<TrainCar>? = null,
+    val sentence: Sentence? = null,
     val rows: List<List<String>>? = null,
     /** Furigana markup of each of [items] and of each cell of [rows] (null where a text has no kanji). */
     val itemsRuby: List<String?>? = null,
@@ -201,16 +198,28 @@ data class CourseBlock(
 
 private val json = Json { ignoreUnknownKeys = true }
 
-/** The blocks of a lesson body; empty when the stored text cannot be read. */
-fun parseBody(body: String): List<CourseBlock> =
-    runCatching { json.decodeFromString(ListSerializer(CourseBlock.serializer()), body) }.getOrDefault(emptyList())
+/**
+ * One page of a lesson: a section of the original lesson, swiped through in the app. [train] is the sentence drawn at
+ * the top of the page; [blocks] follow it (a long page scrolls).
+ */
+@Serializable
+data class CoursePage(val title: String, val train: Sentence? = null, val blocks: List<CourseBlock> = emptyList())
+
+/** The pages of a lesson body; empty when the stored text cannot be read. */
+fun parsePages(body: String): List<CoursePage> =
+    runCatching { json.decodeFromString(ListSerializer(CoursePage.serializer()), body) }.getOrDefault(emptyList())
 
 /**
  * Furigana markup stored as a JSON object, as a map from the plain text to its markup: `{"title": "...",
  * "options": [...]}`. [lists] names the keys that hold arrays matching their plain texts by position. Texts
  * without kanji have no entry, so a lookup that misses just draws the text plain.
  */
-internal fun rubyMap(stored: String?, texts: Map<String, String?>, lists: Map<String, List<String>> = emptyMap()): Map<String, String> {
+internal fun rubyMap(
+    stored: String?,
+    texts: Map<String, String?>,
+    lists: Map<String, List<String>> = emptyMap(),
+    reasons: Map<String, String> = emptyMap(),
+): Map<String, String> {
     if (stored == null) return emptyMap()
     val root = runCatching { json.parseToJsonElement(stored).jsonObject }.getOrNull() ?: return emptyMap()
     val out = HashMap<String, String>()
@@ -221,6 +230,10 @@ internal fun rubyMap(stored: String?, texts: Map<String, String?>, lists: Map<St
     lists.forEach { (key, plains) ->
         val array = root[key] as? JsonArray ?: return@forEach
         plains.forEachIndexed { i, plain -> (array.getOrNull(i) as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull?.let { out[plain] = it } }
+    }
+    reasons.forEach { (option, reason) ->
+        val markup = ((root["why"] as? JsonObject)?.get(option) as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull
+        if (markup != null) out[reason] = markup
     }
     return out
 }
@@ -236,6 +249,18 @@ private fun parseAlternatives(alt: String?): Set<String> =
 private fun parseOptions(options: String): List<String> =
     runCatching { json.decodeFromString(ListSerializer(String.serializer()), options) }.getOrDefault(emptyList())
 
+/** The `data` column of a course question (see [CourseQuestionEntity.data]). */
+@Serializable
+internal data class QuestionData(
+    val sentence: Sentence? = null,
+    val blank: GapBlank? = null,
+    val distractors: List<Segment> = emptyList(),
+    val why: Map<String, String> = emptyMap(),
+)
+
+internal fun parseQuestionData(data: String?): QuestionData =
+    data?.let { runCatching { json.decodeFromString(QuestionData.serializer(), it) }.getOrNull() } ?: QuestionData()
+
 // -- questions -------------------------------------------------------------------------------------
 
 /**
@@ -247,24 +272,45 @@ private fun parseOptions(options: String): List<String> =
 fun courseQuestion(entity: CourseQuestionEntity, jlpt: Int, random: Random): Question? {
     val options = parseOptions(entity.options)
     val key = entity.lessonId to entity.id
+    val data = parseQuestionData(entity.data)
     var ruby = rubyMap(
         entity.ruby,
         mapOf("instruction" to entity.instruction, "prompt" to entity.prompt, "hint" to entity.hint, "note" to entity.note),
         mapOf("options" to options),
+        data.why,
     )
     if (entity.type == "order" && options.any { it in ruby }) {
         // the right arrangement is the pieces joined: its markup is the pieces' markup joined
         ruby = ruby + (options.joinToString("") to options.joinToString("") { ruby[it] ?: it })
     }
     return when (entity.type) {
-        "choice" -> {
+        "choice", "gap", "unmask" -> {
             if (options.size < 2 || entity.answer !in options.indices) return null
+            if (entity.type != "choice" && data.sentence == null) return null
+            if (entity.type == "gap" && data.blank == null) return null
             val right = options[entity.answer]
             val shown = if (options.size > 2) options.shuffled(random) else options
             Question(
-                kind = QuestionKind.CourseChoice, prompt = entity.prompt, hint = entity.hint, options = shown,
+                kind = when (entity.type) {
+                    "gap" -> QuestionKind.CourseGap
+                    "unmask" -> QuestionKind.CourseUnmask
+                    else -> QuestionKind.CourseChoice
+                },
+                prompt = entity.prompt, hint = entity.hint, options = shown,
                 answer = shown.indexOf(right), level = jlpt, note = entity.note, instruction = entity.instruction,
                 courseLesson = key.first, courseQuestion = key.second, ruby = ruby, translation = entity.en,
+                sentence = data.sentence, blank = data.blank, why = data.why,
+            )
+        }
+        "train" -> {
+            val sentence = data.sentence ?: return null
+            if (sentence.segments.isEmpty()) return null
+            Question(
+                kind = QuestionKind.CourseTrain, prompt = entity.prompt, hint = entity.hint, options = emptyList(),
+                answer = 0, level = jlpt, note = entity.note, instruction = entity.instruction,
+                correctText = trainAnswer(sentence).joinToString(""), courseLesson = key.first, courseQuestion = key.second,
+                ruby = ruby, translation = entity.en ?: sentence.en, sentence = sentence,
+                pieces = trainPieces(sentence, data.distractors, random),
             )
         }
         "tap" -> {
@@ -367,6 +413,27 @@ fun selfTest(
     return chosen.shuffled(random).mapNotNull { courseQuestion(it, jlptOf(it.lessonId), random) }
 }
 
+/** "Check my mistakes" asks at most this many questions at a time. */
+const val MISTAKES_SIZE = 20
+
+/**
+ * The questions answered wrong and not yet answered right since ([rows] of course_progress), as (lesson, question)
+ * keys: the lessons touched longest ago first. Only keys in [existing] count (a rewrite may delete a question).
+ */
+fun mistakeKeys(rows: List<CourseProgressEntity>, existing: Set<Pair<Int, Int>>): List<Pair<Int, Int>> =
+    rows.sortedBy { it.lastAt }.flatMap { row -> row.missedIds.sorted().map { row.lessonId to it } }.filter { it in existing }
+
+/** "Check my mistakes": up to [MISTAKES_SIZE] of the questions in [keys] (oldest first), each asked as a question. */
+fun mistakesTest(
+    pool: List<CourseQuestionEntity>,
+    keys: List<Pair<Int, Int>>,
+    jlptOf: (Int) -> Int,
+    random: Random,
+): List<Question> {
+    val byKey = pool.associateBy { it.lessonId to it.id }
+    return keys.take(MISTAKES_SIZE).mapNotNull { byKey[it] }.shuffled(random).mapNotNull { courseQuestion(it, jlptOf(it.lessonId), random) }
+}
+
 // -- repository ------------------------------------------------------------------------------------
 
 @Singleton
@@ -431,6 +498,20 @@ class CourseRepository @Inject constructor(
         answers.map { it.lessonId }.distinct().forEach { lessonId ->
             progress.get(uid, lessonId)?.let { progress.upsert(it.afterSelfTest(answers, at)) }
         }
+    }
+
+    /** Every (lesson, question) key of the course, to tell which remembered mistakes still exist. */
+    suspend fun questionKeys(): Set<Pair<Int, Int>> = content.courseQuestionKeys().map { it.lessonId to it.id }.toSet()
+
+    /** The mistakes waiting to be checked again, oldest first. */
+    suspend fun mistakes(uid: String): List<Pair<Int, Int>> = mistakeKeys(progress.all(uid), questionKeys())
+
+    /** The questions of "Check my mistakes", see [mistakesTest]. Empty when there are none. */
+    suspend fun mistakesTest(uid: String, random: Random = Random): List<Question> {
+        val keys = mistakes(uid)
+        if (keys.isEmpty()) return emptyList()
+        val jlpt = content.allCourseLessons().associate { it.id to (it.jlpt ?: 5) }
+        return mistakesTest(content.courseQuestionsOf(keys.map { it.first }.distinct()), keys, { jlpt[it] ?: 5 }, random)
     }
 
     /** The learner has read a note: it counts as done. A note read before keeps its first time. */

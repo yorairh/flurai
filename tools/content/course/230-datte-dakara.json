@@ -1,5 +1,6 @@
 {
   "id": 230,
+  "format": 1,
   "number": "23",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,25 +8,34 @@
   "summary": "だって is だ plus って, \"it is said\": it accepts what came before and then reports, argues or gives an example. だから and それから are built the same way, from だ and から.",
   "video": "https://www.youtube.com/watch?v=kO89HzRQygQ",
   "related": [713, 439, 483],
-  "blocks": [
-    {"type": "text", "text": "Dictionaries list many meanings for **だって**: because, but, even, \"I hear\". They all come from one idea once you see the parts."},
-    {"type": "heading", "text": "The parts: だ + って"},
-    {"type": "text", "text": "**だ** is the copula, and it points back at what was just said: \"that is so\" (like the そう in そうですね). **って** is a casual shortening of the quotation particle と plus いう (\"say\"). Together: \"it is said that so\"."},
-    {"type": "diagram", "cars": [{"text": "明日は晴れ", "role": "plain", "label": "what was said"}, {"text": "だ", "role": "engine", "label": "it is so"}, {"text": "って", "role": "particle", "label": "it is said"}], "text": "明日は晴れだって。 They say tomorrow will be sunny."},
-    {"type": "example", "jp": "明日は雨だって。", "en": "They say tomorrow will be rainy."},
-    {"type": "heading", "text": "Because and but"},
-    {"type": "text", "text": "At the start of a reply, だって works like a child's protest. The speaker **accepts** the other person's statement and then adds something that pushes back. That is why it can mean \"but...\" or \"because...\": both accept the first line and add a second."},
-    {"type": "dialogue", "lines": [{"who": "A", "jp": "このケーキ、おいしいね。", "en": "This cake is delicious, isn't it?"}, {"who": "B", "jp": "だって、さくらが作ったから。", "en": "Well, because Sakura made it."}]},
-    {"type": "dialogue", "lines": [{"who": "A", "jp": "宿題は？", "en": "What about your homework?"}, {"who": "B", "jp": "だって、時間がなかった。", "en": "But I had no time."}]},
-    {"type": "heading", "text": "Even"},
-    {"type": "text", "text": "Attached to one noun, だって means \"even\": \"take the case of me\". It has a casual, slightly defensive tone, unlike the neutral も."},
-    {"type": "table", "rows": [["Sentence", "Feel"], ["私もできる。", "I can do it too (neutral)"], ["私だってできる。", "Even I can do it (a bit defensive)"]]},
-    {"type": "example", "jp": "子供だって知っている。", "en": "Even a child knows that."},
-    {"type": "heading", "text": "だから and それから"},
-    {"type": "text", "text": "**だから** is a short form of \"since that is so\": だ points back at what was said, and **から** originally means \"from\", so \"from that, this follows\". **それから** is also \"from that\", but in time: **after that**. It does **not** mean \"because of that\"."},
-    {"type": "example", "jp": "雨だから、家にいる。", "en": "It is raining, so I am staying home."},
-    {"type": "example", "jp": "ご飯を食べて、それから寝た。", "en": "I ate, and after that I went to bed."},
-    {"type": "keypoints", "items": ["**だ + って**: \"it is said\" (hearsay).", "A reply starting with だって accepts, then pushes back: \"but / because\".", "**Noun + だって**: even (casual).", "**だから**: so; **それから**: after that (not \"because\")."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "plain", "text": "明日は晴れ", "label": "what was said"}, {"role": "b", "text": "だ", "engine": "copula", "label": "it is so"}, {"role": "particle", "text": "って", "label": "it is said"}], "jp": "明日は晴れだって。", "caption": "They say tomorrow will be sunny."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Dictionaries list many meanings for **だって**: because, but, even, \"I hear\". They all come from one idea once you see the parts."}
+    ]},
+    {"title": "The parts: だ + って", "blocks": [
+      {"type": "text", "text": "**だ** is the copula, and it points back at what was just said: \"that is so\" (like the そう in そうですね). **って** is a casual shortening of the quotation particle と plus いう (\"say\"). Together: \"it is said that so\"."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "example", "jp": "明日は雨だって。", "en": "They say tomorrow will be rainy."}
+    ]},
+    {"title": "Because and but", "blocks": [
+      {"type": "text", "text": "At the start of a reply, だって works like a child's protest. The speaker **accepts** the other person's statement and then adds something that pushes back. That is why it can mean \"but...\" or \"because...\": both accept the first line and add a second."},
+      {"type": "dialogue", "lines": [{"who": "A", "jp": "このケーキ、おいしいね。", "en": "This cake is delicious, isn't it?"}, {"who": "B", "jp": "だって、さくらが作ったから。", "en": "Well, because Sakura made it."}]},
+      {"type": "dialogue", "lines": [{"who": "A", "jp": "宿題は？", "en": "What about your homework?"}, {"who": "B", "jp": "だって、時間がなかった。", "en": "But I had no time."}]}
+    ]},
+    {"title": "Even", "blocks": [
+      {"type": "text", "text": "Attached to one noun, だって means \"even\": \"take the case of me\". It has a casual, slightly defensive tone, unlike the neutral も."},
+      {"type": "table", "rows": [["Sentence", "Feel"], ["私もできる。", "I can do it too (neutral)"], ["私だってできる。", "Even I can do it (a bit defensive)"]]},
+      {"type": "example", "jp": "子供だって知っている。", "en": "Even a child knows that."}
+    ]},
+    {"title": "だから and それから", "blocks": [
+      {"type": "text", "text": "**だから** is a short form of \"since that is so\": だ points back at what was said, and **から** originally means \"from\", so \"from that, this follows\". **それから** is also \"from that\", but in time: **after that**. It does **not** mean \"because of that\"."},
+      {"type": "example", "jp": "雨だから、家にいる。", "en": "It is raining, so I am staying home."},
+      {"type": "example", "jp": "ご飯を食べて、それから寝た。", "en": "I ate, and after that I went to bed."},
+      {"type": "keypoints", "items": ["**だ + って**: \"it is said\" (hearsay).", "A reply starting with だって accepts, then pushes back: \"but / because\".", "**Noun + だって**: even (casual).", "**だから**: so; **それから**: after that (not \"because\")."]}
+    ]}
   ],
   "questions": [
     {"id": 20, "type": "choice", "instruction": "What does this say?", "prompt": "来週は雪だって。", "options": ["It is snowing now", "Because of snow, ...", "They say it will snow next week", "Even snow ..."], "answer": 2, "note": "だ + って: it is said.", "en": "They say it will be snowy next week."},

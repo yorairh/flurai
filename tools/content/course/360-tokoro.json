@@ -1,5 +1,6 @@
 {
   "id": 360,
+  "format": 1,
   "number": "36",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,24 +8,32 @@
   "summary": "ところ is a place, and then a point in a thing or a point in time: ところだ means about to, in the middle of, or just done.",
   "video": "https://www.youtube.com/watch?v=z2cgY9o-cO0",
   "related": [436, 363],
-  "blocks": [
-    {"type": "text", "text": "**ところ** (所) begins as a physical **place**: 私のところ, \"my place\". Japanese stretches the idea much further than English does."},
-    {"type": "example", "jp": "私のところに遊びに来て。", "en": "Come over to my place."},
-    {"type": "heading", "text": "A place in a thing: an aspect"},
-    {"type": "text", "text": "A person or object has \"places\" too: the parts or points of it. Asking どこが好き? about a person means \"which point do you like?\"."},
-    {"type": "dialogue", "lines": [{"who": "A", "jp": "さくらのどこが好き？", "en": "Which part of Sakura do you like?"}, {"who": "B", "jp": "やさしいところ。", "en": "Her kind side."}]},
-    {"type": "example", "jp": "分からないところがあった。", "en": "There were parts I did not understand."},
-    {"type": "heading", "text": "A place in time: ところだ"},
-    {"type": "text", "text": "Put a clause before ところ and you point at a **moment**. The sentence ends in だ, so it is an \"A is B\" sentence: \"the present moment is the place of ...\". The main carriage is a hidden zero, \"it, the present moment\", like \"It's time to leave\" in English. The tense of the clause chooses the point."},
-    {"type": "diagram", "cars": [{"text": "Øが", "role": "zero", "label": "the present moment"}, {"text": "食べる", "role": "white", "label": "the clause"}, {"text": "ところだ", "role": "engine", "label": "is the point"}], "text": "食べるところだ。 It is the moment of eating."},
-    {"type": "table", "rows": [["Clause form", "Meaning", "Example"], ["Dictionary form", "about to", "食べるところだ"], ["〜ている", "in the middle of", "食べているところだ"], ["Past た", "just did", "食べたところだ"]]},
-    {"type": "example", "jp": "今から昼ご飯を食べるところだ。", "en": "I am just about to eat lunch."},
-    {"type": "example", "jp": "今、昼ご飯を食べているところだ。", "en": "I am in the middle of eating lunch right now."},
-    {"type": "example", "jp": "昼ご飯を食べたところだ。", "en": "I have just eaten lunch."},
-    {"type": "text", "text": "Compare **ばかり** (lesson 27): 食べたばかり is close to 食べたところ. But ばかり can follow a plain noun (パンばかり) and ところ cannot, because \"a place of bread\" says nothing about amount."},
-    {"type": "heading", "text": "Casual speech and context"},
-    {"type": "text", "text": "In casual speech だ may vanish and ところ shortens to **とこ**: 今、着いたとこ. And context decides between meanings: いいところに来たね is probably \"you came at a good moment\"."},
-    {"type": "keypoints", "items": ["**ところ** = place, a part of something, or a moment.", "**Dictionary form + ところだ**: about to.", "**〜ているところだ**: in the middle of.", "**〜たところだ**: just did."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "zero", "particle": "が", "label": "the present moment"}, {"role": "whiteEngine", "text": "食べる", "label": "the clause"}, {"role": "b", "text": "ところだ", "engine": "copula", "label": "is the point"}], "jp": "食べるところだ。", "caption": "It is the moment of eating."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "**ところ** (所) begins as a physical **place**: 私のところ, \"my place\". Japanese stretches the idea much further than English does."},
+      {"type": "example", "jp": "私のところに遊びに来て。", "en": "Come over to my place."}
+    ]},
+    {"title": "A place in a thing: an aspect", "blocks": [
+      {"type": "text", "text": "A person or object has \"places\" too: the parts or points of it. Asking どこが好き? about a person means \"which point do you like?\"."},
+      {"type": "dialogue", "lines": [{"who": "A", "jp": "さくらのどこが好き？", "en": "Which part of Sakura do you like?"}, {"who": "B", "jp": "やさしいところ。", "en": "Her kind side."}]},
+      {"type": "example", "jp": "分からないところがあった。", "en": "There were parts I did not understand."}
+    ]},
+    {"title": "A place in time: ところだ", "blocks": [
+      {"type": "text", "text": "Put a clause before ところ and you point at a **moment**. The sentence ends in だ, so it is an \"A is B\" sentence: \"the present moment is the place of ...\". The main carriage is a hidden zero, \"it, the present moment\", like \"It's time to leave\" in English. The tense of the clause chooses the point."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "table", "rows": [["Clause form", "Meaning", "Example"], ["Dictionary form", "about to", "食べるところだ"], ["〜ている", "in the middle of", "食べているところだ"], ["Past た", "just did", "食べたところだ"]]},
+      {"type": "example", "jp": "今から昼ご飯を食べるところだ。", "en": "I am just about to eat lunch."},
+      {"type": "example", "jp": "今、昼ご飯を食べているところだ。", "en": "I am in the middle of eating lunch right now."},
+      {"type": "example", "jp": "昼ご飯を食べたところだ。", "en": "I have just eaten lunch."},
+      {"type": "text", "text": "Compare **ばかり** (lesson 27): 食べたばかり is close to 食べたところ. But ばかり can follow a plain noun (パンばかり) and ところ cannot, because \"a place of bread\" says nothing about amount."}
+    ]},
+    {"title": "Casual speech and context", "blocks": [
+      {"type": "text", "text": "In casual speech だ may vanish and ところ shortens to **とこ**: 今、着いたとこ. And context decides between meanings: いいところに来たね is probably \"you came at a good moment\"."},
+      {"type": "keypoints", "items": ["**ところ** = place, a part of something, or a moment.", "**Dictionary form + ところだ**: about to.", "**〜ているところだ**: in the middle of.", "**〜たところだ**: just did."]}
+    ]}
   ],
   "questions": [
     {"type": "choice", "instruction": "What does this mean?", "prompt": "今、出かけるところです。", "options": ["I am out right now", "I am just about to go out", "I just came back", "I never go out"], "answer": 1, "note": "Dictionary form + ところ: about to.", "en": "I am just about to go out.", "id": 21},

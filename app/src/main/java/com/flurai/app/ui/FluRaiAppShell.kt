@@ -253,6 +253,7 @@ fun FluRaiAppShell(user: AuthUser, profile: StudyProfile, onSignOut: () -> Unit)
                     onOpenLesson = { navController.navigate(CourseLessonRoute(it)) },
                     onSelfTest = { navController.navigate(QuizRoute(QuizKind.CourseReview(it).encode())) },
                     onCheckup = { navController.navigate(QuizRoute(QuizKind.CourseCheckup(it).encode())) },
+                    onMistakes = { navController.navigate(QuizRoute(QuizKind.CourseMistakes.encode())) },
                 )
             }
             screen<CourseLessonRoute> {
@@ -260,8 +261,6 @@ fun FluRaiAppShell(user: AuthUser, profile: StudyProfile, onSignOut: () -> Unit)
                     onBack = { navController.popBackStack() },
                     onTakeTest = { navController.navigate(QuizRoute(QuizKind.CourseLesson(it).encode())) },
                     onOpenPoint = { navController.navigate(GrammarRoute(it)) },
-                    // The next entry takes this one's place, so Back returns to the list.
-                    onNext = { navController.navigate(CourseLessonRoute(it)) { popUpTo<CourseLessonRoute> { inclusive = true } } },
                 )
             }
             screen<GrammarRoute> {

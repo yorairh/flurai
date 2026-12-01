@@ -1,5 +1,6 @@
 {
   "id": 130,
+  "format": 1,
   "number": "13",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,27 +8,37 @@
   "summary": "れる / られる means \"to receive or get\" the action of the verb before it. The receiver is the main carriage, and the real doer is marked with に.",
   "video": "https://www.youtube.com/watch?v=cvV6d-RETs8",
   "related": [415, 717],
-  "blocks": [
-    {"type": "text", "text": "Textbooks call this the \"passive\" and label it a conjugation. The course prefers **receptive helper verb**, because that is what it does: it makes a verb that means \"to get\" or \"to receive\" the action. Both names point at the same form. What matters is that the particles keep doing their usual jobs."},
-    {"type": "heading", "text": "Form"},
-    {"type": "text", "text": "Attach the helper to the **あ-stem** (the same stem ない uses). Godan: **れる**. Ichidan: **られる**. It looks exactly like the ichidan potential られる, but real sentences make the difference clear."},
-    {"type": "table", "title": "Making the receptive", "rows": [["Verb", "Receptive", "Meaning"], ["叱る", "叱られる", "get scolded"], ["飲む", "飲まれる", "get drunk (by someone)"], ["盗む", "盗まれる", "get stolen"], ["食べる", "食べられる", "get eaten"]]},
-    {"type": "heading", "text": "Who is the main carriage?"},
-    {"type": "text", "text": "The engine of the sentence is **れる / られる**, so the main carriage is the one who **receives**. It does not have to be a person."},
-    {"type": "text", "text": "Keep the receptive in **two separate verbs**: the attached verb (叱る) is done by someone else, and the head verb れる is done by the receiver, who \"gets\" it. In 叱られた someone else scolds and Sakura does the getting. So, unlike the potential (読める), the two verbs must never be merged into one."},
-    {"type": "heading", "text": "Push and pull"},
-    {"type": "text", "text": "Compare two directions. When you **push** something toward a target, に marks the target. れる is a **pull** verb, so に marks the **source** the thing is pulled from, not a target."},
-    {"type": "example", "jp": "（私が）さくらにボールを投げた。", "en": "(I) threw the ball to Sakura. (push: に = target)"},
-    {"type": "diagram", "cars": [{"text": "水が", "role": "carriage", "label": "receiver"}, {"text": "犬に", "role": "white", "label": "doer (source)"}, {"text": "飲まれた", "role": "engine", "label": "got drunk"}], "text": "水が犬に飲まれた。 に marks the source of the pull."},
-    {"type": "example", "jp": "さくらが叱られた。", "en": "Sakura got scolded."},
-    {"type": "example", "jp": "水が犬に飲まれた。", "en": "The water got drunk by the dog."},
-    {"type": "example", "jp": "かばんが誰かに盗まれた。", "en": "The bag was stolen by someone."},
-    {"type": "heading", "text": "The suffering receptive"},
-    {"type": "text", "text": "Japanese also uses the receptive when something happens **to a person** and it bothers them. Textbooks call it the \"nuisance receptive\" (迷惑受け身). The affected person becomes the main carriage (が), while the thing that was taken keeps its **を**. Compare the two versions."},
-    {"type": "diagram", "cars": [{"text": "さくらが", "role": "carriage", "label": "receiver (bothered)"}, {"text": "誰かに", "role": "white", "label": "source"}, {"text": "かばんを", "role": "white", "label": "the bag"}, {"text": "盗まれた", "role": "engine", "label": "had stolen"}], "text": "さくらが誰かにかばんを盗まれた。 Sakura is the receiver."},
-    {"type": "table", "title": "Bag stolen, two ways", "rows": [["Sentence", "Receiver", "On かばん", "Feel"], ["さくらは誰かにかばんが盗まれた。", "the bag", "が", "The bag was stolen. (normal)"], ["さくらが誰かにかばんを盗まれた。", "Sakura", "を", "Sakura had her bag stolen. (nuisance)"]]},
-    {"type": "example", "jp": "さくらが誰かにかばんを盗まれた。", "en": "Sakura had her bag stolen by someone."},
-    {"type": "keypoints", "title": "Remember", "items": ["**あ-stem + れる** (godan), **られる** (ichidan): \"to get X-ed\".", "The **receiver** is the main carriage (**が**). The **doer** takes **に**.", "The suffering receptive: **person が + other に + thing を + 〜られた**.", "Do not mix it up with the potential: **食べられる** can be either, and the sentence tells you which."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "a", "text": "水", "particle": "が", "label": "receiver"}, {"role": "white", "text": "犬", "particle": "に", "label": "doer (source)"}, {"role": "b", "text": "飲まれた", "engine": "verb", "label": "got drunk"}], "jp": "水が犬に飲まれた。", "caption": "に marks the source of the pull."},
+    "s2": {"segments": [{"role": "a", "text": "さくら", "particle": "が", "label": "receiver (bothered)"}, {"role": "white", "text": "誰か", "particle": "に", "label": "source"}, {"role": "white", "text": "かばん", "particle": "を", "label": "the bag"}, {"role": "b", "text": "盗まれた", "engine": "verb", "label": "had stolen"}], "jp": "さくらが誰かにかばんを盗まれた。", "caption": "Sakura is the receiver."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Textbooks call this the \"passive\" and label it a conjugation. The course prefers **receptive helper verb**, because that is what it does: it makes a verb that means \"to get\" or \"to receive\" the action. Both names point at the same form. What matters is that the particles keep doing their usual jobs."}
+    ]},
+    {"title": "Form", "blocks": [
+      {"type": "text", "text": "Attach the helper to the **あ-stem** (the same stem ない uses). Godan: **れる**. Ichidan: **られる**. It looks exactly like the ichidan potential られる, but real sentences make the difference clear."},
+      {"type": "table", "title": "Making the receptive", "rows": [["Verb", "Receptive", "Meaning"], ["叱る", "叱られる", "get scolded"], ["飲む", "飲まれる", "get drunk (by someone)"], ["盗む", "盗まれる", "get stolen"], ["食べる", "食べられる", "get eaten"]]}
+    ]},
+    {"title": "Who is the main carriage?", "blocks": [
+      {"type": "text", "text": "The engine of the sentence is **れる / られる**, so the main carriage is the one who **receives**. It does not have to be a person."},
+      {"type": "text", "text": "Keep the receptive in **two separate verbs**: the attached verb (叱る) is done by someone else, and the head verb れる is done by the receiver, who \"gets\" it. In 叱られた someone else scolds and Sakura does the getting. So, unlike the potential (読める), the two verbs must never be merged into one."}
+    ]},
+    {"title": "Push and pull", "blocks": [
+      {"type": "text", "text": "Compare two directions. When you **push** something toward a target, に marks the target. れる is a **pull** verb, so に marks the **source** the thing is pulled from, not a target."},
+      {"type": "example", "jp": "（私が）さくらにボールを投げた。", "en": "(I) threw the ball to Sakura. (push: に = target)"},
+      {"type": "train", "sentence": "s1"},
+      {"type": "example", "jp": "さくらが叱られた。", "en": "Sakura got scolded."},
+      {"type": "example", "jp": "水が犬に飲まれた。", "en": "The water got drunk by the dog."},
+      {"type": "example", "jp": "かばんが誰かに盗まれた。", "en": "The bag was stolen by someone."}
+    ]},
+    {"title": "The suffering receptive", "blocks": [
+      {"type": "text", "text": "Japanese also uses the receptive when something happens **to a person** and it bothers them. Textbooks call it the \"nuisance receptive\" (迷惑受け身). The affected person becomes the main carriage (が), while the thing that was taken keeps its **を**. Compare the two versions."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "table", "title": "Bag stolen, two ways", "rows": [["Sentence", "Receiver", "On かばん", "Feel"], ["さくらは誰かにかばんが盗まれた。", "the bag", "が", "The bag was stolen. (normal)"], ["さくらが誰かにかばんを盗まれた。", "Sakura", "を", "Sakura had her bag stolen. (nuisance)"]]},
+      {"type": "example", "jp": "さくらが誰かにかばんを盗まれた。", "en": "Sakura had her bag stolen by someone."},
+      {"type": "keypoints", "title": "Remember", "items": ["**あ-stem + れる** (godan), **られる** (ichidan): \"to get X-ed\".", "The **receiver** is the main carriage (**が**). The **doer** takes **に**.", "The suffering receptive: **person が + other に + thing を + 〜られた**.", "Do not mix it up with the potential: **食べられる** can be either, and the sentence tells you which."]}
+    ]}
   ],
   "questions": [
     {"id": 20, "type": "choice", "instruction": "Pick the receptive", "prompt": "読む", "options": ["読める", "読ませる", "読まれる", "読もう"], "answer": 2, "note": "あ-stem 読ま + れる."},

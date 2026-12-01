@@ -1,5 +1,6 @@
 {
   "id": 650,
+  "format": 1,
   "number": "65",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,27 +8,35 @@
   "summary": "来る always moves toward where the speaker is, 行く away from it. Attached to a て-form they describe change in space, in time and in how you feel.",
   "video": "https://www.youtube.com/watch?v=PsTsliRe2Cg",
   "related": [464],
-  "blocks": [
-    {"type": "text", "text": "**来る** can only mean moving from somewhere the speaker is **not** to the place where the speaker **is** (in mind as well). **行く** is looser: it moves away, or between two places the speaker is not at. That is why you cannot tell someone on the phone \"I'll come to you\" with 来る: you say 行く."},
-    {"type": "example", "jp": "今からそっちに行くね。", "en": "I'm coming to you now. (On the phone you say 行く, never 来る.)"},
-    {"type": "heading", "text": "Physical, then metaphorical"},
-    {"type": "text", "text": "With a て-form, the helper keeps the same direction. 持って**くる** brings something toward me; 持って**いく** takes it away. Then the picture stretches to **time** and to **feeling**."},
-    {"type": "example", "jp": "お弁当を持ってきた。", "en": "I brought a lunch (to here)."},
-    {"type": "example", "jp": "お弁当を持っていく。", "en": "I'll take a lunch (away from here)."},
-    {"type": "example", "jp": "雨が降ってきた。", "en": "It has started to rain. (rain came toward the present)"},
-    {"type": "example", "jp": "これからも日本語を勉強していく。", "en": "I will keep studying Japanese from now on. (moving forward in time)"},
-    {"type": "diagram", "cars": [{"text": "past", "role": "plain", "label": "where it began"}, {"text": "てくる", "role": "plain", "label": "arrives toward now"}, {"text": "now", "role": "engine", "label": "the speaker"}, {"text": "ていく", "role": "plain", "label": "moves on, away"}, {"text": "future", "role": "plain", "label": "where it goes"}], "text": "てくる brings a change toward now; ていく carries it away from now."},
-    {"type": "heading", "text": "Go and come back"},
-    {"type": "text", "text": "A very common use is 行ってくる: go somewhere and come back. The action happens over there, and you return to where you started."},
-    {"type": "example", "jp": "ちょっとコンビニでお茶を買ってくる。", "en": "I'll go buy some tea at the convenience store (and come right back)."},
-    {"type": "heading", "text": "Subjective and objective"},
-    {"type": "text", "text": "**くる** is also a movement toward **my own state of mind**. 分かる means \"be clear\", so as you study, math comes to be clear to you. That is why it is くる and not いく."},
-    {"type": "example", "jp": "だんだん数学が分かってくる。", "en": "Math gradually becomes clear to me."},
-    {"type": "text", "text": "And **〜てきた** sounds like the change touches me or us, while **〜ていった** reports it from outside."},
-    {"type": "example", "jp": "最近、寒くなってきた。", "en": "It has been getting colder lately. (I feel it)"},
-    {"type": "example", "jp": "だんだん寒くなっていった。", "en": "It gradually got colder. (reported from outside, as a story)"},
-    {"type": "table", "rows": [["", "〜てくる", "〜ていく"], ["Space", "持ってくる: bring it here", "持っていく: take it away"], ["Time", "雨が降ってきた: it started raining", "毎日勉強していく: keep studying from now on"], ["Feeling", "日本語が分かってくる: it comes to me", "(reported from outside)"]]},
-    {"type": "keypoints", "items": ["**来る**: toward the speaker's place, time or state. **行く**: away from it.", "**〜てくる**: change arriving toward now; **〜ていく**: change continuing away, into the future.", "**くる** can be subjective (it touches me); **いく** can be objective.", "There are no strict rules: use the picture, and let immersion fill it in."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "plain", "text": "past", "label": "where it began"}, {"role": "plain", "text": "てくる", "label": "arrives toward now"}, {"role": "b", "text": "now", "engine": "verb", "label": "the speaker"}, {"role": "plain", "text": "ていく", "label": "moves on, away"}, {"role": "plain", "text": "future", "label": "where it goes"}], "caption": "てくる brings a change toward now; ていく carries it away from now."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "**来る** can only mean moving from somewhere the speaker is **not** to the place where the speaker **is** (in mind as well). **行く** is looser: it moves away, or between two places the speaker is not at. That is why you cannot tell someone on the phone \"I'll come to you\" with 来る: you say 行く."},
+      {"type": "example", "jp": "今からそっちに行くね。", "en": "I'm coming to you now. (On the phone you say 行く, never 来る.)"}
+    ]},
+    {"title": "Physical, then metaphorical", "blocks": [
+      {"type": "text", "text": "With a て-form, the helper keeps the same direction. 持って**くる** brings something toward me; 持って**いく** takes it away. Then the picture stretches to **time** and to **feeling**."},
+      {"type": "example", "jp": "お弁当を持ってきた。", "en": "I brought a lunch (to here)."},
+      {"type": "example", "jp": "お弁当を持っていく。", "en": "I'll take a lunch (away from here)."},
+      {"type": "example", "jp": "雨が降ってきた。", "en": "It has started to rain. (rain came toward the present)"},
+      {"type": "example", "jp": "これからも日本語を勉強していく。", "en": "I will keep studying Japanese from now on. (moving forward in time)"},
+      {"type": "train", "sentence": "s1"}
+    ]},
+    {"title": "Go and come back", "blocks": [
+      {"type": "text", "text": "A very common use is 行ってくる: go somewhere and come back. The action happens over there, and you return to where you started."},
+      {"type": "example", "jp": "ちょっとコンビニでお茶を買ってくる。", "en": "I'll go buy some tea at the convenience store (and come right back)."}
+    ]},
+    {"title": "Subjective and objective", "blocks": [
+      {"type": "text", "text": "**くる** is also a movement toward **my own state of mind**. 分かる means \"be clear\", so as you study, math comes to be clear to you. That is why it is くる and not いく."},
+      {"type": "example", "jp": "だんだん数学が分かってくる。", "en": "Math gradually becomes clear to me."},
+      {"type": "text", "text": "And **〜てきた** sounds like the change touches me or us, while **〜ていった** reports it from outside."},
+      {"type": "example", "jp": "最近、寒くなってきた。", "en": "It has been getting colder lately. (I feel it)"},
+      {"type": "example", "jp": "だんだん寒くなっていった。", "en": "It gradually got colder. (reported from outside, as a story)"},
+      {"type": "table", "rows": [["", "〜てくる", "〜ていく"], ["Space", "持ってくる: bring it here", "持っていく: take it away"], ["Time", "雨が降ってきた: it started raining", "毎日勉強していく: keep studying from now on"], ["Feeling", "日本語が分かってくる: it comes to me", "(reported from outside)"]]},
+      {"type": "keypoints", "items": ["**来る**: toward the speaker's place, time or state. **行く**: away from it.", "**〜てくる**: change arriving toward now; **〜ていく**: change continuing away, into the future.", "**くる** can be subjective (it touches me); **いく** can be objective.", "There are no strict rules: use the picture, and let immersion fill it in."]}
+    ]}
   ],
   "questions": [
     {"id": 101, "type": "choice", "instruction": "Fill the gap", "prompt": "友達の家に行くとき、ケーキを持って＿＿。", "options": ["くる", "いく", "みる", "おく"], "answer": 1, "en": "When I go to my friend's house, I'll take a cake.", "note": "The cake moves away from here, so いく."},

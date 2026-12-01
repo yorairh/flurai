@@ -1,5 +1,6 @@
 {
   "id": 320,
+  "format": 1,
   "number": "32",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,27 +8,34 @@
   "summary": "たら is the past form plus ら: \"once that has happened\". It alone can talk about the past. なら attaches to a noun or clause as \"if it is the case that\".",
   "video": "https://www.youtube.com/watch?v=fzNo53_b8W0",
   "related": [417, 473, 399],
-  "blocks": [
-    {"type": "text", "text": "Conditionals often swap places, but each has its own flavor. Here are the last two."},
-    {"type": "heading", "text": "たら: the past form + ら"},
-    {"type": "text", "text": "Take any verb or adjective in its **past** form (た / だ / かった) and add **ら**. It means \"once that is done\". Because it builds on the past, it fits situations that are already fulfilled."},
-    {"type": "example", "jp": "起きたら、雪が積もっていた。", "en": "When I got up, snow had piled up."},
-    {"type": "example", "jp": "家に帰ったら、さくらがいた。", "en": "When I got home, Sakura was there."},
-    {"type": "text", "text": "In the past, たら is the only conditional you can use, and it means **\"when\"** and often carries **surprise**: plain て or から would be flat; an if-word says \"I did not expect this\"."},
-    {"type": "text", "text": "For the future, たら stresses **what happens once the condition is met**, while ば stresses **whether it will be met at all**. When you expect the condition to happen, たら leans towards \"when\"."},
-    {"type": "example", "jp": "雨がやんだら、出かけよう。", "en": "Once the rain stops, let's go out."},
-    {"type": "heading", "text": "ったら: exasperation"},
-    {"type": "text", "text": "A small っ gives **ったら**. It is a shortened \"when it comes to ...\": さくらったら is さくらと言ったら, \"when you say Sakura ...\". The tone is mild complaint, often teasing. The stronger **ってば** is the same idea, said when you have already told someone."},
-    {"type": "example", "jp": "お母さんったら、また忘れたの。", "en": "Honestly, Mom, you forgot again?"},
-    {"type": "example", "jp": "もう言ったってば！", "en": "I already told you!"},
-    {"type": "heading", "text": "なら: given that"},
-    {"type": "text", "text": "**なら** attaches directly to a noun or a full clause. It is used when there is no real doubt: it takes up what was said or is clearly the case. Read it as \"if it's X\" or even \"since it's X\"."},
-    {"type": "example", "jp": "さくらなら、できるよ。", "en": "Since it's Sakura, she can do it."},
-    {"type": "dialogue", "lines": [{"who": "A", "jp": "駅はどこですか。", "en": "Where is the station?"}, {"who": "B", "jp": "駅なら、あそこです。", "en": "If you mean the station, it is over there."}]},
-    {"type": "heading", "text": "All four conditionals side by side"},
-    {"type": "text", "text": "Here are the four conditionals from lessons 30 to 32 in one place."},
-    {"type": "table", "rows": [["Form", "Made with", "Core feel", "About the past?"], ["と", "clause + と", "always follows", "no"], ["ば", "え-stem + ば", "suppose; hypothetical", "means it did not happen"], ["たら", "past form + ら", "once it has happened", "yes, often a surprise"], ["なら", "noun or clause + なら", "given that / since", "no"]]},
-    {"type": "keypoints", "items": ["**Past form + ら**: once that has happened; the only if-form for the past.", "In the past, it can carry surprise.", "**ったら / ってば**: exasperation.", "**Noun or clause + なら**: if it is the case that; \"since it's X\"."]}
+  "sentences": {},
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Conditionals often swap places, but each has its own flavor. Here are the last two."}
+    ]},
+    {"title": "たら: the past form + ら", "blocks": [
+      {"type": "text", "text": "Take any verb or adjective in its **past** form (た / だ / かった) and add **ら**. It means \"once that is done\". Because it builds on the past, it fits situations that are already fulfilled."},
+      {"type": "example", "jp": "起きたら、雪が積もっていた。", "en": "When I got up, snow had piled up."},
+      {"type": "example", "jp": "家に帰ったら、さくらがいた。", "en": "When I got home, Sakura was there."},
+      {"type": "text", "text": "In the past, たら is the only conditional you can use, and it means **\"when\"** and often carries **surprise**: plain て or から would be flat; an if-word says \"I did not expect this\"."},
+      {"type": "text", "text": "For the future, たら stresses **what happens once the condition is met**, while ば stresses **whether it will be met at all**. When you expect the condition to happen, たら leans towards \"when\"."},
+      {"type": "example", "jp": "雨がやんだら、出かけよう。", "en": "Once the rain stops, let's go out."}
+    ]},
+    {"title": "ったら: exasperation", "blocks": [
+      {"type": "text", "text": "A small っ gives **ったら**. It is a shortened \"when it comes to ...\": さくらったら is さくらと言ったら, \"when you say Sakura ...\". The tone is mild complaint, often teasing. The stronger **ってば** is the same idea, said when you have already told someone."},
+      {"type": "example", "jp": "お母さんったら、また忘れたの。", "en": "Honestly, Mom, you forgot again?"},
+      {"type": "example", "jp": "もう言ったってば！", "en": "I already told you!"}
+    ]},
+    {"title": "なら: given that", "blocks": [
+      {"type": "text", "text": "**なら** attaches directly to a noun or a full clause. It is used when there is no real doubt: it takes up what was said or is clearly the case. Read it as \"if it's X\" or even \"since it's X\"."},
+      {"type": "example", "jp": "さくらなら、できるよ。", "en": "Since it's Sakura, she can do it."},
+      {"type": "dialogue", "lines": [{"who": "A", "jp": "駅はどこですか。", "en": "Where is the station?"}, {"who": "B", "jp": "駅なら、あそこです。", "en": "If you mean the station, it is over there."}]}
+    ]},
+    {"title": "All four conditionals side by side", "blocks": [
+      {"type": "text", "text": "Here are the four conditionals from lessons 30 to 32 in one place."},
+      {"type": "table", "rows": [["Form", "Made with", "Core feel", "About the past?"], ["と", "clause + と", "always follows", "no"], ["ば", "え-stem + ば", "suppose; hypothetical", "means it did not happen"], ["たら", "past form + ら", "once it has happened", "yes, often a surprise"], ["なら", "noun or clause + なら", "given that / since", "no"]]},
+      {"type": "keypoints", "items": ["**Past form + ら**: once that has happened; the only if-form for the past.", "In the past, it can carry surprise.", "**ったら / ってば**: exasperation.", "**Noun or clause + なら**: if it is the case that; \"since it's X\"."]}
+    ]}
   ],
   "questions": [
     {"type": "choice", "instruction": "Pick the たら form of 飲む", "prompt": "", "options": ["飲めば", "飲んだら", "飲むと", "飲んなら"], "answer": 1, "note": "Past 飲んだ + ら.", "id": 21},

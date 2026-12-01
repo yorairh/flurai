@@ -71,6 +71,8 @@ class QuizViewModel @Inject constructor(
 
     fun arrange(order: List<Int>) = withRun { arrange(order) }
 
+    fun buildTrain(pieceIds: List<Int>) = withRun { buildTrain(pieceIds) }
+
     fun next() = withRun { next() }
 
     /** Says a whole sentence of a course question once it is answered ([slow] for the long press). */
