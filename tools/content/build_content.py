@@ -123,6 +123,8 @@ class Word:
     parts_of_speech: str | None = None
     #: Every kanji spelling JMdict lists for the entry (e.g. 有る for 在る), used to find examples.
     jmdict_forms: list[str] = field(default_factory=list)
+    #: The entry's readings in JMdict's order; the first is the one Tatoeba's index means when it names none.
+    jmdict_kana: list[str] = field(default_factory=list)
     sentence_ids: list[int] = field(default_factory=list)
 
     @property
@@ -144,6 +146,11 @@ class Word:
 
 _NOTE = re.compile(r"\s*\([^)]*\)\s*$")  # trailing notes such as "すみません (かん)"
 _GENKI_LESSON = re.compile(r"^Genki_Ln\.(\d+)$")
+
+
+def hiragana(text: str) -> str:
+    """Katakana as hiragana (スギ → すぎ), so a spelling in either script compares equal."""
+    return "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in text)
 
 
 def is_kanji(char: str) -> bool:
@@ -263,6 +270,22 @@ def attach_jmdict(words: list[Word], jmdict: dict) -> None:
             word.jmdict_id = int(entry["id"])
             word.parts_of_speech = ",".join(entry["sense"][0]["partOfSpeech"]) or None
             word.jmdict_forms = [k["text"] for k in entry["kanji"]]
+            word.jmdict_kana = [k["text"] for k in entry["kana"]]
+
+
+#: Entries of the JLPT lists that are broken in the source, by (expression, reading) as listed: the fixed reading
+#: and meaning. 十 read とお is "ten" when counting things (ひとつ ... とお); the list carries a stray "(〜を)".
+WORD_FIXES: dict[tuple[str, str], tuple[str, str]] = {
+    ("十", "(〜を) とお"): ("とお", "ten (when counting things)"),
+}
+
+
+def fix_words(words: list[Word]) -> None:
+    """Applies WORD_FIXES. Runs before attach_jmdict, so the fixed reading finds its JMdict entry."""
+    for word in words:
+        fix = WORD_FIXES.get((word.expression, word.reading))
+        if fix:
+            word.reading, word.meanings = fix
 
 
 def tidy_meanings(words: list[Word]) -> None:
@@ -420,6 +443,13 @@ def pick_sentences(
             if token.form:
                 by_headword.setdefault(token.form, []).append((token, sentence))
 
+    # One JMdict entry listed as two words with different readings (十 じゅう and 十 とお): a kanji token that gives
+    # no reading has the entry's first reading, so it belongs only to the word read that way.
+    readings_by_entry: dict[int, set[str]] = {}
+    for word in words:
+        if word.jmdict_id is not None:
+            readings_by_entry.setdefault(word.jmdict_id, set()).add(word.reading)
+
     used: dict[int, tuple[str, str, bool]] = {}
     for word in words:
         if word.is_affix:
@@ -428,6 +458,20 @@ def pick_sentences(
         for key in word.spellings | {word.reading}:
             for token, sentence in by_headword.get(key, []):
                 if not token_matches(word, token):
+                    continue
+                surface = token.form or token.headword
+                if (
+                    word.expression != word.reading
+                    and hiragana(surface) != hiragana(word.reading)
+                    and hiragana(surface) in {hiragana(k) for k in word.jmdict_kana}
+                ):
+                    continue  # written in kana as another reading of the entry: あした is not 明日 read あす
+                if (
+                    token.reading is None
+                    and len(readings_by_entry.get(word.jmdict_id, ())) > 1
+                    and word.jmdict_kana[:1] != [word.reading]
+                    and any(is_kanji(c) for c in surface)
+                ):
                     continue
                 text = japanese[sentence.japanese_id]
                 score = sentence_score(word, token, text, (grades or {}).get(sentence.japanese_id))
@@ -931,6 +975,7 @@ def main() -> None:
     words = merge_levels(levels)
     registry = assign_ids(words, load_registry(WORD_IDS))
     jmdict = read_zipped_json(fetch("jmdict-eng.json.zip"))
+    fix_words(words)
     attach_jmdict(words, jmdict)
     tidy_meanings(words)
     jlpt_readings: dict[str, list[str]] = {}

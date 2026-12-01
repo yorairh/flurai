@@ -52,10 +52,11 @@ class JapaneseSpeaker @Inject constructor(
     /** Speaks [text]; [slow] is for sentences the learner wants to follow word by word. */
     fun speak(text: String, slow: Boolean = false) {
         start()
+        val spoken = speakable(text)
         if (_status.value == Status.Ready) {
-            say(text, slow)
+            say(spoken, slow)
         } else if (_status.value == Status.Starting) {
-            pending = Request(text, slow)
+            pending = Request(spoken, slow)
         }
     }
 
