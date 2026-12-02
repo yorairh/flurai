@@ -47,4 +47,14 @@ class RubyRoomTest {
         assertEquals(1f, rooms[0].right, 0.001f)
         assertEquals(1f - honTakes, rooms[2].left, 0.001f)
     }
+
+    @Test
+    fun aContainedTextKeepsItsReadingsInsideItself() {
+        // 弟 then the gap box: おとうと must not reach over the box
+        assertEquals(0f, rubyRooms(listOf(RubyRoomCell("弟", "おとうと")), scale, contained = true)[0].right, 0f)
+        // ご飯を食べる: 飯 may use ご on its left and を on its right, nothing beyond the text
+        val rooms = rubyRooms(listOf(RubyRoomCell("ご", null), RubyRoomCell("飯", "はん", "を"), RubyRoomCell("食", "た", "べる")), scale, firstAtStart = false, contained = true)
+        assertEquals(1f, rooms[1].left, 0.001f)
+        assertEquals(2f, rooms[2].right, 0.001f)
+    }
 }

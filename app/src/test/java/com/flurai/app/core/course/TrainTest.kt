@@ -55,6 +55,9 @@ class TrainTest {
         assertTrue(checkTrain(sakura, listOf("ペン", "が", "あるく")).message!!.contains("main carriage"))
         assertTrue(checkTrain(cake, listOf("私", "が", "ペン", "を", "食べる")).message!!.contains("another car"))
         assertTrue(checkTrain(sakura, emptyList()).message!!.contains("empty"))
+        // a wrong engine at the end is named, not called a missing one
+        assertTrue(checkTrain(sakura, listOf("さくら", "が", "赤い")).message!!.startsWith("赤い is not the engine"))
+        assertTrue(checkTrain(student, listOf("私", "は", ZERO_MARK, "が", "学生")).message!!.contains("学生 alone can't pull the train"))
     }
 
     @Test
@@ -82,6 +85,9 @@ class TrainTest {
         assertEquals(listOf("ペン", "", "赤い"), gapPieces(red, GapBlank(0, "particle")).map { it.text })
         assertEquals(listOf("ペンが", "赤", ""), gapPieces(red, GapBlank(1, "end", 1)).map { it.text })
         assertEquals(listOf("", "が", "赤い"), gapPieces(red, GapBlank(0, "text")).map { it.text })
+        // the word before a blank ending keeps its readings
+        val japanese = Sentence(segments = listOf(Segment(Role.A, "さくら", particle = "が"), Segment(Role.B, "日本人だ", engine = "copula", ruby = "{日|に}{本|ほん}{人|じん}だ")))
+        assertEquals("{日|に}{本|ほん}{人|じん}", gapPieces(japanese, GapBlank(1, "end", 1))[1].ruby)
     }
 
     @Test

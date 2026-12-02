@@ -258,6 +258,8 @@ data class QuizRunState(
     val trainMessage: String? = null,
     /** A course question missed earlier in this test, asked again at the end (unscored). */
     val retry: Boolean = false,
+    /** Course tests on the first pass: how many missed questions come back after the last one. */
+    val retriesAhead: Int = 0,
 )
 
 /**
@@ -331,6 +333,7 @@ class QuizRun(
         if (retrying) return
         answered += Answered(question, correct, chosen)
         if (!correct && kind.isCourse) retries += question
+        _state.update { it.copy(retriesAhead = retries.size) }
     }
 
     /** Answers an order question: [order] holds the indexes of its tiles in the order the learner put them. */

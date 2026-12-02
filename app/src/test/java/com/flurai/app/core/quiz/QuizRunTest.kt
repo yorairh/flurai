@@ -452,6 +452,19 @@ class QuizRunTest {
     }
 
     @Test
+    fun theLastQuestionKnowsMissedOnesComeBackAfterIt() = runTest {
+        // so its button says Continue, not See result
+        backend.questions = (1..2).map { courseQuestion(it) }
+        val run = run(QuizKind.CourseLesson(3))
+        run.start()
+        run.answer(right = false)
+        run.choose(0)
+        assertEquals(1, run.state.value.retriesAhead)
+        run.next()
+        assertTrue(run.state.value.retry)
+    }
+
+    @Test
     fun aQuizThatIsNotPartOfTheCourseHasNoSecondTry() = runTest {
         backend.questions = (1..2).map { question(it) }
         val run = run(QuizKind.Quick)

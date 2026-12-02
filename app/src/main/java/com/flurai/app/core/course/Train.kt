@@ -104,7 +104,12 @@ fun gapPieces(sentence: Sentence, blank: GapBlank): List<GapPiece> = sentence.se
         i != blank.segment -> listOf(GapPiece(s.said, if (s.unseen) null else s.ruby?.let { it + particle }))
         blank.part == "particle" -> listOf(GapPiece(s.text, s.ruby), GapPiece("", null, isBlank = true))
         blank.part == "text" -> listOf(GapPiece("", null, isBlank = true), GapPiece(particle, null))
-        else -> listOf(GapPiece(s.text.dropLast(blank.chars), null), GapPiece("", null, isBlank = true), GapPiece(particle, null))
+        else -> {
+            // 日本人[だ]: the markup loses the same kana at its end, so the kanji keep their readings
+            val ending = s.text.takeLast(blank.chars)
+            val ruby = s.ruby?.takeIf { it.endsWith(ending) }?.dropLast(blank.chars)
+            listOf(GapPiece(s.text.dropLast(blank.chars), ruby), GapPiece("", null, isBlank = true), GapPiece(particle, null))
+        }
     }.filter { it.isBlank || it.text.isNotEmpty() }
 }
 
@@ -160,6 +165,12 @@ fun checkTrain(sentence: Sentence, built: List<String>): TrainCheck {
     val engineTexts = sentence.segments.filter { it.isEngine }.map { it.text }.toSet()
     return when {
         built.isEmpty() -> TrainCheck(false, "The track is empty. Every train needs its cars and an engine.")
+        // a noun put last without its だ (先生 for 先生だ)
+        engine.role == Role.B && engine.engine == "copula" && lastBuilt != null && lastBuilt != engine.text && engine.text.startsWith(lastBuilt) ->
+            TrainCheck(false, "$lastBuilt alone can't pull the train: a noun needs だ to be an engine.")
+        // something else at the end that looks like an engine (a wrong one on offer)
+        engine.isEngine && lastBuilt != null && lastBuilt !in answer && lastBuilt !in engineTexts ->
+            TrainCheck(false, "$lastBuilt is not the engine of this sentence. Look at what the sentence says it does or is.")
         engine.isEngine && lastBuilt != engine.text && lastBuilt !in engineTexts ->
             TrainCheck(false, "Every train ends with its engine. The engine is what makes the sentence move.")
         engine.isEngine && lastBuilt != engine.text -> TrainCheck(false, "The engine is in the wrong place: it always comes at the end of the train.")

@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,23 +32,28 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
@@ -71,10 +76,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.flurai.app.core.content.CourseLessonEntity
 import com.flurai.app.core.course.CourseBlock
 import com.flurai.app.core.course.CoursePage
 import com.flurai.app.core.course.CourseStatus
 import com.flurai.app.core.course.SELF_TEST_SIZES
+import com.flurai.app.core.course.SUMMARY_BLOCK
 import com.flurai.app.core.course.isNote
 import com.flurai.app.core.course.tableLayout
 import com.flurai.app.ui.components.BackTopAppBar
@@ -157,6 +164,9 @@ private fun CourseProgressHeader(state: CourseListState) {
 @Composable
 private fun NextLessonHero(state: CourseListState, onOpenLesson: (Int) -> Unit) {
     val next = state.next
+    // the next lesson's own state: a lesson already tried says so, and the button goes back to it
+    val tried = state.rows.filterIsInstance<CourseRow.Entry>().firstOrNull { it.item.lesson.id == next?.id }?.item?.best
+    val first = state.passed == 0 && next?.position == 1 && tried == null
     Surface(
         shape = RoundedCornerShape(24.dp),
         color = MaterialTheme.colorScheme.primaryContainer,
@@ -172,7 +182,7 @@ private fun NextLessonHero(state: CourseListState, onOpenLesson: (Int) -> Unit) 
             }
             Text(
                 when {
-                    state.passed == 0 && next.position == 1 -> "START HERE"
+                    first -> "START HERE"
                     next.isNote() -> "NEXT · NOTE ${next.number}"
                     else -> "NEXT · LESSON ${next.number}"
                 },
@@ -185,7 +195,14 @@ private fun NextLessonHero(state: CourseListState, onOpenLesson: (Int) -> Unit) 
             Text(next.summary, style = MaterialTheme.typography.bodyLarge, maxLines = 3, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(16.dp))
             Button(onClick = { onOpenLesson(next.id) }, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                Text(if (state.passed == 0 && next.position == 1) "Start the first lesson" else if (next.isNote()) "Read the note" else "Start the lesson")
+                Text(
+                    when {
+                        first -> "Start the first lesson"
+                        next.isNote() -> "Read the note"
+                        tried != null -> "Continue the lesson"
+                        else -> "Start the lesson"
+                    },
+                )
             }
         }
     }
@@ -347,33 +364,33 @@ fun CourseLessonScreen(
     val lesson = state.lesson
     val context = androidx.compose.ui.platform.LocalContext.current
     Column(Modifier.fillMaxSize()) {
+        // the top bar carries the lesson number, level and state; only the title sits under it, so the page gets
+        // the room
         BackTopAppBar(
-            title = {},
+            title = {
+                if (lesson != null) Text(
+                    lessonLine(lesson, state),
+                    style = MaterialTheme.typography.labelLarge.copy(letterSpacing = 1.sp),
+                    color = MaterialTheme.colorScheme.secondary,
+                    maxLines = 1,
+                )
+            },
             onBack = onBack,
             actions = {
                 // the test is one tap away on every page
                 if (lesson != null && !lesson.isNote()) TextButton(onClick = { onTakeTest(lesson.id) }) { Text("Test") }
+                if (lesson != null) LessonMenu(state, onOpenPoint) {
+                    lesson.video?.let { video -> context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(video))) }
+                }
             },
         )
         MissingVoiceBanner(viewModel.speaker)
         if (lesson == null) return@Column
-        Column(Modifier.padding(horizontal = 20.dp)) {
-            Text(
-                (if (lesson.isNote()) "NOTE " else "LESSON ") + lesson.number,
-                style = MaterialTheme.typography.labelLarge.copy(letterSpacing = 1.5.sp),
-                color = MaterialTheme.colorScheme.secondary,
-            )
-            Text(
-                lesson.title,
-                style = MaterialTheme.typography.headlineMedium.japanese().copy(fontWeight = FontWeight.Bold),
-                modifier = Modifier.padding(top = 2.dp),
-            )
-            Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (!lesson.isNote()) lesson.jlpt?.let { Badge("N$it") }
-                if (state.status == CourseStatus.Done && !lesson.isNote()) Badge("Passed")
-                state.best?.let { Text("Best $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            }
-        }
+        Text(
+            lesson.title,
+            style = MaterialTheme.typography.titleLarge.japanese().copy(fontWeight = FontWeight.Bold),
+            modifier = Modifier.padding(horizontal = 20.dp),
+        )
         val pages = state.pages
         if (pages.isEmpty()) return@Column
         val pager = rememberPagerState { pages.size }
@@ -386,17 +403,16 @@ fun CourseLessonScreen(
             modifier = Modifier.weight(1f).padding(top = 12.dp),
         ) { index ->
             val page = pages[index]
-            PageCard(page, viewModel::speak) {
-                if (index == pages.lastIndex) {
-                    LessonEnd(state, onOpenPoint) {
-                        lesson.video?.let { video -> context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(video))) }
-                    }
-                }
-            }
+            PageCard(page, viewModel::speak)
         }
-        PageDots(pages.size, pager.currentPage)
         val last = pager.currentPage == pages.lastIndex
-        Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp)) {
+        // the dots and the button share one row
+        Row(
+            Modifier.fillMaxWidth().padding(start = 24.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            PageDots(pages.size, pager.currentPage, Modifier.weight(1f))
             Button(
                 onClick = {
                     when {
@@ -405,7 +421,7 @@ fun CourseLessonScreen(
                         else -> onTakeTest(lesson.id)
                     }
                 },
-                modifier = Modifier.fillMaxWidth().height(56.dp),
+                modifier = Modifier.height(48.dp),
             ) {
                 Text(
                     when {
@@ -420,9 +436,20 @@ fun CourseLessonScreen(
     }
 }
 
+/** The top bar's line: "Lesson 1 · N5 · Passed · best 9 of 10", or "Note 8.5". */
+private fun lessonLine(lesson: CourseLessonEntity, state: CourseLessonState): String {
+    if (lesson.isNote()) return "Note ${lesson.number}"
+    return listOfNotNull(
+        "Lesson ${lesson.number}",
+        lesson.jlpt?.let { "N$it" },
+        "Passed".takeIf { state.status == CourseStatus.Done },
+        state.best?.let { "best $it" },
+    ).joinToString(" · ")
+}
+
 /** One page: its title, the sentence it is about drawn as a train, then its blocks. A long page scrolls. */
 @Composable
-private fun PageCard(page: CoursePage, speak: (String, Boolean) -> Unit, footer: @Composable () -> Unit) {
+private fun PageCard(page: CoursePage, speak: (String, Boolean) -> Unit) {
     Surface(
         shape = RoundedCornerShape(24.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -434,23 +461,23 @@ private fun PageCard(page: CoursePage, speak: (String, Boolean) -> Unit, footer:
         ) {
             // the play button sits by the title, so it never covers the train
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(page.title, style = MaterialTheme.typography.headlineSmall.japanese().copy(fontWeight = FontWeight.Bold), modifier = Modifier.weight(1f))
+                Text(page.title, style = MaterialTheme.typography.titleLarge.japanese().copy(fontWeight = FontWeight.Bold), modifier = Modifier.weight(1f))
                 page.train?.let { train -> SentenceSpeakButton(onSpeak = { slow -> speak(train.spoken, slow) }) }
             }
             page.train?.let { train -> SentenceTrain(train) }
             page.blocks.forEach { block -> BlockView(block, speak) }
-            footer()
         }
     }
 }
 
 @Composable
-private fun PageDots(count: Int, current: Int) {
-    if (count < 2) return
+private fun PageDots(count: Int, current: Int, modifier: Modifier = Modifier) {
     Row(
-        Modifier.fillMaxWidth().padding(top = 12.dp).semantics { contentDescription = "Page ${current + 1} of $count" },
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        modifier.semantics { contentDescription = "Page ${current + 1} of $count" },
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (count < 2) return@Row
         repeat(count) { i ->
             Box(
                 Modifier.size(if (i == current) 10.dp else 8.dp).clip(CircleShape)
@@ -460,30 +487,44 @@ private fun PageDots(count: Int, current: Int) {
     }
 }
 
-/** At the end of the last page: the reference points, the original video, the credit. */
+/**
+ * The top bar's menu: the original lesson's video (always there, it is the credit), the grammar reference points the
+ * lesson links to, and the credit line.
+ */
 @Composable
-private fun LessonEnd(state: CourseLessonState, onOpenPoint: (Int) -> Unit, onOpenVideo: () -> Unit) {
-    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        HorizontalDivider()
+private fun LessonMenu(state: CourseLessonState, onOpenPoint: (Int) -> Unit, onOpenVideo: () -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    IconButton(onClick = { open = true }) { Icon(Icons.Filled.MoreVert, contentDescription = "More about this lesson") }
+    DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        if (state.lesson?.video != null) {
+            DropdownMenuItem(
+                text = { Text("Watch the original lesson") },
+                leadingIcon = { Icon(Icons.Filled.PlayArrow, contentDescription = null) },
+                onClick = { open = false; onOpenVideo() },
+            )
+        }
         if (state.related.isNotEmpty()) {
-            Text("See also in the grammar reference", style = MaterialTheme.typography.titleSmall)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                state.related.forEach { point ->
-                    FilterChip(selected = false, onClick = { onOpenPoint(point.id) }, label = { Text(point.pattern, style = MaterialTheme.typography.labelLarge.japanese()) })
-                }
+            HorizontalDivider()
+            Text(
+                "In the grammar reference",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            )
+            state.related.forEach { point ->
+                DropdownMenuItem(
+                    text = { Text(point.pattern, style = MaterialTheme.typography.bodyLarge.japanese()) },
+                    onClick = { open = false; onOpenPoint(point.id) },
+                )
             }
         }
-        if (state.lesson?.video != null) {
-            OutlinedButton(onClick = onOpenVideo, modifier = Modifier.fillMaxWidth()) { Text("Watch the original lesson") }
-        }
-        Text(CREDIT, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
-
-@Composable
-private fun Badge(text: String) {
-    Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.secondaryContainer) {
-        Text(text, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp))
+        HorizontalDivider()
+        Text(
+            CREDIT,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.widthIn(max = 260.dp).padding(horizontal = 12.dp, vertical = 8.dp),
+        )
     }
 }
 
@@ -526,6 +567,12 @@ private fun BlockView(block: CourseBlock, speak: (String, Boolean) -> Unit) {
             }
         }
         "table" -> TableView(block)
+        // the closing page's points: the page is the frame, so they are a plain list
+        SUMMARY_BLOCK -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            block.items.orEmpty().forEachIndexed { i, item ->
+                FuriganaText("•  $item", block.itemsRuby?.getOrNull(i)?.let { "•  $it" }, MaterialTheme.typography.bodyLarge.japanese())
+            }
+        }
     }
 }
 
@@ -548,7 +595,8 @@ private fun TableView(block: CourseBlock) {
                     Column(Modifier.horizontalScroll(scroll)) {
                         rows.forEachIndexed { index, row ->
                             if (index > 0) HorizontalDivider()
-                            Row {
+                            // bottom-aligned: a cell with readings over it keeps its text on the same line as the others
+                            Row(verticalAlignment = Alignment.Bottom) {
                                 row.forEachIndexed { col, cell ->
                                     val base = (if (index == 0) MaterialTheme.typography.labelLarge else MaterialTheme.typography.bodyMedium).japanese()
                                     FuriganaText(

@@ -74,7 +74,8 @@ fun CourseQuestionView(
     onSpeak: (String, Boolean) -> Unit,
 ) {
     val answered = state.selected != null
-    val last = state.total != null && state.number >= state.total
+    // the last question of the first pass is not the end when missed ones come back
+    val last = state.total != null && state.number >= state.total && (state.retry || state.retriesAhead == 0)
     // what is on the track or in the answer row before Check
     var placed by remember(question) { mutableStateOf(listOf<Int>()) }
     val needsCheck = question.kind == QuestionKind.CourseTrain || question.kind == QuestionKind.CourseOrder
@@ -121,7 +122,9 @@ fun CourseQuestionView(
 private fun Progress(state: QuizRunState) {
     val total = state.total ?: return
     Row(verticalAlignment = Alignment.CenterVertically) {
-        StudyProgressBar(progress = { (state.number - 1f) / total }, modifier = Modifier.weight(1f))
+        // an answered question counts as done
+        val done = state.number - if (state.selected == null) 1f else 0f
+        StudyProgressBar(progress = { done / total }, modifier = Modifier.weight(1f))
         Text(
             if (state.retry) "Second try · ${state.number}/$total" else "${state.number}/$total",
             style = MaterialTheme.typography.labelLarge,
@@ -284,7 +287,8 @@ private fun GapSentence(sentence: Sentence, question: Question, filled: String? 
                     }
                 }
             } else {
-                FuriganaText(piece.text, piece.ruby, style, show = show)
+                // the gap box sits right next to it: a reading must not reach over the box
+                FuriganaText(piece.text, piece.ruby, style, show = show, contained = true)
             }
         }
     }
@@ -370,13 +374,15 @@ private fun Feedback(state: QuizRunState, question: Question, onSpeak: (String, 
     Spacer(Modifier.height(20.dp))
     val sentence = question.sentence
     Row(verticalAlignment = Alignment.CenterVertically) {
-        SectionLabel(if (right) "The train" else "The answer", Modifier.weight(1f))
+        // "The train" only over a drawn train
+        SectionLabel(if (right && sentence != null) "The train" else "The answer", Modifier.weight(1f))
         spoken(question)?.let { text -> SentenceSpeakButton(onSpeak = { slow -> onSpeak(text, slow) }) }
     }
     if (sentence != null) {
         // an unmask question's answer is who ∅ stands for: show it on the zero car
         val shown = if (question.kind == QuestionKind.CourseUnmask) {
-            sentence.copy(segments = sentence.segments.map { if (it.role == "zero") it.copy(stands = question.correctOption) else it })
+            // the car keeps its own short label (it, the drink); the option's full wording would stretch the car
+            sentence.copy(segments = sentence.segments.map { if (it.role == "zero" && it.stands == null) it.copy(stands = question.correctOption) else it })
         } else {
             sentence
         }
@@ -431,9 +437,11 @@ private fun AnswerPanel(state: QuizRunState, question: Question, right: Boolean,
                 }
                 question.kind == QuestionKind.CourseTap -> {
                     QText(question.prompt, question, MaterialTheme.typography.titleLarge.japanese())
-                    Row { Text("The word: ", style = MaterialTheme.typography.titleMedium); QText(question.correctOption, question, MaterialTheme.typography.titleMedium.japanese()) }
+                    Row(verticalAlignment = Alignment.Bottom) { Text("The word: ", style = MaterialTheme.typography.titleMedium); QText(question.correctOption, question, MaterialTheme.typography.titleMedium.japanese()) }
                 }
                 else -> {
+                    // the question itself, so the answer makes sense on its own ("Which two parts…?")
+                    question.instruction?.let { QText(it, question, MaterialTheme.typography.bodyMedium.japanese(), color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     if (question.prompt.isNotBlank()) QText(question.prompt, question, MaterialTheme.typography.titleLarge.japanese())
                     QText(question.correctOption, question, MaterialTheme.typography.headlineSmall.japanese().copy(fontWeight = FontWeight.Bold))
                 }
@@ -441,7 +449,7 @@ private fun AnswerPanel(state: QuizRunState, question: Question, right: Boolean,
             if (!right) {
                 val mine = chosen ?: state.arranged
                 mine?.let {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    Row(verticalAlignment = Alignment.Bottom) {
                         Text("You chose: ", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         QText(it, question, MaterialTheme.typography.bodyMedium.japanese().copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.error)
                     }

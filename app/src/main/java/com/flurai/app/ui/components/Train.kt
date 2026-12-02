@@ -4,10 +4,11 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,7 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -94,35 +94,38 @@ fun SentenceTrain(sentence: Sentence, modifier: Modifier = Modifier, panel: Bool
 
 /**
  * The cars of a train on their track. [onCarClick] makes each car tappable (the train builder takes a car off the
- * track). A train wider than the screen scrolls, with a fade and an arrow at the edge.
+ * track). A train wider than the screen goes on over a second track under the first, so the engine is never hidden.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun Train(segments: List<Segment>, modifier: Modifier = Modifier, onCarClick: ((Int) -> Unit)? = null) {
     val colors = rememberCourseColors()
-    val scroll = rememberScrollState()
     // the A and B letters only over a real train: one with a B-engine
     val letters = segments.any { it.role == Role.B }
     val flags = segments.any { it.role == Role.FLAG }
     val engines = segments.any { it.isEngine }
-    Box(modifier.fillMaxWidth()) {
-        Row(
-            Modifier
-                .horizontalScroll(scroll)
-                .drawBehind {
-                    val y = size.height - 3.dp.toPx()
-                    drawLine(colors.track, Offset(0f, y), Offset(size.width, y), 2.dp.toPx())
-                }
-                .padding(end = 8.dp)
-                .height(IntrinsicSize.Max),
-            verticalAlignment = Alignment.Bottom,
-        ) {
-            segments.forEachIndexed { index, segment ->
+    FlowRow(
+        modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        itemVerticalAlignment = Alignment.Bottom,
+    ) {
+        segments.forEachIndexed { index, segment ->
+            // a car with the coupling before it is one piece, each on its own bit of track, so a line can break
+            // between any two cars
+            Row(
+                Modifier
+                    .drawBehind {
+                        val y = size.height - 3.dp.toPx()
+                        drawLine(colors.track, Offset(0f, y), Offset(size.width, y), 2.dp.toPx())
+                    }
+                    .height(IntrinsicSize.Max),
+                verticalAlignment = Alignment.Bottom,
+            ) {
                 if (index > 0) Coupling(colors)
                 val click = onCarClick?.let { { it(index) } }
                 Car(segment, colors, letters, flags, engines, click)
             }
         }
-        ScrollFade(scroll, Modifier.align(Alignment.CenterEnd))
     }
 }
 
@@ -188,7 +191,9 @@ private fun Car(segment: Segment, colors: CourseColors, letters: Boolean, flags:
                 color = colors.letter,
             )
         }
-        if (flags) FlagPole(if (role == Role.FLAG) segment.particle else null, colors)
+        // only the flag car is taller: the cars stand on the track (bottom-aligned), so the other cars' letters still
+        // line up, and a second line of a long train gets no empty room for a flag
+        if (flags && role == Role.FLAG) FlagPole(segment.particle, colors)
         // the chimney's room is kept over every car of a train with an engine, so the A and B line up
         if (engine) Chimney(colors) else if (engines) Spacer(Modifier.height(12.dp))
         Box(contentAlignment = Alignment.Center) {

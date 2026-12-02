@@ -20,6 +20,20 @@ class CourseTest {
     private fun progress(id: Int, passed: Boolean = true, missed: String = "") =
         CourseProgressEntity("u", id, if (passed) 9 else 5, 10, if (passed) 100L else null, 1, missed, 100L)
 
+    @Test
+    fun theRememberBoxBecomesTheSummaryPage() {
+        val body = """[{"title":"One","blocks":[{"type":"text","text":"hi"}]},
+            {"title":"Two","blocks":[{"type":"text","text":"yo"},{"type":"keypoints","title":"Remember","items":["a","b"]}]}]"""
+        val pages = parsePages(body)
+        assertEquals(listOf("One", "Two", SUMMARY_TITLE), pages.map { it.title })
+        assertEquals(listOf("text"), pages[1].blocks.map { it.type })
+        assertEquals(SUMMARY_BLOCK, pages[2].blocks.single().type)
+        assertEquals(listOf("a", "b"), pages[2].blocks.single().items)
+        // other key points stay where they are
+        val kept = """[{"title":"One","blocks":[{"type":"keypoints","title":"The four sticky stems","items":["a"]}]}]"""
+        assertEquals(listOf("One"), parsePages(kept).map { it.title })
+    }
+
     // -- status and the next entry ----------------------------------------------------------------------
 
     @Test
@@ -350,6 +364,17 @@ class CourseTest {
         )
         val q = courseQuestion(entity, 5, Random(1))!!
         assertEquals("{私|わたし}が{電気|でんき}を{消|け}した", q.ruby["私が電気を消した"])
+    }
+
+    @Test
+    fun theSentenceOfATapQuestionHasTheJoinedFurigana() {
+        // shown after the answer: 弟が走る with its readings
+        val entity = CourseQuestionEntity(
+            11, 1, "tap", "Tap the engine", "", null, """["弟が","走る"]""", 1, "x",
+            ruby = """{"options": ["{弟|おとうと}が", "{走|はし}る"]}""",
+        )
+        val q = courseQuestion(entity, 5, Random(1))!!
+        assertEquals("{弟|おとうと}が{走|はし}る", q.ruby[q.prompt])
     }
 
     @Test

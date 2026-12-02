@@ -207,7 +207,23 @@ data class CoursePage(val title: String, val train: Sentence? = null, val blocks
 
 /** The pages of a lesson body; empty when the stored text cannot be read. */
 fun parsePages(body: String): List<CoursePage> =
-    runCatching { json.decodeFromString(ListSerializer(CoursePage.serializer()), body) }.getOrDefault(emptyList())
+    runCatching { json.decodeFromString(ListSerializer(CoursePage.serializer()), body) }.let { withSummaryPage(it.getOrDefault(emptyList())) }
+
+/** The title of the lesson's closing page and the block type of its points (drawn as a plain list, not a box). */
+const val SUMMARY_TITLE = "Summary"
+const val SUMMARY_BLOCK = "summary"
+
+/**
+ * A lesson's "Remember" box closes its last page; the app shows it as a page of its own, so the last section ends
+ * where the original does and the summary reads as one.
+ */
+internal fun withSummaryPage(pages: List<CoursePage>): List<CoursePage> {
+    val last = pages.lastOrNull() ?: return pages
+    val box = last.blocks.lastOrNull()?.takeIf { it.type == "keypoints" && it.title == "Remember" } ?: return pages
+    val rest = last.copy(blocks = last.blocks.dropLast(1))
+    val summary = CoursePage(SUMMARY_TITLE, blocks = listOf(box.copy(type = SUMMARY_BLOCK, title = null)))
+    return pages.dropLast(1) + rest + summary
+}
 
 /**
  * Furigana markup stored as a JSON object, as a map from the plain text to its markup: `{"title": "...",
@@ -279,8 +295,9 @@ fun courseQuestion(entity: CourseQuestionEntity, jlpt: Int, random: Random): Que
         mapOf("options" to options),
         data.why,
     )
-    if (entity.type == "order" && options.any { it in ruby }) {
-        // the right arrangement is the pieces joined: its markup is the pieces' markup joined
+    // a tap question's sentence is its words joined (shown after the answer), an order question's answer the
+    // pieces joined: the markup is the pieces' markup joined
+    if ((entity.type == "order" || entity.type == "tap") && options.any { it in ruby }) {
         ruby = ruby + (options.joinToString("") to options.joinToString("") { ruby[it] ?: it })
     }
     return when (entity.type) {
