@@ -214,14 +214,17 @@ const val SUMMARY_TITLE = "Summary"
 const val SUMMARY_BLOCK = "summary"
 
 /**
- * A lesson's "Remember" box closes its last page; the app shows it as a page of its own, so the last section ends
- * where the original does and the summary reads as one.
+ * The key-points box on a lesson's last page ("Remember", or one with its own title such as "The detectives") is
+ * the lesson's summary; the app shows it as a page of its own, so the last section ends where the original does
+ * and the summary reads as one. A box with its own title keeps it as the list's heading.
  */
 internal fun withSummaryPage(pages: List<CoursePage>): List<CoursePage> {
     val last = pages.lastOrNull() ?: return pages
-    val box = last.blocks.lastOrNull()?.takeIf { it.type == "keypoints" && it.title == "Remember" } ?: return pages
-    val rest = last.copy(blocks = last.blocks.dropLast(1))
-    val summary = CoursePage(SUMMARY_TITLE, blocks = listOf(box.copy(type = SUMMARY_BLOCK, title = null)))
+    val at = last.blocks.indexOfLast { it.type == "keypoints" }.takeIf { it >= 0 } ?: return pages
+    val box = last.blocks[at]
+    val rest = last.copy(blocks = last.blocks.filterIndexed { i, _ -> i != at })
+    val heading = box.title?.takeIf { it != "Remember" }
+    val summary = CoursePage(SUMMARY_TITLE, blocks = listOf(box.copy(type = SUMMARY_BLOCK, title = heading)))
     return pages.dropLast(1) + rest + summary
 }
 

@@ -40,7 +40,9 @@ The course follows Cure Dolly's lessons, transcribed at **https://kellenok.githu
 
 **One page per `##` section of the transcript, in order** (an intro before the first `##` is a page too). A long section stays one page: the page scrolls; never split a section awkwardly. Each page: a `title` (the section's idea), an optional `train` (the key of the sentence the page is about, drawn at the top), then `blocks`:
 
-`text` (`**bold**` only), `example` (`jp`, `en`), `train` (`sentence`: another sentence on the same page), `table` (`title`, `rows`, first row the header; short cells), `keypoints` (`title`, `items`; one "Remember" box on the last page), `dialogue` (`lines` of `who`, `jp`, `en`), `heading` (rarely needed).
+`text` (`**bold**` only), `example` (`jp`, `en`), `train` (`sentence`: another sentence on the same page), `table` (`title`, `rows`, first row the header; short cells), `keypoints` (`title`, `items`; one "Remember" box on the last page, see below), `dialogue` (`lines` of `who`, `jp`, `en`), `heading` (rarely needed).
+
+**The summary.** The app (`withSummaryPage` in `core/course/Course.kt`) takes the **last `keypoints` block of the last page**, whatever its title, off that page and shows it as a closing page of its own, "Summary", as a plain list without the box. A title other than "Remember" stays as the list's heading. So put the lesson's summary there, and only there: key points meant to stay inside a section go on an earlier page. Text on the last page must not lean on the box ("these are…", "below"), since the box is no longer under it. Lessons without a closing box simply have no Summary page.
 
 Give most pages a featured train: it is what the learner sees first. Explain the idea before its recipe, and every rule the learner must apply gets an example (a train, an `example` or a table row from the transcript).
 

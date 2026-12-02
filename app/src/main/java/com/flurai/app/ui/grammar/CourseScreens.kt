@@ -565,6 +565,7 @@ private fun BlockView(block: CourseBlock, speak: (String, Boolean) -> Unit) {
         "table" -> TableView(block)
         // the closing page's points: the page is the frame, so they are a plain list
         SUMMARY_BLOCK -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            block.title?.let { Text(it, style = MaterialTheme.typography.titleMedium.japanese(), fontWeight = FontWeight.SemiBold) }
             block.items.orEmpty().forEachIndexed { i, item ->
                 FuriganaText("•  $item", block.itemsRuby?.getOrNull(i)?.let { "•  $it" }, MaterialTheme.typography.bodyLarge.japanese())
             }

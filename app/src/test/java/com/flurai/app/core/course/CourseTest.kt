@@ -29,9 +29,15 @@ class CourseTest {
         assertEquals(listOf("text"), pages[1].blocks.map { it.type })
         assertEquals(SUMMARY_BLOCK, pages[2].blocks.single().type)
         assertEquals(listOf("a", "b"), pages[2].blocks.single().items)
-        // other key points stay where they are
-        val kept = """[{"title":"One","blocks":[{"type":"keypoints","title":"The four sticky stems","items":["a"]}]}]"""
-        assertEquals(listOf("One"), parsePages(kept).map { it.title })
+        // a box with its own title, even with text after it, becomes the summary too and keeps its title
+        val named = """[{"title":"One","blocks":[{"type":"text","text":"hi"},{"type":"keypoints","title":"The detectives","items":["a"]},{"type":"text","text":"yo"}]}]"""
+        val namedPages = parsePages(named)
+        assertEquals(listOf("One", SUMMARY_TITLE), namedPages.map { it.title })
+        assertEquals(listOf("hi", "yo"), namedPages[0].blocks.map { it.text })
+        assertEquals("The detectives", namedPages[1].blocks.single().title)
+        // key points on earlier pages stay where they are
+        val earlier = """[{"title":"One","blocks":[{"type":"keypoints","items":["a"]}]},{"title":"Two","blocks":[{"type":"text","text":"yo"}]}]"""
+        assertEquals(listOf("One", "Two"), parsePages(earlier).map { it.title })
     }
 
     // -- status and the next entry ----------------------------------------------------------------------
