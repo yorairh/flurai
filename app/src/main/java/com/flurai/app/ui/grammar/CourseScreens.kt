@@ -436,14 +436,14 @@ fun CourseLessonScreen(
     }
 }
 
-/** The top bar's line: "Lesson 1 · N5 · Passed · best 9/10", or "Note 8.5". */
+/** The top bar's line: "Lesson 1 · N5 · Passed · 9/10" (the best score), "Lesson 1 · N5 · best 6/10", or "Note 8.5". */
 private fun lessonLine(lesson: CourseLessonEntity, state: CourseLessonState): String {
     if (lesson.isNote()) return "Note ${lesson.number}"
     return listOfNotNull(
         "Lesson ${lesson.number}",
         lesson.jlpt?.let { "N$it" },
         "Passed".takeIf { state.status == CourseStatus.Done },
-        state.best?.let { "best ${it.replace(" of ", "/")}" },
+        state.best?.replace(" of ", "/")?.let { if (state.status == CourseStatus.Done) it else "best $it" },
     ).joinToString(" · ")
 }
 
@@ -459,12 +459,8 @@ private fun PageCard(page: CoursePage, speak: (String, Boolean) -> Unit) {
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            // the play button sits by the title, so it never covers the train
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(page.title, style = MaterialTheme.typography.titleLarge.japanese().copy(fontWeight = FontWeight.Bold), modifier = Modifier.weight(1f))
-                page.train?.let { train -> SentenceSpeakButton(onSpeak = { slow -> speak(train.spoken, slow) }) }
-            }
-            page.train?.let { train -> SentenceTrain(train) }
+            Text(page.title, style = MaterialTheme.typography.titleLarge.japanese().copy(fontWeight = FontWeight.Bold))
+            page.train?.let { train -> SentenceTrain(train, onSpeak = { slow -> speak(train.spoken, slow) }) }
             page.blocks.forEach { block -> BlockView(block, speak) }
         }
     }
@@ -552,7 +548,7 @@ private fun BlockView(block: CourseBlock, speak: (String, Boolean) -> Unit) {
             }
         }
         "dialogue" -> DialogueView(block, speak)
-        "train" -> block.sentence?.let { SentenceTrain(it) }
+        "train" -> block.sentence?.let { train -> SentenceTrain(train, onSpeak = { slow -> speak(train.spoken, slow) }) }
         "keypoints" -> Surface(
             shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.primaryContainer,

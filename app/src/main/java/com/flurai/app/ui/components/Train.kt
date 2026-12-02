@@ -68,9 +68,12 @@ import com.flurai.app.ui.theme.rememberCourseColors
  * builder and the feedback after an answer.
  */
 
-/** A sentence's train with what it says under it: the kind of engine, the word-by-word gloss and the English. */
+/**
+ * A sentence's train with what it says under it: the kind of engine, the word-by-word gloss and the English.
+ * [onSpeak] adds a play button by the English line, as on an example sentence (`slow` on a long press).
+ */
 @Composable
-fun SentenceTrain(sentence: Sentence, modifier: Modifier = Modifier, panel: Boolean = true) {
+fun SentenceTrain(sentence: Sentence, modifier: Modifier = Modifier, panel: Boolean = true, onSpeak: ((slow: Boolean) -> Unit)? = null) {
     val colors = rememberCourseColors()
     val content: @Composable () -> Unit = {
         Column(Modifier.fillMaxWidth().padding(if (panel) 16.dp else 0.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -84,7 +87,17 @@ fun SentenceTrain(sentence: Sentence, modifier: Modifier = Modifier, panel: Bool
             } else if (sentence.jp != null) {
                 FuriganaText(sentence.jp, null, MaterialTheme.typography.titleMedium.japanese())
             }
-            sentence.en?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            // every train on a page has its own play button, by its English line (under the train, so it never
+            // covers a car)
+            if (sentence.en != null || onSpeak != null) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(sentence.en.orEmpty(), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                    if (onSpeak != null) {
+                        Spacer(Modifier.width(8.dp))
+                        SentenceSpeakButton(onSpeak = onSpeak)
+                    }
+                }
+            }
             sentence.caption?.let {
                 FuriganaText(it, sentence.captionRuby, MaterialTheme.typography.bodyMedium.japanese(), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
