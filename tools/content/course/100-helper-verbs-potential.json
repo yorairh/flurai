@@ -11,16 +11,16 @@
   "related": [432, 404],
   "readings": {"来 (come)": "{来|く} (come)"},
   "sentences": {
-    "s3": {"segments": [{"role": "flag", "text": "わたし", "particle": "は"}, {"role": "a", "text": "にほんご", "particle": "が"}, {"role": "b", "text": "できる", "engine": "verb"}], "gloss": "As for me, Japanese-が is-possible.", "en": "I can speak Japanese. (To me, Japanese is possible.)"},
+    "s3": {"segments": [{"role": "flag", "text": "わたし", "particle": "は"}, {"role": "a", "text": "にほんご", "particle": "が"}, {"role": "b", "text": "できる", "engine": "verb"}], "gloss": "As for me, Japanese-が is-possible.", "en": "As for me, Japanese is possible: I can speak Japanese."},
     "s4": {"segments": [{"role": "a", "text": "ほん", "particle": "が"}, {"role": "b", "text": "よめる", "engine": "verb"}], "gloss": "Book-が is-readable.", "en": "I can read the book. (The book is readable.)"},
     "s5": {"segments": [{"role": "a", "text": "わたし", "particle": "が"}, {"role": "white", "text": "ほん", "particle": "を"}, {"role": "b", "text": "よめる", "engine": "verb"}], "gloss": "I-が book-を can-read.", "en": "I can read the book. (stress on I)"},
     "s6": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "b", "text": "よめる", "engine": "verb"}], "gloss": "(∅が) can-read.", "en": "I can read."},
     "s7": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "b", "text": "あるけなかった", "engine": "adjective"}], "gloss": "(∅が) could-not-walk.", "en": "I couldn't walk."},
     "s8": {"segments": [{"role": "a", "text": "英語", "particle": "が"}, {"role": "b", "text": "話せる", "engine": "verb"}], "gloss": "English-が is-speakable.", "en": "I can speak English."},
-    "s9": {"segments": [{"role": "flag", "text": "弟", "particle": "は"}, {"role": "a", "text": "野菜", "particle": "が"}, {"role": "b", "text": "食べられない", "engine": "adjective"}], "gloss": "As for little brother, vegetables-が are-not-eatable.", "en": "My little brother can't eat vegetables."},
+    "s9": {"segments": [{"role": "flag", "text": "弟", "particle": "は"}, {"role": "a", "text": "野菜", "particle": "が"}, {"role": "b", "text": "食べられない", "engine": "adjective"}], "gloss": "As for little brother, vegetables-が are-not-eatable.", "en": "As for my little brother, he can't eat vegetables."},
     "s10": {"segments": [{"role": "white", "text": "日本", "particle": "の"}, {"role": "a", "text": "歌", "particle": "が"}, {"role": "b", "text": "歌える", "engine": "verb"}], "gloss": "Japan-の songs-が are-singable.", "en": "I can sing Japanese songs."},
     "s11": {"segments": [{"role": "white", "text": "ここ", "particle": "で"}, {"role": "a", "text": "お茶", "particle": "が"}, {"role": "b", "text": "飲める", "engine": "verb"}], "gloss": "Here-で tea-が is-drinkable.", "en": "You can drink tea here."},
-    "s12": {"segments": [{"role": "flag", "text": "朝", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "I"}, {"role": "b", "text": "起きられない", "engine": "adjective"}], "gloss": "As for mornings, (∅が) can't-get-up.", "en": "In the mornings I can't get up."},
+    "s12": {"segments": [{"role": "flag", "text": "朝", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "I"}, {"role": "b", "text": "起きられない", "engine": "adjective"}], "gloss": "As for mornings, (∅が) can't-get-up.", "en": "As for mornings, I can't get up."},
     "s13": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "b", "text": "食べられない", "engine": "adjective"}], "gloss": "(∅が) can't-eat.", "en": "I can't eat (any more)."},
     "s14": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "b", "text": "走れる", "engine": "verb"}], "gloss": "(∅が) can-run.", "en": "I can run."}
   },
@@ -81,12 +81,12 @@
     {"id": 50, "type": "choice", "instruction": "True or false?", "prompt": "The potential of ichidan verbs is just る.", "options": ["True", "False"], "answer": 1, "why": {"True": "Ichidan verbs take られる: たべられる."}, "note": "る for godan, られる for ichidan."},
     {"id": 51, "type": "choice", "instruction": "True or false?", "prompt": "The potential of する is できる.", "en": "The potential of する is できる.", "options": ["True", "False"], "answer": 0, "why": {"False": "する is irregular: its potential is できる."}, "note": "する → できる."},
     {"id": 60, "type": "choice", "instruction": "What is the main carriage?", "prompt": "手紙が読める。", "en": "(I) can read the letter. (The letter is readable.)", "options": ["手紙", "読める", "The speaker"], "answer": 0, "why": {"読める": "読める is the engine.", "The speaker": "が is on the letter, so the letter is the main carriage: it is readable."}, "note": "Watch the が: the letter is readable."},
-    {"id": 52, "type": "tap", "instruction": "Tap the main carriage", "options": ["弟は", "英語が", "話せる"], "answer": 1, "en": "My little brother can speak English.", "note": "英語が: English is speakable."},
-    {"id": 53, "type": "tap", "instruction": "Tap the potential verb", "options": ["妹は", "自転車が", "乗れる"], "answer": 2, "en": "My little sister can ride a bicycle.", "note": "乗れる: え-stem + る."},
+    {"id": 52, "type": "tap", "instruction": "Tap the main carriage", "options": ["弟は", "英語が", "話せる"], "answer": 1, "en": "As for my little brother, (he) can speak English.", "note": "英語が: English is speakable."},
+    {"id": 53, "type": "tap", "instruction": "Tap the potential verb", "options": ["妹は", "自転車が", "乗れる"], "answer": 2, "en": "As for my little sister, (she) can ride a bicycle.", "note": "乗れる: え-stem + る."},
     {"id": 54, "type": "tap", "instruction": "Tap the main carriage", "options": ["ここで", "手紙が", "書ける"], "answer": 1, "en": "(I) can write a letter here.", "note": "手紙が: the letter is writable."},
-    {"id": 55, "type": "order", "instruction": "Build the sentence", "prompt": "I can read English.", "en": "I can read English.", "options": ["私は", "英語が", "読める"], "note": "As for me, English is readable."},
-    {"id": 56, "type": "order", "instruction": "Build the sentence", "prompt": "My little brother can't eat vegetables.", "en": "My little brother can't eat vegetables.", "options": ["弟は", "野菜が", "食べられない"], "note": "The vegetables are not eatable."},
-    {"id": 57, "type": "order", "instruction": "Build the sentence", "prompt": "My little brother couldn't swim.", "en": "My little brother couldn't swim.", "options": ["弟は", "泳げ", "なかった"], "note": "泳げる is ichidan: 泳げ + なかった."},
+    {"id": 55, "type": "order", "instruction": "Build the sentence", "prompt": "As for me, (I) can read English.", "en": "As for me, (I) can read English.", "options": ["私は", "英語が", "読める"], "note": "As for me, English is readable."},
+    {"id": 56, "type": "order", "instruction": "Build the sentence", "prompt": "As for my little brother, (he) can't eat vegetables.", "en": "As for my little brother, (he) can't eat vegetables.", "options": ["弟は", "野菜が", "食べられない"], "note": "The vegetables are not eatable."},
+    {"id": 57, "type": "order", "instruction": "Build the sentence", "prompt": "As for my little brother, (he) couldn't swim.", "en": "As for my little brother, (he) couldn't swim.", "options": ["弟は", "泳げ", "なかった"], "note": "泳げる is ichidan: 泳げ + なかった."},
     {"id": 59, "type": "order", "instruction": "Build the sentence", "prompt": "Can (you) go to school tomorrow?", "en": "Can (you) go to school tomorrow?", "options": ["明日", "学校に", "行ける？"], "note": "く → け + る: 行ける."}
   ]
 }
