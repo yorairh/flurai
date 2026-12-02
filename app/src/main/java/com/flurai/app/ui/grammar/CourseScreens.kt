@@ -370,7 +370,7 @@ fun CourseLessonScreen(
             title = {
                 if (lesson != null) Text(
                     lessonLine(lesson, state),
-                    style = MaterialTheme.typography.labelLarge.copy(letterSpacing = 1.sp),
+                    style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.secondary,
                     maxLines = 1,
                 )
@@ -436,14 +436,14 @@ fun CourseLessonScreen(
     }
 }
 
-/** The top bar's line: "Lesson 1 · N5 · Passed · best 9 of 10", or "Note 8.5". */
+/** The top bar's line: "Lesson 1 · N5 · Passed · best 9/10", or "Note 8.5". */
 private fun lessonLine(lesson: CourseLessonEntity, state: CourseLessonState): String {
     if (lesson.isNote()) return "Note ${lesson.number}"
     return listOfNotNull(
         "Lesson ${lesson.number}",
         lesson.jlpt?.let { "N$it" },
         "Passed".takeIf { state.status == CourseStatus.Done },
-        state.best?.let { "best $it" },
+        state.best?.let { "best ${it.replace(" of ", "/")}" },
     ).joinToString(" · ")
 }
 

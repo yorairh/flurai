@@ -40,6 +40,10 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.layout.SubcomposeLayout
+import androidx.compose.ui.unit.Constraints
+import kotlin.math.roundToInt
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -47,6 +51,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.flurai.app.core.course.Role
 import com.flurai.app.core.course.Segment
 import com.flurai.app.core.course.Sentence
@@ -94,7 +99,8 @@ fun SentenceTrain(sentence: Sentence, modifier: Modifier = Modifier, panel: Bool
 
 /**
  * The cars of a train on their track. [onCarClick] makes each car tappable (the train builder takes a car off the
- * track). A train wider than the screen goes on over a second track under the first, so the engine is never hidden.
+ * track). A train a little wider than the space is drawn a little smaller ([MIN_TRAIN_SCALE] at the least); a longer
+ * one goes on over a second track under the first, so the engine is never hidden.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -104,11 +110,7 @@ fun Train(segments: List<Segment>, modifier: Modifier = Modifier, onCarClick: ((
     val letters = segments.any { it.role == Role.B }
     val flags = segments.any { it.role == Role.FLAG }
     val engines = segments.any { it.isEngine }
-    FlowRow(
-        modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        itemVerticalAlignment = Alignment.Bottom,
-    ) {
+    val cars: @Composable () -> Unit = {
         segments.forEachIndexed { index, segment ->
             // a car with the coupling before it is one piece, each on its own bit of track, so a line can break
             // between any two cars
@@ -127,7 +129,31 @@ fun Train(segments: List<Segment>, modifier: Modifier = Modifier, onCarClick: ((
             }
         }
     }
+    SubcomposeLayout(modifier.fillMaxWidth()) { constraints ->
+        val line = subcompose("line") { Row(verticalAlignment = Alignment.Bottom) { cars() } }.first().measure(Constraints())
+        val width = constraints.maxWidth
+        val scale = width.toFloat() / line.width
+        when {
+            line.width <= width -> layout(width, line.height) { line.place(0, 0) }
+            scale >= MIN_TRAIN_SCALE -> layout(width, (line.height * scale).roundToInt()) {
+                line.placeWithLayer(0, 0) {
+                    scaleX = scale
+                    scaleY = scale
+                    transformOrigin = TransformOrigin(0f, 0f)
+                }
+            }
+            else -> {
+                val flow = subcompose("flow") {
+                    FlowRow(verticalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.Bottom) { cars() }
+                }.first().measure(constraints.copy(minHeight = 0))
+                layout(width, flow.height) { flow.place(0, 0) }
+            }
+        }
+    }
 }
+
+/** How much smaller a train may be drawn to keep it on one line. */
+private const val MIN_TRAIN_SCALE = 0.8f
 
 /** A fade and an arrow at the right edge while there is more to scroll to, so nothing is cut off silently. */
 @Composable
@@ -143,11 +169,15 @@ fun ScrollFade(scroll: ScrollState, modifier: Modifier = Modifier, background: C
 
 @Composable
 private fun Coupling(colors: CourseColors) {
-    Box(Modifier.padding(bottom = 26.dp).width(10.dp).height(4.dp).background(colors.chimney))
+    Box(Modifier.padding(bottom = 22.dp).width(8.dp).height(4.dp).background(colors.chimney))
 }
 
-private val CarHeight = 60.dp
-private val WheelSize = 12.dp
+private val CarHeight = 52.dp
+private val WheelSize = 10.dp
+
+/** The text on a car and its badges: a little under titleMedium, so a train wraps less often. */
+@Composable
+private fun carText() = MaterialTheme.typography.titleMedium.japanese().copy(fontSize = 15.sp, lineHeight = 20.sp)
 
 @Composable
 private fun Car(segment: Segment, colors: CourseColors, letters: Boolean, flags: Boolean, engines: Boolean, onClick: (() -> Unit)?) {
@@ -195,7 +225,7 @@ private fun Car(segment: Segment, colors: CourseColors, letters: Boolean, flags:
         // line up, and a second line of a long train gets no empty room for a flag
         if (flags && role == Role.FLAG) FlagPole(segment.particle, colors)
         // the chimney's room is kept over every car of a train with an engine, so the A and B line up
-        if (engine) Chimney(colors) else if (engines) Spacer(Modifier.height(12.dp))
+        if (engine) Chimney(colors) else if (engines) Spacer(Modifier.height(10.dp))
         Box(contentAlignment = Alignment.Center) {
             Surface(
                 shape = shape,
@@ -204,13 +234,13 @@ private fun Car(segment: Segment, colors: CourseColors, letters: Boolean, flags:
                 border = border,
                 modifier = Modifier
                     .heightIn(min = CarHeight)
-                    .widthIn(min = if (engine) 56.dp else 48.dp)
+                    .widthIn(min = if (engine) 50.dp else 42.dp)
                     .then(if (ghost) Modifier.dashedBorder(colors.ghost, 8.dp) else Modifier),
             ) {
                 Row(
-                    Modifier.padding(start = 10.dp, end = if (engine) 16.dp else 6.dp, top = 6.dp, bottom = 6.dp),
+                    Modifier.padding(start = 8.dp, end = if (engine) 14.dp else 5.dp, top = 5.dp, bottom = 5.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     val text = when {
                         role == Role.ZERO -> ZERO_MARK
@@ -219,10 +249,9 @@ private fun Car(segment: Segment, colors: CourseColors, letters: Boolean, flags:
                     // a reading may be wider than its kanji: keep it clear of the particle badge
                     val readingRoom = if (segment.ruby != null && segment.particle != null && role != Role.FLAG) 6.dp else 0.dp
                     Column(Modifier.padding(horizontal = readingRoom), horizontalAlignment = Alignment.CenterHorizontally) {
-                        FuriganaText(text, segment.ruby, MaterialTheme.typography.titleMedium.japanese(), color = content, centered = true)
-                        // a zero car says who it stands for inside it, so nothing hangs under the track
-                        val note = segment.label ?: segment.stands?.takeIf { role == Role.ZERO }?.let { "= $it" }
-                        note?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = content) }
+                        FuriganaText(text, segment.ruby, carText(), color = content, centered = true)
+                        // who a zero stands for is said in the lines under the train, so the car stays its own size
+                        segment.label?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = content) }
                     }
                     // a flag's particle is on its flag, not on the car
                     if (segment.particle != null && role != Role.FLAG) ParticleBadge(segment.particle, colors, faded = ghost && role != Role.ZERO)
@@ -254,8 +283,8 @@ private fun ParticleBadge(particle: String, colors: CourseColors, faded: Boolean
     Surface(shape = RoundedCornerShape(8.dp), color = if (faded) colors.particle.copy(alpha = 0.6f) else colors.particle, contentColor = colors.onParticle) {
         Text(
             particle,
-            style = MaterialTheme.typography.titleMedium.japanese().copy(fontWeight = FontWeight.Bold),
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+            style = carText().copy(fontWeight = FontWeight.Bold),
+            modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
         )
     }
 }
@@ -263,7 +292,7 @@ private fun ParticleBadge(particle: String, colors: CourseColors, faded: Boolean
 /** A flag on a pole over its car (は or も), or an empty space of the same height over the other cars. */
 @Composable
 private fun FlagPole(particle: String?, colors: CourseColors) {
-    Box(Modifier.height(44.dp).widthIn(min = 56.dp)) {
+    Box(Modifier.height(38.dp).widthIn(min = 48.dp)) {
         if (particle == null) return@Box
         Box(Modifier.align(Alignment.BottomStart).padding(start = 14.dp).width(3.dp).fillMaxHeight().background(colors.pole))
         Surface(
@@ -272,21 +301,21 @@ private fun FlagPole(particle: String?, colors: CourseColors) {
             color = colors.flag,
             contentColor = colors.onFlag,
         ) {
-            Text(particle, style = MaterialTheme.typography.titleMedium.japanese().copy(fontWeight = FontWeight.Bold), modifier = Modifier.padding(horizontal = 8.dp, vertical = 1.dp))
+            Text(particle, style = carText().copy(fontWeight = FontWeight.Bold), modifier = Modifier.padding(horizontal = 7.dp, vertical = 1.dp))
         }
     }
 }
 
 @Composable
 private fun Chimney(colors: CourseColors) {
-    Box(Modifier.width(64.dp).height(12.dp)) {
-        Box(Modifier.align(Alignment.BottomStart).padding(start = 14.dp).width(12.dp).height(12.dp).background(colors.chimney, RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp)))
+    Box(Modifier.width(48.dp).height(10.dp)) {
+        Box(Modifier.align(Alignment.BottomStart).padding(start = 12.dp).width(10.dp).height(10.dp).background(colors.chimney, RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp)))
     }
 }
 
 @Composable
 private fun Wheels(count: Int, colors: CourseColors, ghost: Boolean) {
-    Row(Modifier.offset(y = (-4).dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    Row(Modifier.offset(y = (-4).dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         repeat(count) {
             Box(Modifier.size(WheelSize).clip(CircleShape).background(if (ghost) colors.ghost.copy(alpha = 0.5f) else colors.wheel))
         }
