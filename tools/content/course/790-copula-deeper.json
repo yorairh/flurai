@@ -1,149 +1,49 @@
 {
   "id": 790,
+  "format": 1,
   "number": "79",
   "kind": "lesson",
   "jlpt": 5,
   "title": "The deeper secret of the copula",
   "summary": "The copula だ / です is a one-way equals sign that puts something in a set. It is not the verb of being: ある says something exists.",
   "video": "https://www.youtube.com/watch?v=euHYPcMoao4",
-  "related": [
-    526,
-    511
-  ],
-  "blocks": [
-    {
-      "type": "text",
-      "text": "You have used だ and です since lesson 1. Here is what they really do. The **copula** is a **one-way equals sign**: A is B, but B is not necessarily A. It places things in **sets**, the most basic way humans think about the world."
-    },
-    {
-      "type": "heading",
-      "text": "A one-way equals sign"
-    },
-    {
-      "type": "text",
-      "text": "さくらは日本人だ says that Sakura belongs to the set of Japanese people. It does not say that every Japanese person is Sakura, so the sign only works in one direction."
-    },
-    {
-      "type": "example",
-      "jp": "さくらは日本人だ。",
-      "en": "Sakura is a Japanese person. (she belongs to the set)"
-    },
-    {
-      "type": "text",
-      "text": "Sets can sit inside bigger sets, and each だ steps one level up."
-    },
-    {
-      "type": "diagram",
-      "cars": [
-        {"text": "バラ", "role": "plain", "label": "rose"},
-        {"text": "花", "role": "plain", "label": "flower"},
-        {"text": "植物", "role": "plain", "label": "plant"},
-        {"text": "生き物", "role": "plain", "label": "living thing"}
-      ],
-      "text": "バラは花だ。花は植物だ。植物は生き物だ。 Each set sits inside the next one, never the other way round."
-    },
-    {
-      "type": "heading",
-      "text": "When it works both ways"
-    },
-    {
-      "type": "text",
-      "text": "If the set has only one member, the sign works in both directions. There is only one Sakura, so the two sides are the same thing."
-    },
-    {
-      "type": "example",
-      "jp": "あの人はさくらだ。",
-      "en": "That person is Sakura. (a set of one)"
-    },
-    {
-      "type": "table",
-      "rows": [
-        ["Sentence", "Works?", "Why"],
-        ["さくらは日本人だ", "Yes", "Sakura is inside the bigger set"],
-        ["日本人はさくらだ", "No", "It says every Japanese person is Sakura"],
-        ["あの人はさくらだ", "Yes, both ways", "The set has one member"]
-      ]
-    },
-    {
-      "type": "heading",
-      "text": "Not the same as ある"
-    },
-    {
-      "type": "text",
-      "text": "English uses one verb, **be**, for two jobs: the copula (I am an American) and **existence** (I think, therefore I am). Spanish separates them (ser / estar versus haber), and so does Japanese: **だ / です** is the copula, **ある / いる** says something exists. Mixing the two causes a lot of confusion."
-    },
-    {
-      "type": "table",
-      "rows": [
-        ["", "Copula だ / です", "Existence ある / いる"],
-        ["Question it answers", "Which set is it in?", "Is it there?"],
-        ["Example", "これは本です", "机の上に本がある"],
-        ["The engine is", "noun + です (one engine)", "ある (the verb itself)"]
-      ]
-    },
-    {
-      "type": "example",
-      "jp": "これは本です。",
-      "en": "This is a book. (it belongs to the set \"book\")"
-    },
-    {
-      "type": "example",
-      "jp": "机の上に本がある。",
-      "en": "There is a book on the desk. (it exists)"
-    },
-    {
-      "type": "text",
-      "text": "On a train, noun + です is one engine. With ある, the noun is the main carriage and ある is the engine all by itself."
-    },
-    {
-      "type": "diagram",
-      "cars": [
-        {"text": "私は", "role": "topic"},
-        {"text": "Ø", "role": "zero", "label": "I"},
-        {"text": "学生です", "role": "engine"}
-      ],
-      "text": "私は学生です。 Noun + copula is one engine."
-    },
-    {
-      "type": "diagram",
-      "cars": [
-        {"text": "机の上に", "role": "white"},
-        {"text": "本が", "role": "carriage"},
-        {"text": "ある", "role": "engine"}
-      ],
-      "text": "机の上に本がある。 With ある, the noun is the carriage."
-    },
-    {
-      "type": "example",
-      "jp": "私は学生です。",
-      "en": "I am a student."
-    },
-    {
-      "type": "heading",
-      "text": "だ and です"
-    },
-    {
-      "type": "text",
-      "text": "The course treats だ and です as the **same copula**; です is the polite version with one eccentricity. Any logical sentence ends in a verb, an adjective, or a noun plus the copula: a noun cannot end a logical sentence by itself."
-    },
-    {
-      "type": "text",
-      "text": "The eccentricity: after an い-adjective, です adds no copula at all. かわいい already carries \"is\", so です only makes it polite (lesson 17)."
-    },
-    {
-      "type": "example",
-      "jp": "この猫はかわいいです。",
-      "en": "This cat is cute. (です only adds politeness)"
-    },
-    {
-      "type": "keypoints",
-      "items": [
-        "The copula is a one-way equals sign: A belongs to set B.",
-        "It is not the verb of existence: that is ある / いる.",
-        "A logical sentence ends in a verb, an adjective, or noun + copula.",
-        "だ and です are one copula in two speech styles."
-      ]
-    }
+  "related": [526, 511],
+  "sentences": {
+    "s1": {"segments": [{"role": "plain", "text": "バラ", "label": "rose"}, {"role": "plain", "text": "花", "label": "flower"}, {"role": "plain", "text": "植物", "label": "plant"}, {"role": "plain", "text": "生き物", "label": "living thing"}], "jp": "バラは花だ。", "caption": "花は植物だ。植物は生き物だ。 Each set sits inside the next one, never the other way round."},
+    "s2": {"segments": [{"role": "flag", "text": "私", "particle": "は"}, {"role": "zero", "particle": "が", "label": "I"}, {"role": "b", "text": "学生です", "engine": "copula"}], "jp": "私は学生です。", "caption": "Noun + copula is one engine."},
+    "s3": {"segments": [{"role": "white", "text": "机の上", "particle": "に"}, {"role": "a", "text": "本", "particle": "が"}, {"role": "b", "text": "ある", "engine": "verb"}], "jp": "机の上に本がある。", "caption": "With ある, the noun is the carriage."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "You have used だ and です since lesson 1. Here is what they really do. The **copula** is a **one-way equals sign**: A is B, but B is not necessarily A. It places things in **sets**, the most basic way humans think about the world."}
+    ]},
+    {"title": "A one-way equals sign", "blocks": [
+      {"type": "text", "text": "さくらは日本人だ says that Sakura belongs to the set of Japanese people. It does not say that every Japanese person is Sakura, so the sign only works in one direction."},
+      {"type": "example", "jp": "さくらは日本人だ。", "en": "Sakura is a Japanese person. (she belongs to the set)"},
+      {"type": "text", "text": "Sets can sit inside bigger sets, and each だ steps one level up."},
+      {"type": "train", "sentence": "s1"}
+    ]},
+    {"title": "When it works both ways", "blocks": [
+      {"type": "text", "text": "If the set has only one member, the sign works in both directions. There is only one Sakura, so the two sides are the same thing."},
+      {"type": "example", "jp": "あの人はさくらだ。", "en": "That person is Sakura. (a set of one)"},
+      {"type": "table", "rows": [["Sentence", "Works?", "Why"], ["さくらは日本人だ", "Yes", "Sakura is inside the bigger set"], ["日本人はさくらだ", "No", "It says every Japanese person is Sakura"], ["あの人はさくらだ", "Yes, both ways", "The set has one member"]]}
+    ]},
+    {"title": "Not the same as ある", "blocks": [
+      {"type": "text", "text": "English uses one verb, **be**, for two jobs: the copula (I am an American) and **existence** (I think, therefore I am). Spanish separates them (ser / estar versus haber), and so does Japanese: **だ / です** is the copula, **ある / いる** says something exists. Mixing the two causes a lot of confusion."},
+      {"type": "table", "rows": [["", "Copula だ / です", "Existence ある / いる"], ["Question it answers", "Which set is it in?", "Is it there?"], ["Example", "これは本です", "机の上に本がある"], ["The engine is", "noun + です (one engine)", "ある (the verb itself)"]]},
+      {"type": "example", "jp": "これは本です。", "en": "This is a book. (it belongs to the set \"book\")"},
+      {"type": "example", "jp": "机の上に本がある。", "en": "There is a book on the desk. (it exists)"},
+      {"type": "text", "text": "On a train, noun + です is one engine. With ある, the noun is the main carriage and ある is the engine all by itself."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "train", "sentence": "s3"},
+      {"type": "example", "jp": "私は学生です。", "en": "I am a student."}
+    ]},
+    {"title": "だ and です", "blocks": [
+      {"type": "text", "text": "The course treats だ and です as the **same copula**; です is the polite version with one eccentricity. Any logical sentence ends in a verb, an adjective, or a noun plus the copula: a noun cannot end a logical sentence by itself."},
+      {"type": "text", "text": "The eccentricity: after an い-adjective, です adds no copula at all. かわいい already carries \"is\", so です only makes it polite (lesson 17)."},
+      {"type": "example", "jp": "この猫はかわいいです。", "en": "This cat is cute. (です only adds politeness)"},
+      {"type": "keypoints", "items": ["The copula is a one-way equals sign: A belongs to set B.", "It is not the verb of existence: that is ある / いる.", "A logical sentence ends in a verb, an adjective, or noun + copula.", "だ and です are one copula in two speech styles."]}
+    ]}
   ],
   "questions": [
     {"id": 34, "type": "choice", "instruction": "Which sentence uses the copula?", "prompt": "", "options": ["机の上に猫がいる", "あれは犬です", "公園にベンチがある", "庭に花がある"], "answer": 1, "note": "あれは犬です: A belongs to the set B, with です."},

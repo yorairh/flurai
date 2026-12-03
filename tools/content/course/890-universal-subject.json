@@ -1,120 +1,40 @@
 {
   "id": 890,
+  "format": 1,
   "number": "89",
   "kind": "lesson",
   "jlpt": 3,
   "title": "The universal subject",
   "summary": "Every real sentence has a main carriage and an engine; when the main carriage is not spoken it is a zero pronoun, not a missing subject.",
   "video": "https://www.youtube.com/watch?v=CEgGnitwXGA",
-  "related": [
-    580
-  ],
-  "blocks": [
-    {
-      "type": "text",
-      "text": "Some teachers say Japanese has no subject, because so many sentences seem to start with nothing. This course disagrees: every real sentence says something (the engine) about something (the main carriage). Japanese is a **null-subject** language, like Spanish: the subject is not always visible, but it is there."
-    },
-    {
-      "type": "heading",
-      "text": "The zero pronoun"
-    },
-    {
-      "type": "text",
-      "text": "The invisible main carriage is found from context, and when context says nothing it defaults to **I**. Spanish does the same: \"Soy americana\" drops \"yo\" because \"soy\" already says it. English \"am\" also implies \"I\", but English forbids dropping it."
-    },
-    {
-      "type": "diagram",
-      "cars": [
-        {
-          "text": "Ø",
-          "role": "zero",
-          "label": "I (from context)"
-        },
-        {
-          "text": "疲れた",
-          "role": "engine"
-        }
-      ],
-      "text": "疲れた。 (I) am tired."
-    },
-    {
-      "type": "text",
-      "text": "It is not that \"tiredness hangs over the universe\". A language must be able to say something about something."
-    },
-    {
-      "type": "heading",
-      "text": "Indeterminate subjects"
-    },
-    {
-      "type": "text",
-      "text": "Some subjects are vague, as English \"it\" is. The copula だ links two things, so a hidden first thing must be there: here it is \"it\", the weather or the day."
-    },
-    {
-      "type": "example",
-      "jp": "雨になりそうだ。",
-      "en": "It looks like rain. (\"it\" is the hidden main carriage)"
-    },
-    {
-      "type": "diagram",
-      "cars": [
-        {
-          "text": "Ø",
-          "role": "zero",
-          "label": "it (the weather)"
-        },
-        {
-          "text": "雨になりそうだ",
-          "role": "engine"
-        }
-      ],
-      "text": "雨になりそうだ。 The copula still links two things."
-    },
-    {
-      "type": "heading",
-      "text": "The one true exception"
-    },
-    {
-      "type": "text",
-      "text": "A noun with a long modifier is not a sentence. You see these in game recaps, chapter titles and narration."
-    },
-    {
-      "type": "example",
-      "jp": "泣いていた子供",
-      "en": "the child who was crying"
-    },
-    {
-      "type": "example",
-      "jp": "駅に着いた私",
-      "en": "me, who had arrived at the station"
-    },
-    {
-      "type": "diagram",
-      "cars": [
-        {
-          "text": "泣いていた",
-          "role": "white",
-          "label": "describer"
-        },
-        {
-          "text": "子供",
-          "role": "plain",
-          "label": "just a noun"
-        }
-      ],
-      "text": "泣いていた子供。 No engine, so no sentence."
-    },
-    {
-      "type": "text",
-      "text": "There is no main carriage and engine here: just a noun with a modifier."
-    },
-    {
-      "type": "keypoints",
-      "items": [
-        "Every real sentence has a main carriage and an engine.",
-        "When the main carriage is not spoken it is a zero pronoun: context decides, **I** by default.",
-        "A noun with a modifier is not a subjectless sentence; it is not a sentence at all."
-      ]
-    }
+  "related": [580],
+  "sentences": {
+    "s1": {"segments": [{"role": "zero", "particle": "が", "label": "I (from context)"}, {"role": "b", "text": "疲れた", "engine": "verb"}], "jp": "疲れた。", "caption": "(I) am tired."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "label": "it (the weather)"}, {"role": "b", "text": "雨になりそうだ", "engine": "copula"}], "jp": "雨になりそうだ。", "caption": "The copula still links two things."},
+    "s3": {"segments": [{"role": "whiteEngine", "text": "泣いていた", "label": "describer"}, {"role": "plain", "text": "子供", "label": "just a noun"}], "jp": "泣いていた子供。", "caption": "No engine, so no sentence."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Some teachers say Japanese has no subject, because so many sentences seem to start with nothing. This course disagrees: every real sentence says something (the engine) about something (the main carriage). Japanese is a **null-subject** language, like Spanish: the subject is not always visible, but it is there."}
+    ]},
+    {"title": "The zero pronoun", "blocks": [
+      {"type": "text", "text": "The invisible main carriage is found from context, and when context says nothing it defaults to **I**. Spanish does the same: \"Soy americana\" drops \"yo\" because \"soy\" already says it. English \"am\" also implies \"I\", but English forbids dropping it."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "text", "text": "It is not that \"tiredness hangs over the universe\". A language must be able to say something about something."}
+    ]},
+    {"title": "Indeterminate subjects", "blocks": [
+      {"type": "text", "text": "Some subjects are vague, as English \"it\" is. The copula だ links two things, so a hidden first thing must be there: here it is \"it\", the weather or the day."},
+      {"type": "example", "jp": "雨になりそうだ。", "en": "It looks like rain. (\"it\" is the hidden main carriage)"},
+      {"type": "train", "sentence": "s2"}
+    ]},
+    {"title": "The one true exception", "blocks": [
+      {"type": "text", "text": "A noun with a long modifier is not a sentence. You see these in game recaps, chapter titles and narration."},
+      {"type": "example", "jp": "泣いていた子供", "en": "the child who was crying"},
+      {"type": "example", "jp": "駅に着いた私", "en": "me, who had arrived at the station"},
+      {"type": "train", "sentence": "s3"},
+      {"type": "text", "text": "There is no main carriage and engine here: just a noun with a modifier."},
+      {"type": "keypoints", "items": ["Every real sentence has a main carriage and an engine.", "When the main carriage is not spoken it is a zero pronoun: context decides, **I** by default.", "A noun with a modifier is not a subjectless sentence; it is not a sentence at all."]}
+    ]}
   ],
   "questions": [
     {"id": 1, "type": "choice", "instruction": "What is a null-subject language?", "prompt": "", "options": ["One whose subjects are not always visible", "One with no subjects", "One with only nouns", "One with no verbs"], "answer": 0, "note": "The subject is still there."},

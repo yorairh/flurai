@@ -1,5 +1,6 @@
 {
   "id": 220,
+  "format": 1,
   "number": "22",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,26 +8,33 @@
   "summary": "ても means \"even if\" and joins two clauses without taking sides; ては points at an unwelcome result and shrinks to ちゃ in casual speech.",
   "video": "https://www.youtube.com/watch?v=qV-TZbsH1kI",
   "related": [416, 519, 520],
-  "blocks": [
-    {"type": "text", "text": "Both endings sit after the **て-form** and add a particle. Notice which particle: **も** is the \"also / even\" particle, and **は** is the topic particle that draws a line around something. Their personalities come straight from that."},
-    {"type": "heading", "text": "Same clause, three feels"},
-    {"type": "text", "text": "Start from one clause, 雨が降る (it rains), and add each ending. Plain て just gives a neutral cause. ても says \"even so\". ては says \"that is a problem\"."},
-    {"type": "table", "rows": [["Ending", "Sentence", "Feel"], ["て", "雨が降って、公園に行けない。", "Because it rains (a plain reason)"], ["ても", "雨が降っても、公園に行く。", "Even if it rains, still going"], ["ては", "雨が降っては、公園に行けない。", "If it rains, that is a problem"]]},
-    {"type": "heading", "text": "ても: even if, even though"},
-    {"type": "text", "text": "も says \"even as far as that\". 雨が降っても means \"even going as far as rain\". The result that follows is simply not stopped by it, and it can be good or bad. A handy picture: ても is \"as much as\" (even that far, it is still fine). This is the same も that appears in でも, where で is the て-form of だ."},
-    {"type": "example", "jp": "寒くても散歩に行く。", "en": "Even though it is cold, I go for a walk."},
-    {"type": "example", "jp": "空っぽの箱でも、重い。", "en": "Even an empty box is heavy."},
-    {"type": "heading", "text": "Asking permission"},
-    {"type": "text", "text": "Turn ても into a question and you have permission: \"even if I did that, would it be fine?\""},
-    {"type": "example", "jp": "ここに座ってもいいですか。", "en": "May I sit here?"},
-    {"type": "heading", "text": "ては: that would be a problem"},
-    {"type": "text", "text": "は narrows things down: **\"as soon as you do just this\"**. A handy picture: ては is \"as little as\" (even just that much is bad). The result tends to be **unwelcome**: a ban, a complaint, a trouble."},
-    {"type": "example", "jp": "雨が降っては遠足に行けない。", "en": "If it rains, we cannot go on the trip (and that is a nuisance)."},
-    {"type": "example", "jp": "ここで泣いては恥ずかしい。", "en": "It would be embarrassing to cry here."},
-    {"type": "example", "jp": "ここで寝てはだめだよ。", "en": "You mustn't sleep here."},
-    {"type": "text", "text": "Because it is so often used to forbid, casual speech squeezes ては into **ちゃ** (and では into **じゃ**)."},
-    {"type": "example", "jp": "ここで寝ちゃだめだよ。", "en": "You mustn't sleep here. (casual)"},
-    {"type": "keypoints", "items": ["**て-form + も**: even if / even though, any kind of result.", "**て-form + もいい**: permission.", "**て-form + は**: when that happens, trouble; often forbids.", "**ては → ちゃ**, **では → じゃ** in casual speech."]}
+  "sentences": {},
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Both endings sit after the **て-form** and add a particle. Notice which particle: **も** is the \"also / even\" particle, and **は** is the topic particle that draws a line around something. Their personalities come straight from that."}
+    ]},
+    {"title": "Same clause, three feels", "blocks": [
+      {"type": "text", "text": "Start from one clause, 雨が降る (it rains), and add each ending. Plain て just gives a neutral cause. ても says \"even so\". ては says \"that is a problem\"."},
+      {"type": "table", "rows": [["Ending", "Sentence", "Feel"], ["て", "雨が降って、公園に行けない。", "Because it rains (a plain reason)"], ["ても", "雨が降っても、公園に行く。", "Even if it rains, still going"], ["ては", "雨が降っては、公園に行けない。", "If it rains, that is a problem"]]}
+    ]},
+    {"title": "ても: even if, even though", "blocks": [
+      {"type": "text", "text": "も says \"even as far as that\". 雨が降っても means \"even going as far as rain\". The result that follows is simply not stopped by it, and it can be good or bad. A handy picture: ても is \"as much as\" (even that far, it is still fine). This is the same も that appears in でも, where で is the て-form of だ."},
+      {"type": "example", "jp": "寒くても散歩に行く。", "en": "Even though it is cold, I go for a walk."},
+      {"type": "example", "jp": "空っぽの箱でも、重い。", "en": "Even an empty box is heavy."}
+    ]},
+    {"title": "Asking permission", "blocks": [
+      {"type": "text", "text": "Turn ても into a question and you have permission: \"even if I did that, would it be fine?\""},
+      {"type": "example", "jp": "ここに座ってもいいですか。", "en": "May I sit here?"}
+    ]},
+    {"title": "ては: that would be a problem", "blocks": [
+      {"type": "text", "text": "は narrows things down: **\"as soon as you do just this\"**. A handy picture: ては is \"as little as\" (even just that much is bad). The result tends to be **unwelcome**: a ban, a complaint, a trouble."},
+      {"type": "example", "jp": "雨が降っては遠足に行けない。", "en": "If it rains, we cannot go on the trip (and that is a nuisance)."},
+      {"type": "example", "jp": "ここで泣いては恥ずかしい。", "en": "It would be embarrassing to cry here."},
+      {"type": "example", "jp": "ここで寝てはだめだよ。", "en": "You mustn't sleep here."},
+      {"type": "text", "text": "Because it is so often used to forbid, casual speech squeezes ては into **ちゃ** (and では into **じゃ**)."},
+      {"type": "example", "jp": "ここで寝ちゃだめだよ。", "en": "You mustn't sleep here. (casual)"},
+      {"type": "keypoints", "items": ["**て-form + も**: even if / even though, any kind of result.", "**て-form + もいい**: permission.", "**て-form + は**: when that happens, trouble; often forbids.", "**ては → ちゃ**, **では → じゃ** in casual speech."]}
+    ]}
   ],
   "questions": [
     {"id": 20, "type": "choice", "instruction": "Fill the gap", "prompt": "雨が降っ＿＿、出かけます。", "options": ["ては", "ちゃ", "ても", "のに"], "answer": 2, "note": "ても: even if, and the result goes ahead.", "en": "Even if it rains, I will go out."},

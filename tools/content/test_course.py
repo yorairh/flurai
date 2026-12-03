@@ -21,8 +21,9 @@ def good_lesson(**changes) -> dict:
         for i in range(1, 21)
     ]
     entry = {
-        "id": 10, "number": "1", "kind": "lesson", "jlpt": 5, "title": "T", "summary": "S", "video": "https://www.youtube.com/watch?v=abc",
-        "related": [], "blocks": [{"type": "text", "text": "hello"}], "questions": questions, "_file": "001-x.json", "_position": 1,
+        "id": 10, "format": 1, "number": "1", "kind": "lesson", "jlpt": 5, "title": "T", "summary": "S", "video": "https://www.youtube.com/watch?v=abc",
+        "related": [], "sentences": {}, "pages": [{"title": "P", "blocks": [{"type": "text", "text": "hello"}]}], "questions": questions,
+        "_file": "001-x.json", "_position": 1,
     }
     entry.update(changes)
     return entry
@@ -83,7 +84,7 @@ class RulesTest(unittest.TestCase):
 
 class NewSentenceRulesTest(unittest.TestCase):
     def lesson_with(self, question: dict, example: str = "犬が走る。", **changes) -> dict:
-        entry = good_lesson(blocks=[{"type": "example", "jp": example, "en": "x"}], **changes)
+        entry = good_lesson(pages=[{"title": "P", "blocks": [{"type": "example", "jp": example, "en": "x"}]}], **changes)
         entry["questions"][0] = {"id": 1, "instruction": "Pick", "note": "n", **question}
         return entry
 
@@ -129,9 +130,8 @@ class ReadingsTest(unittest.TestCase):
         return text.replace("行", "{行|おこな}") if text and "行" in text else None
 
     def entry(self, **changes):
-        e = good_lesson(readings={"行いて": "{行|い}いて"}, blocks=[
-            {"type": "text", "text": "行くは行って、行いてではない"},
-            {"type": "diagram", "cars": [{"text": "私", "role": "carriage"}], "text": "行く"},
+        e = good_lesson(readings={"行いて": "{行|い}いて"}, sentences={"s1": {"segments": [{"role": "b", "text": "行く", "engine": "verb"}]}}, pages=[
+            {"title": "P", "blocks": [{"type": "text", "text": "行くは行って、行いてではない"}, {"type": "train", "sentence": "s1"}]},
         ])
         e["questions"][0].update(options=["行って", "行いて", "行んで"], prompt="")
         e.update(changes)
@@ -140,12 +140,12 @@ class ReadingsTest(unittest.TestCase):
     def test_the_override_is_used_where_its_text_appears_and_the_dictionary_elsewhere(self):
         e = self.entry()
         course.add_ruby([e], self.fake_markup)
-        self.assertEqual("{行|おこな}くは{行|おこな}って、{行|い}いてではない", e["blocks"][0]["ruby"])
+        self.assertEqual("{行|おこな}くは{行|おこな}って、{行|い}いてではない", e["pages"][0]["blocks"][0]["ruby"])
 
     def test_options_and_captions_get_markup_too(self):
         e = self.entry()
         course.add_ruby([e], self.fake_markup)
-        self.assertEqual("{行|おこな}く", e["blocks"][1]["ruby"])
+        self.assertEqual("{行|おこな}く", e["sentences"]["s1"]["segments"][0]["ruby"])
         self.assertIn("{行|い}いて", json.loads(e["questions"][0]["_ruby"])["options"])
 
     def test_an_override_must_spell_the_same_text(self):
@@ -153,6 +153,114 @@ class ReadingsTest(unittest.TestCase):
         self.assertTrue(any("行いて" in p for p in course.problems([bad], GRAMMAR_IDS)))
         self.assertEqual([], [p for p in course.problems([self.entry()], GRAMMAR_IDS) if "行いて" in p])
 
+
+def sakura() -> dict:
+    return {"segments": [{"role": "a", "text": "さくら", "particle": "が"}, {"role": "b", "text": "あるく", "engine": "verb"}],
+            "gloss": "Sakura-が walks.", "en": "Sakura walks."}
+
+
+def rewritten(**changes) -> dict:
+    """A format 2 lesson: a page with the train, and 20 gap questions on it."""
+    gap = {"type": "gap", "instruction": "Fill the gap", "sentence": "s1", "blank": {"segment": 0, "part": "particle"},
+           "options": ["が", "だ", "い"], "answer": 0, "note": "が couples A to B.",
+           "why": {"だ": "だ belongs to the engine.", "い": "い ends a describing word."}}
+    fields = dict(format=2, source="1-the-basic-types-of-sentences.md", sentences={"s1": sakura()},
+                  pages=[{"title": "Every sentence is a train", "train": "s1", "blocks": [{"type": "text", "text": "A train."}]}],
+                  questions=[{"id": i, **gap} for i in range(1, 21)])
+    return good_lesson(**{**fields, **changes})
+
+
+class FormatTwoTest(unittest.TestCase):
+    def check(self, entry):
+        return course.problems([entry], GRAMMAR_IDS)
+
+    def test_a_good_rewritten_lesson_has_no_problems(self):
+        self.assertEqual([], self.check(rewritten()))
+
+    def test_blocks_outside_pages_are_refused(self):
+        self.assertTrue(any("pages" in p for p in self.check(good_lesson(blocks=[]))))
+
+    def test_a_rewritten_lesson_names_its_source(self):
+        e = rewritten()
+        del e["source"]
+        self.assertTrue(any("source" in p for p in self.check(e)))
+
+    def test_every_wrong_option_needs_a_reason(self):
+        e = rewritten()
+        e["questions"][3]["why"] = {"だ": "only this one"}
+        found = self.check(e)
+        self.assertTrue(any("question 4" in p and "い" in p for p in found), found)
+
+    def test_a_converted_lesson_may_go_without_reasons(self):
+        e = rewritten(format=1)
+        for q in e["questions"]:
+            del q["why"]
+        self.assertEqual([], self.check(e))
+
+    def test_the_gap_answer_must_be_what_the_blank_hides(self):
+        e = rewritten()
+        e["questions"][0]["blank"] = {"segment": 1, "part": "end", "chars": 1}
+        self.assertTrue(any("blank hides" in p for p in self.check(e)))
+
+    def test_a_train_has_one_b_engine_at_the_end(self):
+        e = rewritten()
+        e["sentences"]["s1"]["segments"].reverse()
+        self.assertTrue(any("one B-engine" in p for p in self.check(e)))
+
+    def test_a_flag_is_wa_or_mo(self):
+        e = rewritten()
+        e["sentences"]["s1"]["segments"][0] = {"role": "flag", "text": "さくら", "particle": "が"}
+        self.assertTrue(any("flag" in p for p in self.check(e)))
+
+    def test_unknown_sentences_and_roles_are_refused(self):
+        e = rewritten()
+        e["pages"][0]["train"] = "s9"
+        e["sentences"]["s1"]["segments"][0]["role"] = "carriage"
+        found = self.check(e)
+        self.assertTrue(any("unknown sentence" in p for p in found))
+        self.assertTrue(any("unknown role" in p for p in found))
+
+    def test_a_train_builder_needs_distractors(self):
+        e = rewritten()
+        e["questions"][0] = {"id": 1, "type": "train", "instruction": "Build the train", "sentence": "s1", "note": "n"}
+        self.assertTrue(any("distractor" in p for p in self.check(e)))
+        e["questions"][0]["distractors"] = [{"role": "white", "text": "ペン", "particle": "を"}]
+        self.assertEqual([], self.check(e))
+
+    def test_unmask_needs_a_zero_car(self):
+        e = rewritten()
+        e["questions"][0] = {"id": 1, "type": "unmask", "instruction": "Who is ∅?", "sentence": "s1", "options": ["I", "you"],
+                             "answer": 0, "note": "n", "why": {"you": "no"}}
+        self.assertTrue(any("zero" in p for p in self.check(e)))
+
+    def test_sentence_drills_may_use_the_lessons_own_sentences(self):
+        # the gap questions above drill さくらがあるく, the sentence on the page: allowed
+        self.assertFalse(any("repeats" in p for p in self.check(rewritten())))
+
+    def test_other_questions_may_not_quote_a_train_sentence(self):
+        e = rewritten()
+        e["questions"][0] = {"id": 1, "type": "choice", "instruction": "Pick", "prompt": "さくらがあるく。", "en": "Sakura walks.",
+                             "options": ["a", "b"], "answer": 0, "note": "n", "why": {"b": "no"}}
+        self.assertTrue(any("repeats" in p for p in self.check(e)))
+
+
+class RowsTest(unittest.TestCase):
+    def test_pages_carry_their_sentences_and_questions_their_data(self):
+        e = rewritten()
+        course.add_ruby([e], lambda text: None)
+        body = json.loads(course.lesson_rows([e])[0][9])
+        self.assertEqual("さくら", body[0]["train"]["segments"][0]["text"])
+        row = course.question_rows([e])[0]
+        self.assertEqual("さくら＿＿あるく。", row[4])
+        self.assertEqual("Sakura walks.", row[10])
+        data = json.loads(row[12])
+        self.assertEqual({"segment": 0, "part": "particle"}, data["blank"])
+        self.assertEqual("あるく", data["sentence"]["segments"][1]["text"])
+
+    def test_a_gap_can_hide_the_end_of_an_engine(self):
+        s = {"segments": [{"role": "a", "text": "ペン", "particle": "が"}, {"role": "b", "text": "赤い", "engine": "adjective"}]}
+        self.assertEqual("い", course.gap_answer(s, {"segment": 1, "part": "end", "chars": 1}))
+        self.assertEqual("ペンが赤＿＿", course.gap_prompt(s, {"segment": 1, "part": "end", "chars": 1}))
 
 class CourseFilesTest(unittest.TestCase):
     """The real entries in tools/content/course."""

@@ -1,5 +1,6 @@
 {
   "id": 350,
+  "format": 1,
   "number": "35",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,27 +8,33 @@
   "summary": "より marks the baseline of a comparison, ほう is a noun meaning \"side\", and 一方 means \"one side\": it opens a contrast or a steady one-way trend.",
   "video": "https://www.youtube.com/watch?v=ma1yZwt1XAc",
   "related": [555, 556, 735],
-  "blocks": [
-    {"type": "text", "text": "Textbooks teach より and ほう together in one sentence, which hides what each does. Learn them separately first."},
-    {"type": "heading", "text": "より: a baseline"},
-    {"type": "text", "text": "**より** means \"from\" in the sense of distance from a point. At the end of a letter you may sign さくらより, \"from Sakura\". Used as a baseline, it says \"measured from here\". It is not a case particle, so it can follow nouns, clauses, verbs and adjectives. (**から**, the \"from the fact that\" one, is different: 寒いから is \"since it is cold\".)"},
-    {"type": "example", "jp": "さくらはメアリーよりきれいだ。", "en": "Sakura is prettier than Mary."},
-    {"type": "example", "jp": "今年の冬はいつもより寒い。", "en": "This winter is colder than usual."},
-    {"type": "text", "text": "Note that the sentence does not say Mary is not pretty. より only sets a reference point."},
-    {"type": "heading", "text": "ほう: a side"},
-    {"type": "text", "text": "**ほう** is a noun: a direction or **side**. If there is one side, there is another, so it fits comparisons: Xのほう is \"the X side\". It works even without より."},
-    {"type": "dialogue", "lines": [{"who": "A", "jp": "メアリーはきれいだと思う？", "en": "Do you think Mary is pretty?"}, {"who": "B", "jp": "さくらのほうがきれいだ。", "en": "Sakura's side is prettier."}]},
-    {"type": "text", "text": "Together they give the emphatic version: より names the baseline and ほう names the chosen side."},
-    {"type": "example", "jp": "肉より魚のほうが好きだ。", "en": "I like fish better than meat."},
-    {"type": "example", "jp": "バスより電車のほうが速い。", "en": "The train is faster than the bus."},
-    {"type": "table", "rows": [["Part", "Job", "Example"], ["より", "the baseline", "メアリーより"], ["のほう", "the chosen side", "さくらのほうが"], ["Both", "stronger comparison", "メアリーよりさくらのほうがきれいだ"]]},
-    {"type": "text", "text": "Either part can be dropped when the comparison is clear. Using both adds emphasis or formality."},
-    {"type": "heading", "text": "一方: the other side"},
-    {"type": "text", "text": "**一方** is literally \"one side\". In narration it turns to the opposite side of the story: \"meanwhile\". After an adjective it makes a contrast. After a plain verb + だ it means \"only going one way\"."},
-    {"type": "example", "jp": "王様は城で準備をしていた。一方、勇者は森を走っていた。", "en": "The king was getting ready in the castle. Meanwhile, the hero was running through the forest."},
-    {"type": "example", "jp": "この辺りは静かな一方で、不便だ。", "en": "This area is quiet, but on the other hand it is inconvenient."},
-    {"type": "example", "jp": "人口は減る一方だ。", "en": "The population just keeps decreasing."},
-    {"type": "keypoints", "items": ["**AよりB**: B compared with baseline A.", "**Xのほう**: the X side; used to pick one in a comparison.", "**一方で**: on the other hand.", "**Verb + 一方だ**: keeps going in one direction."]}
+  "sentences": {},
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Textbooks teach より and ほう together in one sentence, which hides what each does. Learn them separately first."}
+    ]},
+    {"title": "より: a baseline", "blocks": [
+      {"type": "text", "text": "**より** means \"from\" in the sense of distance from a point. At the end of a letter you may sign さくらより, \"from Sakura\". Used as a baseline, it says \"measured from here\". It is not a case particle, so it can follow nouns, clauses, verbs and adjectives. (**から**, the \"from the fact that\" one, is different: 寒いから is \"since it is cold\".)"},
+      {"type": "example", "jp": "さくらはメアリーよりきれいだ。", "en": "Sakura is prettier than Mary."},
+      {"type": "example", "jp": "今年の冬はいつもより寒い。", "en": "This winter is colder than usual."},
+      {"type": "text", "text": "Note that the sentence does not say Mary is not pretty. より only sets a reference point."}
+    ]},
+    {"title": "ほう: a side", "blocks": [
+      {"type": "text", "text": "**ほう** is a noun: a direction or **side**. If there is one side, there is another, so it fits comparisons: Xのほう is \"the X side\". It works even without より."},
+      {"type": "dialogue", "lines": [{"who": "A", "jp": "メアリーはきれいだと思う？", "en": "Do you think Mary is pretty?"}, {"who": "B", "jp": "さくらのほうがきれいだ。", "en": "Sakura's side is prettier."}]},
+      {"type": "text", "text": "Together they give the emphatic version: より names the baseline and ほう names the chosen side."},
+      {"type": "example", "jp": "肉より魚のほうが好きだ。", "en": "I like fish better than meat."},
+      {"type": "example", "jp": "バスより電車のほうが速い。", "en": "The train is faster than the bus."},
+      {"type": "table", "rows": [["Part", "Job", "Example"], ["より", "the baseline", "メアリーより"], ["のほう", "the chosen side", "さくらのほうが"], ["Both", "stronger comparison", "メアリーよりさくらのほうがきれいだ"]]},
+      {"type": "text", "text": "Either part can be dropped when the comparison is clear. Using both adds emphasis or formality."}
+    ]},
+    {"title": "一方: the other side", "blocks": [
+      {"type": "text", "text": "**一方** is literally \"one side\". In narration it turns to the opposite side of the story: \"meanwhile\". After an adjective it makes a contrast. After a plain verb + だ it means \"only going one way\"."},
+      {"type": "example", "jp": "王様は城で準備をしていた。一方、勇者は森を走っていた。", "en": "The king was getting ready in the castle. Meanwhile, the hero was running through the forest."},
+      {"type": "example", "jp": "この辺りは静かな一方で、不便だ。", "en": "This area is quiet, but on the other hand it is inconvenient."},
+      {"type": "example", "jp": "人口は減る一方だ。", "en": "The population just keeps decreasing."},
+      {"type": "keypoints", "items": ["**AよりB**: B compared with baseline A.", "**Xのほう**: the X side; used to pick one in a comparison.", "**一方で**: on the other hand.", "**Verb + 一方だ**: keeps going in one direction."]}
+    ]}
   ],
   "questions": [
     {"type": "choice", "instruction": "Which is the baseline of the comparison?", "prompt": "このかばんは、あのかばんより安い。", "options": ["このかばん", "あのかばん", "安い", "There is none"], "answer": 1, "note": "より marks the baseline.", "en": "This bag is cheaper than that bag.", "id": 21},

@@ -64,6 +64,12 @@ class QuizRunTest {
         next()
     }
 
+    /** Answers the missed course questions that come back at the end, until the result is there. */
+    private suspend fun QuizRun.finishRetries(right: Boolean = true) {
+        var guard = 0
+        while (state.value.result == null && guard++ < 100) answer(right)
+    }
+
     // -- a checkpoint ----------------------------------------------------------------------------------
 
     @Test
@@ -326,6 +332,7 @@ class QuizRunTest {
         run.start()
 
         repeat(10) { run.answer(right = it < 8) }
+        run.finishRetries()
 
         val result = run.state.value.result!!
         assertEquals(true, result.passed)
@@ -344,6 +351,7 @@ class QuizRunTest {
         val run = run(QuizKind.CourseCheckup(50))
         run.start()
         repeat(20) { run.answer(right = it < 16) }
+        run.finishRetries()
 
         val result = run.state.value.result!!
         assertEquals(16, result.correct)
@@ -359,6 +367,7 @@ class QuizRunTest {
         val run = run(QuizKind.CourseLesson(3))
         run.start()
         repeat(10) { run.answer(right = it < 7) }
+        run.finishRetries()
         assertEquals(false, run.state.value.result!!.passed)
     }
 
@@ -368,6 +377,7 @@ class QuizRunTest {
         val run = run(QuizKind.CourseReview(10))
         run.start()
         repeat(4) { run.answer(right = it != 2) }
+        run.finishRetries()
         assertNull(run.state.value.result!!.passed)
         assertEquals(listOf(3), backend.course.filter { !it.correct }.map { it.lessonId })
     }
@@ -390,6 +400,10 @@ class QuizRunTest {
         run.next()
         run.arrange(listOf(0, 1, 2)) // 食べる first: wrong
         run.next()
+        // the missed question comes back once, unscored
+        assertTrue(run.state.value.retry)
+        run.arrange(listOf(1, 2, 0))
+        run.next()
 
         val result = run.state.value.result!!
         assertEquals(1, result.correct)
@@ -404,12 +418,99 @@ class QuizRunTest {
         run.start()
         run.answer(right = false)
         run.answer(right = false)
+        run.finishRetries(right = false)
 
         val missed = run.state.value.result!!.missed
         assertEquals("Pick the subject", missed[0].prompt)
         assertNull(missed[0].hint)
         assertEquals("さくらが歩く", missed[1].prompt)
         assertEquals("Pick the subject", missed[1].hint)
+    }
+
+    @Test
+    fun aMissedCourseQuestionComesBackOnceAtTheEndAndDoesNotCount() = runTest {
+        backend.questions = (1..3).map { courseQuestion(it) }
+        val run = run(QuizKind.CourseLesson(3))
+        run.start()
+        run.answer(right = true)
+        run.answer(right = false)
+        run.answer(right = true)
+
+        val again = run.state.value
+        assertNull(again.result)
+        assertTrue(again.retry)
+        assertEquals(2, again.question!!.courseQuestion)
+        assertEquals(1, again.number)
+        assertEquals(1, again.total)
+        run.answer(right = true)
+
+        val result = run.state.value.result!!
+        assertEquals(2, result.correct)
+        assertEquals(3, result.total)
+        assertEquals(3, backend.course.size) // the second try is not saved
+        assertEquals(listOf(2), backend.course.filter { !it.correct }.map { it.questionId })
+    }
+
+    @Test
+    fun theLastQuestionKnowsMissedOnesComeBackAfterIt() = runTest {
+        // so its button says Continue, not See result
+        backend.questions = (1..2).map { courseQuestion(it) }
+        val run = run(QuizKind.CourseLesson(3))
+        run.start()
+        run.answer(right = false)
+        run.choose(0)
+        assertEquals(1, run.state.value.retriesAhead)
+        run.next()
+        assertTrue(run.state.value.retry)
+    }
+
+    @Test
+    fun aQuizThatIsNotPartOfTheCourseHasNoSecondTry() = runTest {
+        backend.questions = (1..2).map { question(it) }
+        val run = run(QuizKind.Quick)
+        run.start()
+        run.answer(right = false)
+        run.answer(right = false)
+        assertEquals(0, run.state.value.result!!.correct)
+    }
+
+    @Test
+    fun aTrainBuilderIsRightWhenTheTrainIsAndSaysWhatIsWrongWhenNot() = runTest {
+        val sentence = com.flurai.app.core.course.Sentence(
+            segments = listOf(
+                com.flurai.app.core.course.Segment("a", "さくら", particle = "が"),
+                com.flurai.app.core.course.Segment("b", "あるく", engine = "verb"),
+            ),
+        )
+        val pieces = com.flurai.app.core.course.trainPieces(sentence, listOf(com.flurai.app.core.course.Segment("b", "赤い")), kotlin.random.Random(1))
+        fun id(text: String) = pieces.first { it.text == text }.id
+        val train = Question(
+            kind = QuestionKind.CourseTrain, prompt = "Sakura walks.", hint = null, options = emptyList(), answer = 0, level = 5,
+            courseLesson = 3, courseQuestion = 1, sentence = sentence, pieces = pieces, correctText = "さくらがあるく",
+        )
+        backend.questions = listOf(train, train.copy(courseQuestion = 2))
+        val run = run(QuizKind.CourseLesson(3))
+        run.start()
+
+        run.buildTrain(listOf(id("さくら"), id("が"), id("あるく")))
+        assertEquals(true, run.state.value.right)
+        run.next()
+        run.buildTrain(listOf(id("さくら"), id("が"), id("赤い")))
+        assertEquals(false, run.state.value.right)
+        assertTrue(run.state.value.trainMessage!!.contains("engine"))
+        run.next()
+        run.buildTrain(listOf(id("さくら"), id("が"), id("あるく")))
+        run.next()
+
+        assertEquals(1, run.state.value.result!!.correct)
+        assertEquals("さくらが赤い", run.state.value.result!!.missed.single().chosen)
+    }
+
+    @Test
+    fun checkMyMistakesRecordsLikeTestYourself() {
+        assertEquals("Check my mistakes", QuizKind.CourseMistakes.title)
+        assertNull(QuizKind.CourseMistakes.passed(3, 3))
+        assertTrue(QuizKind.CourseMistakes.isCourse)
     }
 
     @Test
@@ -428,7 +529,7 @@ class QuizRunTest {
         val kinds = listOf(
             QuizKind.Placement, QuizKind.Quick, QuizKind.Listening, QuizKind.Checkpoint(3),
             QuizKind.Grammar(4), QuizKind.Grammar(2, 777), QuizKind.Reading(1),
-            QuizKind.CourseLesson(750), QuizKind.CourseReview(20), QuizKind.CourseCheckup(50),
+            QuizKind.CourseLesson(750), QuizKind.CourseReview(20), QuizKind.CourseCheckup(50), QuizKind.CourseMistakes,
         )
         kinds.forEach { assertEquals(it, QuizKind.decode(it.encode())) }
     }

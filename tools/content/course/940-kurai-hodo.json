@@ -1,139 +1,45 @@
 {
   "id": 940,
+  "format": 1,
   "number": "94",
   "kind": "lesson",
   "jlpt": 3,
   "title": "くらい vs ほど",
   "summary": "Both give an extent, but ほど stresses a large degree and くらい is approximate or small.",
   "video": "https://www.youtube.com/watch?v=6PEQTcDnbBk",
-  "related": [
-    568,
-    714,
-    715
-  ],
-  "blocks": [
-    {
-      "type": "text",
-      "text": "**くらい** (also ぐらい) and **ほど** are nouns of extent: they say how much, how far, how long. The difference is in the size they suggest. See it first in one pair: **これくらい** means \"about this much\", while **これほど** means \"this much (a lot)\"."
-    },
-    {
-      "type": "table",
-      "rows": [
-        [
-          "Word",
-          "Suggests",
-          "Examples"
-        ],
-        [
-          "ほど",
-          "a large degree, an upper limit",
-          "死ぬほど眠い"
-        ],
-        [
-          "くらい",
-          "approximate, indefinite, or small",
-          "十分ぐらい"
-        ]
-      ]
-    },
-    {
-      "type": "heading",
-      "text": "ほど: this much, that much"
-    },
-    {
-      "type": "text",
-      "text": "With これ and それ, ほど points at an amount. With a negative it means \"not THAT much\", like \"it isn't that bad\" in English."
-    },
-    {
-      "type": "example",
-      "jp": "これほど難しいとは思わなかった。",
-      "en": "I didn't think it was this difficult."
-    },
-    {
-      "type": "example",
-      "jp": "それほど高くない。",
-      "en": "It isn't that expensive."
-    },
-    {
-      "type": "heading",
-      "text": "ほど: comparison"
-    },
-    {
-      "type": "text",
-      "text": "ほど is also the upper side of a comparison: the thing in front of ほど has the larger amount, and the sentence ends in a negative."
-    },
-    {
-      "type": "example",
-      "jp": "彼ほど速く走れない。",
-      "en": "I can't run as fast as he can."
-    },
-    {
-      "type": "heading",
-      "text": "ほど: a degree so large that ..."
-    },
-    {
-      "type": "text",
-      "text": "This is the most common use. A clause in front of ほど names a result that shows how large the degree is."
-    },
-    {
-      "type": "example",
-      "jp": "涙が出るほど笑った。",
-      "en": "I laughed so hard that tears came."
-    },
-    {
-      "type": "example",
-      "jp": "死ぬほど眠い。",
-      "en": "I'm so sleepy I could die."
-    },
-    {
-      "type": "heading",
-      "text": "ほどがある: there is a limit"
-    },
-    {
-      "type": "text",
-      "text": "**Noun + にもほどがある** says that even this has its limit, and you have gone past it. It is very common in anime."
-    },
-    {
-      "type": "example",
-      "jp": "冗談にもほどがある。",
-      "en": "That's beyond a joke. (even jokes have a limit)"
-    },
-    {
-      "type": "heading",
-      "text": "くらい: about, or at least"
-    },
-    {
-      "type": "text",
-      "text": "Attached to an amount, くらい means \"about\". Japanese speakers say ぐらい even for exact things, because it sounds softer: どのくらいかかりますか is a gentle way to ask how long."
-    },
-    {
-      "type": "example",
-      "jp": "駅まで十分ぐらいかかる。",
-      "en": "It takes about ten minutes to the station."
-    },
-    {
-      "type": "text",
-      "text": "When くらい marks something small, it often means \"at least\", often with a complaint. The typical frame is せめて or ... のに."
-    },
-    {
-      "type": "example",
-      "jp": "一言くらい謝ってほしい。",
-      "en": "I want at least a word of apology."
-    },
-    {
-      "type": "example",
-      "jp": "「ありがとう」ぐらい言ってくれてもいいのに。",
-      "en": "You could at least say thanks!"
-    },
-    {
-      "type": "keypoints",
-      "items": [
-        "**ほど** = a great extent; negative: not that much.",
-        "**くらい** = about; or \"at least\" when small.",
-        "これくらい = about this much; これほど = this much (a lot).",
-        "**にもほどがある** = there is a limit."
-      ]
-    }
+  "related": [568, 714, 715],
+  "sentences": {},
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "**くらい** (also ぐらい) and **ほど** are nouns of extent: they say how much, how far, how long. The difference is in the size they suggest. See it first in one pair: **これくらい** means \"about this much\", while **これほど** means \"this much (a lot)\"."},
+      {"type": "table", "rows": [["Word", "Suggests", "Examples"], ["ほど", "a large degree, an upper limit", "死ぬほど眠い"], ["くらい", "approximate, indefinite, or small", "十分ぐらい"]]}
+    ]},
+    {"title": "ほど: this much, that much", "blocks": [
+      {"type": "text", "text": "With これ and それ, ほど points at an amount. With a negative it means \"not THAT much\", like \"it isn't that bad\" in English."},
+      {"type": "example", "jp": "これほど難しいとは思わなかった。", "en": "I didn't think it was this difficult."},
+      {"type": "example", "jp": "それほど高くない。", "en": "It isn't that expensive."}
+    ]},
+    {"title": "ほど: comparison", "blocks": [
+      {"type": "text", "text": "ほど is also the upper side of a comparison: the thing in front of ほど has the larger amount, and the sentence ends in a negative."},
+      {"type": "example", "jp": "彼ほど速く走れない。", "en": "I can't run as fast as he can."}
+    ]},
+    {"title": "ほど: a degree so large that ...", "blocks": [
+      {"type": "text", "text": "This is the most common use. A clause in front of ほど names a result that shows how large the degree is."},
+      {"type": "example", "jp": "涙が出るほど笑った。", "en": "I laughed so hard that tears came."},
+      {"type": "example", "jp": "死ぬほど眠い。", "en": "I'm so sleepy I could die."}
+    ]},
+    {"title": "ほどがある: there is a limit", "blocks": [
+      {"type": "text", "text": "**Noun + にもほどがある** says that even this has its limit, and you have gone past it. It is very common in anime."},
+      {"type": "example", "jp": "冗談にもほどがある。", "en": "That's beyond a joke. (even jokes have a limit)"}
+    ]},
+    {"title": "くらい: about, or at least", "blocks": [
+      {"type": "text", "text": "Attached to an amount, くらい means \"about\". Japanese speakers say ぐらい even for exact things, because it sounds softer: どのくらいかかりますか is a gentle way to ask how long."},
+      {"type": "example", "jp": "駅まで十分ぐらいかかる。", "en": "It takes about ten minutes to the station."},
+      {"type": "text", "text": "When くらい marks something small, it often means \"at least\", often with a complaint. The typical frame is せめて or ... のに."},
+      {"type": "example", "jp": "一言くらい謝ってほしい。", "en": "I want at least a word of apology."},
+      {"type": "example", "jp": "「ありがとう」ぐらい言ってくれてもいいのに。", "en": "You could at least say thanks!"},
+      {"type": "keypoints", "items": ["**ほど** = a great extent; negative: not that much.", "**くらい** = about; or \"at least\" when small.", "これくらい = about this much; これほど = this much (a lot).", "**にもほどがある** = there is a limit."]}
+    ]}
   ],
   "questions": [
     {"id": 1, "type": "choice", "instruction": "Which word suggests a large degree?", "prompt": "", "options": ["ほど", "くらい", "ばかり", "だけ"], "answer": 0, "note": "ほど points at the upper limit."},

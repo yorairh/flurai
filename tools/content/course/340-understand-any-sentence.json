@@ -1,5 +1,6 @@
 {
   "id": 340,
+  "format": 1,
   "number": "34",
   "kind": "lesson",
   "jlpt": 3,
@@ -7,27 +8,39 @@
   "summary": "Find the engine that ends the sentence, work out where each clause stops, and treat everything else as a modifier. A hidden main carriage is a zero.",
   "video": "https://www.youtube.com/watch?v=uot49Z85wNs",
   "related": [604],
-  "blocks": [
-    {"type": "text", "text": "Every logical clause has a **main carriage** (the one the clause is about) and an **engine** (the verb, adjective, or noun + だ that says what is true of it). The engine is usually visible. The main carriage is often a **zero**, hidden but always there. The difficulty with long sentences is finding where each clause begins and ends."},
-    {"type": "text", "text": "You cannot read speech backwards, so the method is: peek at the head engine at the end first, then read from the beginning and cut at each connector."},
-    {"type": "heading", "text": "Step 1: find the last engine"},
-    {"type": "text", "text": "The **head clause** ends the sentence at its last engine: a verb, an adjective, or だ / です after a noun. Particles like よ and ね come after the sentence is over; they are not part of the clause."},
-    {"type": "diagram", "cars": [{"text": "Øが", "role": "zero", "label": "the day"}, {"text": "晴れだ", "role": "engine"}, {"text": "ね", "role": "particle"}], "text": "晴れだね。 It's sunny, isn't it."},
-    {"type": "example", "jp": "晴れだね。", "en": "It's sunny, isn't it. (Nobody says what \"is sunny\", yet the sentence works.)"},
-    {"type": "heading", "text": "Step 2: look for connectors"},
-    {"type": "text", "text": "A clause that is not last ends in an engine plus a connector: a **て-form**, an **い-stem**, or a **conditional**. A connector means \"another clause follows\"."},
-    {"type": "example", "jp": "傘を持って来ればよかった。", "en": "I should have brought an umbrella."},
-    {"type": "text", "text": "The first clause ends in 持って来れば (a conditional is a connector), so another clause must follow. The last clause is よかった, an engine. Its main carriage is a zero: \"it\", the situation in general."},
-    {"type": "diagram", "cars": [{"text": "Øが", "role": "zero", "label": "I"}, {"text": "傘を", "role": "white"}, {"text": "持って来れば", "role": "engine", "label": "+ ば connector"}], "text": "傘を持って来れば I bring an umbrella (clause 1)"},
-    {"type": "diagram", "cars": [{"text": "Øが", "role": "zero", "label": "the situation"}, {"text": "よかった", "role": "engine", "label": "head engine"}], "text": "よかった It would be good (clause 2)"},
-    {"type": "heading", "text": "Step 3: a verb before a noun describes it"},
-    {"type": "text", "text": "A verb without its own connector that comes right before a noun simply describes that noun. A noun followed by **な** is a modifier too, not a clause engine: きれいな花."},
-    {"type": "example", "jp": "母が買ったパンを食べた。", "en": "I ate the bread my mother bought."},
-    {"type": "heading", "text": "Putting it together"},
-    {"type": "text", "text": "Work through a long sentence one piece at a time. First the head engine 結婚した. Then 日本語が話せる describes 留学生, and 金メダルを取った describes 女性. The topic 留学生は is not the main carriage: the carriage is a zero that means the student."},
-    {"type": "example", "jp": "日本語が話せる留学生は、金メダルを取った女性と結婚した。", "en": "The exchange student who can speak Japanese married a woman who won a gold medal."},
-    {"type": "diagram", "cars": [{"text": "日本語が話せる", "role": "white", "label": "describes the student"}, {"text": "留学生は", "role": "topic"}, {"text": "Øが", "role": "zero", "label": "the student"}, {"text": "金メダルを取った", "role": "white", "label": "describes the woman"}, {"text": "女性と", "role": "white"}, {"text": "結婚した", "role": "engine"}], "text": "日本語が話せる留学生は、金メダルを取った女性と結婚した。"},
-    {"type": "keypoints", "items": ["Look for the last engine first.", "Connectors (て, い-stem, ば, たら) mean \"another clause follows\".", "A verb with no connector before a noun is a modifier."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "zero", "particle": "が", "label": "the day"}, {"role": "b", "text": "晴れだ", "engine": "copula"}, {"role": "particle", "text": "ね"}], "jp": "晴れだね。", "caption": "It's sunny, isn't it."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "label": "I"}, {"role": "white", "text": "傘", "particle": "を"}, {"role": "b", "text": "持って来れば", "engine": "verb", "label": "+ ば connector"}], "caption": "傘を持って来れば I bring an umbrella (clause 1)"},
+    "s3": {"segments": [{"role": "zero", "particle": "が", "label": "the situation"}, {"role": "b", "text": "よかった", "engine": "verb", "label": "head engine"}], "caption": "よかった It would be good (clause 2)"},
+    "s4": {"segments": [{"role": "whiteEngine", "text": "日本語が話せる", "label": "describes the student"}, {"role": "flag", "text": "留学生", "particle": "は"}, {"role": "zero", "particle": "が", "label": "the student"}, {"role": "whiteEngine", "text": "金メダルを取った", "label": "describes the woman"}, {"role": "white", "text": "女性", "particle": "と"}, {"role": "b", "text": "結婚した", "engine": "verb"}], "jp": "日本語が話せる留学生は、金メダルを取った女性と結婚した。"}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Every logical clause has a **main carriage** (the one the clause is about) and an **engine** (the verb, adjective, or noun + だ that says what is true of it). The engine is usually visible. The main carriage is often a **zero**, hidden but always there. The difficulty with long sentences is finding where each clause begins and ends."},
+      {"type": "text", "text": "You cannot read speech backwards, so the method is: peek at the head engine at the end first, then read from the beginning and cut at each connector."}
+    ]},
+    {"title": "Step 1: find the last engine", "blocks": [
+      {"type": "text", "text": "The **head clause** ends the sentence at its last engine: a verb, an adjective, or だ / です after a noun. Particles like よ and ね come after the sentence is over; they are not part of the clause."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "example", "jp": "晴れだね。", "en": "It's sunny, isn't it. (Nobody says what \"is sunny\", yet the sentence works.)"}
+    ]},
+    {"title": "Step 2: look for connectors", "blocks": [
+      {"type": "text", "text": "A clause that is not last ends in an engine plus a connector: a **て-form**, an **い-stem**, or a **conditional**. A connector means \"another clause follows\"."},
+      {"type": "example", "jp": "傘を持って来ればよかった。", "en": "I should have brought an umbrella."},
+      {"type": "text", "text": "The first clause ends in 持って来れば (a conditional is a connector), so another clause must follow. The last clause is よかった, an engine. Its main carriage is a zero: \"it\", the situation in general."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "train", "sentence": "s3"}
+    ]},
+    {"title": "Step 3: a verb before a noun describes it", "blocks": [
+      {"type": "text", "text": "A verb without its own connector that comes right before a noun simply describes that noun. A noun followed by **な** is a modifier too, not a clause engine: きれいな花."},
+      {"type": "example", "jp": "母が買ったパンを食べた。", "en": "I ate the bread my mother bought."}
+    ]},
+    {"title": "Putting it together", "blocks": [
+      {"type": "text", "text": "Work through a long sentence one piece at a time. First the head engine 結婚した. Then 日本語が話せる describes 留学生, and 金メダルを取った describes 女性. The topic 留学生は is not the main carriage: the carriage is a zero that means the student."},
+      {"type": "example", "jp": "日本語が話せる留学生は、金メダルを取った女性と結婚した。", "en": "The exchange student who can speak Japanese married a woman who won a gold medal."},
+      {"type": "train", "sentence": "s4"},
+      {"type": "keypoints", "items": ["Look for the last engine first.", "Connectors (て, い-stem, ば, たら) mean \"another clause follows\".", "A verb with no connector before a noun is a modifier."]}
+    ]}
   ],
   "questions": [
     {"type": "tap", "instruction": "Tap the engine of the head clause", "options": ["兄は", "毎日", "自転車で", "学校へ", "行く"], "answer": 4, "note": "The head clause ends the sentence at its engine.", "en": "My older brother goes to school by bicycle every day.", "id": 21},

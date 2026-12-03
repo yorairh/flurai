@@ -1,5 +1,6 @@
 {
   "id": 160,
+  "format": 1,
   "number": "16",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,37 +8,47 @@
   "summary": "Try something and see with 〜てみる, list things with と (complete) versus や (and more), and mark a starting point with から.",
   "video": "https://www.youtube.com/watch?v=H_jePzcPFAQ",
   "related": [462, 558, 509, 508, 475],
-  "blocks": [
-    {"type": "text", "text": "In this lesson you will learn how to try something and see what happens (〜てみる), how to talk about time frames with 間, two ways of listing nouns (と and や), and the particle から (\"from\")."},
-    {"type": "heading", "text": "〜てみる: do it and see"},
-    {"type": "text", "text": "Attach **みる** to a て-form and the verb means \"do it to find out what happens\". You are confident you can do the action; you are unsure of the result (how it tastes, what it is like). It is a gentle, curious try."},
-    {"type": "diagram", "cars": [{"text": "Øが", "role": "zero", "label": "main carriage (zero)"}, {"text": "この料理を", "role": "white"}, {"text": "食べて", "role": "white", "label": "white engine: do it"}, {"text": "みる", "role": "engine", "label": "engine: see"}], "text": "この料理を食べてみる。 食べて is white; みる is the engine."},
-    {"type": "example", "jp": "この料理を食べてみる。", "en": "(I) will try eating this dish."},
-    {"type": "dialogue", "lines": [{"who": "A", "jp": "これ、おいしいよ。食べてみてください。", "en": "This is delicious. Try it and see."}, {"who": "B", "jp": "うん、やってみる。", "en": "Okay, I'll give it a go."}]},
-    {"type": "example", "jp": "もう一度やってみてください。", "en": "Please try doing it once more."},
-    {"type": "text", "text": "Here is a sentence with 見える (\"is visible\"). Remember 本が読める from lesson 10: with a word like this, the main carriage is the thing seen, here 何も (\"nothing\"), not the person looking."},
-    {"type": "example", "jp": "下を見てみた。でも、暗すぎて何も見えなかった。", "en": "I tried looking down. But it was too dark to see anything."},
-    {"type": "text", "text": "**すぎる** after a stem means \"too much\": 暗い → 暗**すぎる** (too dark)."},
-    {"type": "heading", "text": "Time words, again"},
-    {"type": "text", "text": "**間** means a stretch of time, \"while\". A clause + 間に marks the time frame; this is an absolute time frame, so it takes に."},
-    {"type": "example", "jp": "落ちる間に、周りを見た。", "en": "While falling, (she) looked around."},
-    {"type": "text", "text": "Words ending in **り** (ゆっくり, たっぷり, ぎっしり) are adverbs and take no に."},
-    {"type": "example", "jp": "さくらはゆっくり周りを見た。", "en": "Sakura looked around slowly."},
-    {"type": "text", "text": "**その後** (\"after that\") is a relative time word, so it takes no に either."},
-    {"type": "example", "jp": "その後、さくらは寝た。", "en": "After that, Sakura went to sleep."},
-    {"type": "heading", "text": "と or や?"},
-    {"type": "text", "text": "Both join nouns, but **と** is **exclusive**: the list is complete. **や** is **non-exhaustive**: these things, among others."},
-    {"type": "table", "title": "と and や", "rows": [["Particle", "Meaning", "Example"], ["と", "only these", "ペンと鉛筆"], ["や", "these and others", "ペンや鉛筆"]]},
-    {"type": "example", "jp": "ペンと鉛筆がある。", "en": "There are pens and pencils (and nothing else)."},
-    {"type": "example", "jp": "ペンや鉛筆がある。", "en": "There are pens, pencils and so on."},
-    {"type": "dialogue", "lines": [{"who": "A", "jp": "箱の中は？", "en": "What is in the box?"}, {"who": "B", "jp": "ペンと鉛筆。", "en": "Only a pen and a pencil."}]},
-    {"type": "heading", "text": "から: from"},
-    {"type": "text", "text": "**から** marks the point something starts from: where, or when."},
-    {"type": "diagram", "cars": [{"text": "Øが", "role": "zero", "label": "main carriage (zero)"}, {"text": "棚から", "role": "white", "label": "from where"}, {"text": "瓶を", "role": "white"}, {"text": "取った", "role": "engine"}], "text": "棚から瓶を取った。"},
-    {"type": "example", "jp": "棚から瓶を取った。", "en": "(I) took a jar from the shelf."},
-    {"type": "example", "jp": "九時から仕事です。", "en": "Work starts at nine."},
-    {"type": "table", "title": "Summary", "rows": [["Part", "Job", "Example"], ["て + みる", "try and see", "食べてみる"], ["と / や", "complete list / and others", "ペンと鉛筆 / ペンや鉛筆"], ["から", "from a place or time", "棚から"], ["間に", "while", "落ちる間に"]]},
-    {"type": "keypoints", "title": "Remember", "items": ["**て-form + みる**: try doing it and see what happens.", "**と**: a complete list. **や**: some examples, and others.", "**から**: from a place or a time.", "**〜間に**: during, while."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "zero", "particle": "が", "label": "main carriage (zero)"}, {"role": "white", "text": "この料理", "particle": "を"}, {"role": "whiteEngine", "text": "食べて", "label": "white engine: do it"}, {"role": "b", "text": "みる", "engine": "verb", "label": "engine: see"}], "jp": "この料理を食べてみる。", "caption": "食べて is white; みる is the engine."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "label": "main carriage (zero)"}, {"role": "white", "text": "棚", "particle": "から", "label": "from where"}, {"role": "white", "text": "瓶", "particle": "を"}, {"role": "b", "text": "取った", "engine": "verb"}], "jp": "棚から瓶を取った。"}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "In this lesson you will learn how to try something and see what happens (〜てみる), how to talk about time frames with 間, two ways of listing nouns (と and や), and the particle から (\"from\")."}
+    ]},
+    {"title": "〜てみる: do it and see", "blocks": [
+      {"type": "text", "text": "Attach **みる** to a て-form and the verb means \"do it to find out what happens\". You are confident you can do the action; you are unsure of the result (how it tastes, what it is like). It is a gentle, curious try."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "example", "jp": "この料理を食べてみる。", "en": "(I) will try eating this dish."},
+      {"type": "dialogue", "lines": [{"who": "A", "jp": "これ、おいしいよ。食べてみてください。", "en": "This is delicious. Try it and see."}, {"who": "B", "jp": "うん、やってみる。", "en": "Okay, I'll give it a go."}]},
+      {"type": "example", "jp": "もう一度やってみてください。", "en": "Please try doing it once more."},
+      {"type": "text", "text": "Here is a sentence with 見える (\"is visible\"). Remember 本が読める from lesson 10: with a word like this, the main carriage is the thing seen, here 何も (\"nothing\"), not the person looking."},
+      {"type": "example", "jp": "下を見てみた。でも、暗すぎて何も見えなかった。", "en": "I tried looking down. But it was too dark to see anything."},
+      {"type": "text", "text": "**すぎる** after a stem means \"too much\": 暗い → 暗**すぎる** (too dark)."}
+    ]},
+    {"title": "Time words, again", "blocks": [
+      {"type": "text", "text": "**間** means a stretch of time, \"while\". A clause + 間に marks the time frame; this is an absolute time frame, so it takes に."},
+      {"type": "example", "jp": "落ちる間に、周りを見た。", "en": "While falling, (she) looked around."},
+      {"type": "text", "text": "Words ending in **り** (ゆっくり, たっぷり, ぎっしり) are adverbs and take no に."},
+      {"type": "example", "jp": "さくらはゆっくり周りを見た。", "en": "Sakura looked around slowly."},
+      {"type": "text", "text": "**その後** (\"after that\") is a relative time word, so it takes no に either."},
+      {"type": "example", "jp": "その後、さくらは寝た。", "en": "After that, Sakura went to sleep."}
+    ]},
+    {"title": "と or や?", "blocks": [
+      {"type": "text", "text": "Both join nouns, but **と** is **exclusive**: the list is complete. **や** is **non-exhaustive**: these things, among others."},
+      {"type": "table", "title": "と and や", "rows": [["Particle", "Meaning", "Example"], ["と", "only these", "ペンと鉛筆"], ["や", "these and others", "ペンや鉛筆"]]},
+      {"type": "example", "jp": "ペンと鉛筆がある。", "en": "There are pens and pencils (and nothing else)."},
+      {"type": "example", "jp": "ペンや鉛筆がある。", "en": "There are pens, pencils and so on."},
+      {"type": "dialogue", "lines": [{"who": "A", "jp": "箱の中は？", "en": "What is in the box?"}, {"who": "B", "jp": "ペンと鉛筆。", "en": "Only a pen and a pencil."}]}
+    ]},
+    {"title": "から: from", "blocks": [
+      {"type": "text", "text": "**から** marks the point something starts from: where, or when."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "example", "jp": "棚から瓶を取った。", "en": "(I) took a jar from the shelf."},
+      {"type": "example", "jp": "九時から仕事です。", "en": "Work starts at nine."},
+      {"type": "table", "title": "Summary", "rows": [["Part", "Job", "Example"], ["て + みる", "try and see", "食べてみる"], ["と / や", "complete list / and others", "ペンと鉛筆 / ペンや鉛筆"], ["から", "from a place or time", "棚から"], ["間に", "while", "落ちる間に"]]},
+      {"type": "keypoints", "title": "Remember", "items": ["**て-form + みる**: try doing it and see what happens.", "**と**: a complete list. **や**: some examples, and others.", "**から**: from a place or a time.", "**〜間に**: during, while."]}
+    ]}
   ],
   "questions": [
     {"id": 20, "type": "choice", "instruction": "Pick the correct form: \"try reading\"", "prompt": "", "options": ["読むみる", "読んだみる", "読んでみる", "読みみる"], "answer": 2, "note": "て-form + みる."},

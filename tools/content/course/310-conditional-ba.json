@@ -1,5 +1,6 @@
 {
   "id": 310,
+  "format": 1,
   "number": "31",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,24 +8,32 @@
   "summary": "ば is the hypothetical \"if\". Its hypothetical nature gives you advice (どうすればいい), regret (ばよかった) and obligation (なければいけない).",
   "video": "https://www.youtube.com/watch?v=O81EPCsPUpw",
   "related": [418, 756, 429],
-  "blocks": [
-    {"type": "text", "text": "Where と says \"this always leads to that\", **ば** (also called れば) says **\"suppose this\"**. It is always \"if\", never \"when\", because it states a hypothesis, not a fact."},
-    {"type": "heading", "text": "How to make it"},
-    {"type": "text", "text": "ば is a helper that sits on the え-stem (the stem from lesson 7.5: 行く → 行け). Ichidan verbs drop る and take れば, and adjectives follow the same pattern as くない, かった, ければ."},
-    {"type": "table", "rows": [["Word", "Rule", "Example"], ["Godan verb", "え-stem + ば", "行く → 行けば"], ["Ichidan verb", "drop る + れば", "食べる → 食べれば"], ["する / 来る", "すれば / 来れば", "すれば"], ["い-adjective", "drop い + ければ", "高い → 高ければ"], ["Negative ない", "なければ", "しない → しなければ"]]},
-    {"type": "heading", "text": "Hypothetical, so not about what happened"},
-    {"type": "text", "text": "Because ば only supposes, using it about the past means the thing did **not** happen. That is the reason ばよかった is regret: \"if I had done it, it would have been good (but I did not)\"."},
-    {"type": "heading", "text": "Three expressions that come from hypotheticals"},
-    {"type": "text", "text": "Japanese has no single word for \"should\" or \"must\". It uses a hypothetical instead, and that is why ば appears in so many set phrases. Think of する as \"act\" here."},
-    {"type": "text", "text": "**どうすればいい?** is literally \"if I act how, would it be good?\", which is \"What should I do?\""},
-    {"type": "example", "jp": "どうすればいいですか。", "en": "What should I do?"},
-    {"type": "text", "text": "**〜ばよかった** is \"if I had done it, it would have been good\", which is regret: \"I should have\"."},
-    {"type": "example", "jp": "傘を持ってくればよかった。", "en": "I should have brought an umbrella."},
-    {"type": "text", "text": "**〜なければいけない** unpacks like this: しなければ is \"if I do not do it\", and いけない is \"it will not do\". Together: \"I must\". Lesson 30 had the same idea with と (しないといけない); this is the ば version. Casually the end is dropped: **〜なきゃ**."},
-    {"type": "diagram", "cars": [{"text": "勉強しなければ", "role": "white", "label": "if I don't study"}, {"text": "いけない", "role": "engine", "label": "it won't do"}], "text": "勉強しなければいけない。 I have to study."},
-    {"type": "example", "jp": "もう行かなければいけない。", "en": "I have to go now."},
-    {"type": "example", "jp": "早く寝なきゃ。", "en": "I have to go to bed early."},
-    {"type": "keypoints", "items": ["**ば** = hypothetical \"if\"; never a known fact.", "**どうすればいい**: what should I do?", "**〜ばよかった**: I should have / I wish I had.", "**〜なければいけない / 〜なきゃ**: must."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "whiteEngine", "text": "勉強しなければ", "label": "if I don't study"}, {"role": "b", "text": "いけない", "engine": "adjective", "label": "it won't do"}], "jp": "勉強しなければいけない。", "caption": "I have to study."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Where と says \"this always leads to that\", **ば** (also called れば) says **\"suppose this\"**. It is always \"if\", never \"when\", because it states a hypothesis, not a fact."}
+    ]},
+    {"title": "How to make it", "blocks": [
+      {"type": "text", "text": "ば is a helper that sits on the え-stem (the stem from lesson 7.5: 行く → 行け). Ichidan verbs drop る and take れば, and adjectives follow the same pattern as くない, かった, ければ."},
+      {"type": "table", "rows": [["Word", "Rule", "Example"], ["Godan verb", "え-stem + ば", "行く → 行けば"], ["Ichidan verb", "drop る + れば", "食べる → 食べれば"], ["する / 来る", "すれば / 来れば", "すれば"], ["い-adjective", "drop い + ければ", "高い → 高ければ"], ["Negative ない", "なければ", "しない → しなければ"]]}
+    ]},
+    {"title": "Hypothetical, so not about what happened", "blocks": [
+      {"type": "text", "text": "Because ば only supposes, using it about the past means the thing did **not** happen. That is the reason ばよかった is regret: \"if I had done it, it would have been good (but I did not)\"."}
+    ]},
+    {"title": "Three expressions that come from hypotheticals", "blocks": [
+      {"type": "text", "text": "Japanese has no single word for \"should\" or \"must\". It uses a hypothetical instead, and that is why ば appears in so many set phrases. Think of する as \"act\" here."},
+      {"type": "text", "text": "**どうすればいい?** is literally \"if I act how, would it be good?\", which is \"What should I do?\""},
+      {"type": "example", "jp": "どうすればいいですか。", "en": "What should I do?"},
+      {"type": "text", "text": "**〜ばよかった** is \"if I had done it, it would have been good\", which is regret: \"I should have\"."},
+      {"type": "example", "jp": "傘を持ってくればよかった。", "en": "I should have brought an umbrella."},
+      {"type": "text", "text": "**〜なければいけない** unpacks like this: しなければ is \"if I do not do it\", and いけない is \"it will not do\". Together: \"I must\". Lesson 30 had the same idea with と (しないといけない); this is the ば version. Casually the end is dropped: **〜なきゃ**."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "example", "jp": "もう行かなければいけない。", "en": "I have to go now."},
+      {"type": "example", "jp": "早く寝なきゃ。", "en": "I have to go to bed early."},
+      {"type": "keypoints", "items": ["**ば** = hypothetical \"if\"; never a known fact.", "**どうすればいい**: what should I do?", "**〜ばよかった**: I should have / I wish I had.", "**〜なければいけない / 〜なきゃ**: must."]}
+    ]}
   ],
   "questions": [
     {"type": "choice", "instruction": "Pick the ば form of 飲む", "prompt": "", "options": ["飲むば", "飲めば", "飲みば", "飲まば"], "answer": 1, "note": "Godan: え-stem + ば.", "id": 21},

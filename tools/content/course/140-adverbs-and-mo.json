@@ -1,5 +1,6 @@
 {
   "id": 140,
+  "format": 1,
   "number": "14",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,31 +8,41 @@
   "summary": "Three ways to make an adverb, the experience pattern たことがない, and も, the topic flag that means \"also\".",
   "video": "https://www.youtube.com/watch?v=9DR9ifftMvs",
   "related": [507, 401, 534],
-  "blocks": [
-    {"type": "text", "text": "The cat's story goes on in this lesson. Along the way you will learn how to make adverbs, the \"have never done it\" pattern, and the も particle."},
-    {"type": "heading", "text": "Making adverbs"},
-    {"type": "text", "text": "An adverb describes the **engine**: how, how fast, how suddenly. Japanese has three common ways to make one."},
-    {"type": "table", "title": "Three ways to make an adverb", "rows": [["Source", "Rule", "Example"], ["い-adjective", "い → く", "早い → 早く"], ["Noun or な-word", "+ に", "急 → 急に"], ["Some words", "stand alone", "ゆっくり"]]},
-    {"type": "example", "jp": "猫は早く走った。", "en": "The cat ran fast."},
-    {"type": "example", "jp": "電車が急に止まった。", "en": "The train stopped suddenly."},
-    {"type": "example", "jp": "さくらがゆっくり歩いた。", "en": "Sakura walked slowly."},
-    {"type": "text", "text": "The three can be joined in one longer sentence from the story."},
-    {"type": "example", "jp": "うさぎは早く走って、急に穴に飛び込んだ。", "en": "The rabbit ran fast and suddenly jumped into a hole."},
-    {"type": "heading", "text": "Feeling + ことに"},
-    {"type": "text", "text": "A feeling word turns around in a noun phrase: 驚いたこと is \"a surprising thing\" (the thing that surprised me), just as in lesson 9 a feeling word points to its cause. Add **に** and the whole phrase becomes an adverb: **〜ことに** after an emotion word (驚いた, 嬉しい) means \"to my surprise / happily\"."},
-    {"type": "example", "jp": "でも驚いたことに、ゆっくり落ちた。", "en": "But, surprisingly, she fell very slowly."},
-    {"type": "heading", "text": "The experience pattern"},
-    {"type": "text", "text": "**〜たことがある / ない** means \"have / have never done\". The grammatical subject is **こと** (a matter), not the person. The person can only be the topic with は: \"as for me, the matter of having seen it does not exist\"."},
-    {"type": "diagram", "cars": [{"text": "私は", "role": "topic", "label": "topic flag"}, {"text": "話すうさぎを見たことが", "role": "carriage", "label": "main carriage: the matter of having seen"}, {"text": "ない", "role": "engine", "label": "engine: does not exist"}], "text": "私は話すうさぎを見たことがない。"},
-    {"type": "example", "jp": "私は話すうさぎを見たことがない。", "en": "I have never seen a talking rabbit."},
-    {"type": "heading", "text": "The も particle"},
-    {"type": "text", "text": "**も** is the second non-logical particle, like **は**. It replaces は when the new topic does **the same thing** as the one before: \"also\". It needs a topic already in play. **は**, in contrast, marks a **contrast**: a different comment about a different topic."},
-    {"type": "diagram", "cars": [{"text": "猫も", "role": "topic", "label": "topic flag: also"}, {"text": "Øが", "role": "zero", "label": "main carriage (zero)"}, {"text": "穴に", "role": "white"}, {"text": "飛び込んだ", "role": "engine"}], "text": "猫も穴に飛び込んだ。 も is a flag that says \"also\"."},
-    {"type": "text", "text": "Compare three versions after the rabbit jumped in:"},
-    {"type": "table", "title": "が, は and も", "rows": [["Particle", "Sentence", "Feel"], ["が", "猫が穴に飛び込んだ。", "A plain statement of who."], ["は", "猫は姉のところに戻った。", "As for the cat, she went back to her sister (the rabbit jumped in; she did not)."], ["も", "猫も穴に飛び込んだ。", "The cat also jumped into the hole."]]},
-    {"type": "example", "jp": "猫は姉のところに戻った。", "en": "As for the cat, she went back to her sister."},
-    {"type": "example", "jp": "猫も穴に飛び込んだ。", "en": "The cat also jumped into the hole."},
-    {"type": "keypoints", "title": "Remember", "items": ["**い → く**: 早く. **Noun + に**: 急に. **Alone**: ゆっくり.", "**〜ことに**: surprisingly, happily, regrettably…", "**〜たことがない**: never have; the subject is こと.", "**も** = \"also\" (same comment as before); **は** = contrast (a different comment)."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "flag", "text": "私", "particle": "は", "label": "topic flag"}, {"role": "a", "text": "話すうさぎを見たこと", "particle": "が", "label": "main carriage: the matter of having seen"}, {"role": "b", "text": "ない", "engine": "adjective", "label": "engine: does not exist"}], "jp": "私は話すうさぎを見たことがない。"},
+    "s2": {"segments": [{"role": "flag", "text": "猫", "particle": "も", "label": "topic flag: also"}, {"role": "zero", "particle": "が", "label": "main carriage (zero)"}, {"role": "white", "text": "穴", "particle": "に"}, {"role": "b", "text": "飛び込んだ", "engine": "copula"}], "jp": "猫も穴に飛び込んだ。", "caption": "も is a flag that says \"also\"."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "The cat's story goes on in this lesson. Along the way you will learn how to make adverbs, the \"have never done it\" pattern, and the も particle."}
+    ]},
+    {"title": "Making adverbs", "blocks": [
+      {"type": "text", "text": "An adverb describes the **engine**: how, how fast, how suddenly. Japanese has three common ways to make one."},
+      {"type": "table", "title": "Three ways to make an adverb", "rows": [["Source", "Rule", "Example"], ["い-adjective", "い → く", "早い → 早く"], ["Noun or な-word", "+ に", "急 → 急に"], ["Some words", "stand alone", "ゆっくり"]]},
+      {"type": "example", "jp": "猫は早く走った。", "en": "The cat ran fast."},
+      {"type": "example", "jp": "電車が急に止まった。", "en": "The train stopped suddenly."},
+      {"type": "example", "jp": "さくらがゆっくり歩いた。", "en": "Sakura walked slowly."},
+      {"type": "text", "text": "The three can be joined in one longer sentence from the story."},
+      {"type": "example", "jp": "うさぎは早く走って、急に穴に飛び込んだ。", "en": "The rabbit ran fast and suddenly jumped into a hole."}
+    ]},
+    {"title": "Feeling + ことに", "blocks": [
+      {"type": "text", "text": "A feeling word turns around in a noun phrase: 驚いたこと is \"a surprising thing\" (the thing that surprised me), just as in lesson 9 a feeling word points to its cause. Add **に** and the whole phrase becomes an adverb: **〜ことに** after an emotion word (驚いた, 嬉しい) means \"to my surprise / happily\"."},
+      {"type": "example", "jp": "でも驚いたことに、ゆっくり落ちた。", "en": "But, surprisingly, she fell very slowly."}
+    ]},
+    {"title": "The experience pattern", "blocks": [
+      {"type": "text", "text": "**〜たことがある / ない** means \"have / have never done\". The grammatical subject is **こと** (a matter), not the person. The person can only be the topic with は: \"as for me, the matter of having seen it does not exist\"."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "example", "jp": "私は話すうさぎを見たことがない。", "en": "I have never seen a talking rabbit."}
+    ]},
+    {"title": "The も particle", "blocks": [
+      {"type": "text", "text": "**も** is the second non-logical particle, like **は**. It replaces は when the new topic does **the same thing** as the one before: \"also\". It needs a topic already in play. **は**, in contrast, marks a **contrast**: a different comment about a different topic."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "text", "text": "Compare three versions after the rabbit jumped in:"},
+      {"type": "table", "title": "が, は and も", "rows": [["Particle", "Sentence", "Feel"], ["が", "猫が穴に飛び込んだ。", "A plain statement of who."], ["は", "猫は姉のところに戻った。", "As for the cat, she went back to her sister (the rabbit jumped in; she did not)."], ["も", "猫も穴に飛び込んだ。", "The cat also jumped into the hole."]]},
+      {"type": "example", "jp": "猫は姉のところに戻った。", "en": "As for the cat, she went back to her sister."},
+      {"type": "example", "jp": "猫も穴に飛び込んだ。", "en": "The cat also jumped into the hole."},
+      {"type": "keypoints", "title": "Remember", "items": ["**い → く**: 早く. **Noun + に**: 急に. **Alone**: ゆっくり.", "**〜ことに**: surprisingly, happily, regrettably…", "**〜たことがない**: never have; the subject is こと.", "**も** = \"also\" (same comment as before); **は** = contrast (a different comment)."]}
+    ]}
   ],
   "questions": [
     {"id": 20, "type": "choice", "instruction": "Make the adverb", "prompt": "安い (cheap)", "options": ["安いに", "安に", "安く", "安で"], "answer": 2, "note": "い-adjectives change い to く."},

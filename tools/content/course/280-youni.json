@@ -1,5 +1,6 @@
 {
   "id": 280,
+  "format": 1,
   "number": "28",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,30 +8,41 @@
   "summary": "よう means \"form, state\". Clause + ようになる is entering that state, ようにする is bringing it about, and a wish ends with ように.",
   "video": "https://www.youtube.com/watch?v=IE7WgIOOGbM",
   "related": [447, 405, 427, 724],
-  "blocks": [
-    {"type": "text", "text": "Start with a reminder. **なる** (become) is the moving partner of **ある** (be). **する** (do, make) is the other-move partner. With a noun: the witch turned the girl into a frog (カエルにした) and the girl became a frog (カエルになった)."},
-    {"type": "example", "jp": "さくらがカエルになった。", "en": "Sakura turned into a frog."},
-    {"type": "example", "jp": "魔女がさくらをカエルにした。", "en": "The witch turned Sakura into a frog."},
-    {"type": "heading", "text": "よう is a noun: a state"},
-    {"type": "text", "text": "**よう** means \"form, manner, state\". Put a whole clause in front of it and the clause describes that state: 日本語が話せる**よう**, \"the state of Japanese being speakable\". Then it is a normal noun + に."},
-    {"type": "heading", "text": "ようになる: entering the state"},
-    {"type": "text", "text": "This is a **change of state**: you came to be in the state the clause describes."},
-    {"type": "diagram", "cars": [{"text": "日本語が話せる", "role": "white", "label": "the state"}, {"text": "ように", "role": "plain"}, {"text": "なった", "role": "engine", "label": "became"}], "text": "日本語が話せるようになった。 I have become able to speak Japanese."},
-    {"type": "example", "jp": "日本語が話せるようになった。", "en": "I have become able to speak Japanese."},
-    {"type": "example", "jp": "彼を信じるようになった。", "en": "I came to trust him."},
-    {"type": "heading", "text": "ようにする: bringing it about"},
-    {"type": "text", "text": "The other-move partner: you make the state happen, or **try to make sure** it does. Said of yourself, it means \"I make a point of ...\" without promising success. Compare the plain request with the \"make sure\" request."},
-    {"type": "table", "rows": [["Plain", "With ようにする"], ["鍵をかけてください。 (Please lock it.)", "鍵をかけるようにしてください。 (Please make sure you lock it.)"], ["毎日歩く。 (I walk every day.)", "毎日歩くようにしている。 (I try to walk every day.)"]]},
-    {"type": "example", "jp": "毎日運動するようにしている。", "en": "I make a point of exercising every day."},
-    {"type": "example", "jp": "忘れ物をしないようにしてください。", "en": "Please make sure you do not forget anything."},
-    {"type": "heading", "text": "Purpose: the same thing with a real verb"},
-    {"type": "text", "text": "The \"in order that\" use is not a new pattern. する is the neutral all-purpose action: よく見えるようにする is \"make it look good\". Swap する for a specific action and you get a purpose: \"do X so that the state comes about\"."},
-    {"type": "diagram", "cars": [{"text": "よく見える", "role": "white", "label": "the state"}, {"text": "ように", "role": "plain"}, {"text": "口紅をつけた", "role": "engine", "label": "a real action"}], "text": "よく見えるように口紅をつけた。 I put on lipstick so I would look good."},
-    {"type": "example", "jp": "風邪をひかないように、厚い服を着た。", "en": "I wore thick clothes so as not to catch a cold."},
-    {"type": "heading", "text": "A wish at the end"},
-    {"type": "text", "text": "A sentence can end with ように as a prayer or wish, a shortened ようにしてください addressed to a god or the stars."},
-    {"type": "example", "jp": "日本に行けますように。", "en": "May I be able to go to Japan!"},
-    {"type": "keypoints", "items": ["**Clause + ようになる**: change into that state (came to ...).", "**Clause + ようにする**: make it so / try to make sure.", "**Action + ように, + verb**: so that (purpose).", "**Clause + ように** at the end: a wish."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "whiteEngine", "text": "日本語が話せる", "label": "the state"}, {"role": "plain", "text": "ように"}, {"role": "b", "text": "なった", "engine": "verb", "label": "became"}], "jp": "日本語が話せるようになった。", "caption": "I have become able to speak Japanese."},
+    "s2": {"segments": [{"role": "whiteEngine", "text": "よく見える", "label": "the state"}, {"role": "plain", "text": "ように"}, {"role": "b", "text": "口紅をつけた", "engine": "verb", "label": "a real action"}], "jp": "よく見えるように口紅をつけた。", "caption": "I put on lipstick so I would look good."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Start with a reminder. **なる** (become) is the moving partner of **ある** (be). **する** (do, make) is the other-move partner. With a noun: the witch turned the girl into a frog (カエルにした) and the girl became a frog (カエルになった)."},
+      {"type": "example", "jp": "さくらがカエルになった。", "en": "Sakura turned into a frog."},
+      {"type": "example", "jp": "魔女がさくらをカエルにした。", "en": "The witch turned Sakura into a frog."}
+    ]},
+    {"title": "よう is a noun: a state", "blocks": [
+      {"type": "text", "text": "**よう** means \"form, manner, state\". Put a whole clause in front of it and the clause describes that state: 日本語が話せる**よう**, \"the state of Japanese being speakable\". Then it is a normal noun + に."}
+    ]},
+    {"title": "ようになる: entering the state", "blocks": [
+      {"type": "text", "text": "This is a **change of state**: you came to be in the state the clause describes."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "example", "jp": "日本語が話せるようになった。", "en": "I have become able to speak Japanese."},
+      {"type": "example", "jp": "彼を信じるようになった。", "en": "I came to trust him."}
+    ]},
+    {"title": "ようにする: bringing it about", "blocks": [
+      {"type": "text", "text": "The other-move partner: you make the state happen, or **try to make sure** it does. Said of yourself, it means \"I make a point of ...\" without promising success. Compare the plain request with the \"make sure\" request."},
+      {"type": "table", "rows": [["Plain", "With ようにする"], ["鍵をかけてください。 (Please lock it.)", "鍵をかけるようにしてください。 (Please make sure you lock it.)"], ["毎日歩く。 (I walk every day.)", "毎日歩くようにしている。 (I try to walk every day.)"]]},
+      {"type": "example", "jp": "毎日運動するようにしている。", "en": "I make a point of exercising every day."},
+      {"type": "example", "jp": "忘れ物をしないようにしてください。", "en": "Please make sure you do not forget anything."}
+    ]},
+    {"title": "Purpose: the same thing with a real verb", "blocks": [
+      {"type": "text", "text": "The \"in order that\" use is not a new pattern. する is the neutral all-purpose action: よく見えるようにする is \"make it look good\". Swap する for a specific action and you get a purpose: \"do X so that the state comes about\"."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "example", "jp": "風邪をひかないように、厚い服を着た。", "en": "I wore thick clothes so as not to catch a cold."}
+    ]},
+    {"title": "A wish at the end", "blocks": [
+      {"type": "text", "text": "A sentence can end with ように as a prayer or wish, a shortened ようにしてください addressed to a god or the stars."},
+      {"type": "example", "jp": "日本に行けますように。", "en": "May I be able to go to Japan!"},
+      {"type": "keypoints", "items": ["**Clause + ようになる**: change into that state (came to ...).", "**Clause + ようにする**: make it so / try to make sure.", "**Action + ように, + verb**: so that (purpose).", "**Clause + ように** at the end: a wish."]}
+    ]}
   ],
   "questions": [
     {"type": "choice", "instruction": "What does this mean?", "prompt": "毎日練習して、泳げるようになった。", "options": ["I decided to swim every day", "I became able to swim", "I made sure to swim", "I wished I could swim"], "answer": 1, "note": "ようになる: you came to be in the state of being able.", "en": "I practiced every day and became able to swim.", "id": 21},

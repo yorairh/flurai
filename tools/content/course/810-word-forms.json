@@ -1,201 +1,45 @@
 {
   "id": 810,
+  "format": 1,
   "number": "81",
   "kind": "lesson",
   "jlpt": 4,
   "title": "The global principle of word forms",
   "summary": "Only verbs, adjectives and the copula change, they change only their last kana, and they always do it by the same stem-and-helper system.",
   "video": "https://www.youtube.com/watch?v=uoj5l8-Ppws",
-  "related": [
-    578,
-    530,
-    534
-  ],
-  "blocks": [
-    {
-      "type": "text",
-      "text": "Until now you met the stem system one piece at a time. This lesson puts the whole picture in one place. Japanese has two kinds of words: **static words**, which never change (nearly all nouns), and **active words**, which can be an engine: verbs, adjectives and the **copula**. Every active word follows the same two rules."
-    },
-    {
-      "type": "text",
-      "text": "Here is the whole system in two rules."
-    },
-    {
-      "type": "keypoints",
-      "items": [
-        "**Only the last kana changes.** Everything before it is as fixed as a noun: the う-row kana of a verb, the い of an adjective, the だ of the copula.",
-        "**Every change is a stem with a helper.** The て-form and the past are not magic conjugations: a stem is made, then a helper (-て, -た, -ない, -ば, -そう ...) is attached."
-      ]
-    },
-    {
-      "type": "heading",
-      "text": "Verbs have two stem systems"
-    },
-    {
-      "type": "text",
-      "text": "You already know the first one (あ, い, う, え, お stems). The second is the **て-stem**, which is used for -て, -た and also -たら and -たり. The last kana decides the stem:"
-    },
-    {
-      "type": "table",
-      "rows": [
-        [
-          "Ending",
-          "Becomes",
-          "Example"
-        ],
-        [
-          "う, つ, る",
-          "っ",
-          "買う → 買って"
-        ],
-        [
-          "ぬ, ぶ, む",
-          "ん (then で)",
-          "飲む → 飲んで"
-        ],
-        [
-          "く",
-          "い",
-          "書く → 書いて"
-        ],
-        [
-          "ぐ",
-          "い (then で)",
-          "泳ぐ → 泳いで"
-        ],
-        [
-          "す",
-          "し",
-          "話す → 話して"
-        ]
-      ]
-    },
-    {
-      "type": "heading",
-      "text": "Adjectives have four stems"
-    },
-    {
-      "type": "text",
-      "text": "An adjective drops its い or turns it into か, け or く. Each stem takes its own helpers."
-    },
-    {
-      "type": "table",
-      "rows": [
-        [
-          "Stem",
-          "Used for",
-          "Example"
-        ],
-        [
-          "く",
-          "ない, て, and alone as an adverb",
-          "高く, 高くない, 高くて"
-        ],
-        [
-          "かっ",
-          "past -た",
-          "高かった"
-        ],
-        [
-          "けれ",
-          "conditional -ば",
-          "高ければ"
-        ],
-        [
-          "(drop い)",
-          "そう, がる",
-          "高そう, 欲しがる"
-        ]
-      ]
-    },
-    {
-      "type": "example",
-      "jp": "速く走る。",
-      "en": "(I) run fast. (the く-stem as an adverb)"
-    },
-    {
-      "type": "example",
-      "jp": "昨日の映画は面白かった。",
-      "en": "Yesterday's movie was interesting."
-    },
-    {
-      "type": "example",
-      "jp": "安ければ買う。",
-      "en": "If it is cheap, (I) will buy it."
-    },
-    {
-      "type": "example",
-      "jp": "弟はおもちゃを欲しがる。",
-      "en": "My little brother shows signs of wanting a toy."
-    },
-    {
-      "type": "heading",
-      "text": "The copula changes too"
-    },
-    {
-      "type": "text",
-      "text": "The copula だ is one kana, so it borrows a rider: だっ + た = だった, だろ + う = だろう, and its て-form is で. It is less regular because it has no relatives to be regular with."
-    },
-    {
-      "type": "diagram",
-      "cars": [
-        {
-          "text": "今日は",
-          "role": "topic"
-        },
-        {
-          "text": "Ø",
-          "role": "zero",
-          "label": "it"
-        },
-        {
-          "text": "休みだった",
-          "role": "engine",
-          "label": "noun + copula"
-        }
-      ],
-      "text": "今日は休みだった。 Today was a day off. 休み is not the carriage: it is the noun of the engine."
-    },
-    {
-      "type": "text",
-      "text": "Inside that engine the copula follows the same stem-and-helper pattern as every other active word."
-    },
-    {
-      "type": "diagram",
-      "cars": [
-        {
-          "text": "休み",
-          "role": "plain",
-          "label": "noun"
-        },
-        {
-          "text": "だっ",
-          "role": "plain",
-          "label": "stem"
-        },
-        {
-          "text": "た",
-          "role": "plain",
-          "label": "helper"
-        }
-      ],
-      "text": "休み + だっ + た = 休みだった. The pieces of the engine."
-    },
-    {
-      "type": "heading",
-      "text": "Bare stems can stand alone"
-    },
-    {
-      "type": "text",
-      "text": "A stem is a word-part you can use by itself. An い-stem works as a noun (話し, from 話す), an え-stem is a command (lesson 83), and a く-stem works as an adverb (速く). This is why one system explains so much."
-    },
-    {
-      "type": "keypoints",
-      "items": [
-        "Nouns never change; they only take particles.",
-        "Verbs, adjectives and the copula change only their last kana, always by stem plus helper."
-      ]
-    }
+  "related": [578, 530, 534],
+  "sentences": {
+    "s1": {"segments": [{"role": "flag", "text": "今日", "particle": "は"}, {"role": "zero", "particle": "が", "label": "it"}, {"role": "b", "text": "休みだった", "engine": "copula", "label": "noun + copula"}], "jp": "今日は休みだった。", "caption": "Today was a day off. 休み is not the carriage: it is the noun of the engine."},
+    "s2": {"segments": [{"role": "plain", "text": "休み", "label": "noun"}, {"role": "plain", "text": "だっ", "label": "stem"}, {"role": "plain", "text": "た", "label": "helper"}], "caption": "休み + だっ + た = 休みだった. The pieces of the engine."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Until now you met the stem system one piece at a time. This lesson puts the whole picture in one place. Japanese has two kinds of words: **static words**, which never change (nearly all nouns), and **active words**, which can be an engine: verbs, adjectives and the **copula**. Every active word follows the same two rules."},
+      {"type": "text", "text": "Here is the whole system in two rules."},
+      {"type": "keypoints", "items": ["**Only the last kana changes.** Everything before it is as fixed as a noun: the う-row kana of a verb, the い of an adjective, the だ of the copula.", "**Every change is a stem with a helper.** The て-form and the past are not magic conjugations: a stem is made, then a helper (-て, -た, -ない, -ば, -そう ...) is attached."]}
+    ]},
+    {"title": "Verbs have two stem systems", "blocks": [
+      {"type": "text", "text": "You already know the first one (あ, い, う, え, お stems). The second is the **て-stem**, which is used for -て, -た and also -たら and -たり. The last kana decides the stem:"},
+      {"type": "table", "rows": [["Ending", "Becomes", "Example"], ["う, つ, る", "っ", "買う → 買って"], ["ぬ, ぶ, む", "ん (then で)", "飲む → 飲んで"], ["く", "い", "書く → 書いて"], ["ぐ", "い (then で)", "泳ぐ → 泳いで"], ["す", "し", "話す → 話して"]]}
+    ]},
+    {"title": "Adjectives have four stems", "blocks": [
+      {"type": "text", "text": "An adjective drops its い or turns it into か, け or く. Each stem takes its own helpers."},
+      {"type": "table", "rows": [["Stem", "Used for", "Example"], ["く", "ない, て, and alone as an adverb", "高く, 高くない, 高くて"], ["かっ", "past -た", "高かった"], ["けれ", "conditional -ば", "高ければ"], ["(drop い)", "そう, がる", "高そう, 欲しがる"]]},
+      {"type": "example", "jp": "速く走る。", "en": "(I) run fast. (the く-stem as an adverb)"},
+      {"type": "example", "jp": "昨日の映画は面白かった。", "en": "Yesterday's movie was interesting."},
+      {"type": "example", "jp": "安ければ買う。", "en": "If it is cheap, (I) will buy it."},
+      {"type": "example", "jp": "弟はおもちゃを欲しがる。", "en": "My little brother shows signs of wanting a toy."}
+    ]},
+    {"title": "The copula changes too", "blocks": [
+      {"type": "text", "text": "The copula だ is one kana, so it borrows a rider: だっ + た = だった, だろ + う = だろう, and its て-form is で. It is less regular because it has no relatives to be regular with."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "text", "text": "Inside that engine the copula follows the same stem-and-helper pattern as every other active word."},
+      {"type": "train", "sentence": "s2"}
+    ]},
+    {"title": "Bare stems can stand alone", "blocks": [
+      {"type": "text", "text": "A stem is a word-part you can use by itself. An い-stem works as a noun (話し, from 話す), an え-stem is a command (lesson 83), and a く-stem works as an adverb (速く). This is why one system explains so much."},
+      {"type": "keypoints", "items": ["Nouns never change; they only take particles.", "Verbs, adjectives and the copula change only their last kana, always by stem plus helper."]}
+    ]}
   ],
   "questions": [
     {"id": 14, "type": "choice", "instruction": "Which is the て-form of 待つ?", "prompt": "", "options": ["待いて", "待んで", "待って", "待して"], "answer": 2, "note": "つ becomes っ, then て."},

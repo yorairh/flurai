@@ -235,7 +235,7 @@ internal fun emWidth(text: String): Float = text.sumOf { c -> if (c.code >= 0x2E
  * text width). [rubyScale] is the reading's font size over the text's; with [firstAtStart] the first reading
  * starts where the text starts and takes all its extra width on the right.
  */
-internal fun rubyRooms(cells: List<RubyRoomCell>, rubyScale: Float, firstAtStart: Boolean = true): List<RubyRoom> {
+internal fun rubyRooms(cells: List<RubyRoomCell>, rubyScale: Float, firstAtStart: Boolean = true, contained: Boolean = false): List<RubyRoom> {
     val free = Float.MAX_VALUE
     fun extra(c: RubyRoomCell) = c.ruby?.let { (emWidth(it) * rubyScale - emWidth(c.text)).coerceAtLeast(0f) } ?: 0f
     // what each reading takes on its right
@@ -254,9 +254,15 @@ internal fun rubyRooms(cells: List<RubyRoomCell>, rubyScale: Float, firstAtStart
         val left = when {
             prev != null -> (gap(prev, i) - wantRight[prev]).coerceAtLeast(0f)
             i == 0 -> 0f
+            // [contained]: something else is drawn right next to this text, so a reading stays over its own text
+            contained -> (0 until i).sumOf { emWidth(cells[it].text + cells[it].tail).toDouble() }.toFloat()
             else -> free
         }
-        val right = if (next != null) gap(i, next) else free
+        val right = when {
+            next != null -> gap(i, next)
+            contained -> gap(i, cells.size)
+            else -> free
+        }
         RubyRoom(left, right)
     }
 }
@@ -515,6 +521,7 @@ fun FuriganaText(
     color: Color = Color.Unspecified,
     show: Boolean = LocalFurigana.current,
     centered: Boolean = false,
+    contained: Boolean = false,
 ) {
     if (!show || ruby == null) {
         Text(boldText(text), style = style, color = color, modifier = modifier, textAlign = if (centered) TextAlign.Center else null)
@@ -529,8 +536,8 @@ fun FuriganaText(
         verticalArrangement = Arrangement.spacedBy(0.dp),
         itemVerticalAlignment = Alignment.Bottom,
     ) {
-        val rooms = remember(cells, style.fontSize) {
-            rubyRooms(cells.map { RubyRoomCell(it.text, it.ruby, it.tail) }, small.fontSize.value / style.fontSize.value, firstAtStart = !centered)
+        val rooms = remember(cells, style.fontSize, contained) {
+            rubyRooms(cells.map { RubyRoomCell(it.text, it.ruby, it.tail) }, small.fontSize.value / style.fontSize.value, firstAtStart = !centered, contained = contained)
         }
         val px = with(LocalDensity.current) { style.fontSize.toPx() }
         cells.forEachIndexed { index, cell ->

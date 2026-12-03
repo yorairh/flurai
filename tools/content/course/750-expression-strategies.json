@@ -1,5 +1,6 @@
 {
   "id": 750,
+  "format": 1,
   "number": "75",
   "kind": "lesson",
   "jlpt": 4,
@@ -7,31 +8,42 @@
   "summary": "Japanese does the work of English pronouns with the zero pronoun, その, ある and the favor verbs, so you do not need a word for it, he or she.",
   "video": "https://www.youtube.com/watch?v=UCmnwgCc54A",
   "related": [423, 424],
-  "blocks": [
-    {"type": "text", "text": "Languages differ in their **expression strategies**: what they say with a pronoun, Japanese may say with structure. English cannot get through a paragraph without **it**; Japanese has **no word for it**, only zero."},
-    {"type": "heading", "text": "I and you"},
-    {"type": "text", "text": "Even I and you are not true pronouns. 私, 僕, 俺 and あなた, お前, 君 are roundabout ways of pointing at yourself and others, and textbook sentences full of 私 and あなた are unnatural. Most of the time you simply leave them out."},
-    {"type": "table", "rows": [["Word", "Who says it", "Feel"], ["私", "anyone", "neutral, polite"], ["僕", "mostly men", "soft, boyish"], ["俺", "men, among friends", "rough, casual"], ["あなた", "anyone, to equals", "distant; rude to a teacher or boss"], ["お前", "men, to close friends or inferiors", "very rough"], ["君", "men, to people below them", "friendly or superior"]]},
-    {"type": "text", "text": "Calling a teacher or boss **あなた** is rude. Use their name or title."},
-    {"type": "heading", "text": "その: the related one"},
-    {"type": "text", "text": "**その** is not just \"that\": it means the related one, the thing in question, so さくらとその犬 is \"Sakura and her dog\"."},
-    {"type": "example", "jp": "さくらとその犬が公園に来た。", "en": "Sakura and her dog came to the park."},
-    {"type": "heading", "text": "Favor verbs show who did what"},
-    {"type": "text", "text": "The favor verbs tell who did what to whom, with no pronoun at all. 教えてくれた contains no he and no me, but くれる says someone else did it for me. 手伝ってあげる says I do it for you. (A rougher cousin is てやる, for a person below you.)"},
-    {"type": "example", "jp": "先生が教えてくれた。", "en": "The teacher taught me."},
-    {"type": "diagram", "cars": [{"text": "先生が", "role": "carriage"}, {"text": "(私に)", "role": "white", "label": "unseen: to me"}, {"text": "教えてくれた", "role": "engine", "label": "くれる: for me"}], "text": "くれた says the unseen に is me."},
-    {"type": "example", "jp": "私が手伝ってあげる。", "en": "I'll help (you)."},
-    {"type": "diagram", "cars": [{"text": "私が", "role": "carriage"}, {"text": "(あなたを)", "role": "white", "label": "unseen: you"}, {"text": "手伝ってあげる", "role": "engine", "label": "あげる: for you"}], "text": "あげる says the unseen を is you."},
-    {"type": "heading", "text": "A plain future action is \"I\""},
-    {"type": "text", "text": "With no other clue, a plain action about to happen is yours."},
-    {"type": "example", "jp": "今帰る。", "en": "I'm going home now."},
-    {"type": "heading", "text": "ある: a certain one"},
-    {"type": "text", "text": "**ある日** (an existing day) starts stories: \"one day\". The same ある works for a place or a person: ある国のある村 is \"a certain village in a certain country\". And ある日のこと, ある村のこと use こと as \"the affair of...\", as in lesson 74."},
-    {"type": "example", "jp": "ある日、森で熊に会った。", "en": "One day I met a bear in the forest."},
-    {"type": "example", "jp": "ある国のある村に、おばあさんが住んでいた。", "en": "In a certain village of a certain country, an old woman lived."},
-    {"type": "text", "text": "彼 and 彼女 were brought in during the late Edo and Meiji eras to translate European novels. They are used today, but the zero pronoun is far more common."},
-    {"type": "table", "rows": [["English uses", "Japanese uses"], ["it", "zero"], ["her dog", "その犬"], ["she taught me", "教えてくれた"], ["one day / a certain", "ある"]]},
-    {"type": "keypoints", "items": ["No word for \"it\": use zero.", "I and you: mostly zero or a name; あなた can be rude.", "**その** = related to the topic; **ある日** = one day.", "**くれる / あげる / もらう** show who does it for whom."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "a", "text": "先生", "particle": "が"}, {"role": "whiteEngine", "text": "(私に)", "label": "unseen: to me"}, {"role": "b", "text": "教えてくれた", "engine": "verb", "label": "くれる: for me"}], "caption": "くれた says the unseen に is me."},
+    "s2": {"segments": [{"role": "a", "text": "私", "particle": "が"}, {"role": "whiteEngine", "text": "(あなたを)", "label": "unseen: you"}, {"role": "b", "text": "手伝ってあげる", "engine": "verb", "label": "あげる: for you"}], "caption": "あげる says the unseen を is you."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Languages differ in their **expression strategies**: what they say with a pronoun, Japanese may say with structure. English cannot get through a paragraph without **it**; Japanese has **no word for it**, only zero."}
+    ]},
+    {"title": "I and you", "blocks": [
+      {"type": "text", "text": "Even I and you are not true pronouns. 私, 僕, 俺 and あなた, お前, 君 are roundabout ways of pointing at yourself and others, and textbook sentences full of 私 and あなた are unnatural. Most of the time you simply leave them out."},
+      {"type": "table", "rows": [["Word", "Who says it", "Feel"], ["私", "anyone", "neutral, polite"], ["僕", "mostly men", "soft, boyish"], ["俺", "men, among friends", "rough, casual"], ["あなた", "anyone, to equals", "distant; rude to a teacher or boss"], ["お前", "men, to close friends or inferiors", "very rough"], ["君", "men, to people below them", "friendly or superior"]]},
+      {"type": "text", "text": "Calling a teacher or boss **あなた** is rude. Use their name or title."}
+    ]},
+    {"title": "その: the related one", "blocks": [
+      {"type": "text", "text": "**その** is not just \"that\": it means the related one, the thing in question, so さくらとその犬 is \"Sakura and her dog\"."},
+      {"type": "example", "jp": "さくらとその犬が公園に来た。", "en": "Sakura and her dog came to the park."}
+    ]},
+    {"title": "Favor verbs show who did what", "blocks": [
+      {"type": "text", "text": "The favor verbs tell who did what to whom, with no pronoun at all. 教えてくれた contains no he and no me, but くれる says someone else did it for me. 手伝ってあげる says I do it for you. (A rougher cousin is てやる, for a person below you.)"},
+      {"type": "example", "jp": "先生が教えてくれた。", "en": "The teacher taught me."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "example", "jp": "私が手伝ってあげる。", "en": "I'll help (you)."},
+      {"type": "train", "sentence": "s2"}
+    ]},
+    {"title": "A plain future action is \"I\"", "blocks": [
+      {"type": "text", "text": "With no other clue, a plain action about to happen is yours."},
+      {"type": "example", "jp": "今帰る。", "en": "I'm going home now."}
+    ]},
+    {"title": "ある: a certain one", "blocks": [
+      {"type": "text", "text": "**ある日** (an existing day) starts stories: \"one day\". The same ある works for a place or a person: ある国のある村 is \"a certain village in a certain country\". And ある日のこと, ある村のこと use こと as \"the affair of...\", as in lesson 74."},
+      {"type": "example", "jp": "ある日、森で熊に会った。", "en": "One day I met a bear in the forest."},
+      {"type": "example", "jp": "ある国のある村に、おばあさんが住んでいた。", "en": "In a certain village of a certain country, an old woman lived."},
+      {"type": "text", "text": "彼 and 彼女 were brought in during the late Edo and Meiji eras to translate European novels. They are used today, but the zero pronoun is far more common."},
+      {"type": "table", "rows": [["English uses", "Japanese uses"], ["it", "zero"], ["her dog", "その犬"], ["she taught me", "教えてくれた"], ["one day / a certain", "ある"]]},
+      {"type": "keypoints", "items": ["No word for \"it\": use zero.", "I and you: mostly zero or a name; あなた can be rude.", "**その** = related to the topic; **ある日** = one day.", "**くれる / あげる / もらう** show who does it for whom."]}
+    ]}
   ],
   "questions": [
     {"id": 34, "type": "choice", "instruction": "How do you start a story with \"one day\"?", "prompt": "", "options": ["毎日", "今日", "ある日", "その日"], "answer": 2, "note": "ある日 (an existing day) opens a story."},

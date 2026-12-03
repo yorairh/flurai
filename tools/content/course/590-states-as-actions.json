@@ -1,5 +1,6 @@
 {
   "id": 590,
+  "format": 1,
   "number": "59",
   "kind": "lesson",
   "jlpt": 3,
@@ -7,23 +8,30 @@
   "summary": "Many Japanese verbs describe states or changes that English can only say with \"is\" or a passive. In Japanese the thing itself does the verb.",
   "video": "https://www.youtube.com/watch?v=wLrK_YxdPoM",
   "related": [577, 432],
-  "blocks": [
-    {"type": "text", "text": "Japanese has no true passive voice (the receptive れる / られる only receives an action). But Japanese does have a **passive outlook**. The first two verbs, **ある** (be) and **する** (do), come as a pair, and Japanese tends to put being before doing, while English is more activist. As a result many Japanese verbs depict a **state** and treat it grammatically as an **action done by the thing itself**."},
-    {"type": "heading", "text": "Verbs that look like English \"is\" or a passive"},
-    {"type": "text", "text": "本が分かる is usually rendered \"I understand the book\". But the carriage is **本**. It is the book that does the verb. The nearest English is \"the book is understandable (to me)\", and the exact structure is \"the book does understandable\". 日本語ができる is the same: \"Japanese does possible (to me)\", not \"I do Japanese\". This also applies to every potential: 本が読める."},
-    {"type": "diagram", "cars": [{"text": "(私は)", "role": "topic", "label": "unseen topic: me"}, {"text": "本が", "role": "carriage", "label": "the book does it"}, {"text": "分かる", "role": "engine", "label": "does understandable"}], "text": "（私は）本が分かる。 As for me, the book does understandable."},
-    {"type": "example", "jp": "私は英語が少しできる。", "en": "I can do a little English. (English does possible to me)"},
-    {"type": "table", "rows": [["Verb", "What English must say", "What Japanese says"], ["乱れる", "to be scattered, disordered", "the thing does disorder"], ["欠ける", "to be chipped, to be lacking", "the thing does chipped"], ["映る", "to be reflected, to be shown", "the thing does reflection"], ["濡れる", "to become wet", "the thing does wet"], ["濁る", "to become cloudy", "the thing does cloudy"]]},
-    {"type": "text", "text": "Two of these verbs deserve a sentence each, because English hides what the thing itself is doing."},
-    {"type": "example", "jp": "風で髪が乱れた。", "en": "My hair got messed up by the wind. (The hair did disorder.)"},
-    {"type": "example", "jp": "このお皿は少し欠けている。", "en": "This plate is a little chipped. (The plate keeps doing chipped.)"},
-    {"type": "text", "text": "English can only use \"is\" or the passive for these, so translators do too. That is fine for telling someone what was said, but not for building your own sentences. If you look for a passive form you will go wrong. Say it as an action by the thing itself."},
-    {"type": "heading", "text": "States of becoming"},
-    {"type": "text", "text": "濡れる, \"become wet\", is a change. Put it into 〜ている and you get the state it leaves: 濡れている, \"is wet\", literally \"keeps doing wet\". 濁っている is \"is cloudy\". Remember the verb is self-move: nothing else is acting on the thing."},
-    {"type": "example", "jp": "傘がないので、服が濡れた。", "en": "Without an umbrella, my clothes got wet."},
-    {"type": "example", "jp": "窓に月が映っている。", "en": "The moon is reflected in the window."},
-    {"type": "example", "jp": "この川は少し濁っている。", "en": "This river is a little cloudy."},
-    {"type": "keypoints", "items": ["Japanese has **no passive voice**; many verbs just describe a state as an action of the thing itself.", "**本が分かる / 日本語ができる**: the が noun is the carriage.", "**乱れる, 欠ける, 映る, 濡れる, 濁る** are self-move verbs of state or change.", "**〜ている** turns a change into the state that follows."]}
+  "sentences": {
+    "s1": {"segments": [{"role": "flag", "text": "私", "particle": "は", "unseen": true, "label": "unseen topic: me"}, {"role": "a", "text": "本", "particle": "が", "label": "the book does it"}, {"role": "b", "text": "分かる", "engine": "verb", "label": "does understandable"}], "jp": "（私は）本が分かる。", "caption": "As for me, the book does understandable."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "Japanese has no true passive voice (the receptive れる / られる only receives an action). But Japanese does have a **passive outlook**. The first two verbs, **ある** (be) and **する** (do), come as a pair, and Japanese tends to put being before doing, while English is more activist. As a result many Japanese verbs depict a **state** and treat it grammatically as an **action done by the thing itself**."}
+    ]},
+    {"title": "Verbs that look like English \"is\" or a passive", "blocks": [
+      {"type": "text", "text": "本が分かる is usually rendered \"I understand the book\". But the carriage is **本**. It is the book that does the verb. The nearest English is \"the book is understandable (to me)\", and the exact structure is \"the book does understandable\". 日本語ができる is the same: \"Japanese does possible (to me)\", not \"I do Japanese\". This also applies to every potential: 本が読める."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "example", "jp": "私は英語が少しできる。", "en": "I can do a little English. (English does possible to me)"},
+      {"type": "table", "rows": [["Verb", "What English must say", "What Japanese says"], ["乱れる", "to be scattered, disordered", "the thing does disorder"], ["欠ける", "to be chipped, to be lacking", "the thing does chipped"], ["映る", "to be reflected, to be shown", "the thing does reflection"], ["濡れる", "to become wet", "the thing does wet"], ["濁る", "to become cloudy", "the thing does cloudy"]]},
+      {"type": "text", "text": "Two of these verbs deserve a sentence each, because English hides what the thing itself is doing."},
+      {"type": "example", "jp": "風で髪が乱れた。", "en": "My hair got messed up by the wind. (The hair did disorder.)"},
+      {"type": "example", "jp": "このお皿は少し欠けている。", "en": "This plate is a little chipped. (The plate keeps doing chipped.)"},
+      {"type": "text", "text": "English can only use \"is\" or the passive for these, so translators do too. That is fine for telling someone what was said, but not for building your own sentences. If you look for a passive form you will go wrong. Say it as an action by the thing itself."}
+    ]},
+    {"title": "States of becoming", "blocks": [
+      {"type": "text", "text": "濡れる, \"become wet\", is a change. Put it into 〜ている and you get the state it leaves: 濡れている, \"is wet\", literally \"keeps doing wet\". 濁っている is \"is cloudy\". Remember the verb is self-move: nothing else is acting on the thing."},
+      {"type": "example", "jp": "傘がないので、服が濡れた。", "en": "Without an umbrella, my clothes got wet."},
+      {"type": "example", "jp": "窓に月が映っている。", "en": "The moon is reflected in the window."},
+      {"type": "example", "jp": "この川は少し濁っている。", "en": "This river is a little cloudy."},
+      {"type": "keypoints", "items": ["Japanese has **no passive voice**; many verbs just describe a state as an action of the thing itself.", "**本が分かる / 日本語ができる**: the が noun is the carriage.", "**乱れる, 欠ける, 映る, 濡れる, 濁る** are self-move verbs of state or change.", "**〜ている** turns a change into the state that follows."]}
+    ]}
   ],
   "questions": [
     {"id": 1, "type": "choice", "instruction": "In 本が分かる, which noun is the carriage?", "prompt": "", "options": ["本", "I (the speaker)", "分かる", "Nobody"], "answer": 0, "note": "が marks the carriage: the book does understandable."},

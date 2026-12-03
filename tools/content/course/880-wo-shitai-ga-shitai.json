@@ -1,132 +1,38 @@
 {
   "id": 880,
+  "format": 1,
   "number": "88",
   "kind": "lesson",
   "jlpt": 4,
   "title": "Xをしたい vs Xがしたい",
   "summary": "Both are fine: が says that X is making you want it; を says that you want to do the action.",
   "video": "https://www.youtube.com/watch?v=Gi3BmIRZZPs",
-  "related": [
-    514,
-    576
-  ],
-  "blocks": [
-    {
-      "type": "text",
-      "text": "The adjective of desire たい points at something. In **パンが食べたい**, it points at the bread: \"the bread is want-inducing (to me)\". But you also hear **パンを食べたい**. Are the particles changing their meaning? No. They always mean the same thing; only the point of view changes."
-    },
-    {
-      "type": "table",
-      "rows": [
-        [
-          "Sentence",
-          "The adjective points at",
-          "Feel"
-        ],
-        [
-          "パンが食べたい",
-          "the bread (main carriage)",
-          "the bread is tempting me, right now"
-        ],
-        [
-          "パンを食べたい",
-          "me (zero main carriage)",
-          "I want to do the action \"eat bread\""
-        ]
-      ]
-    },
-    {
-      "type": "diagram",
-      "cars": [
-        {
-          "text": "パンが",
-          "role": "carriage"
-        },
-        {
-          "text": "食べたい",
-          "role": "engine",
-          "label": "食べ + たい"
-        }
-      ],
-      "text": "パンが食べたい。 The bread makes me want to eat it."
-    },
-    {
-      "type": "diagram",
-      "cars": [
-        {
-          "text": "Ø",
-          "role": "zero",
-          "label": "I"
-        },
-        {
-          "text": "パンを",
-          "role": "white"
-        },
-        {
-          "text": "食べたい",
-          "role": "engine",
-          "label": "たい attaches to パンを食べ"
-        }
-      ],
-      "text": "パンを食べたい。 I want to eat bread. たい attaches to the whole unit パンを食べ, not to 食べ alone."
-    },
-    {
-      "type": "text",
-      "text": "How can an adjective have an object? Because たい is attached to the whole unit パンを食べ, not to the verb 食べ alone. We can glue verbs and objects into one block and add たい to it."
-    },
-    {
-      "type": "text",
-      "text": "Flipping polarity like this is normal, even in English: \"We were happy that day\" points at us, while \"That was a happy day\" points at the day."
-    },
-    {
-      "type": "example",
-      "jp": "君の膵臓を食べたい。",
-      "en": "I want to eat your pancreas. (the title of a famous novel, a real を + たい)"
-    },
-    {
-      "type": "heading",
-      "text": "When が is natural"
-    },
-    {
-      "type": "text",
-      "text": "With food, drink and things you can see or feel, the thing pulls at you, so が fits."
-    },
-    {
-      "type": "example",
-      "jp": "のどが渇いたから、水が飲みたい。",
-      "en": "I'm thirsty, so I feel like having water. (the water tempts me)"
-    },
-    {
-      "type": "heading",
-      "text": "When を is the natural choice"
-    },
-    {
-      "type": "text",
-      "text": "With abstract things or people, we do not feel the thing is \"pulling\" us. It is our own decision. It is also more respectful for people: 友達を助けたい, not 友達が助けたい, because the friend is not a tempting object."
-    },
-    {
-      "type": "example",
-      "jp": "友達を助けたい。",
-      "en": "I want to help my friend."
-    },
-    {
-      "type": "example",
-      "jp": "国を守りたい。",
-      "en": "I want to protect my country."
-    },
-    {
-      "type": "example",
-      "jp": "お腹がすいたから、早く食べたい。",
-      "en": "I'm hungry, so I want to eat soon. (the adjective points back at me)"
-    },
-    {
-      "type": "keypoints",
-      "items": [
-        "が + たい: the thing is the cause of the wish.",
-        "を + たい: I want to do that action; common with people and abstract things.",
-        "The particles never change meaning; the point of view does."
-      ]
-    }
+  "related": [514, 576],
+  "sentences": {
+    "s1": {"segments": [{"role": "a", "text": "パン", "particle": "が"}, {"role": "b", "text": "食べたい", "engine": "adjective", "label": "食べ + たい"}], "jp": "パンが食べたい。", "caption": "The bread makes me want to eat it."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "label": "I"}, {"role": "white", "text": "パン", "particle": "を"}, {"role": "b", "text": "食べたい", "engine": "adjective", "label": "たい attaches to パンを食べ"}], "jp": "パンを食べたい。", "caption": "I want to eat bread. たい attaches to the whole unit パンを食べ, not to 食べ alone."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "The adjective of desire たい points at something. In **パンが食べたい**, it points at the bread: \"the bread is want-inducing (to me)\". But you also hear **パンを食べたい**. Are the particles changing their meaning? No. They always mean the same thing; only the point of view changes."},
+      {"type": "table", "rows": [["Sentence", "The adjective points at", "Feel"], ["パンが食べたい", "the bread (main carriage)", "the bread is tempting me, right now"], ["パンを食べたい", "me (zero main carriage)", "I want to do the action \"eat bread\""]]},
+      {"type": "train", "sentence": "s1"},
+      {"type": "train", "sentence": "s2"},
+      {"type": "text", "text": "How can an adjective have an object? Because たい is attached to the whole unit パンを食べ, not to the verb 食べ alone. We can glue verbs and objects into one block and add たい to it."},
+      {"type": "text", "text": "Flipping polarity like this is normal, even in English: \"We were happy that day\" points at us, while \"That was a happy day\" points at the day."},
+      {"type": "example", "jp": "君の膵臓を食べたい。", "en": "I want to eat your pancreas. (the title of a famous novel, a real を + たい)"}
+    ]},
+    {"title": "When が is natural", "blocks": [
+      {"type": "text", "text": "With food, drink and things you can see or feel, the thing pulls at you, so が fits."},
+      {"type": "example", "jp": "のどが渇いたから、水が飲みたい。", "en": "I'm thirsty, so I feel like having water. (the water tempts me)"}
+    ]},
+    {"title": "When を is the natural choice", "blocks": [
+      {"type": "text", "text": "With abstract things or people, we do not feel the thing is \"pulling\" us. It is our own decision. It is also more respectful for people: 友達を助けたい, not 友達が助けたい, because the friend is not a tempting object."},
+      {"type": "example", "jp": "友達を助けたい。", "en": "I want to help my friend."},
+      {"type": "example", "jp": "国を守りたい。", "en": "I want to protect my country."},
+      {"type": "example", "jp": "お腹がすいたから、早く食べたい。", "en": "I'm hungry, so I want to eat soon. (the adjective points back at me)"},
+      {"type": "keypoints", "items": ["が + たい: the thing is the cause of the wish.", "を + たい: I want to do that action; common with people and abstract things.", "The particles never change meaning; the point of view does."]}
+    ]}
   ],
   "questions": [
     {"id": 5, "type": "choice", "instruction": "What is the hidden main carriage in パンを食べたい?", "prompt": "", "options": ["私 (zero)", "パン", "食べ", "たい"], "answer": 0, "note": "With を, たい points back at the speaker, the zero main carriage."},

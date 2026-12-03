@@ -188,23 +188,32 @@ class BuiltFuriganaTest(unittest.TestCase):
         yield from ((t, m) for t, m in self.db.execute("SELECT japanese, ruby FROM sentence"))
         yield from ((t, m) for t, m in self.db.execute("SELECT japanese, ruby FROM grammar_example"))
         for (body,) in self.db.execute("SELECT body FROM course_lesson"):
-            for block in json.loads(body):
+            for block in self.course_blocks(body):
                 if block["type"] == "example":
                     yield block["jp"], block.get("ruby")
         yield from self.course_texts()
 
+    @staticmethod
+    def course_blocks(body):
+        """Every block of a lesson body (a list of pages), each page's featured train as a train block."""
+        for page in json.loads(body):
+            if page.get("train"):
+                yield {"type": "train", "sentence": page["train"]}
+            yield from page.get("blocks", [])
+
     def course_texts(self):
         """Every text of the course a learner reads (not the examples, which are counted above): (plain, markup)."""
         for body, stored in self.db.execute("SELECT body, ruby FROM course_lesson"):
-            for block in json.loads(body):
+            for block in self.course_blocks(body):
                 if block["type"] in ("text", "heading"):
                     yield block["text"], block.get("ruby")
                 for item, marked in zip(block.get("items", []), block.get("itemsRuby", [])):
                     yield item, marked
                 for row, marks in zip(block.get("rows", []), block.get("rowsRuby", [])):
                     yield from zip(row, marks)
-                for car in block.get("cars", []):
-                    yield car["text"], car.get("ruby")
+                for car in (block.get("sentence") or {}).get("segments", []):
+                    if car.get("text"):
+                        yield car["text"], car.get("ruby")
         for options, stored in self.db.execute("SELECT options, ruby FROM course_question"):
             texts = json.loads(options)
             marks = (json.loads(stored) if stored else {}).get("options", [None] * len(texts))

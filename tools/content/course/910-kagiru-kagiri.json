@@ -1,164 +1,46 @@
 {
   "id": 910,
+  "format": 1,
   "number": "91",
   "kind": "lesson",
   "jlpt": 2,
   "title": "限る and 限り",
   "summary": "限る means to limit; its noun 限り is the edge of a boundary, and many set phrases come from that image.",
   "video": "https://www.youtube.com/watch?v=jWCLPJwZS5E",
-  "related": [
-    393,
-    327,
-    308
-  ],
-  "blocks": [
-    {
-      "type": "text",
-      "text": "The verb **限る** means to limit, and its い-stem noun **限り** means the limit, the edge of a boundary. Most of the phrases in this lesson come from that one image."
-    },
-    {
-      "type": "table",
-      "rows": [
-        [
-          "Pattern",
-          "Literal idea",
-          "Meaning",
-          "Example"
-        ],
-        [
-          "Noun に限る",
-          "limited to",
-          "only; the best",
-          "夏はアイスに限る"
-        ],
-        [
-          "Noun に限って",
-          "of all these",
-          "of all (people / times)",
-          "彼に限って"
-        ],
-        [
-          "とは限らない",
-          "not limited to always",
-          "not necessarily",
-          "高いとは限らない"
-        ],
-        [
-          "Modifier + 限り",
-          "to the edge of",
-          "as far as / as long as",
-          "知る限り"
-        ],
-        [
-          "その場限り",
-          "limited to the spot",
-          "only for that occasion",
-          "約束はその場限り"
-        ]
-      ]
-    },
-    {
-      "type": "heading",
-      "text": "Limited to, and the best"
-    },
-    {
-      "type": "text",
-      "text": "限る = limit, so **Noun に限る** first means \"limited to that noun\"."
-    },
-    {
-      "type": "example",
-      "jp": "参加は会員に限る。",
-      "en": "Participation is limited to members."
-    },
-    {
-      "type": "text",
-      "text": "Push the idea to the extreme and it becomes \"X is the pinnacle, nothing goes beyond it\": X is the best."
-    },
-    {
-      "type": "example",
-      "jp": "暑い日はかき氷に限る。",
-      "en": "On a hot day, nothing beats shaved ice."
-    },
-    {
-      "type": "text",
-      "text": "限り, the noun, also means the extreme. With 声の (\"of the voice\") it means \"the very limit of your voice\"."
-    },
-    {
-      "type": "example",
-      "jp": "声の限りに呼んだ。",
-      "en": "(I) called at the top of my voice."
-    },
-    {
-      "type": "heading",
-      "text": "Of all (people / times): に限って"
-    },
-    {
-      "type": "text",
-      "text": "**Noun に限って** picks one person or time out of all the others, often with surprise or bad luck."
-    },
-    {
-      "type": "example",
-      "jp": "彼に限って、そんなことはしない。",
-      "en": "He, of all people, would never do such a thing."
-    },
-    {
-      "type": "example",
-      "jp": "急いでいる時に限って電車が遅れる。",
-      "en": "It is just when I'm in a hurry that the train is late."
-    },
-    {
-      "type": "heading",
-      "text": "Not limited to: とは限らない"
-    },
-    {
-      "type": "text",
-      "text": "A statement + **とは限らない** denies it as always true: \"it is not necessarily the case\"."
-    },
-    {
-      "type": "example",
-      "jp": "高い物が良い物だとは限らない。",
-      "en": "Expensive things are not necessarily good things."
-    },
-    {
-      "type": "heading",
-      "text": "限り: as far as"
-    },
-    {
-      "type": "text",
-      "text": "The modifier fills the noun 限り: \"to the limit of what I know\"."
-    },
-    {
-      "type": "example",
-      "jp": "私の知る限り、そんな店はない。",
-      "en": "As far as I know, there is no such shop."
-    },
-    {
-      "type": "heading",
-      "text": "その場限り: for that occasion only"
-    },
-    {
-      "type": "text",
-      "text": "その場 is \"that spot\" and 限り is the limit, so something is limited to that moment and does not carry on."
-    },
-    {
-      "type": "example",
-      "jp": "約束はその場限りだった。",
-      "en": "The promise held only for that occasion."
-    },
-    {
-      "type": "example",
-      "jp": "けんかはその場限りにしよう。",
-      "en": "Let's not let the quarrel outlast the moment."
-    },
-    {
-      "type": "keypoints",
-      "items": [
-        "**Noun に限る** = limited to, or the best.",
-        "**Noun に限って** = of all (people / times).",
-        "**とは限らない** = not necessarily.",
-        "**Modifier + 限り** = as far as / as long as."
-      ]
-    }
+  "related": [393, 327, 308],
+  "sentences": {},
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "The verb **限る** means to limit, and its い-stem noun **限り** means the limit, the edge of a boundary. Most of the phrases in this lesson come from that one image."},
+      {"type": "table", "rows": [["Pattern", "Literal idea", "Meaning", "Example"], ["Noun に限る", "limited to", "only; the best", "夏はアイスに限る"], ["Noun に限って", "of all these", "of all (people / times)", "彼に限って"], ["とは限らない", "not limited to always", "not necessarily", "高いとは限らない"], ["Modifier + 限り", "to the edge of", "as far as / as long as", "知る限り"], ["その場限り", "limited to the spot", "only for that occasion", "約束はその場限り"]]}
+    ]},
+    {"title": "Limited to, and the best", "blocks": [
+      {"type": "text", "text": "限る = limit, so **Noun に限る** first means \"limited to that noun\"."},
+      {"type": "example", "jp": "参加は会員に限る。", "en": "Participation is limited to members."},
+      {"type": "text", "text": "Push the idea to the extreme and it becomes \"X is the pinnacle, nothing goes beyond it\": X is the best."},
+      {"type": "example", "jp": "暑い日はかき氷に限る。", "en": "On a hot day, nothing beats shaved ice."},
+      {"type": "text", "text": "限り, the noun, also means the extreme. With 声の (\"of the voice\") it means \"the very limit of your voice\"."},
+      {"type": "example", "jp": "声の限りに呼んだ。", "en": "(I) called at the top of my voice."}
+    ]},
+    {"title": "Of all (people / times): に限って", "blocks": [
+      {"type": "text", "text": "**Noun に限って** picks one person or time out of all the others, often with surprise or bad luck."},
+      {"type": "example", "jp": "彼に限って、そんなことはしない。", "en": "He, of all people, would never do such a thing."},
+      {"type": "example", "jp": "急いでいる時に限って電車が遅れる。", "en": "It is just when I'm in a hurry that the train is late."}
+    ]},
+    {"title": "Not limited to: とは限らない", "blocks": [
+      {"type": "text", "text": "A statement + **とは限らない** denies it as always true: \"it is not necessarily the case\"."},
+      {"type": "example", "jp": "高い物が良い物だとは限らない。", "en": "Expensive things are not necessarily good things."}
+    ]},
+    {"title": "限り: as far as", "blocks": [
+      {"type": "text", "text": "The modifier fills the noun 限り: \"to the limit of what I know\"."},
+      {"type": "example", "jp": "私の知る限り、そんな店はない。", "en": "As far as I know, there is no such shop."}
+    ]},
+    {"title": "その場限り: for that occasion only", "blocks": [
+      {"type": "text", "text": "その場 is \"that spot\" and 限り is the limit, so something is limited to that moment and does not carry on."},
+      {"type": "example", "jp": "約束はその場限りだった。", "en": "The promise held only for that occasion."},
+      {"type": "example", "jp": "けんかはその場限りにしよう。", "en": "Let's not let the quarrel outlast the moment."},
+      {"type": "keypoints", "items": ["**Noun に限る** = limited to, or the best.", "**Noun に限って** = of all (people / times).", "**とは限らない** = not necessarily.", "**Modifier + 限り** = as far as / as long as."]}
+    ]}
   ],
   "questions": [
     {"id": 1, "type": "choice", "instruction": "What does the sentence mean?", "prompt": "夏はアイスに限る。", "options": ["Nothing beats ice cream in summer", "Ice cream is forbidden in summer", "Summer is limited", "Ice cream is sold only in summer"], "answer": 0, "note": "に限る = it reaches its limit at ice cream, the best.", "en": "In summer, nothing beats ice cream."},

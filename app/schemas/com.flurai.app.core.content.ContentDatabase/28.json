@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "database": {
-    "version": 27,
-    "identityHash": "ba064998a4d2b4098b3a09d86b06a15b",
+    "version": 28,
+    "identityHash": "acf1a042f5091440a2efb4780542897b",
     "entities": [
       {
         "tableName": "word",
@@ -458,7 +458,7 @@
       },
       {
         "tableName": "course_question",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`lesson_id` INTEGER NOT NULL, `id` INTEGER NOT NULL, `type` TEXT NOT NULL, `instruction` TEXT NOT NULL, `prompt` TEXT NOT NULL, `hint` TEXT, `options` TEXT NOT NULL, `answer` INTEGER NOT NULL, `note` TEXT, `ruby` TEXT, `en` TEXT, `alt` TEXT, PRIMARY KEY(`lesson_id`, `id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`lesson_id` INTEGER NOT NULL, `id` INTEGER NOT NULL, `type` TEXT NOT NULL, `instruction` TEXT NOT NULL, `prompt` TEXT NOT NULL, `hint` TEXT, `options` TEXT NOT NULL, `answer` INTEGER NOT NULL, `note` TEXT, `ruby` TEXT, `en` TEXT, `alt` TEXT, `data` TEXT, PRIMARY KEY(`lesson_id`, `id`))",
         "fields": [
           {
             "fieldPath": "lessonId",
@@ -526,6 +526,11 @@
             "fieldPath": "alt",
             "columnName": "alt",
             "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "data",
+            "columnName": "data",
+            "affinity": "TEXT"
           }
         ],
         "primaryKey": {
@@ -563,7 +568,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ba064998a4d2b4098b3a09d86b06a15b')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'acf1a042f5091440a2efb4780542897b')"
     ]
   }
 }

@@ -1,5 +1,6 @@
 {
   "id": 950,
+  "format": 1,
   "number": "95",
   "kind": "lesson",
   "jlpt": 3,
@@ -7,121 +8,36 @@
   "summary": "When history helps: どうも began as \"in no way can I say\", and やはり means returning to your original focus.",
   "video": "https://www.youtube.com/watch?v=WUmByRnrx_U",
   "related": [],
-  "blocks": [
-    {
-      "type": "text",
-      "text": "It is usually not worth studying word history, but a few words are only clear with it. どうも and やはり are two of them."
-    },
-    {
-      "type": "heading",
-      "text": "どうも: from \"cannot say\" to \"very\""
-    },
-    {
-      "type": "text",
-      "text": "Old Japanese said どうも言えぬほど: \"to the extent that I cannot say it in any way\". Said of thanks or apology, it means \"inexpressibly\", then simply \"very\". The phrase shrank step by step."
-    },
-    {
-      "type": "diagram",
-      "cars": [
-        {
-          "text": "どうも言えぬほど",
-          "role": "plain",
-          "label": "old phrase"
-        },
-        {
-          "text": "どうも言えぬ",
-          "role": "plain",
-          "label": "drop ほど"
-        },
-        {
-          "text": "どうも",
-          "role": "plain",
-          "label": "today"
-        }
-      ],
-      "text": "Each step drops the end of the phrase."
-    },
-    {
-      "type": "text",
-      "text": "As a thanks or an apology, どうも means \"very\"."
-    },
-    {
-      "type": "example",
-      "jp": "どうもありがとう。",
-      "en": "Thank you so much."
-    },
-    {
-      "type": "example",
-      "jp": "どうもすみません。",
-      "en": "I'm so sorry."
-    },
-    {
-      "type": "text",
-      "text": "Without ほど, どうも言えぬ means \"I can't say why, but...\" and gives the meaning \"somehow\"."
-    },
-    {
-      "type": "example",
-      "jp": "どうも調子が悪い。",
-      "en": "Somehow I'm not feeling well."
-    },
-    {
-      "type": "example",
-      "jp": "どうも落ち着かない。",
-      "en": "Somehow I can't settle down."
-    },
-    {
-      "type": "text",
-      "text": "On its own, どうも is an all-purpose word."
-    },
-    {
-      "type": "example",
-      "jp": "どうも。",
-      "en": "Hi / thanks / bye. (an all-purpose greeting)"
-    },
-    {
-      "type": "heading",
-      "text": "やはり / やっぱり: back to the original focus"
-    },
-    {
-      "type": "text",
-      "text": "The kanji (矢張り, a bow drawn tight) are a folk etymology, but they capture the feeling: after being distracted, you return to your original focus. In your own writing, write やはり in kana, not 矢張り. That covers \"just as expected\", \"after all\", \"also\" and \"still\"."
-    },
-    {
-      "type": "example",
-      "jp": "やっぱりこの店が一番おいしい。",
-      "en": "This shop really is the best, after all."
-    },
-    {
-      "type": "example",
-      "jp": "やっぱり田中さんが一番上手だった。",
-      "en": "Just as I thought, Tanaka was the best."
-    },
-    {
-      "type": "heading",
-      "text": "やっぱり: a change of heart"
-    },
-    {
-      "type": "text",
-      "text": "The meaning you will hear most is the change of heart: you were pulled away from your first feeling, and now you come back to it. It means \"after all\"."
-    },
-    {
-      "type": "example",
-      "jp": "怖い…。やっぱり行く！",
-      "en": "I'm scared... I'll go after all!"
-    },
-    {
-      "type": "example",
-      "jp": "やっぱりやめた。",
-      "en": "I'll skip it after all."
-    },
-    {
-      "type": "keypoints",
-      "items": [
-        "どうも = in no way (can I say): very much, or somehow.",
-        "やはり = back to the original focus: as expected, after all.",
-        "やっぱり is the casual form of やはり, and the usual \"after all\" of a change of heart."
-      ]
-    }
+  "sentences": {
+    "s1": {"segments": [{"role": "plain", "text": "どうも言えぬほど", "label": "old phrase"}, {"role": "plain", "text": "どうも言えぬ", "label": "drop ほど"}, {"role": "plain", "text": "どうも", "label": "today"}], "caption": "Each step drops the end of the phrase."}
+  },
+  "pages": [
+    {"title": "Introduction", "blocks": [
+      {"type": "text", "text": "It is usually not worth studying word history, but a few words are only clear with it. どうも and やはり are two of them."}
+    ]},
+    {"title": "どうも: from \"cannot say\" to \"very\"", "blocks": [
+      {"type": "text", "text": "Old Japanese said どうも言えぬほど: \"to the extent that I cannot say it in any way\". Said of thanks or apology, it means \"inexpressibly\", then simply \"very\". The phrase shrank step by step."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "text", "text": "As a thanks or an apology, どうも means \"very\"."},
+      {"type": "example", "jp": "どうもありがとう。", "en": "Thank you so much."},
+      {"type": "example", "jp": "どうもすみません。", "en": "I'm so sorry."},
+      {"type": "text", "text": "Without ほど, どうも言えぬ means \"I can't say why, but...\" and gives the meaning \"somehow\"."},
+      {"type": "example", "jp": "どうも調子が悪い。", "en": "Somehow I'm not feeling well."},
+      {"type": "example", "jp": "どうも落ち着かない。", "en": "Somehow I can't settle down."},
+      {"type": "text", "text": "On its own, どうも is an all-purpose word."},
+      {"type": "example", "jp": "どうも。", "en": "Hi / thanks / bye. (an all-purpose greeting)"}
+    ]},
+    {"title": "やはり / やっぱり: back to the original focus", "blocks": [
+      {"type": "text", "text": "The kanji (矢張り, a bow drawn tight) are a folk etymology, but they capture the feeling: after being distracted, you return to your original focus. In your own writing, write やはり in kana, not 矢張り. That covers \"just as expected\", \"after all\", \"also\" and \"still\"."},
+      {"type": "example", "jp": "やっぱりこの店が一番おいしい。", "en": "This shop really is the best, after all."},
+      {"type": "example", "jp": "やっぱり田中さんが一番上手だった。", "en": "Just as I thought, Tanaka was the best."}
+    ]},
+    {"title": "やっぱり: a change of heart", "blocks": [
+      {"type": "text", "text": "The meaning you will hear most is the change of heart: you were pulled away from your first feeling, and now you come back to it. It means \"after all\"."},
+      {"type": "example", "jp": "怖い…。やっぱり行く！", "en": "I'm scared... I'll go after all!"},
+      {"type": "example", "jp": "やっぱりやめた。", "en": "I'll skip it after all."},
+      {"type": "keypoints", "items": ["どうも = in no way (can I say): very much, or somehow.", "やはり = back to the original focus: as expected, after all.", "やっぱり is the casual form of やはり, and the usual \"after all\" of a change of heart."]}
+    ]}
   ],
   "questions": [
     {"id": 1, "type": "choice", "instruction": "What did どうも originally mean?", "prompt": "", "options": ["In no way can I say (it)", "Good morning", "Very bad", "Please wait"], "answer": 0, "note": "どうも言えぬ."},
