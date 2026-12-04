@@ -1,69 +1,103 @@
 {
   "id": 170,
-  "format": 1,
+  "format": 2,
   "number": "17",
   "kind": "lesson",
   "jlpt": 5,
-  "title": "Polite Japanese and the volitional",
-  "summary": "ます is a helper verb on the い-stem, です is the polite だ, and the volitional (お-stem + う) says \"let's\" or \"I intend to\".",
+  "title": "Polite Japanese and the Volitional",
+  "summary": "ます is a helper verb on the い-stem that only makes a sentence polite; its negative is ません and its negative past ませんでした. です is the polite copula, and after an い-adjective it is just decoration. The volitional is う on the お-stem (話そう): it sets the will, \"let's\", and ましょう is its polite form. だろう / でしょう after a sentence means probably.",
   "video": "https://www.youtube.com/watch?v=ymJWb31qWI8",
+  "source": "17-polite-japanese-and-the-volitional.md",
   "related": [549, 512, 550, 517, 566, 433],
-  "sentences": {},
+  "sentences": {
+    "s1": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "b", "text": "歩きませんでした", "engine": "verb"}], "gloss": "(∅が) walk-polite-not-was.", "en": "I didn't walk."},
+    "s2": {"segments": [{"role": "a", "text": "さくら", "particle": "が"}, {"role": "b", "text": "話しません", "engine": "verb"}], "gloss": "Sakura-が talk-polite-not.", "en": "Sakura doesn't talk."},
+    "s3": {"segments": [{"role": "a", "text": "さくら", "particle": "が"}, {"role": "b", "text": "話さないです", "engine": "adjective"}], "gloss": "Sakura-が doesn't-talk (polite).", "en": "Sakura doesn't talk."},
+    "s4": {"segments": [{"role": "flag", "text": "それ", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it"}, {"role": "b", "text": "赤いです", "engine": "adjective"}], "gloss": "As for that, (∅が) is-red (polite).", "en": "As for that, it is red."},
+    "s5": {"segments": [{"role": "zero", "particle": "が", "stands": "it"}, {"role": "b", "text": "きれいです", "engine": "copula"}], "gloss": "(∅が) = pretty (polite).", "en": "It is pretty."},
+    "s6": {"segments": [{"role": "zero", "particle": "が", "stands": "we"}, {"role": "b", "text": "行きましょう", "engine": "verb"}], "gloss": "(∅が) go-polite-let's.", "en": "Let's go."},
+    "s7": {"segments": [{"role": "zero", "particle": "が", "stands": "we"}, {"role": "white", "text": "ゴミ", "particle": "を"}, {"role": "b", "text": "持ち帰りましょう", "engine": "verb"}], "gloss": "(∅が) trash-を hold-return-polite-let's.", "en": "Let's take our trash home."},
+    "s8": {"segments": [{"role": "a", "text": "さくら", "particle": "が"}, {"role": "whiteEngine", "text": "来る"}, {"role": "b", "text": "でしょう", "engine": "copula"}], "gloss": "Sakura-が comes, probably (polite).", "en": "Sakura is probably coming."}
+  },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "Until now the course has used the **plain** forms. The polite forms (the proper word is **polite**, 丁寧語) change only how you sound, not what you say."}
+    {"title": "Why we waited", "blocks": [
+      {"type": "text", "text": "Today: polite Japanese, **です / ます**. Some may be surprised we went sixteen lessons without it, when most courses use it from the very first lesson."},
+      {"type": "text", "text": "There are good reasons. **The です / ます form is quite eccentric: it does things most of Japanese doesn't do.** Learn it as the standard way to speak, and you get all sorts of strange ideas about how Japanese works."},
+      {"type": "text", "text": "It's a good idea to fix real, standard Japanese firmly in mind first. Then です / ます isn't difficult, and we've done that now. If you haven't followed the course from the start, go back to the first lesson."}
     ]},
     {"title": "ます", "blocks": [
-      {"type": "text", "text": "**ます** is a helper verb that attaches to the **い-stem**. It changes politeness only. Its past is regular (**ました**), but its negative is **ません**. Because ません is already a negative ending with no past form of its own, でした is added to it for the past: **ませんでした** (\"was not\")."},
-      {"type": "table", "title": "Polite forms", "rows": [["Plain", "Polite", "Polite negative"], ["歩く", "歩きます", "歩きません"], ["話す", "話します", "話しません"], ["食べる", "食べます", "食べません"]]},
-      {"type": "example", "jp": "毎朝、公園を歩きます。", "en": "Every morning (I) walk in the park."},
-      {"type": "example", "jp": "昨日は歩きませんでした。", "en": "(I) did not walk yesterday."}
+      {"type": "text", "text": "**ます is a verb**: not part of a verb, a verb in itself. **It's a helper verb that attaches to our old friend the い-stem, and it doesn't change the meaning of the word at all. It simply makes it polite.**"},
+      {"type": "table", "rows": [["Plain", "い-stem", "Polite"], ["歩く", "歩き", "歩きます"], ["話す", "話し", "話します"]]},
+      {"type": "text", "text": "People say Japanese has only two irregular verbs, くる and する. **The truth is there's a third: ます.** And it isn't irregular the way くる and する are: it's much worse, doing something done nowhere else in modern Japanese."},
+      {"type": "text", "text": "**The good news: its past is completely regular**, like any -す verb: **ました**."}
     ]},
-    {"title": "です", "blocks": [
-      {"type": "text", "text": "**です** is the polite form of **だ**. After a **noun or な-adjective** it is a real copula. After an **い-adjective** (赤いです) it adds only politeness, since 赤い already carries \"is\". Polite speech can also put です after ない: **話さないです**."},
-      {"type": "table", "title": "だ and です", "rows": [["", "い-adjective", "Noun / な-word"], ["Plain", "赤い (is red)", "静かだ"], ["Polite", "赤いです (same + politeness)", "静かです (a real copula)"]]},
-      {"type": "example", "jp": "これは赤いです。", "en": "This is red."},
-      {"type": "example", "jp": "この町は静かです。", "en": "This town is quiet."}
+    {"title": "ません and ませんでした", "train": "s2", "blocks": [
+      {"type": "text", "text": "**The negative is not まさない: it's ません.** ません is nothing that exists elsewhere in modern Japanese, so we don't need to dig into its structure: **we just learn it as a fact.**"},
+      {"type": "text", "text": "That's another reason to wait: Japanese has very few things you just have to memorize. Start with ません and you begin thinking Japanese does random things like a European language."},
+      {"type": "train", "sentence": "s1"},
+      {"type": "text", "text": "**The negative past is stranger still. There is no past of -せん, the way ない becomes なかった. So we put でした, the past of です, after it: ませんでした.** Many Japanese grammarians dislike it, but it is standard now, so we remember it."},
+      {"type": "text", "text": "Learn ます as the base form of the verb, and you must strip -ます and swap stems to make any other form: random rules that make no sense. Learned now, it's just a couple of quirks."}
     ]},
-    {"title": "The volitional", "blocks": [
-      {"type": "text", "text": "The **volitional** attaches to the **お-stem** and adds **う** (ichidan: **よう**). It expresses will: \"let's\" or \"I will\". It is not desire; for desire use たい. Even something you do not want to do can get the volitional: 宿題をしよう (\"let's do the homework\")."},
-      {"type": "table", "title": "Plain volitional", "rows": [["Verb", "Volitional"], ["話す", "話そう"], ["歩く", "歩こう"], ["飲む", "飲もう"], ["食べる", "食べよう"], ["する", "しよう"], ["来る", "来よう (こよう)"]]},
-      {"type": "example", "jp": "ご飯を食べよう。", "en": "Let's eat."},
-      {"type": "example", "jp": "宿題をしよう。", "en": "Let's do the homework."},
-      {"type": "text", "text": "The お-stem of ます is **ましょう**, so the polite volitional is the い-stem + ましょう."},
-      {"type": "example", "jp": "一緒に行こう。", "en": "Let's go together."},
-      {"type": "example", "jp": "一緒に行きましょう。", "en": "Let's go together. (polite)"}
+    {"title": "です", "train": "s4", "blocks": [
+      {"type": "text", "text": "**です is the polite version of だ: the copula. It works exactly like だ**, so if you know だ, you know です."},
+      {"type": "text", "text": "With one quirk: after an adjective like **赤い**, is red, polite speech adds です. **It doesn't do anything: it just decorates the sentence and makes it polite.**"},
+      {"type": "train", "sentence": "s5"},
+      {"type": "text", "text": "Learn this first, and you'd think 赤い needs the copula, just as an adjectival noun like **きれい** does. It doesn't. **Real adjectives, い-adjectives, never take the copula**, except for this decoration. **Adjectival nouns are nouns, and all nouns take the copula.**"},
+      {"type": "table", "rows": [["Word", "Plain", "Polite"], ["赤い (adjective)", "赤い", "赤いです: decoration"], ["きれい (noun)", "きれいだ", "きれいです: the copula it needs"]]}
     ]},
-    {"title": "だろう and でしょう", "blocks": [
-      {"type": "text", "text": "The volitional of the copula, **だろう / でしょう**, means \"probably\" or \"I think\". です pairs with でしょう, as ます pairs with ましょう. It also follows a verb, and it can follow an い-adjective, which だ cannot."},
-      {"type": "example", "jp": "明日は雨でしょう。", "en": "It will probably rain tomorrow."},
-      {"type": "example", "jp": "さくらが来るでしょう。", "en": "Sakura will probably come."},
-      {"type": "example", "jp": "このカレーは辛いでしょう。", "en": "This curry is probably spicy."},
-      {"type": "keypoints", "title": "Remember", "items": ["**い-stem + ます**; negative **ません**; past **ました**; negative past **ませんでした**.", "**です** after nouns and な-words is a copula; after い-adjectives it is only polite.", "**Volitional = お-stem + う** (ichidan: **よう**); polite **ましょう**.", "**だろう / でしょう**: probably."]}
+    {"title": "ないです", "train": "s3", "blocks": [
+      {"type": "text", "text": "**Besides ません, we can also say ないです.** さくらが話しません and さくらが話さないです both say Sakura doesn't talk."},
+      {"type": "text", "text": "That's perfectly logical: **polite speech puts です after adjectives, and ない is a helper adjective**, so です can go after it too."},
+      {"type": "text", "text": "**We don't change ます much, because it really is a sentence-ender**: it goes right at the end to make the sentence polite."}
+    ]},
+    {"title": "The volitional", "train": "s6", "blocks": [
+      {"type": "text", "text": "Making the volitional is very simple, and **it's one of the few things we do with the お-stem**. The potential helper was the single kana る; **the godan volitional helper is the single kana う. It goes on the お-stem and lengthens the お sound.**"},
+      {"type": "table", "rows": [["Verb", "お-stem", "Volitional"], ["話す", "話そ", "話そう"], ["歩く", "歩こ", "歩こう"], ["行く", "行こ", "行こう"]]},
+      {"type": "text", "text": "**We can use ます and です with the volitional.** ます is eccentric again: **its お-stem isn't まそ, its volitional is ましょう.** And **です pairs with it: でしょう.**"},
+      {"type": "text", "text": "Volition means will: **the volitional expresses or invokes the will.** Most often it **sets the will of a group in one direction**: 行きましょう, let's go."},
+      {"type": "text", "text": "Some call たい volitional too, but **たい is desire, wanting; the volitional is will.** You may set your will to do your homework without wanting to: you want to play Captain Toad. Let's have a picnic, but also let's tidy the room: **will, not want.**"},
+      {"type": "train", "sentence": "s7"},
+      {"type": "text", "text": "Japanese signs often say this: let's take our trash home. A nice kind of encouragement. The volitional has more uses with か and と; we'll meet them as they come."}
+    ]},
+    {"title": "Probably: だろう and でしょう", "train": "s8", "blocks": [
+      {"type": "text", "text": "One more use worth knowing, as you'll see it often: **the volitional of the copula, だろう (polite: でしょう), added to a sentence means probably.**"},
+      {"type": "example", "jp": "それは赤いでしょう。", "en": "That's probably red. I think it's red."},
+      {"type": "keypoints", "title": "Remember", "items": ["ます is a helper verb on the い-stem: 歩きます. It only makes the sentence polite.", "ました is its past; its negative is ません, and its negative past ませんでした.", "です is the polite copula, used like だ.", "After an い-adjective, です is just decoration: 赤いです. Adjectival nouns need it: きれいです.", "Polite negatives: 話しません or 話さないです.", "The volitional is う on the お-stem: 話そう, 歩こう. Polite: ましょう. It is will, not desire.", "だろう / でしょう after a sentence: probably."]}
     ]}
   ],
   "questions": [
-    {"id": 20, "type": "choice", "instruction": "Pick the polite form", "prompt": "飲む", "options": ["飲むます", "飲まます", "飲みます", "飲んます"], "answer": 2, "note": "い-stem 飲み + ます."},
-    {"id": 21, "type": "choice", "instruction": "Pick the polite negative past", "prompt": "見る", "options": ["見ませんでした", "見ませんた", "見ないでした", "見ませんかった"], "answer": 0, "note": "ません + でした."},
-    {"id": 22, "type": "choice", "instruction": "Fill the gap (polite)", "prompt": "毎日、八時に学校へ＿＿。", "options": ["行ます", "行くます", "行きす", "行きます"], "answer": 3, "note": "ます attaches to the い-stem 行き.", "en": "I go to school at eight every day."},
-    {"id": 23, "type": "choice", "instruction": "Fill the gap (polite, past negative)", "prompt": "昨日は何も食べ＿＿。", "options": ["ません", "ませんでした", "ました", "なかった"], "answer": 1, "note": "The polite negative past is ませんでした.", "en": "I ate nothing yesterday."},
-    {"id": 24, "type": "choice", "instruction": "Which sentence is correct and polite?", "prompt": "", "options": ["このカレーはおいしいだ", "このカレーはおいしいです", "このカレーはおいしいますです", "このカレーはおいしくです"], "answer": 1, "note": "です after an い-adjective only adds politeness."},
-    {"id": 25, "type": "choice", "instruction": "Fill the gap (polite, present)", "prompt": "あの人は先生＿＿。", "options": ["ます", "ません", "でした", "です"], "answer": 3, "note": "です is the polite だ after a noun.", "en": "That person is a teacher."},
-    {"id": 26, "type": "choice", "instruction": "Pick the plain volitional", "prompt": "読む", "options": ["読もう", "読めよう", "読むう", "読みよう"], "answer": 0, "note": "お-stem 読も + う."},
-    {"id": 27, "type": "choice", "instruction": "Pick the plain volitional", "prompt": "見る", "options": ["見ろう", "見るよう", "見よう", "見らよう"], "answer": 2, "note": "Ichidan verbs take よう."},
-    {"id": 28, "type": "choice", "instruction": "Pick the polite \"let's\"", "prompt": "歩く", "options": ["歩こうます", "歩くましょう", "歩きましょう", "歩きよう"], "answer": 2, "note": "い-stem + ましょう."},
-    {"id": 29, "type": "choice", "instruction": "Fill the gap to say \"Let's\" politely", "prompt": "一緒に昼ご飯を食べ＿＿。", "options": ["ましょう", "ます", "ません", "ました"], "answer": 0, "note": "ましょう is the polite volitional.", "en": "Let's eat lunch together."},
-    {"id": 30, "type": "choice", "instruction": "Fill the gap to say \"probably\" (polite)", "prompt": "明日は寒い＿＿。", "options": ["ましょう", "ません", "ます", "でしょう"], "answer": 3, "note": "でしょう is the polite だろう.", "en": "It will probably be cold tomorrow."},
-    {"id": 31, "type": "choice", "instruction": "True or false?", "prompt": "ます attaches to the い-stem of a verb.", "options": ["True", "False"], "answer": 0, "note": "歩き + ます."},
-    {"id": 32, "type": "choice", "instruction": "True or false?", "prompt": "The volitional expresses desire, like たい.", "options": ["True", "False"], "answer": 1, "note": "The volitional expresses will (\"let's\", \"I will\"); たい is desire."},
-    {"id": 33, "type": "order", "instruction": "Build the sentence", "prompt": "Let's go to the park together.", "options": ["一緒に", "公園へ", "行こう"], "note": "Volitional: お-stem + う.", "en": "Let's go to the park together.", "alt": [["公園へ", "一緒に", "行こう"]]},
-    {"id": 34, "type": "order", "instruction": "Build the sentence", "prompt": "I did not drink coffee this morning.", "options": ["今朝は", "コーヒーを", "飲みませんでした"], "note": "Polite negative past.", "en": "I did not drink coffee this morning.", "alt": [["コーヒーを", "今朝は", "飲みませんでした"]]},
-    {"id": 35, "type": "order", "instruction": "Build the sentence", "prompt": "Let's study together.", "options": ["一緒に", "勉強", "しましょう"], "note": "し + ましょう is the polite volitional of する.", "en": "Let's study together."},
-    {"id": 36, "type": "choice", "instruction": "Fill the gap", "options": ["よう", "ろう", "よ", "ない"], "answer": 0, "note": "Ichidan verbs add よう for the volitional.", "en": "I'll go to bed early today.", "prompt": "今日は早く寝＿＿。"},
-    {"id": 37, "type": "tap", "instruction": "Tap the word that only adds politeness", "options": ["この部屋は", "広い", "です"], "answer": 2, "note": "After an い-adjective です adds only politeness.", "en": "This room is spacious."},
-    {"id": 38, "type": "choice", "instruction": "What does 買おう express?", "prompt": "この本を買おう。", "options": ["I want to buy it", "I will buy it (intention)", "I can buy it", "I bought it"], "answer": 1, "note": "The volitional says will, not desire.", "en": "I'll buy this book."},
-    {"id": 39, "type": "choice", "instruction": "Which form is plain (not polite)?", "prompt": "", "options": ["飲みます", "食べる", "見ます", "来ません"], "answer": 1, "note": "ます / ません are polite."},
-    {"id": 40, "type": "choice", "instruction": "Fill the gap (polite past)", "prompt": "あの店は静か＿＿。", "options": ["だった", "ました", "ません", "でした"], "answer": 3, "note": "Polite past of the copula is でした.", "en": "That shop was quiet."},
-    {"id": 41, "type": "choice", "instruction": "Which is the polite negative of 話す?", "prompt": "", "options": ["話しません", "話すません", "話さません", "話しませんか"], "answer": 0, "note": "い-stem 話し + ません."}
+    {"id": 42, "type": "train", "instruction": "Build the train", "sentence": "s1", "distractors": [{"role": "b", "text": "歩きません", "engine": "verb"}, {"role": "b", "text": "歩きまさなかった", "engine": "adjective"}], "note": "The negative past: ません + でした."},
+    {"id": 43, "type": "train", "instruction": "Build the train", "sentence": "s2", "distractors": [{"role": "white", "text": "さくら", "particle": "を"}, {"role": "b", "text": "話さます", "engine": "verb"}], "note": "ます goes on the い-stem: 話し. Its negative: ません."},
+    {"id": 44, "type": "train", "instruction": "Build the train", "sentence": "s3", "distractors": [{"role": "b", "text": "話さないだ", "engine": "copula"}, {"role": "b", "text": "話しないです", "engine": "adjective"}], "note": "ない is an adjective, so polite speech can add です."},
+    {"id": 45, "type": "train", "instruction": "Build the train", "sentence": "s4", "distractors": [{"role": "b", "text": "赤いだ", "engine": "copula"}, {"role": "b", "text": "赤います", "engine": "verb"}], "note": "An い-adjective takes です only as polite decoration, never だ."},
+    {"id": 46, "type": "train", "instruction": "Build the train", "sentence": "s7", "distractors": [{"role": "white", "text": "ゴミ", "particle": "が"}, {"role": "b", "text": "持ち帰りたい", "engine": "adjective"}], "note": "We take the trash: ゴミを. Will, not want: ましょう."},
+    {"id": 47, "type": "train", "instruction": "Build the train", "sentence": "s8", "distractors": [{"role": "white", "text": "さくら", "particle": "を"}, {"role": "b", "text": "ましょう", "engine": "verb"}], "note": "Probably: the copula's volitional, でしょう."},
+    {"id": 48, "type": "gap", "instruction": "Which ending completes the sentence?", "sentence": "s1", "blank": {"segment": 1, "part": "end", "chars": 6}, "options": ["ませんでした", "ませんかった", "ないでした"], "answer": 0, "why": {"ませんかった": "-せん has no past of its own like なかった. We add でした.", "ないでした": "ない is an adjective: its past is なかった. The polite negative past is ませんでした."}, "note": "The negative past of ます: ません + でした."},
+    {"id": 49, "type": "gap", "instruction": "Which ending completes the sentence?", "sentence": "s2", "blank": {"segment": 1, "part": "end", "chars": 3}, "options": ["ません", "まさない"], "answer": 0, "why": {"まさない": "ます is irregular: its negative is not まさない but ません."}, "note": "The negative of ます: ません."},
+    {"id": 50, "type": "gap", "instruction": "Which ending completes the sentence?", "sentence": "s4", "blank": {"segment": 2, "part": "end", "chars": 2}, "options": ["です", "だ"], "answer": 0, "why": {"だ": "An い-adjective never takes the copula だ. In polite speech です is added only as decoration."}, "note": "赤いです: です is decoration."},
+    {"id": 51, "type": "gap", "instruction": "Which ending completes the sentence?", "sentence": "s5", "blank": {"segment": 1, "part": "end", "chars": 2}, "options": ["です", "ます"], "answer": 0, "why": {"ます": "ます goes on the い-stem of a verb. きれい is a noun: it takes the copula, です."}, "note": "An adjectival noun takes the copula: きれいです."},
+    {"id": 52, "type": "gap", "instruction": "Which ending completes the sentence?", "sentence": "s6", "blank": {"segment": 1, "part": "end", "chars": 4}, "options": ["ましょう", "まそう", "ます"], "answer": 0, "why": {"まそう": "ます is eccentric: its volitional is not まそう but ましょう.", "ます": "ます is just polite present. Let's is the volitional: ましょう."}, "note": "The polite volitional: ましょう."},
+    {"id": 53, "type": "gap", "instruction": "Which word completes the sentence?", "sentence": "s8", "blank": {"segment": 2, "part": "text"}, "options": ["でしょう", "ましょう"], "answer": 0, "why": {"ましょう": "ましょう is let's, the volitional of ます. Probably is the copula's volitional: でしょう."}, "note": "でしょう after a sentence: probably."},
+    {"id": 54, "type": "unmask", "instruction": "Friends are ready to leave. One says:", "sentence": "s6", "options": ["We: the speaker and the friends", "Only the listener"], "answer": 0, "why": {"Only the listener": "The volitional sets the will of a group: the speaker goes too."}, "note": "Let's go: we."},
+    {"id": 31, "type": "choice", "instruction": "True or false?", "prompt": "ます attaches to the い-stem of a verb.", "options": ["True", "False"], "answer": 0, "why": {"False": "ます is a helper verb on the い-stem: 歩き + ます."}, "note": "い-stem + ます."},
+    {"id": 20, "type": "choice", "instruction": "Pick the polite form of 飲む", "prompt": "", "options": ["飲みます", "飲むます", "飲まます"], "answer": 0, "why": {"飲むます": "ます goes on the い-stem, not the plain form: 飲み.", "飲まます": "飲ま is the あ-stem. ます takes the い-stem: 飲み."}, "note": "い-stem + ます."},
+    {"id": 22, "type": "choice", "instruction": "Which polite form completes the sentence?", "prompt": "毎日、八時に学校へ＿＿。", "en": "Every day, (I) go to school at eight.", "options": ["行きます", "行くます", "行ます"], "answer": 0, "why": {"行くます": "ます goes on the い-stem: 行き.", "行ます": "ます goes on the whole い-stem: 行き."}, "note": "行く → 行きます."},
+    {"id": 41, "type": "choice", "instruction": "Which is the polite negative of 話す?", "prompt": "", "options": ["話しません", "話すません", "話さません"], "answer": 0, "why": {"話すません": "ます and ません go on the い-stem: 話し.", "話さません": "話さ is the あ-stem, used for ない. ません goes on the い-stem."}, "note": "い-stem + ません."},
+    {"id": 21, "type": "choice", "instruction": "Pick the polite negative past of 見る", "prompt": "", "options": ["見ませんでした", "見ませんかった", "見ないでした"], "answer": 0, "why": {"見ませんかった": "ません has no past of its own. We add でした.", "見ないでした": "The past of ない is なかった. The polite negative past is ませんでした."}, "note": "ません + でした."},
+    {"id": 23, "type": "choice", "instruction": "Which polite ending completes the sentence?", "prompt": "昨日は何も食べ＿＿。", "en": "As for yesterday, (I) ate nothing.", "options": ["ませんでした", "ません", "ました"], "answer": 0, "why": {"ません": "昨日 is the past. The negative past is ませんでした.", "ました": "ました is past but not negative. 何も ... needs the negative."}, "note": "Negative past: ませんでした."},
+    {"id": 24, "type": "choice", "instruction": "Which sentence is right and polite?", "prompt": "", "options": ["このカレーはおいしいです。", "このカレーはおいしいだ。", "このカレーはおいしくです。"], "answer": 0, "why": {"このカレーはおいしいだ。": "An い-adjective never takes the copula だ.", "このカレーはおいしくです。": "です decorates the full adjective: おいしいです."}, "note": "い-adjective + です as decoration."},
+    {"id": 25, "type": "choice", "instruction": "Which polite ending completes the sentence?", "prompt": "あの人は先生＿＿。", "en": "As for that person, (he) is a teacher.", "options": ["です", "ます", "ません"], "answer": 0, "why": {"ます": "ます goes on a verb's い-stem. A noun takes the copula: です.", "ません": "ません is the negative of ます, for verbs. A noun takes です."}, "note": "A noun takes the copula: です."},
+    {"id": 40, "type": "choice", "instruction": "Which polite ending completes the sentence?", "prompt": "あの店は静か＿＿。", "en": "As for that shop, (it) was quiet.", "options": ["でした", "ました", "だった"], "answer": 0, "why": {"ました": "ました is the past of ます, for verbs. 静か is a noun: the copula, でした.", "だった": "だった is right but plain. The polite past of the copula is でした."}, "note": "The polite past copula: でした."},
+    {"id": 39, "type": "choice", "instruction": "Which form is plain (not polite)?", "prompt": "", "options": ["食べる", "飲みます", "来ません"], "answer": 0, "why": {"飲みます": "ます makes it polite.", "来ません": "ません is the polite negative."}, "note": "食べる has no ます."},
+    {"id": 26, "type": "choice", "instruction": "Pick the volitional of 読む", "prompt": "", "options": ["読もう", "読むう", "読みよう"], "answer": 0, "why": {"読むう": "う goes on the お-stem: 読も.", "読みよう": "読み is the い-stem. The volitional is う on the お-stem."}, "note": "お-stem + う: 読もう."},
+    {"id": 28, "type": "choice", "instruction": "Pick the polite \"let's\" of 歩く", "prompt": "", "options": ["歩きましょう", "歩くましょう", "歩こうます"], "answer": 0, "why": {"歩くましょう": "ましょう is a form of ます: it goes on the い-stem, 歩き.", "歩こうます": "ます can't follow the volitional: ます's own volitional is ましょう."}, "note": "い-stem + ましょう."},
+    {"id": 29, "type": "choice", "instruction": "Which ending says \"let's\" politely?", "prompt": "一緒に昼ご飯を食べ＿＿。", "en": "Let's eat lunch together.", "options": ["ましょう", "ます", "ました"], "answer": 0, "why": {"ます": "ます is plain polite present: (we) eat.", "ました": "ました is the past: (we) ate."}, "note": "Let's: ましょう."},
+    {"id": 30, "type": "choice", "instruction": "Which word says \"probably\" politely?", "prompt": "明日は寒い＿＿。", "en": "As for tomorrow, (it) will probably be cold.", "options": ["でしょう", "ましょう", "です"], "answer": 0, "why": {"ましょう": "ましょう is let's, the volitional of ます.", "です": "です after 寒い is just decoration: it is cold. Probably is でしょう."}, "note": "でしょう: probably."},
+    {"id": 32, "type": "choice", "instruction": "True or false?", "prompt": "The volitional expresses desire, like たい.", "options": ["True", "False"], "answer": 1, "why": {"True": "たい is desire; the volitional is will. You can will your homework without wanting it."}, "note": "Will, not want."},
+    {"id": 38, "type": "choice", "instruction": "What does 買おう express?", "prompt": "この本を買おう。", "en": "(I)'ll buy this book.", "options": ["My will to buy it", "My wanting to buy it", "That I can buy it"], "answer": 0, "why": {"My wanting to buy it": "Wanting is たい: 買いたい. The volitional sets the will.", "That I can buy it": "That is the potential: 買える."}, "note": "The volitional: will."},
+    {"id": 37, "type": "tap", "instruction": "Tap the word that only adds politeness", "options": ["この部屋は", "広い", "です"], "answer": 2, "en": "As for this room, (it) is spacious.", "note": "After an い-adjective, です is decoration."},
+    {"id": 33, "type": "order", "instruction": "Build the sentence", "prompt": "Let's go to the park together.", "en": "Let's go to the park together.", "options": ["一緒に", "公園へ", "行こう"], "note": "行こう: the volitional."},
+    {"id": 34, "type": "order", "instruction": "Build the sentence", "prompt": "As for this morning, (I) didn't drink coffee.", "en": "As for this morning, (I) didn't drink coffee.", "options": ["今朝は", "コーヒーを", "飲みませんでした"], "note": "Negative past: ませんでした."},
+    {"id": 35, "type": "order", "instruction": "Build the sentence", "prompt": "Let's study together.", "en": "Let's study together.", "options": ["一緒に", "勉強", "しましょう"], "note": "し + ましょう."}
   ]
 }

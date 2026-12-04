@@ -1,71 +1,104 @@
 {
   "id": 210,
-  "format": 1,
+  "format": 2,
   "number": "21",
   "kind": "lesson",
   "jlpt": 4,
-  "title": "てある, ている and ておく",
-  "summary": "ている shows a thing in a state, てある shows a state left by someone's action, and ておく sets an action up and leaves its effect in place.",
+  "title": "てある / ている and ておく",
+  "summary": "ている and てある both mean be in the state of the verb. 窓が開いている: the window is open, as if by its own will. 窓が開けてある: it is open because somebody opened it, and the window, still the が-marked actor, exists in that state. ておく is the other side of the coin: the person puts the action in place, and its effect stays in place.",
   "video": "https://www.youtube.com/watch?v=cYrqFjPvwSI",
+  "source": "21-てある-ている-ておく.md",
   "related": [465, 421, 515],
   "sentences": {
-    "s1": {"segments": [{"role": "a", "text": "店", "particle": "が", "label": "the shop"}, {"role": "whiteEngine", "text": "開いて", "label": "self-move"}, {"role": "b", "text": "いる", "engine": "verb", "label": "is in the state"}], "jp": "店が開いている。", "caption": "The shop is open."},
-    "s2": {"segments": [{"role": "a", "text": "窓", "particle": "が", "label": "the window"}, {"role": "whiteEngine", "text": "開けて", "label": "someone did it"}, {"role": "b", "text": "ある", "engine": "verb", "label": "it stays so"}], "jp": "窓が開けてある。", "caption": "The window has been opened (by someone)."},
-    "s3": {"segments": [{"role": "zero", "particle": "が", "label": "I"}, {"role": "white", "text": "窓", "particle": "を"}, {"role": "whiteEngine", "text": "開けて"}, {"role": "b", "text": "おく", "engine": "verb", "label": "and leave it"}], "jp": "窓を開けておく。", "caption": "I open the window and leave it."}
+    "s1": {"segments": [{"role": "a", "text": "窓", "particle": "が"}, {"role": "whiteEngine", "text": "開いて"}, {"role": "b", "text": "いる", "engine": "verb"}], "gloss": "Window-が being-open is.", "en": "The window is open."},
+    "s2": {"segments": [{"role": "a", "text": "窓", "particle": "が"}, {"role": "whiteEngine", "text": "開けて"}, {"role": "b", "text": "ある", "engine": "verb"}], "gloss": "Window-が having-been-opened exists.", "en": "The window is open: somebody opened it."},
+    "s3": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "窓", "particle": "を"}, {"role": "whiteEngine", "text": "開けて"}, {"role": "b", "text": "おく", "engine": "verb"}], "gloss": "(∅が) window-を opening put-in-place.", "en": "(I) open the window and leave it open."},
+    "s4": {"segments": [{"role": "white", "text": "びん", "particle": "に"}, {"role": "a", "text": "ラベル", "particle": "が"}, {"role": "whiteEngine", "text": "はって"}, {"role": "b", "text": "あった", "engine": "verb"}], "gloss": "Jar-に label-が having-been-stuck existed.", "en": "On the jar, a label had been stuck."},
+    "s5": {"segments": [{"role": "zero", "particle": "が", "stands": "it, the label"}, {"role": "white", "text": "「オレンジ・マーマレード」", "particle": "と"}, {"role": "whiteEngine", "text": "書いて"}, {"role": "b", "text": "あった", "engine": "verb"}], "gloss": "(∅が) \"Orange Marmalade\"-と having-been-written existed.", "en": "\"Orange Marmalade\" had been written (on it)."},
+    "s6": {"segments": [{"role": "zero", "particle": "が", "stands": "Alice"}, {"role": "white", "text": "うまく"}, {"role": "white", "text": "とだな", "particle": "の"}, {"role": "white", "text": "一つ", "particle": "へ"}, {"role": "whiteEngine", "text": "置いて"}, {"role": "b", "text": "おいた", "engine": "verb"}], "gloss": "(∅が) skillfully cupboard-の one-へ putting put-in-place.", "en": "(Alice) skillfully put (it) away in one of the cupboards."},
+    "s7": {"segments": [{"role": "zero", "particle": "が", "stands": "the parent"}, {"role": "white", "text": "赤ちゃん", "particle": "を"}, {"role": "whiteEngine", "text": "なかせて"}, {"role": "b", "text": "おく", "engine": "verb"}], "gloss": "(∅が) baby-を letting-cry put-in-place.", "en": "(The parent) lets the baby cry and leaves it that way."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "Textbooks give you English labels for these helpers. This lesson asks what each one really does. All three sit after the **て-form** of a verb, and the choice between them depends on one thing: **who or what is behind the action**."}
+    {"title": "Back to Alice", "blocks": [
+      {"type": "text", "text": "Back to Alice's adventures, to look at some **deeper uses of the て-form**. Textbooks cover them, but they don't explain the logic, and where English has no equivalent they leave us guessing."},
+      {"type": "text", "text": "Alice is falling very slowly down the rabbit hole, and she has taken a jar off one of the shelves."},
+      {"type": "example", "jp": "そのびんにはラベルがはってあって「オレンジ・マーマレード」と書いてあった。", "en": "Speaking of that jar as a target, a label had been stuck (on it), and \"Orange Marmalade\" had been written."},
+      {"type": "text", "text": "**Three て-form verbs in one sentence.** びん is a jar or a bottle. ラベル is a label (not レベル, a level). **はる means stick or paste one thing onto another.**"}
     ]},
-    {"title": "ている with a self-move verb", "blocks": [
-      {"type": "text", "text": "A **self-move** verb (lesson 15) such as 開く describes something that happens to the subject by itself. With ている it simply describes a **state**: the window is in the open state. Nobody is mentioned. Japanese treats the window as if it were a little living thing that is \"being\" open."},
-      {"type": "example", "jp": "店が開いている。", "en": "The shop is open."},
-      {"type": "train", "sentence": "s1"}
-    ]},
-    {"title": "てある with an other-move verb", "blocks": [
-      {"type": "text", "text": "An **other-move** verb such as 開ける needs someone to do it. With **ある** the window loses its \"alive\" feel: it is just a thing that someone acted on, and the result is still there. The marked noun (the window) stays the main carriage with **が**, but a hidden person caused the state."},
+    {"title": "ている and てある", "blocks": [
+      {"type": "text", "text": "**We know ている: いる means be, so て-form + いる is be doing the verb, or be in the state of the verb.**"},
+      {"type": "text", "text": "**ある also means be, so てある also means be in the state of the verb.** The meaning is very close. But there is a difference."},
+      {"type": "train", "sentence": "s1"},
       {"type": "train", "sentence": "s2"},
-      {"type": "example", "jp": "黒板に名前が書いてある。", "en": "A name has been written on the board (and it is there)."},
-      {"type": "example", "jp": "机の上に本が置いてある。", "en": "A book has been put on the desk (and sits there)."},
-      {"type": "example", "jp": "冷蔵庫にケーキが入れてある。", "en": "Someone has put a cake in the fridge."},
-      {"type": "text", "text": "This is also why Japanese says 「と書いてある」 for writing on an object: the words were put there by someone, and they stay."}
+      {"type": "text", "text": "**Both mean the window is open. 開いている simply says so, and English says the same. 開けてある has no English equivalent: it still means the window is open, but it carries another meaning.**"}
     ]},
-    {"title": "ておく: do it and leave it in place", "blocks": [
-      {"type": "text", "text": "ておく is the active side of てある. The verb **おく** means \"to place\", so you carry out the action and **leave its effect in place**. Look at the particle: てある keeps 窓**が** (the window is the main carriage), but ておく has 窓**を** (the person acts on it). It is two sides of one coin: 窓が開けてある (the window's view) and 窓を開けておく (the doer's view)."},
+    {"title": "Two signals", "train": "s2", "blocks": [
+      {"type": "text", "text": "First, **the verb is different.** 開く is the self-move verb: be open yourself, a box, a door, whatever you are. **開ける is the other-move verb: open the box, open the door.** It's the く / ける pair from lesson 15."},
+      {"type": "text", "text": "**窓が開けてある means the window is open because somebody else opened it.** We signal that twice: **with the other-move verb, and with ある instead of いる.**"}
+    ]},
+    {"title": "An honorary animate being", "train": "s1", "blocks": [
+      {"type": "text", "text": "Here's what really needs explaining: **in 窓が開いている, we use いる, the be for living things, people and animals, about a window.** And we say ている about lifeless things all the time. Why?"},
+      {"type": "text", "text": "**Because we're simply saying the window is open. We're not saying anybody opened it.** So in a way we treat the window as **an honorary animate being**: it is open, as it were, of its own will."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "text", "text": "**With 開けてある we say somebody opened the window.** The window was only the object of someone else's opening, so **it loses its status as an honorary animate being. It's a mere thing: ある.**"},
+      {"type": "text", "text": "**But even with the other-move verb, the が-marked actor is still the window.** The window does the action, ある: **it exists in a state of having been opened by somebody else.**"}
+    ]},
+    {"title": "The jar and its label", "train": "s4", "blocks": [
+      {"type": "text", "text": "**The same thing happens in our Alice sentence.** The label existed in a state of having been stuck onto the jar. English has nothing like it, so we need to see the Japanese as Japanese. **That's why the glosses under our trains get stranger: they show what the Japanese really does.**"},
+      {"type": "text", "text": "**The second て-form, あって, simply joins the first clause to the second.**"},
+      {"type": "train", "sentence": "s5"},
+      {"type": "text", "text": "Whenever something is written on something, we tend to use this form. **We don't say the label said \"Orange Marmalade\", as if labels could speak.** と quotes the exact words, and **書いてある means in a state of having had those words written (by somebody).**"}
+    ]},
+    {"title": "ておく: putting the action in place", "train": "s6", "blocks": [
+      {"type": "text", "text": "A little further on, Alice finds the jar empty. She can't drop it: it would fall all the way down and might hurt someone. **So she puts it away. 置く means put, and here it comes twice: 置いておいた.**"},
+      {"type": "text", "text": "**ておく means put the action in place.** Here it's easy to see: she puts the jar in place, and so puts the action in place. Textbooks say it means do something in advance, or for some purpose. That's often true, and it's the nearest English. **But what it really means is putting the action in place.**"},
+      {"type": "text", "text": "**And it's the other half of てある.** 窓が開けてある: the window stands open because somebody opened it. **Now tell it from the side of the person who opened it:**"},
       {"type": "train", "sentence": "s3"},
-      {"type": "example", "jp": "旅行の前に切符を買っておく。", "en": "I buy the ticket before the trip and have it ready."},
-      {"type": "text", "text": "Textbooks say \"do in advance\", and that is often true, but a future purpose is not required: you can put an empty jar into a cupboard just to get it out of the way, or shut something away and leave it locked up."},
-      {"type": "example", "jp": "空のびんを戸棚に置いておいた。", "en": "I put the empty jar in the cupboard and left it there."},
-      {"type": "example", "jp": "子供を泣かせておく。", "en": "I let the child go on crying (and leave it that way). 泣かせる is the causative from lesson 19."}
+      {"type": "text", "text": "**Two halves of one coin: 窓が開けてある, the window stands open because somebody put it so. 窓を開けておく, open the window so that it will stand open: put the action of opening in place.** おく means place."}
     ]},
-    {"title": "Side by side", "blocks": [
-      {"type": "text", "text": "Here are the three together. Only the verb and the ending change."},
-      {"type": "table", "rows": [["Sentence", "Feel"], ["窓が開いている", "The window is open (just the state)"], ["窓が開けてある", "The window is open because someone opened it"], ["窓を開けておく", "Open the window and leave it that way"]]},
-      {"type": "keypoints", "items": ["**Self-move verb (自動詞) + ている**: a state, no one behind it.", "**Other-move verb (他動詞) + てある**: a state someone left behind.", "**て-form + おく**: do it and leave the effect in place.", "Never use ある after a self-move verb: 開いてある is wrong."]}
+    {"title": "Leaving it in place", "train": "s7", "blocks": [
+      {"type": "text", "text": "**Because you put the action in place, you usually want its effect to stay in place** for some future purpose. That's where do in advance and do for a purpose come from."},
+      {"type": "text", "text": "But Alice has no future purpose: she's just solving the problem of the empty jar. **ておく reaches much wider than the textbook English.** People say it's cruel to **とじこめておく** a small child in her room: shut her in and leave her there. Nothing in advance, no purpose."},
+      {"type": "text", "text": "And it's fine to **なかせておく** a baby sometimes: なく is cry, なかせる is its causative (lesson 19), here let cry. **ておく simply means do the action and leave its effect in place.**"},
+      {"type": "keypoints", "title": "Remember", "items": ["ている and てある both mean be in the state of the verb.", "窓が開いている: the window is open, as an honorary animate being, by its own will.", "窓が開けてある: the window is open because somebody opened it. Two signals: the other-move verb and ある.", "In てある the が-marked actor is still the thing: the window exists in that state.", "書いてある: something is written there. Labels don't say things in Japanese.", "ておく: put the action in place. 窓を開けておく is the other half of 窓が開けてある.", "In advance or for a purpose is only a common case: ておく means do it and leave its effect in place."]}
     ]}
   ],
   "questions": [
-    {"id": 20, "type": "choice", "instruction": "Fill the gap (just the state of a self-move verb)", "prompt": "ドアが＿＿。", "options": ["開けてある", "開けている", "開いている", "開いてある"], "answer": 2, "note": "Self-move verb + ている describes a state.", "en": "The door is open."},
-    {"id": 21, "type": "choice", "instruction": "Fill the gap (someone put them there)", "prompt": "テーブルの上に花が＿＿。", "options": ["置いてある", "置いている", "置いておく", "置いてみる"], "answer": 0, "note": "Other-move verb + てある: a state someone left.", "en": "Flowers have been put on the table."},
-    {"id": 22, "type": "choice", "instruction": "Fill the gap (do it ahead)", "prompt": "パーティーの前に飲み物を買って＿＿ください。", "options": ["あって", "いて", "あげて", "おいて"], "answer": 3, "note": "ておく: do it and leave the result ready.", "en": "Please buy drinks before the party."},
-    {"id": 23, "type": "choice", "instruction": "What does this say?", "prompt": "ドアが開けてある。", "options": ["The door is opening by itself", "Someone opened the door and it is still open", "The door will be opened", "The door is closed"], "answer": 1, "note": "Other-move verb + てある: a state left by someone.", "en": "The door has been left open."},
-    {"id": 24, "type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["窓が開いている", "窓が開いてある", "窓が開けてある", "窓を開けておく"], "answer": 1, "note": "Never use ある after a self-move verb."},
-    {"id": 25, "type": "choice", "instruction": "Fill the gap", "prompt": "かべに絵が＿＿ある。", "options": ["かかって", "かける", "かかる", "かけて"], "answer": 3, "note": "かける is other-move; someone hung the picture.", "en": "A picture has been hung on the wall."},
-    {"id": 26, "type": "choice", "instruction": "Fill the gap (the state of a self-move verb)", "prompt": "電気が＿＿いる。", "options": ["ついて", "つけて", "つく", "つけ"], "answer": 0, "note": "つく is self-move, so ている.", "en": "The light is on."},
-    {"id": 27, "type": "choice", "instruction": "Fill the gap (leave it that way)", "prompt": "電気を＿＿おいてください。", "options": ["ついて", "つけ", "つけて", "ついた"], "answer": 2, "note": "て-form + おく after an other-move verb.", "en": "Please leave the light on."},
-    {"id": 28, "type": "choice", "instruction": "What does this say?", "prompt": "ノートに名前が書いてある。", "options": ["A name is being written now", "A name will be written", "Someone wrote a name and it is there", "A name writes itself"], "answer": 2, "note": "Other-move verb + てある: the written name stays.", "en": "A name is written in the notebook."},
-    {"id": 29, "type": "tap", "instruction": "Tap the word that shows a state someone left", "options": ["かべに", "ポスターが", "はってある"], "answer": 2, "note": "Other-move verb + てある.", "en": "A poster has been put up on the wall."},
-    {"id": 30, "type": "tap", "instruction": "Tap the main carriage: the subject, the thing in the state", "options": ["机の上に", "ノートが", "置いてある"], "answer": 1, "note": "The marked noun stays the main carriage.", "en": "A notebook has been put on the desk."},
-    {"id": 31, "type": "tap", "instruction": "Tap the word that means \"leave it that way\"", "options": ["ドアを", "開けて", "おいた"], "answer": 2, "note": "おく: place it and leave its effect.", "en": "I left the door open."},
-    {"id": 32, "type": "order", "instruction": "Build the sentence", "prompt": "A picture has been hung on the wall.", "options": ["かべに", "絵が", "かけてある"], "note": "Other-move + てある.", "en": "A picture has been hung on the wall.", "alt": [["絵が", "かべに", "かけてある"]]},
-    {"id": 33, "type": "order", "instruction": "Build the sentence", "prompt": "I will buy the ticket in advance.", "options": ["前もって", "チケットを", "買っておく"], "note": "て-form + おく.", "en": "I will buy the ticket in advance.", "alt": [["チケットを", "前もって", "買っておく"]]},
-    {"id": 34, "type": "order", "instruction": "Build the sentence", "prompt": "The light in the room is on.", "options": ["部屋の", "電気が", "ついている"], "note": "Self-move + ている: a plain state.", "en": "The light in the room is on."},
-    {"id": 35, "type": "order", "instruction": "Build the sentence", "prompt": "Please leave the window open.", "options": ["窓を", "開けて", "おいて", "ください"], "note": "ておく + ください.", "en": "Please leave the window open."},
-    {"id": 36, "type": "choice", "instruction": "True or false: this sentence is correct", "prompt": "窓が開いてある。", "options": ["True", "False"], "answer": 1, "note": "開く is self-move: the state is 開いている.", "en": "The window is open."},
-    {"id": 37, "type": "choice", "instruction": "True or false?", "prompt": "ておく always means doing something in advance for the future.", "options": ["True", "False"], "answer": 1, "note": "You can also leave an effect in place for no future purpose."},
-    {"id": 38, "type": "choice", "instruction": "Which verb is other-move (the kind てある needs)?", "prompt": "", "options": ["閉める", "閉まる", "開く", "消える"], "answer": 0, "note": "閉める needs someone to do it (other-move); 閉まる closes by itself."},
-    {"id": 39, "type": "choice", "instruction": "Which sentence says \"Someone has left the light on\"?", "prompt": "", "options": ["電気がついてある", "電気がつけるある", "電気をついてある", "電気がつけてある"], "answer": 3, "note": "Other-move verb つける + てある."},
-    {"id": 40, "type": "choice", "instruction": "What does the verb おく mean on its own?", "prompt": "", "options": ["To open", "To place", "To eat", "To try"], "answer": 1, "note": "ておく: do it and place the result."},
-    {"id": 41, "type": "choice", "instruction": "Which sentence keeps が for the window?", "prompt": "", "options": ["窓を開けておく", "窓が開けてある", "窓を開けてある", "窓が開けておく"], "answer": 1, "note": "てある keeps が; ておく takes を."}
+    {"id": 42, "type": "train", "instruction": "Build the train", "sentence": "s1", "distractors": [{"role": "whiteEngine", "text": "開けて"}, {"role": "b", "text": "ある", "engine": "verb"}], "note": "Just the state, as if by its own will: 開いて + いる."},
+    {"id": 43, "type": "train", "instruction": "Build the train", "sentence": "s2", "distractors": [{"role": "white", "text": "窓", "particle": "を"}, {"role": "b", "text": "いる", "engine": "verb"}], "note": "The window is still the が actor; it exists, ある."},
+    {"id": 44, "type": "train", "instruction": "Build the train", "sentence": "s3", "distractors": [{"role": "a", "text": "窓", "particle": "が"}, {"role": "b", "text": "ある", "engine": "verb"}], "note": "From the person's side: 窓を開けておく."},
+    {"id": 45, "type": "train", "instruction": "Build the train", "sentence": "s4", "distractors": [{"role": "white", "text": "ラベル", "particle": "を"}, {"role": "b", "text": "いた", "engine": "verb"}], "note": "The label exists, stuck there by somebody: はってあった."},
+    {"id": 46, "type": "train", "instruction": "Build the train", "sentence": "s6", "distractors": [{"role": "b", "text": "あった", "engine": "verb"}, {"role": "white", "text": "とだな", "particle": "が"}], "note": "Put it, and put that action in place: 置いて + おいた."},
+    {"id": 47, "type": "gap", "instruction": "Which verb completes the sentence?", "sentence": "s1", "blank": {"segment": 1, "part": "text"}, "options": ["開いて", "開けて"], "answer": 0, "why": {"開けて": "開ける is other-move: open something. With いる it would make the window the one opening something."}, "note": "Self-move 開く: be open."},
+    {"id": 48, "type": "gap", "instruction": "Which ending completes the sentence?", "sentence": "s1", "blank": {"segment": 2, "part": "text"}, "options": ["いる", "ある"], "answer": 0, "why": {"ある": "てある goes with an other-move verb, someone's action. 開いてある doesn't work."}, "note": "Just the state: ている."},
+    {"id": 49, "type": "gap", "instruction": "Which ending completes the sentence?", "sentence": "s2", "blank": {"segment": 2, "part": "text"}, "options": ["ある", "いる"], "answer": 0, "why": {"いる": "窓が開けている would say the window is opening something. Opened by somebody: てある."}, "note": "A mere thing in a state someone left: ある."},
+    {"id": 50, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s3", "blank": {"segment": 1, "part": "particle"}, "options": ["を", "が"], "answer": 0, "why": {"が": "With ておく the actor is the person, the zero. The window is the object of the opening."}, "note": "窓を開けておく."},
+    {"id": 51, "type": "gap", "instruction": "Which ending completes the sentence?", "sentence": "s3", "blank": {"segment": 3, "part": "text"}, "options": ["おく", "ある"], "answer": 0, "why": {"ある": "ある is the window's side: 窓が開けてある. From the person's side, putting the action in place, it's おく."}, "note": "The other half of てある."},
+    {"id": 52, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s4", "blank": {"segment": 1, "part": "particle"}, "options": ["が", "を"], "answer": 0, "why": {"を": "In てある the thing is the が actor: the label exists, ある, in a stuck state."}, "note": "ラベルがはってあった."},
+    {"id": 53, "type": "gap", "instruction": "Which ending completes the sentence?", "sentence": "s6", "blank": {"segment": 5, "part": "text"}, "options": ["おいた", "あった"], "answer": 0, "why": {"あった": "Alice is the actor here, doing the putting. てあった would be the jar's side: it existed, put there."}, "note": "Put the action in place: ておいた."},
+    {"id": 54, "type": "unmask", "instruction": "Before leaving the room, someone says:", "sentence": "s3", "options": ["I, the speaker", "The window"], "answer": 0, "why": {"The window": "The window takes を: it gets opened. The zero is the one who puts the action in place."}, "note": "(I) open the window and leave it open."},
+    {"id": 55, "type": "unmask", "instruction": "About the jar Alice took, the story says:", "sentence": "s5", "options": ["The label", "Alice", "Whoever wrote the words"], "answer": 0, "why": {"Alice": "Alice didn't write anything. The label is in a state of having words written on it.", "Whoever wrote the words": "Somebody wrote them, but the actor of てある is the thing in the state: the label."}, "note": "The label existed with the words written."},
+    {"id": 20, "type": "choice", "instruction": "Fill the gap (just the state of a self-move verb)", "prompt": "ドアが＿＿。", "en": "The door is open.", "options": ["開けてある", "開けている", "開いている", "開いてある"], "answer": 2, "why": {"開けてある": "This says somebody opened it. Just the state is 開いている.", "開けている": "This would make the door the one opening something.", "開いてある": "てある needs an other-move verb."}, "note": "Just the state: 開いている."},
+    {"id": 21, "type": "choice", "instruction": "Fill the gap (someone put them there)", "prompt": "テーブルの上に花が＿＿。", "en": "Flowers have been put on the table.", "options": ["置いてある", "置いている", "置いておく", "置いてみる"], "answer": 0, "why": {"置いている": "置いている is be putting: the flowers can't do the putting.", "置いておく": "ておく is the person's side, with を: 花を置いておく.", "置いてみる": "てみる is try doing (lesson 16)."}, "note": "Put there by someone: てある."},
+    {"id": 22, "type": "choice", "instruction": "Fill the gap (do it ahead)", "prompt": "パーティーの前に飲み物を買って＿＿ください。", "en": "Please buy drinks before the party.", "options": ["あって", "いて", "あげて", "おいて"], "answer": 3, "why": {"あって": "てある is the drinks' side, with が. You are the one buying: ておく.", "いて": "ていて would say be buying, not set it up.", "あげて": "てあげる is do for someone (lesson 11)."}, "note": "Put the action in place for later: ておく."},
+    {"id": 23, "type": "choice", "instruction": "What does this say?", "prompt": "ドアが開けてある。", "en": "The door is open: somebody opened it.", "options": ["The door is open by itself", "Someone opened the door and it is still open", "The door will be opened", "The door is closed"], "answer": 1, "why": {"The door is open by itself": "That would be ドアが開いている.", "The door will be opened": "てある is a state now, not something to come.", "The door is closed": "開ける is open."}, "note": "Other-move verb + ある."},
+    {"id": 24, "type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["ドアが開いている", "ドアが開いてある", "ドアが開けてある", "ドアを開けておく"], "answer": 1, "why": {"ドアが開いている": "Correct: the door is open.", "ドアが開けてある": "Correct: the door is open, somebody opened it.", "ドアを開けておく": "Correct: open the door and leave it open."}, "note": "てある needs an other-move verb."},
+    {"id": 25, "type": "choice", "instruction": "Fill the gap", "prompt": "かべに絵が＿＿ある。", "en": "A picture has been hung on the wall.", "options": ["かかって", "かける", "かかる", "かけて"], "answer": 3, "why": {"かかって": "かかる is self-move. てある needs the other-move verb, かける.", "かける": "ある joins the て-form.", "かかる": "ある joins the て-form of the other-move verb."}, "note": "Other-move て-form + ある."},
+    {"id": 26, "type": "choice", "instruction": "Fill the gap (the state of a self-move verb)", "prompt": "電気が＿＿いる。", "en": "The light is on.", "options": ["ついて", "つけて", "つく", "つけ"], "answer": 0, "why": {"つけて": "つける is other-move: the light would be switching something on.", "つく": "いる joins the て-form.", "つけ": "いる joins the て-form, and the self-move verb is つく."}, "note": "Self-move つく: be on."},
+    {"id": 27, "type": "choice", "instruction": "Fill the gap (leave it that way)", "prompt": "電気を＿＿おいてください。", "en": "Please switch the light on and leave it on.", "options": ["ついて", "つけ", "つけて", "ついた"], "answer": 2, "why": {"ついて": "つく is self-move and takes no を. You switch it on: つける.", "つけ": "おく joins the て-form.", "ついた": "おく joins the て-form."}, "note": "Other-move て-form + おく."},
+    {"id": 28, "type": "choice", "instruction": "What does this say?", "prompt": "ノートに名前が書いてある。", "en": "A name has been written in the notebook.", "options": ["A name is being written now", "A name will be written", "Someone wrote a name and it is there", "A name writes itself"], "answer": 2, "why": {"A name is being written now": "てある is the state after the writing.", "A name will be written": "てある is a state now.", "A name writes itself": "てある says somebody did it."}, "note": "Something written there: 書いてある."},
+    {"id": 36, "type": "choice", "instruction": "True or false: this sentence is correct", "prompt": "電気がついてある。", "en": "(meant: the light has been left on)", "options": ["True", "False"], "answer": 1, "why": {"True": "つく is self-move. With ある it needs the other-move verb: 電気がつけてある."}, "note": "てある needs an other-move verb."},
+    {"id": 37, "type": "choice", "instruction": "True or false?", "prompt": "ておく always means doing something in advance for the future.", "options": ["True", "False"], "answer": 1, "why": {"True": "It means put the action in place and leave its effect. Alice put the jar away with no future purpose."}, "note": "In advance is only a common case."},
+    {"id": 38, "type": "choice", "instruction": "Which verb is other-move (the kind てある needs)?", "prompt": "", "options": ["閉める", "閉まる", "開く", "消える"], "answer": 0, "why": {"閉まる": "閉まる is self-move: close by itself.", "開く": "開く is self-move: be open.", "消える": "消える is self-move: go out."}, "note": "閉める: close something."},
+    {"id": 39, "type": "choice", "instruction": "Which sentence says \"Someone has left the light on\"?", "prompt": "", "options": ["電気がついてある", "電気がつけるある", "電気をついてある", "電気がつけてある"], "answer": 3, "why": {"電気がついてある": "てある needs the other-move verb, つける.", "電気がつけるある": "ある joins the て-form: つけて.", "電気をついてある": "The light is the が actor of てある, and the verb is つける."}, "note": "Other-move て-form + ある, the thing with が."},
+    {"id": 40, "type": "choice", "instruction": "What does the verb おく mean on its own?", "prompt": "", "options": ["To open", "To place", "To eat", "To try"], "answer": 1, "why": {"To open": "Open is 開ける.", "To eat": "Eat is 食べる.", "To try": "Try is みる, as in てみる."}, "note": "ておく: place the action."},
+    {"id": 41, "type": "choice", "instruction": "Which sentence keeps が for the door?", "prompt": "", "options": ["ドアを開けておく", "ドアが開けてある", "ドアを開けてある", "ドアが開けておく"], "answer": 1, "why": {"ドアを開けておく": "With ておく the door takes を: the person is the actor.", "ドアを開けてある": "In てある the door is the actor and takes が.", "ドアが開けておく": "With ておく the door is the object: を."}, "note": "The door exists in a state: が + てある."},
+    {"id": 29, "type": "tap", "instruction": "Tap the word that shows a state someone left", "options": ["かべに", "ポスターが", "はってある"], "answer": 2, "en": "A poster has been put up on the wall.", "note": "はってある: stuck there by somebody."},
+    {"id": 30, "type": "tap", "instruction": "Tap the main carriage: the thing in the state", "options": ["つくえの上に", "ノートが", "置いてある"], "answer": 1, "en": "A notebook has been put on the desk.", "note": "In てある the thing is still the が actor."},
+    {"id": 31, "type": "tap", "instruction": "Tap the word that means \"leave it that way\"", "options": ["ドアを", "開けて", "おいた"], "answer": 2, "en": "(I) opened the door and left it open.", "note": "おく: put the action in place."},
+    {"id": 32, "type": "order", "instruction": "Build the sentence", "prompt": "A picture has been hung on the wall.", "en": "A picture has been hung on the wall.", "options": ["かべに", "絵が", "かけてある"], "note": "Other-move かける + ある."},
+    {"id": 33, "type": "order", "instruction": "Build the sentence", "prompt": "(I) will buy the ticket in advance.", "en": "(I) will buy the ticket in advance.", "options": ["前もって", "チケットを", "買っておく"], "note": "ておく: put the buying in place."},
+    {"id": 34, "type": "order", "instruction": "Build the sentence", "prompt": "The light in the room is on.", "en": "The light in the room is on.", "options": ["部屋の", "電気が", "ついている"], "note": "Self-move つく + いる."},
+    {"id": 35, "type": "order", "instruction": "Build the sentence", "prompt": "Please leave the window open.", "en": "Please leave the window open.", "options": ["窓を", "開けて", "おいて", "ください"], "note": "ておく: open it and leave it so."}
   ]
 }

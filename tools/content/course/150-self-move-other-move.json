@@ -1,73 +1,113 @@
 {
   "id": 150,
-  "format": 1,
+  "format": 2,
   "number": "15",
   "kind": "lesson",
   "jlpt": 4,
-  "title": "Self-move and other-move verbs",
-  "summary": "Self-move verbs move the subject itself; other-move verbs move something else. Many verbs come in pairs, and their endings tell you which is which.",
+  "title": "Transitivity: Self-Move and Other-Move Verbs",
+  "summary": "A self-move verb moves itself (出る, come out); an other-move verb moves something else (出す, take out). ある (be) is the mother of self-move verbs and する (do) the father of other-move verbs: a partner ending in -す is other-move, one ending in -ある is self-move, and -める, -べる and -てる count with the す family.",
   "video": "https://www.youtube.com/watch?v=ELk1dqaEmyk",
+  "source": "15-transitive-intransitive-verbs.md",
   "related": [465, 421],
   "sentences": {
-    "s1": {"segments": [{"role": "a", "text": "ドア", "particle": "が", "label": "main carriage"}, {"role": "b", "text": "開く", "engine": "verb", "label": "self-move"}], "jp": "ドアが開く。", "caption": "The door moves itself."},
-    "s2": {"segments": [{"role": "zero", "particle": "が", "label": "main carriage (zero)"}, {"role": "white", "text": "ドア", "particle": "を", "label": "what is moved"}, {"role": "b", "text": "開ける", "engine": "verb", "label": "other-move"}], "jp": "（私が）ドアを開ける。", "caption": "I move the door."}
+    "s1": {"segments": [{"role": "a", "text": "水", "particle": "が"}, {"role": "b", "text": "出た", "engine": "verb"}], "gloss": "Water-が came-out.", "en": "Water came out."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "水", "particle": "を"}, {"role": "b", "text": "出した", "engine": "verb"}], "gloss": "(∅が) water-を took-out.", "en": "I let the water out: I ran the water."},
+    "s3": {"segments": [{"role": "a", "text": "さくら", "particle": "が"}, {"role": "b", "text": "負けた", "engine": "verb"}], "gloss": "Sakura-が lost.", "en": "Sakura lost."},
+    "s4": {"segments": [{"role": "a", "text": "さくら", "particle": "が"}, {"role": "white", "text": "おばけ", "particle": "を"}, {"role": "b", "text": "負かした", "engine": "verb"}], "gloss": "Sakura-が ghost-を made-lose.", "en": "Sakura defeated the ghost."},
+    "s5": {"segments": [{"role": "a", "text": "りんご", "particle": "が"}, {"role": "b", "text": "落ちた", "engine": "verb"}], "gloss": "Apple-が fell.", "en": "An apple fell."},
+    "s6": {"segments": [{"role": "a", "text": "さくら", "particle": "が"}, {"role": "white", "text": "りんご", "particle": "を"}, {"role": "b", "text": "落とした", "engine": "verb"}], "gloss": "Sakura-が apple-を dropped.", "en": "Sakura dropped an apple."},
+    "s7": {"segments": [{"role": "white", "text": "その"}, {"role": "a", "text": "ゲーム", "particle": "が"}, {"role": "b", "text": "よく売れる", "engine": "verb"}], "gloss": "That game-が well sells.", "en": "That game sells well."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "The course replaces the Western labels \"intransitive\" and \"transitive\" with **self-move** (自動詞) and **other-move** (他動詞). A **self-move** verb moves the subject itself: the door **opens**, a ball **falls**. An **other-move** verb moves something else: I **open** the door, I **drop** the ball. The two ideas overlap heavily with the Western labels, but self-move / other-move describes what Japanese really does."},
-      {"type": "text", "text": "Here is the whole idea in one pair. With a self-move verb the thing that moves takes **が**; with an other-move verb the thing that is moved takes **を**."},
-      {"type": "train", "sentence": "s1"},
+    {"title": "Self-move and other-move", "blocks": [
+      {"type": "text", "text": "Textbooks and dictionaries call these **transitive** and **intransitive** verbs. That isn't as far off as \"conjugation\" or \"passive\": transitivity does exist in Japanese, and it overlaps a lot with self-move and other-move. **But it doesn't always fit, and it isn't exactly what Japanese means.**"},
+      {"type": "text", "text": "If you are comfortable with transitive and intransitive, using them mostly does no harm. If you aren't, don't learn them just for Japanese: they aren't really accurate."},
+      {"type": "text", "text": "**A move-word, 動詞 (どうし), is a verb: a word for an action or a movement.** A **self-move** verb moves itself: if I stand up, I'm not moving anything else, I'm moving myself. An **other-move** verb moves something else: if I throw a ball, I'm not throwing myself, I'm throwing the ball. It's as simple as that."}
+    ]},
+    {"title": "Pairs: 出る and 出す", "train": "s1", "blocks": [
+      {"type": "text", "text": "**Japanese has many pairs, two forms of one word or two close relatives, with a self-move and an other-move version.** A very good example: **出る** (でる) and **出す** (だす), with the same kanji, come out."},
+      {"type": "text", "text": "**出る means come out, emerge: the self-move version.** Whatever it is moves itself."},
       {"type": "train", "sentence": "s2"},
-      {"type": "example", "jp": "ドアが開く。", "en": "The door opens. (self-move)"},
-      {"type": "example", "jp": "（私が）ドアを開ける。", "en": "(I) open the door. (other-move)"}
+      {"type": "text", "text": "**出す means take out, bring out: the other-move version.** The actor of the verb brings something else out."}
     ]},
-    {"title": "Verbs come in pairs", "blocks": [
-      {"type": "text", "text": "Japanese has many pairs of closely related verbs, one self-move and one other-move. Often they share a kanji."},
-      {"type": "table", "title": "Self-move and other-move pairs", "rows": [["Self-move", "Other-move"], ["出る (come out)", "出す (take out)"], ["落ちる (fall)", "落とす (drop)"], ["上がる (go up)", "上げる (raise)"], ["止まる (stop)", "止める (stop it)"], ["始まる (begin)", "始める (begin it)"], ["消える (vanish)", "消す (erase)"], ["壊れる (break)", "壊す (break it)"], ["開く (open)", "開ける (open it)"], ["売れる (sell well)", "売る (sell)"]]}
+    {"title": "負ける and 負かす", "train": "s3", "blocks": [
+      {"type": "text", "text": "This is often very useful: it gives us two distinct words that are easy because they are closely related. **負ける** (まける) means lose: not lose a thing or money, but lose a contest, a battle, a game. Be defeated."},
+      {"type": "train", "sentence": "s4"},
+      {"type": "text", "text": "**負かす** (まかす), its other-move version, means defeat: make someone else lose. English has two words, lose and defeat; **Japanese has one word in its self-move and other-move versions.**"},
+      {"type": "text", "text": "Textbooks usually say you must learn every pair separately. **That isn't true.** A few simple rules cover most pairs, and they're easier still once you see the logic under them."}
     ]},
-    {"title": "The mother and father of all verbs", "blocks": [
-      {"type": "text", "text": "**ある** (to be, to exist) is the \"mother\" of every self-move verb: it only looks inward. **する** (to do) is the \"father\" of every other-move verb: it must do something to something. That is why endings that look like them give the verb away."}
+    {"title": "ある and する", "blocks": [
+      {"type": "text", "text": "There is an Adam and Eve of move-words, the mother and father of them all: **ある** and **する**."},
+      {"type": "text", "text": "**ある is the mother of all self-move verbs.** It means be. You can't be or exist something else: you can only be yourself. It is completely self-directed."},
+      {"type": "text", "text": "**する is the father of all other-move verbs.** It means do, and doing can never exist on its own: you are always doing something."},
+      {"type": "table", "rows": [["Parent", "Means", "Family"], ["ある", "be", "self-move"], ["する", "do", "other-move"]]}
     ]},
-    {"title": "Three rules of thumb", "blocks": [
-      {"type": "text", "text": "**Rule 1: -す is other-move, always.** If one verb of a pair ends in す, that is the other-move one, because す is related to する. Whatever it replaces, the -す verb is the one that acts on something."},
-      {"type": "example", "jp": "（私が）ボールを落とした。", "en": "(I) dropped the ball."},
-      {"type": "example", "jp": "ボールが落ちた。", "en": "The ball fell."},
-      {"type": "text", "text": "**Rule 2: -ある is self-move, always.** A verb ending in the sound -ある (あがる, とまる, はじまる) is related to ある, so it only looks inward."},
-      {"type": "example", "jp": "値段が上がった。", "en": "The price went up."},
-      {"type": "text", "text": "**Rule 3: -める, -べる and -てる (a pair with む, ぶ or つ) is the other-move one.** When the self-move verb ends in -む, -ぶ or -つ, its partner ending in -める, -べる or -てる is the other-move verb. This also fits the first part of rule 2: 止まる is self-move, 止める is other-move."},
-      {"type": "example", "jp": "弟が宿題を始める。", "en": "My younger brother starts his homework."},
-      {"type": "text", "text": "**Rule 4: other pairs, decide by meaning.** For the remaining pairs of a -う verb and an -える verb (開く / 開ける, 売る / 売れる), the -える form is the one that gets flipped, and it can go either way. 開ける is other-move, but 売れる is self-move (\"sells well\"). Ask: who is moving whom?"},
-      {"type": "example", "jp": "この本がよく売れる。", "en": "This book sells well."},
-      {"type": "example", "jp": "電気が消えた。", "en": "The light went out."},
-      {"type": "example", "jp": "（私が）電気を消した。", "en": "(I) turned off the light."},
-      {"type": "text", "text": "A small note: self-move does not always mean there is no object. 従う (\"obey\") takes an object but moves only yourself. The rules are guides, not laws, but the pairs above cover most everyday verbs."},
-      {"type": "keypoints", "title": "Remember", "items": ["Self-move: the mover takes **が**. Other-move: the thing moved takes **を**.", "A verb ending in **-す** is **other-move**: 出す, 落とす, 壊す.", "A verb ending in **-ある** (あがる, とまる, はじまる) is **self-move**.", "-める / -べる / -てる (止める, 始める) is **other-move**; for other -う / -える pairs, decide by meaning."]}
+    {"title": "The す family", "train": "s5", "blocks": [
+      {"type": "text", "text": "Why does that matter? It unlocks most pairs, through **three laws of move-word pairs**."},
+      {"type": "text", "text": "**First law: if one of a pair ends in -す, it is the other-move one, always.** That -す is related to する. 出る / 出す: 出す ends in -す, so it is take (something else) out. 負ける / 負かす: 負かす ends in -す, so it is make someone lose."},
+      {"type": "text", "text": "Many -す pairs go from -える to -す, **but not always**. **落ちる** (おちる) is fall and **落とす** (おとす) is drop: not -える to -す, but 落とす ends in -す, so it is the other-move partner."},
+      {"type": "train", "sentence": "s6"}
+    ]},
+    {"title": "The ある family", "blocks": [
+      {"type": "text", "text": "**Second law: if one of a pair ends in -ある (an あ-stem + る), it is the self-move one.** That -ある is related to ある, the mother of self-move verbs."},
+      {"type": "text", "text": "The usual pattern is -える to -ある. Last lesson we met **上がる** (あがる), rise up, and **上げる** (あげる), raise something up, often give upward to another person. **上がる ends in -ある, so it is the self-move partner.**"},
+      {"type": "text", "text": "Again, it doesn't have to be -える: **包む** (くるむ) is wrap and **包まる** (くるまる) is be wrapped. **The one ending in -ある is always self-move.**"}
+    ]},
+    {"title": "The switch rule", "blocks": [
+      {"type": "text", "text": "**Third law: take a verb ending in an う sound, move it to the え row and add る (so it ends in -える), and it flips: self-move to other-move, or other-move to self-move.** The problem is that the shape alone doesn't tell us which way it flips."},
+      {"type": "text", "text": "That's less hard than it sounds. Few verbs are left after the first two laws, and **most of these flips are -む to -める**. -める is an **honorary member of the す family**, an honorary fourth law: **in -む / -める, -める is always the other-move one.** With experience, める verbs come to feel like する."},
+      {"type": "text", "text": "**If you're starting out, this is all you need**: it covers the vast majority of pairs. The rest of the lesson is for later, and gives more insight into how self-move and other-move work."}
+    ]},
+    {"title": "Honorary members and wild cards", "blocks": [
+      {"type": "text", "text": "Besides -む / -める, the す family has more honorary members. **-ぶ / -べる: -べる is always other-move.** ぶ and む are very close in Japanese (さびしい and さみしい are the same word), so -める and -べる naturally both belong. **-つ / -てる: -てる is always other-move.**"},
+      {"type": "table", "rows": [["Pair ending", "Other-move", "Self-move"], ["-す", "-す", "the partner"], ["-ある", "the partner", "-ある"], ["-む / -める", "-める", "-む"], ["-ぶ / -べる", "-べる", "-ぶ"], ["-つ / -てる", "-てる", "-つ"]]},
+      {"type": "text", "text": "Very few wild cards are left: **-く / -ける, -ぐ / -げる, -う / -える**, and る verbs that fit neither of the first two laws. Only these can't be told from their shape."}
+    ]},
+    {"title": "Telling by meaning", "train": "s7", "blocks": [
+      {"type": "text", "text": "For those few, we can often tell by the meaning. The え-row + る version is **the flipped one**; the -う version is the original, the basic form of the verb."},
+      {"type": "text", "text": "**売る** (うる) is sell: I sell something, I move that other thing, so it is other-move. **売れる** (うれる) is the flipped version: sell as in \"that game is selling like hot cakes\". The game sells and the game moves: **self-move**."},
+      {"type": "text", "text": "The other way: **従う** (したがう) is obey, follow, and **従える** (したがえる), the flipped version, is be followed by. The basic idea is obeying, so the flipped -える version is the other-move one."},
+      {"type": "text", "text": "And here transitivity fails. Dictionaries call 従う intransitive, but you obey someone: it is transitive. **Yet in obeying or following you don't move the other person: you move yourself.** It is self-move. Such cases are few, so transitive and intransitive mostly work, but they don't mean exactly the same."},
+      {"type": "keypoints", "title": "Remember", "items": ["A self-move verb moves itself (出る, come out); an other-move verb moves something else (出す, take out).", "ある (be) is the mother of self-move verbs; する (do) the father of other-move verbs.", "A partner ending in -す is always other-move: 出す, 負かす, 落とす.", "A partner ending in -ある is always self-move: 上がる, 包まる.", "-む / -める, -ぶ / -べる, -つ / -てる: the -める, -べる and -てる versions are other-move.", "The え-row + る flips a verb; for the few wild cards, the meaning tells which way.", "Self-move and other-move are not exactly intransitive and transitive: 従う (obey) is self-move."]}
     ]}
   ],
   "questions": [
-    {"id": 20, "type": "choice", "instruction": "Which verb is other-move?", "prompt": "", "options": ["入る", "止まる", "入れる", "消える"], "answer": 2, "note": "入れる (put in) is the other-move partner of 入る (go in)."},
-    {"id": 21, "type": "choice", "instruction": "Pick the other-move partner", "prompt": "起きる (wake up)", "options": ["起こす", "起きす", "起かす", "起こる"], "answer": 0, "note": "起きる / 起こす; -す is other-move."},
-    {"id": 22, "type": "choice", "instruction": "Pick the other-move partner", "prompt": "売れる (sell well)", "options": ["売す", "売ける", "売める", "売る"], "answer": 3, "note": "売れる / 売る."},
-    {"id": 23, "type": "choice", "instruction": "Which verb is self-move?", "prompt": "", "options": ["閉める", "閉まる", "入れる", "起こす"], "answer": 1, "note": "-まる is self-move; its partner 閉める is other-move."},
-    {"id": 24, "type": "choice", "instruction": "Fill the gap", "prompt": "風で窓＿＿閉まった。", "options": ["を", "が", "に", "で"], "answer": 1, "note": "A self-move verb has no object: the window is the main carriage.", "en": "The window closed because of the wind."},
-    {"id": 25, "type": "choice", "instruction": "Fill the gap", "prompt": "母が火＿＿消した。", "options": ["が", "に", "で", "を"], "answer": 3, "note": "An other-move verb does something to a thing: を.", "en": "Mother put out the fire."},
-    {"id": 26, "type": "choice", "instruction": "Fill the gap", "prompt": "電車が駅に＿＿。", "options": ["止まった", "止めた", "止める", "止めよう"], "answer": 0, "note": "が + self-move: the train stopped by itself.", "en": "The train stopped at the station."},
-    {"id": 27, "type": "choice", "instruction": "Fill the gap", "prompt": "先生が授業を＿＿。", "options": ["始まった", "始まって", "始めた", "始まる"], "answer": 2, "note": "を + other-move: the teacher started the class.", "en": "The teacher started the class."},
-    {"id": 28, "type": "choice", "instruction": "Which pair is correctly matched (self-move / other-move)?", "prompt": "", "options": ["入れる / 入る", "起こす / 起きる", "入る / 入れる", "売る / 売れる"], "answer": 2, "note": "Self-move first, other-move second."},
-    {"id": 29, "type": "choice", "instruction": "What does this say?", "prompt": "水を出した。", "options": ["I ran the water (did something to it)", "The water came out by itself", "The water will stop", "The water fell"], "answer": 0, "note": "を + other-move 出す: someone did it.", "en": "(I) ran the water."},
-    {"id": 30, "type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["窓が閉まった", "窓を閉めた", "母が窓を閉めた", "窓が閉めた"], "answer": 3, "note": "閉める is other-move and needs を."},
-    {"id": 31, "type": "choice", "instruction": "Which says \"The toy broke (by itself)\"?", "prompt": "", "options": ["おもちゃを壊れた", "おもちゃが壊れた", "おもちゃが壊した", "おもちゃを壊れる"], "answer": 1, "note": "壊れる is self-move and takes が."},
-    {"id": 32, "type": "choice", "instruction": "Who does the action?", "prompt": "子供がおもちゃを壊した。", "options": ["The toy", "The child", "Nobody", "The teacher"], "answer": 1, "note": "Other-move: the subject acts on the toy.", "en": "The child broke the toy."},
-    {"id": 33, "type": "tap", "instruction": "Tap the other-move verb", "options": ["弟が", "窓を", "閉めた"], "answer": 2, "note": "閉める does something to the window.", "en": "My little brother closed the window."},
-    {"id": 34, "type": "tap", "instruction": "Tap the verb that moves by itself", "options": ["風で", "紙が", "落ちた"], "answer": 2, "note": "落ちる is self-move.", "en": "The paper fell because of the wind."},
-    {"id": 35, "type": "tap", "instruction": "Tap the other-move verb", "options": ["姉が", "窓を", "開けた"], "answer": 2, "note": "開ける is other-move.", "en": "My older sister opened the window."},
-    {"id": 36, "type": "tap", "instruction": "Tap the thing being acted on", "options": ["父が", "時計を", "止めた"], "answer": 1, "note": "The を word is what the other-move verb acts on.", "en": "My father stopped the clock."},
-    {"id": 37, "type": "order", "instruction": "Build the sentence", "prompt": "The cup fell off the table.", "options": ["コップが", "テーブルから", "落ちた"], "note": "Self-move 落ちる takes が.", "en": "The cup fell off the table.", "alt": [["テーブルから", "コップが", "落ちた"]]},
-    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "My little brother broke the toy.", "options": ["弟が", "おもちゃを", "壊した"], "note": "Other-move 壊す takes を.", "en": "My little brother broke the toy.", "alt": [["おもちゃを", "弟が", "壊した"]]},
-    {"id": 39, "type": "order", "instruction": "Build the sentence", "prompt": "The class started at nine.", "options": ["授業が", "九時に", "始まった"], "note": "Self-move 始まる takes が.", "en": "The class started at nine.", "alt": [["九時に", "授業が", "始まった"]]},
-    {"id": 40, "type": "order", "instruction": "Build the sentence", "prompt": "I stopped the car.", "options": ["私は", "車を", "止めた"], "note": "Other-move 止める takes を.", "en": "I stopped the car.", "alt": [["車を", "私は", "止めた"]]},
-    {"id": 41, "type": "choice", "instruction": "True or false?", "prompt": "Verbs ending in す are usually self-move.", "options": ["True", "False"], "answer": 1, "note": "-す verbs are other-move: 出す, 落とす, 消す."},
-    {"id": 42, "type": "choice", "instruction": "True or false?", "prompt": "ある is the mother of all self-move verbs.", "options": ["True", "False"], "answer": 0, "note": "ある only looks inward."},
-    {"id": 43, "type": "choice", "instruction": "Which of 上がる and 上げる is self-move?", "prompt": "", "options": ["上がる (it ends in ある)", "上げる", "Both", "Neither"], "answer": 0, "note": "-ある verbs are self-move."}
+    {"id": 44, "type": "train", "instruction": "Build the train", "sentence": "s1", "distractors": [{"role": "white", "text": "水", "particle": "を"}, {"role": "b", "text": "出した", "engine": "verb"}], "note": "The water comes out by itself: 水が出た."},
+    {"id": 45, "type": "train", "instruction": "Build the train", "sentence": "s2", "distractors": [{"role": "a", "text": "水", "particle": "が"}, {"role": "b", "text": "出た", "engine": "verb"}], "note": "I move the water: 水を出した."},
+    {"id": 46, "type": "train", "instruction": "Build the train", "sentence": "s4", "distractors": [{"role": "white", "text": "おばけ", "particle": "が"}, {"role": "b", "text": "負けた", "engine": "verb"}], "note": "Sakura makes the ghost lose: おばけを負かした."},
+    {"id": 47, "type": "train", "instruction": "Build the train", "sentence": "s5", "distractors": [{"role": "white", "text": "りんご", "particle": "を"}, {"role": "b", "text": "落とした", "engine": "verb"}], "note": "The apple moves itself: りんごが落ちた."},
+    {"id": 48, "type": "train", "instruction": "Build the train", "sentence": "s6", "distractors": [{"role": "white", "text": "りんご", "particle": "が"}, {"role": "b", "text": "落ちた", "engine": "verb"}], "note": "Sakura moves the apple: りんごを落とした."},
+    {"id": 49, "type": "train", "instruction": "Build the train", "sentence": "s7", "distractors": [{"role": "white", "text": "ゲーム", "particle": "を"}, {"role": "b", "text": "よく売る", "engine": "verb"}], "note": "The game sells itself: ゲームが売れる."},
+    {"id": 50, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s1", "blank": {"segment": 0, "part": "particle"}, "options": ["が", "を"], "answer": 0, "why": {"を": "出る is self-move: nothing else is moved, so nothing takes を. The water itself comes out."}, "note": "A self-move verb: the mover is the main carriage."},
+    {"id": 51, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s2", "blank": {"segment": 1, "part": "particle"}, "options": ["を", "が"], "answer": 0, "why": {"が": "出す is other-move: the zero, I, moves the water. The water is what is moved: を."}, "note": "An other-move verb moves something: 水を."},
+    {"id": 52, "type": "gap", "instruction": "Which verb completes the sentence?", "sentence": "s2", "blank": {"segment": 2, "part": "text"}, "options": ["出した", "出た"], "answer": 0, "why": {"出た": "出る is self-move: it can't move the water, which takes を."}, "note": "Other-move: 出す, it ends in -す."},
+    {"id": 53, "type": "gap", "instruction": "Which verb completes the sentence?", "sentence": "s5", "blank": {"segment": 1, "part": "text"}, "options": ["落ちた", "落とした"], "answer": 0, "why": {"落とした": "落とす ends in -す: it moves something else. Here the apple moves itself."}, "note": "Self-move: 落ちる."},
+    {"id": 54, "type": "gap", "instruction": "Which verb completes the sentence?", "sentence": "s6", "blank": {"segment": 2, "part": "text"}, "options": ["落とした", "落ちた"], "answer": 0, "why": {"落ちた": "落ちる is self-move: it can't take an apple with を."}, "note": "Other-move: 落とす, it ends in -す."},
+    {"id": 55, "type": "gap", "instruction": "Which verb completes the sentence?", "sentence": "s4", "blank": {"segment": 2, "part": "text"}, "options": ["負かした", "負けた"], "answer": 0, "why": {"負けた": "負ける is self-move: Sakura lost. With おばけを she makes the ghost lose: 負かす."}, "note": "Other-move: 負かす, it ends in -す."},
+    {"id": 56, "type": "unmask", "instruction": "In the kitchen, someone says:", "sentence": "s2", "options": ["I, the speaker", "The water"], "answer": 0, "why": {"The water": "The water takes を: it is what is moved, not the mover."}, "note": "Nobody else is named: the zero is I."},
+    {"id": 42, "type": "choice", "instruction": "True or false?", "prompt": "ある is the mother of all self-move verbs.", "options": ["True", "False"], "answer": 0, "why": {"False": "ある means be: you can only be yourself, so it is completely self-directed."}, "note": "ある: be. する: do."},
+    {"id": 41, "type": "choice", "instruction": "True or false?", "prompt": "Verbs ending in -す are usually self-move.", "options": ["True", "False"], "answer": 1, "why": {"True": "The -す is related to する, the father of other-move verbs: a -す partner is always other-move."}, "note": "-す: other-move."},
+    {"id": 43, "type": "choice", "instruction": "Which of 上がる and 上げる is self-move?", "prompt": "", "options": ["上がる", "上げる"], "answer": 0, "why": {"上げる": "上げる raises something else up. 上がる ends in -ある, the self-move family."}, "note": "-ある: self-move."},
+    {"id": 20, "type": "choice", "instruction": "Which verb is other-move?", "prompt": "", "options": ["落とす", "落ちる", "上がる"], "answer": 0, "why": {"落ちる": "落ちる is fall: the thing moves itself. Its partner 落とす ends in -す.", "上がる": "上がる ends in -ある: self-move."}, "note": "-す: other-move."},
+    {"id": 21, "type": "choice", "instruction": "Pick the other-move partner of 起きる (wake up)", "prompt": "", "options": ["起こす", "起こる", "起かる"], "answer": 0, "why": {"起こる": "This doesn't end in -す. The other-move partner is the -す one.", "起かる": "-ある endings are self-move."}, "note": "The -す partner is other-move."},
+    {"id": 22, "type": "choice", "instruction": "売れる (sell well) is self-move. Pick its other-move partner.", "prompt": "", "options": ["売る", "売す", "売める"], "answer": 0, "why": {"売す": "There is no such verb. 売れる is the flipped version of 売る, sell something.", "売める": "There is no such verb. 売る is the basic verb: sell something."}, "note": "売る (sell something) flips to 売れる (sell well)."},
+    {"id": 23, "type": "choice", "instruction": "Which verb is self-move?", "prompt": "", "options": ["閉まる", "閉める", "起こす"], "answer": 0, "why": {"閉める": "-める is an honorary member of the す family: other-move.", "起こす": "It ends in -す: other-move."}, "note": "閉まる ends in -ある: self-move."},
+    {"id": 28, "type": "choice", "instruction": "Which pair is written self-move / other-move?", "prompt": "", "options": ["上がる / 上げる", "上げる / 上がる", "落とす / 落ちる"], "answer": 0, "why": {"上げる / 上がる": "This is the wrong way round: 上がる, ending in -ある, is the self-move one.", "落とす / 落ちる": "This is the wrong way round: 落とす, ending in -す, is the other-move one."}, "note": "-ある self-move, -す other-move."},
+    {"id": 24, "type": "choice", "instruction": "Which particle completes the sentence?", "prompt": "風で窓＿＿閉まった。", "en": "The window closed because of the wind.", "options": ["が", "を"], "answer": 0, "why": {"を": "閉まる is self-move: the window moves itself, so it is the main carriage."}, "note": "Self-move: 窓が閉まった."},
+    {"id": 25, "type": "choice", "instruction": "Which particle completes the sentence?", "prompt": "母が火＿＿消した。", "en": "My mother put out the fire.", "options": ["を", "が"], "answer": 0, "why": {"が": "My mother already has が. 消す ends in -す: it moves something else, the fire."}, "note": "Other-move: 火を消した."},
+    {"id": 26, "type": "choice", "instruction": "Which verb completes the sentence?", "prompt": "電車が駅に＿＿。", "en": "The train stopped at the station.", "options": ["止まった", "止めた"], "answer": 0, "why": {"止めた": "止める is other-move: it would need something taking を. The train stops itself."}, "note": "止まる ends in -ある: self-move."},
+    {"id": 27, "type": "choice", "instruction": "Which verb completes the sentence?", "prompt": "先生が授業を＿＿。", "en": "The teacher started the class.", "options": ["始めた", "始まった"], "answer": 0, "why": {"始まった": "始まる ends in -ある: self-move. With 授業を, the teacher moves the class: 始める."}, "note": "Other-move: 始める."},
+    {"id": 29, "type": "choice", "instruction": "What does this say?", "prompt": "かばんから本を出した。", "en": "(I) took a book out of the bag.", "options": ["Someone took a book out", "A book came out by itself"], "answer": 0, "why": {"A book came out by itself": "That would be 本が出た. 出す ends in -す: someone moved the book."}, "note": "Other-move: 本を出す."},
+    {"id": 30, "type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["窓が閉めた。", "窓が閉まった。", "母が窓を閉めた。"], "answer": 0, "why": {"窓が閉まった。": "Right: the window closed by itself.", "母が窓を閉めた。": "Right: my mother closed the window."}, "note": "閉める is other-move: the window can't close something else."},
+    {"id": 31, "type": "choice", "instruction": "Which says \"The toy broke\"?", "prompt": "", "options": ["おもちゃがこわれた。", "おもちゃをこわれた。", "おもちゃがこわした。"], "answer": 0, "why": {"おもちゃをこわれた。": "こわれる is self-move: nothing takes を.", "おもちゃがこわした。": "こわす ends in -す: the toy would be breaking something else."}, "note": "Self-move: こわれる."},
+    {"id": 32, "type": "choice", "instruction": "Who moves something?", "prompt": "子供がおもちゃをこわした。", "en": "The child broke the toy.", "options": ["The child", "The toy"], "answer": 0, "why": {"The toy": "The toy takes を: it is what is moved."}, "note": "こわす is other-move: the child does it to the toy."},
+    {"id": 33, "type": "tap", "instruction": "Tap the other-move verb", "options": ["弟が", "窓を", "閉めた"], "answer": 2, "en": "My little brother closed the window.", "note": "閉める: -める is other-move."},
+    {"id": 34, "type": "tap", "instruction": "Tap the self-move verb", "options": ["風で", "紙が", "落ちた"], "answer": 2, "en": "The paper fell because of the wind.", "note": "落ちる: the paper moves itself."},
+    {"id": 35, "type": "tap", "instruction": "Tap the thing being moved", "options": ["姉が", "窓を", "開けた"], "answer": 1, "en": "My big sister opened the window.", "note": "窓を: what the other-move verb moves."},
+    {"id": 36, "type": "tap", "instruction": "Tap the thing being moved", "options": ["父が", "時計を", "止めた"], "answer": 1, "en": "My father stopped the clock.", "note": "時計を: 止める is other-move."},
+    {"id": 37, "type": "order", "instruction": "Build the sentence", "prompt": "The cup fell off the table.", "en": "The cup fell off the table.", "options": ["コップが", "テーブルから", "落ちた"], "note": "Self-move: コップが落ちた."},
+    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "My little brother dropped the cup.", "en": "My little brother dropped the cup.", "options": ["弟が", "コップを", "落とした"], "note": "Other-move: コップを落とした."},
+    {"id": 39, "type": "order", "instruction": "Build the sentence", "prompt": "The class started at nine.", "en": "The class started at nine.", "options": ["授業が", "九時に", "始まった"], "note": "Self-move: 始まる."},
+    {"id": 40, "type": "order", "instruction": "Build the sentence", "prompt": "As for me, (I) stopped the car.", "en": "As for me, (I) stopped the car.", "options": ["私は", "車を", "止めた"], "note": "Other-move: 車を止めた."}
   ]
 }
