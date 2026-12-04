@@ -1,6 +1,6 @@
 # Grammar course 2.2: plan
 
-Status: agreed on 2026-12-01. 2.2.0 and 2.2.1 (released) have the format, UI and lessons 1-22 with 7.5 and 8.5; 2.2.2 (branch `feature/course-2.2.2`) rewrites lessons 23-34. Next: lessons 35 onward.
+Status: agreed on 2026-12-01. 2.2.0, 2.2.1 and 2.2.2 (released) have the format, UI and lessons 1-34 with 7.5 and 8.5; 2.2.3 (branch `feature/course-2.2.3`) rewrites lessons 35-46 (note 45 included). Next: lessons 47 onward.
 
 Built differently from the text below: the lesson body stays in `course_lesson.body` (now the JSON list of pages) and only `course_question` got a new column, `data`; `hides` on flags was not needed; the converter was run and deleted.
 

@@ -1,72 +1,118 @@
 {
   "id": 410,
-  "format": 1,
+  "format": 2,
   "number": "41",
   "kind": "lesson",
   "jlpt": 5,
-  "title": "Three kinds of word: noun, verb, adjective",
-  "summary": "Almost every Japanese word is a noun, a verb or an い-adjective, and the special kinds of noun each have just one extra power.",
+  "title": "5 Key Facts About the Basic Structure of Japanese",
+  "summary": "1: Nearly every word is a noun, a verb or an adjective (plus particles and a few conjunctions like けど). 2: A verb ends in a う-row kana, an adjective in the kana い; anything else, and anything written in kanji alone, is a noun. 3: There are super-nouns, each with one superpower. 4: Adjectival nouns can take な, the soft copula (不思議な屋敷); する nouns can drop を (勉強する), and without する they're plain nouns (勉強が好きだ). 5: Adverbial nouns can drop に (ゆっくり歩く). あまり is excess: あまり勉強しない is litotes, not much. ずいぶん is sufficiently: ずいぶん上手だね, very good.",
   "video": "https://www.youtube.com/watch?v=8AXyP5GeJFg",
+  "source": "41-5-key-facts-about-the-basic-structure-of-japanese.md",
   "related": [532, 533],
-  "sentences": {},
+  "sentences": {
+    "s1": {"segments": [{"role": "a", "text": "屋敷", "particle": "が"}, {"role": "b", "text": "不思議だ", "engine": "copula"}], "gloss": "Mansion-が = mysterious.", "en": "The mansion is mysterious."},
+    "s2": {"segments": [{"role": "a", "text": "さくら", "particle": "が"}, {"role": "b", "text": "日本人だ", "engine": "copula"}], "gloss": "Sakura-が = Japanese person.", "en": "Sakura is Japanese."},
+    "s3": {"segments": [{"role": "a", "text": "勉強", "particle": "が"}, {"role": "b", "text": "好きだ", "engine": "copula"}], "gloss": "Study-が = pleasing.", "en": "(I) like studying."},
+    "s4": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "勉強", "particle": "を"}, {"role": "b", "text": "する", "engine": "verb"}], "gloss": "(∅が) study-を do.", "en": "(I) do study."},
+    "s5": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "b", "text": "勉強する", "engine": "verb"}], "gloss": "(∅が) study.", "en": "(I) study."},
+    "s6": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "静か", "particle": "に"}, {"role": "b", "text": "歩く", "engine": "verb"}], "gloss": "(∅が) quiet-に walk.", "en": "(I) walk quietly."},
+    "s7": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "ゆっくり", "label": "no に"}, {"role": "b", "text": "歩く", "engine": "verb"}], "gloss": "(∅が) slow walk.", "en": "(I) walk slowly."},
+    "s8": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "悲しみのあまり"}, {"role": "b", "text": "泣いた", "engine": "verb"}], "gloss": "(∅が) sadness's excess cried.", "en": "(I) cried from an excess of sadness."},
+    "s9": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "あまり"}, {"role": "b", "text": "勉強しない", "engine": "adjective"}], "gloss": "(∅が) excess don't study.", "en": "(I) don't study very much."},
+    "s10": {"segments": [{"role": "zero", "particle": "が", "stands": "you"}, {"role": "white", "text": "ずいぶん"}, {"role": "b", "text": "上手だね", "engine": "copula"}], "gloss": "(∅が) sufficiently = skillful, huh.", "en": "You're pretty good!"}
+  },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "Textbooks pour Japanese words into English boxes (adverb, adjective, preposition) and the confusion never ends. The course makes it much simpler: nearly every word is a **noun**, a **verb** or an **adjective**. Besides those there are the **particles**, which are the nuts and bolts, and a handful of real connecting words such as けど."}
+    {"title": "What words really are", "blocks": [
+      {"type": "text", "text": "**Today: something very important that affects the whole structure of Japanese, and that textbooks never explain properly: words.** Not vocabulary, but what kind of thing each word is and how it works inside the language."},
+      {"type": "text", "text": "**It isn't difficult; it's very simple.** But without it, you look at a sentence and don't know what the words are really doing. That's where textbooks leave you."},
+      {"type": "text", "text": "**Japanese has far fewer kinds of word than English, or most languages.** English textbooks and dictionaries try to fit Japanese words into English types, and that causes endless confusion. **Five facts clear it all up.**"}
     ]},
-    {"title": "Verbs and adjectives are easy to spot", "blocks": [
-      {"type": "text", "text": "A verb always ends in an **う-row kana** (う, く, す, る, ...). An adjective always ends in the kana **い**. Both must show that ending in kana, never inside a kanji. These last kana are the part that changes: 食べる becomes 食べた, 高い becomes 高かった."},
-      {"type": "text", "text": "So if a word has none of those endings, it is a **noun**. A word written only in kanji is a noun about 99 times out of 100. Japanese is a very **noun-centered** language."}
+    {"title": "Fact 1: three kinds of word", "blocks": [
+      {"type": "text", "text": "**Nearly every Japanese word falls into one of three kinds: nouns, verbs and adjectives.** Just three."},
+      {"type": "text", "text": "**There are also particles.** They aren't words: they're the nuts and bolts that hold the language together. **And a very few special words fit none of the three.**"},
+      {"type": "text", "text": "For example, conjunctions, which join two logical clauses into a compound sentence. **Most joining isn't done with words anyway:** it's done with the て-form, the い-stem, or particle groups like でも and のに. **A few are dedicated conjunctions: けど, and the other が,** the conjunction, not the particle, from the last lesson."},
+      {"type": "text", "text": "**Apart from those, everything you see will be a noun, a verb or an adjective.**"}
     ]},
-    {"title": "Super-nouns", "blocks": [
-      {"type": "text", "text": "Some nouns have exactly one power that ordinary nouns lack. Each group is still a noun. Everything else about it is plain noun behavior."},
-      {"type": "text", "text": "These three groups are the textbook's な-adjectives, する verbs and adverbs. In this course they are all just nouns with one extra power."},
-      {"type": "table", "title": "The three super-nouns", "rows": [["Kind", "Extra power", "Example"], ["Adjectival noun", "may take な in front of a noun", "静かな部屋"], ["Adverbial noun", "may drop に before a verb", "ゆっくり止まる"], ["する noun", "may drop を and join する", "勉強する"]]}
+    {"title": "Fact 2: verbs and adjectives are easy to spot", "blocks": [
+      {"type": "text", "text": "**Every verb ends in a う-row kana,** and it has to be kana: it can't be inside a kanji. **Every adjective ends in the kana い,** again as kana, never part of a kanji."},
+      {"type": "table", "rows": [["Kind", "Ends in", "Example"], ["verb", "a う-row kana", "歩く, 泣く"], ["adjective", "the kana い", "高い, 熱い"], ["noun", "anything else", "屋敷, 勉強, 静か"]]},
+      {"type": "text", "text": "**That last kana changes in regular ways.** Both go into a て-form and a た-form, and a verb's final kana moves along its row to attach a helper, like the negative helper adjective ない or the causative helper verb せる / させる."},
+      {"type": "text", "text": "**Learn those few changes early. Then a word without a possible verb or adjective ending is a noun. And a word written, or that can be written, in kanji alone is a noun 99 times out of 100.** Japanese is a very noun-centered language."}
     ]},
-    {"title": "Adjectival nouns", "blocks": [
-      {"type": "text", "text": "An adjectival noun may use the soft copula **な** to hang in front of another noun."},
-      {"type": "example", "jp": "静かな部屋で勉強する。", "en": "(I) study in a quiet room."}
+    {"title": "Facts 3 and 4: super-nouns", "train": "s1", "blocks": [
+      {"type": "text", "text": "**Fact 3: there's a legion of super-nouns.** Special groups of noun, each with one superpower, and only one: they differ from ordinary nouns in one way only. **We already know two groups; that's Fact 4.**"},
+      {"type": "text", "text": "**First, adjectival nouns, horribly misnamed な-adjectives.** They aren't adjectives: they're nouns that can sometimes be used adjectivally."},
+      {"type": "text", "text": "**Their superpower: they can use な, the soft, connecting form of the copula だ.** 屋敷が不思議だ, mansion is mysterious: that's just what any noun can do."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "text", "text": "さくらが日本人だ: Sakura is Japanese. Any noun. **But only an adjectival noun can take な: 不思議な屋敷, a mysterious-is mansion.** A regular noun can't. That's the only difference."}
     ]},
-    {"title": "Adverbial nouns", "blocks": [
-      {"type": "text", "text": "Any ordinary noun that fits the meaning can work as an adverb if you add **に**, as in 静かに歩く (\"walk quietly\"). An adverbial noun like ゆっくり simply may leave the に out. The first needs it, the second does not."},
-      {"type": "example", "jp": "電車がゆっくり止まった。", "en": "The train stopped slowly."}
+    {"title": "Fact 4: する nouns", "train": "s4", "blocks": [
+      {"type": "text", "text": "**Second, する nouns, which dictionaries rather confusingly call する verbs. They are nouns.**"},
+      {"type": "text", "text": "**Their superpower: they may drop を, the direct object marker.** 勉強 is study: 勉強をする, do study. **But also 勉強する, to study.**"},
+      {"type": "train", "sentence": "s5"},
+      {"type": "text", "text": "**Any verb's object can take を, but only a する noun can drop it.** Then 勉強 fuses with する, and that we really can call a する verb."},
+      {"type": "train", "sentence": "s3"},
+      {"type": "text", "text": "**Remember: without する attached, it isn't a する verb, or any kind of verb. It's a noun.** So: 勉強が好きだ, study is pleasing. **We don't say 勉強するのが好きだ:** that turns a noun into a verb with する, then back into a noun with の. No need: it was a noun in the first place."}
     ]},
-    {"title": "する nouns", "blocks": [
-      {"type": "text", "text": "A する noun may drop を and fuse with する. Both of these are the same sentence. Without する, a word like 勉強 is still just a noun, which is why 勉強が好きだ works with no verb in sight."},
-      {"type": "example", "jp": "毎日、日本語の勉強をする。", "en": "I study Japanese every day. (with を)"},
-      {"type": "example", "jp": "毎日、日本語を勉強する。", "en": "I study Japanese every day. (を dropped, the noun fused with する)"},
-      {"type": "example", "jp": "勉強が好きだ。", "en": "(I) like study. (the noun, no する needed)"}
+    {"title": "Fact 5: adverbial nouns", "train": "s7", "blocks": [
+      {"type": "text", "text": "**The third group, new today: adverbial nouns.** There are many, and a great many end in the kana り, though by no means all. We'll look at two that do and one that doesn't."},
+      {"type": "train", "sentence": "s6"},
+      {"type": "text", "text": "**Their superpower is like the する noun's: they can drop the particle.** Any suitable noun becomes an adverb by adding に. 静か, quiet, is a noun: 静かにする, act quietly; 静かに歩く, walk quietly."},
+      {"type": "text", "text": "**An adverbial noun can drop that に.** ゆっくり, ending in the typical り, is slow, leisurely. ゆっくりにする, ゆっくりに歩く: **but also ゆっくりする, ゆっくり歩く.**"},
+      {"type": "table", "rows": [["Noun", "With に", "Without に"], ["静か", "静かに歩く", "no"], ["ゆっくり", "ゆっくりに歩く", "ゆっくり歩く"]]},
+      {"type": "text", "text": "**That's the adverbial noun's one and only superpower.** Try to explain these words without seeing it, and you get into all kinds of difficulty."}
     ]},
-    {"title": "Watch out for あまり and ずいぶん", "blocks": [
-      {"type": "text", "text": "**あまり** is a noun meaning \"excess\" and **ずいぶん** is a noun meaning \"a fair amount\". Japanese often says less than it means (understatement). English does this too: \"It doesn't look too good\" really means \"it looks bad\", and \"you're pretty good\" means \"you're very good\"."},
-      {"type": "example", "jp": "ご飯のあまりを食べた。", "en": "I ate the leftover rice. (あまり as a plain noun)"},
-      {"type": "example", "jp": "悲しみのあまり泣いた。", "en": "I cried from an excess of sadness."},
-      {"type": "example", "jp": "あまり勉強しない。", "en": "I do not study much. (literally: I do not study an excess)"},
-      {"type": "example", "jp": "ずいぶん上手だね。", "en": "You're pretty good, aren't you! (really: very good)"},
-      {"type": "keypoints", "items": ["Nearly every word is a **noun**, **verb** or **adjective**.", "Verbs end in an **う-row kana**; adjectives end in **い**; anything else is a noun.", "Adjectival nouns, する nouns and adverbial nouns are still nouns, each with one extra power.", "Words that dictionaries call adverbs are nearly always nouns used without に."]}
+    {"title": "あまり: excess", "train": "s8", "blocks": [
+      {"type": "text", "text": "**Take あまり (余り). It's usually explained in a completely confusing way. あまり is a noun meaning excess.**"},
+      {"type": "example", "jp": "ご飯のあまり", "en": "the leftover rice"},
+      {"type": "text", "text": "**Literally, ご飯のあまり is the excess rice, the leftover rice.** It's often used more abstractly: 悲しみのあまり泣いた, from an excess of sadness, I cried. **We can leave out the particle, and with あまり we usually do.** Used as an adverb, it still means excess."},
+      {"type": "train", "sentence": "s9"},
+      {"type": "text", "text": "**Textbooks usually introduce it somewhere else, so seeing it elsewhere is confusing, especially if we don't know it's a noun:** あまり勉強しない. Literally, I don't do an excess of study. In practice: I don't study very much."},
+      {"type": "text", "text": "**That's litotes.** Hyperbole says more than we mean; litotes, its opposite, says less. Modern Western speech prefers hyperbole, but we still have litotes in set phrases. **Looking at dark clouds before a picnic, It doesn't look too good! means it looks bad.** Just the same with あまり: I don't study too much means I hardly study."}
+    ]},
+    {"title": "ずいぶん: sufficiently", "train": "s10", "blocks": [
+      {"type": "text", "text": "**One more, not ending in り: ずいぶん (随分). It really means sufficiently.** Sufficiently isn't a noun in English; in Japanese it is. The kanji mean something like appropriate portion: sufficient, sufficiently."},
+      {"type": "text", "text": "**Another litotes, shared by English and many languages.** ずいぶん上手だね literally says you're sufficiently skillful; **it means you're very skillful.** In English: you're pretty good."},
+      {"type": "text", "text": "Like pretty or fairly, ずいぶん runs the whole range, from its first meaning, sufficiently, fairly, **to its usual litotes meaning: very, considerably.**"},
+      {"type": "text", "text": "**There are very few kinds of word in Japanese. Nearly all are verbs, nouns or adjectives, and whatever the dictionary says, the ones that aren't verbs or adjectives are practically always nouns.** Knowing that, you see much more clearly what's happening in a sentence."},
+      {"type": "keypoints", "title": "Remember", "items": ["Fact 1: nearly every word is a noun, a verb or an adjective. Particles are the nuts and bolts; a few conjunctions (けど, the other が) are extra.", "Fact 2: a verb ends in a う-row kana, an adjective in the kana い. Anything else, and anything in kanji alone, is a noun.", "Fact 3: super-nouns each have one superpower.", "Fact 4: adjectival nouns can take な, the soft copula: 不思議な屋敷.", "Fact 4: する nouns can drop を: 勉強する. Without する, a plain noun: 勉強が好きだ.", "Fact 5: adverbial nouns can drop に: ゆっくり歩く, but not 静か歩く.", "あまり is excess: あまり勉強しない is litotes, not much.", "ずいぶん is sufficiently: ずいぶん上手だね, very good."]}
     ]}
   ],
   "questions": [
-    {"type": "choice", "instruction": "How would a native speaker take this?", "prompt": "ずいぶん寒いね。", "options": ["It is very cold", "It is a little warm", "It is not cold", "It is cold only a bit"], "answer": 0, "note": "ずいぶん: a fair amount, meaning very.", "id": 21, "en": "It is pretty cold, isn't it!"},
-    {"type": "choice", "instruction": "Which one is natural?", "prompt": "", "options": ["静か歩く", "静かに歩く", "静かな歩く"], "answer": 1, "note": "An ordinary noun needs に to act as an adverb; ゆっくり can drop it.", "id": 22},
-    {"type": "choice", "instruction": "Which pair means the same?", "prompt": "", "options": ["勉強をする / 勉強する", "勉強をする / 勉強が", "勉強をする / 勉強に", "勉強をする / 勉強で"], "answer": 0, "note": "A する noun may drop を and fuse with する.", "id": 23},
-    {"type": "choice", "instruction": "What does this really say?", "prompt": "あまり食べない。", "options": ["I do not eat much", "I eat a lot", "I eat too much", "I never eat"], "answer": 0, "note": "あまり is \"excess\"; not an excess means not much.", "id": 24, "en": "I do not eat much."},
-    {"type": "choice", "instruction": "Which noun may drop を and fuse with する?", "prompt": "", "options": ["静か", "散歩", "ゆっくり", "あまり"], "answer": 1, "note": "散歩 is a する noun.", "id": 25},
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "元気＿＿子供", "options": ["な", "の", "い", "に"], "answer": 0, "note": "An adjectival noun uses な before a noun.", "en": "A healthy child.", "id": 26},
-    {"type": "choice", "instruction": "Which word is an adjectival noun?", "prompt": "", "options": ["静か", "高い", "食べる", "ゆっくり"], "answer": 0, "note": "静か takes な before a noun: 静かな町.", "id": 27},
-    {"type": "choice", "instruction": "What does this say, word for word?", "prompt": "このカレーはあまり辛くない。", "options": ["This curry is very spicy", "This curry is never made", "This curry does not have an excess of spiciness", "This curry is spicy only for me"], "answer": 2, "note": "あまり is a noun meaning excess; in practice \"not very\".", "en": "This curry is not very spicy.", "id": 28},
-    {"type": "choice", "instruction": "True or false?", "prompt": "A word written only in kanji, like 机, is almost always a noun.", "options": ["True", "False"], "answer": 0, "note": "Japanese is noun-centered.", "id": 29},
-    {"type": "choice", "instruction": "Which words must show their ending in kana?", "prompt": "", "options": ["Verbs and adjectives", "Nouns and particles", "Only particles", "Only nouns"], "answer": 0, "note": "The last kana is the part that changes.", "id": 30},
-    {"type": "choice", "instruction": "Which of these is a noun?", "prompt": "", "options": ["食べる", "高い", "走る", "机"], "answer": 3, "note": "No verb or adjective ending.", "id": 31},
-    {"type": "choice", "instruction": "Which phrase is wrong?", "prompt": "", "options": ["静かな部屋", "きれいな花", "静かい部屋", "高い山"], "answer": 2, "note": "静か is a noun, so it takes な, not い.", "id": 32},
-    {"type": "choice", "instruction": "What power does an adjectival noun have?", "prompt": "静か", "options": ["It may drop the に", "It may take the soft copula な before a noun", "It may fuse with する", "It may take う-row endings"], "answer": 1, "note": "静かな町.", "id": 33},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "I read a book in a quiet room.", "options": ["静かな部屋で", "本を", "読んだ"], "note": "Adjectival noun + な + noun.", "en": "I read a book in a quiet room.", "id": 34},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "You are pretty good!", "options": ["ずいぶん", "上手", "ですね"], "note": "ずいぶん is a noun used as an adverb.", "en": "You are pretty good!", "id": 35},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "I like exercise.", "options": ["私は", "運動が", "好きです"], "note": "運動 is a noun: it takes が.", "en": "I like exercise.", "id": 36},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "He walked to school slowly.", "options": ["彼は", "ゆっくり", "学校へ", "歩いた"], "note": "ゆっくり drops the に.", "en": "He walked to school slowly.", "id": 37},
-    {"type": "tap", "instruction": "Tap the verb", "options": ["弟は", "公園で", "遊んだ"], "answer": 2, "note": "遊んだ has a verb ending.", "en": "My younger brother played in the park.", "id": 38},
-    {"type": "tap", "instruction": "Tap the adjective", "options": ["この", "スープは", "熱い"], "answer": 2, "note": "熱い ends in い.", "en": "This soup is hot.", "id": 39},
-    {"type": "tap", "instruction": "Tap the adverbial noun", "options": ["先生は", "はっきり", "話した"], "answer": 1, "note": "It may drop に.", "en": "The teacher spoke clearly.", "id": 40},
-    {"type": "tap", "instruction": "Tap the adjectival noun plus な", "options": ["きれいな", "花を", "買った"], "answer": 0, "note": "きれい + な before a noun.", "en": "I bought pretty flowers.", "id": 41},
-    {"type": "tap", "instruction": "Tap the する noun", "options": ["毎日", "運動", "する"], "answer": 1, "note": "運動 + する.", "en": "I exercise every day.", "id": 42}
+    {"id": 43, "type": "train", "instruction": "Build the train: the mansion is mysterious", "sentence": "s1", "distractors": [{"role": "b", "text": "不思議な", "engine": "copula"}, {"role": "a", "text": "屋敷", "particle": "を"}], "note": "Any noun + だ."},
+    {"id": 44, "type": "train", "instruction": "Build the train: (I) like studying", "sentence": "s3", "distractors": [{"role": "a", "text": "勉強するの", "particle": "が"}, {"role": "b", "text": "好きな", "engine": "copula"}], "note": "勉強 is already a noun."},
+    {"id": 45, "type": "train", "instruction": "Build the train: (I) study, fused", "sentence": "s5", "distractors": [{"role": "b", "text": "勉強だ", "engine": "copula"}, {"role": "white", "text": "勉強", "particle": "が"}], "note": "A する noun drops を."},
+    {"id": 46, "type": "train", "instruction": "Build the train: walk slowly, no に", "sentence": "s7", "distractors": [{"role": "white", "text": "ゆっくり", "particle": "を"}, {"role": "white", "text": "ゆっくりな"}], "note": "An adverbial noun drops に."},
+    {"id": 47, "type": "train", "instruction": "Build the train: cried from too much sadness", "sentence": "s8", "distractors": [{"role": "white", "text": "悲しいのあまり"}, {"role": "b", "text": "泣いて", "engine": "verb"}], "note": "あまり: excess."},
+    {"id": 48, "type": "train", "instruction": "Build the train: (I) don't study much", "sentence": "s9", "distractors": [{"role": "b", "text": "勉強する", "engine": "verb"}, {"role": "white", "text": "あまり", "particle": "を"}], "note": "あまり + a negative: litotes."},
+    {"id": 49, "type": "train", "instruction": "Build the train: you're pretty good!", "sentence": "s10", "distractors": [{"role": "white", "text": "ずいぶん", "particle": "を"}, {"role": "b", "text": "上手な", "engine": "copula"}], "note": "ずいぶん: sufficiently."},
+    {"id": 50, "type": "gap", "instruction": "At the end of the sentence:", "sentence": "s1", "blank": {"segment": 1, "part": "end", "chars": 1}, "options": ["だ", "な"], "answer": 0, "why": {"な": "な is the soft copula used before a noun: 不思議な屋敷. Ending the sentence, it's だ."}, "note": "不思議だ."},
+    {"id": 51, "type": "gap", "instruction": "静か used as an adverb:", "sentence": "s6", "blank": {"segment": 1, "part": "particle"}, "options": ["に", "を"], "answer": 0, "why": {"を": "静か is how you walk, not what you walk. A noun becomes an adverb with に."}, "note": "静かに."},
+    {"id": 52, "type": "gap", "instruction": "Do study, with the particle:", "sentence": "s4", "blank": {"segment": 1, "part": "particle"}, "options": ["を", "に"], "answer": 0, "why": {"に": "勉強 is what is done: を, the particle a する noun is allowed to drop."}, "note": "勉強をする."},
+    {"id": 53, "type": "unmask", "instruction": "Asked how hard (you) prepare for tests:", "sentence": "s9", "options": ["I, the speaker", "Study", "The excess"], "answer": 0, "why": {"Study": "勉強 is fused into the engine: what isn't done much. The one not studying is me.", "The excess": "あまり is how much: an excess, (not) done. It doesn't study."}, "note": "(I) don't study much."},
+    {"id": 54, "type": "unmask", "instruction": "Watching a friend play the piano:", "sentence": "s10", "options": ["You, the friend", "The piano", "I, the speaker"], "answer": 0, "why": {"The piano": "A piano isn't skillful: the player is.", "I, the speaker": "I'm praising, not boasting: you're the one who's good."}, "note": "(You) = pretty good."},
+    {"id": 55, "type": "unmask", "instruction": "Telling about the day a pet died:", "sentence": "s8", "options": ["I, the speaker", "Sadness", "The pet"], "answer": 0, "why": {"Sadness": "Sadness is what there was too much of, not who cried.", "The pet": "The pet isn't in the sentence: I'm the one who cried."}, "note": "(I) cried."},
+    {"id": 21, "type": "choice", "instruction": "How would a native speaker take this?", "prompt": "ずいぶん寒いね。", "en": "It's pretty cold, isn't it!", "options": ["It's very cold", "It's a little warm", "It isn't cold", "It's only a bit cold"], "answer": 0, "why": {"It's a little warm": "ずいぶん is sufficiently, and as litotes: very. It's cold.", "It isn't cold": "There's no negative: it's cold, and very.", "It's only a bit cold": "As litotes, ずいぶん means very, like pretty in pretty cold."}, "note": "ずいぶん: litotes for very."},
+    {"id": 22, "type": "choice", "instruction": "Which one is right?", "prompt": "", "options": ["静か話す", "静かに話す", "静かな話す"], "answer": 1, "why": {"静か話す": "静か isn't an adverbial noun: only those may drop に.", "静かな話す": "な joins 静か to a noun; 話す is a verb, so it takes に."}, "note": "A noun becomes an adverb with に."},
+    {"id": 23, "type": "choice", "instruction": "Which pair means the same?", "prompt": "", "options": ["散歩をする / 散歩する", "散歩をする / 散歩が", "散歩をする / 散歩に", "散歩をする / 散歩で"], "answer": 0, "why": {"散歩をする / 散歩が": "散歩が is a walk as the A-car: not take a walk.", "散歩をする / 散歩に": "散歩に is a walk as a target: going for one, not doing one.", "散歩をする / 散歩で": "散歩で is by or at a walk: not take a walk."}, "note": "A する noun may drop を."},
+    {"id": 24, "type": "choice", "instruction": "What does this really say?", "prompt": "あまり食べない。", "en": "(I) don't eat much.", "options": ["(I) don't eat much", "(I) eat a lot", "(I) eat too much", "(I) never eat"], "answer": 0, "why": {"(I) eat a lot": "There's a negative: not an excess.", "(I) eat too much": "There's a negative: not too much. As litotes, not much.", "(I) never eat": "Not an excess isn't nothing: just not much."}, "note": "あまり: not an excess, so not much."},
+    {"id": 25, "type": "choice", "instruction": "Which noun may drop を and fuse with する?", "prompt": "", "options": ["静か", "散歩", "ゆっくり", "あまり"], "answer": 1, "why": {"静か": "静か is an adjectival noun: its power is な.", "ゆっくり": "ゆっくり is an adverbial noun: its power is dropping に.", "あまり": "あまり is an adverbial noun: excess, used without a particle."}, "note": "散歩する."},
+    {"id": 26, "type": "choice", "instruction": "Fill the gap", "prompt": "元気＿＿子ども", "en": "a healthy child", "options": ["な", "の", "い", "に"], "answer": 0, "why": {"の": "元気 is an adjectival noun: its power is な.", "い": "元気 isn't an adjective: only adjectives end in い.", "に": "に doesn't join a noun to a noun."}, "note": "Adjectival noun + な."},
+    {"id": 27, "type": "choice", "instruction": "Which word is an adjectival noun?", "prompt": "", "options": ["静か", "高い", "食べる", "ゆっくり"], "answer": 0, "why": {"高い": "高い ends in い: an adjective.", "食べる": "食べる ends in a う-row kana: a verb.", "ゆっくり": "ゆっくり is an adverbial noun: its power is dropping に."}, "note": "静かな町."},
+    {"id": 28, "type": "choice", "instruction": "What does this say, word for word?", "prompt": "このカレーはあまり辛くない。", "en": "This curry isn't very spicy.", "options": ["This curry is very spicy", "This curry isn't made", "This curry isn't excessively spicy", "This curry is spicy only for me"], "answer": 2, "why": {"This curry is very spicy": "There's a negative: not excessively.", "This curry isn't made": "辛くない is not spicy: nothing about making it.", "This curry is spicy only for me": "Nothing says for me: not excessively spicy."}, "note": "あまり: excess."},
+    {"id": 29, "type": "choice", "instruction": "True or false?", "prompt": "A word written only in kanji, like 机, is almost always a noun.", "options": ["True", "False"], "answer": 0, "why": {"False": "Verbs and adjectives end in kana. A word in kanji alone is a noun 99 times out of 100."}, "note": "Fact 2."},
+    {"id": 30, "type": "choice", "instruction": "Which words must show their ending in kana?", "prompt": "", "options": ["Verbs and adjectives", "Nouns and particles", "Only particles", "Only nouns"], "answer": 0, "why": {"Nouns and particles": "Nouns can be kanji alone. The ending that must be kana belongs to verbs and adjectives.", "Only particles": "Particles are kana, but they aren't words with endings.", "Only nouns": "Nouns can be written in kanji alone."}, "note": "Fact 2."},
+    {"id": 31, "type": "choice", "instruction": "Which of these is a noun?", "prompt": "", "options": ["食べる", "高い", "走る", "机"], "answer": 3, "why": {"食べる": "It ends in a う-row kana: a verb.", "高い": "It ends in the kana い: an adjective.", "走る": "It ends in a う-row kana: a verb."}, "note": "No verb or adjective ending: a noun."},
+    {"id": 32, "type": "choice", "instruction": "Which phrase is wrong?", "prompt": "", "options": ["静かな部屋", "きれいな花", "静かい部屋", "高い山"], "answer": 2, "why": {"静かな部屋": "That's right: an adjectival noun with な.", "きれいな花": "That's right: an adjectival noun with な.", "高い山": "That's right: a true adjective."}, "note": "静か is a noun: no い ending."},
+    {"id": 33, "type": "choice", "instruction": "What is an adjectival noun's superpower?", "prompt": "", "options": ["Dropping に", "Taking な, the soft copula", "Fusing with する", "Taking う-row endings"], "answer": 1, "why": {"Dropping に": "That's the adverbial noun's power.", "Fusing with する": "That's the する noun's power.", "Taking う-row endings": "That's what makes a verb, not a noun."}, "note": "静かな町."},
+    {"id": 34, "type": "order", "instruction": "Build the sentence", "prompt": "(I) read a book in a quiet room.", "en": "(I) read a book in a quiet room.", "options": ["静かな部屋で", "本を", "読んだ"], "alt": [["本を", "静かな部屋で", "読んだ"]], "note": "な before a noun."},
+    {"id": 35, "type": "order", "instruction": "Build the sentence", "prompt": "You're pretty good at cooking!", "en": "You're pretty good at cooking!", "options": ["料理が", "ずいぶん", "上手ですね"], "alt": [["ずいぶん", "料理が", "上手ですね"]], "note": "ずいぶん: litotes."},
+    {"id": 36, "type": "order", "instruction": "Build the sentence", "prompt": "I like exercise.", "en": "I like exercise.", "options": ["私は", "運動が", "好きです"], "note": "運動 is a noun: it takes が."},
+    {"id": 37, "type": "order", "instruction": "Build the sentence", "prompt": "He walked to school slowly.", "en": "He walked to school slowly.", "options": ["彼は", "ゆっくり", "学校へ", "歩いた"], "alt": [["彼は", "学校へ", "ゆっくり", "歩いた"]], "note": "ゆっくり drops に."},
+    {"id": 38, "type": "tap", "instruction": "Tap the verb", "options": ["弟は", "公園で", "遊んだ"], "answer": 2, "en": "My little brother played in the park.", "note": "A verb ending."},
+    {"id": 39, "type": "tap", "instruction": "Tap the adjective", "options": ["この", "スープは", "熱い"], "answer": 2, "en": "This soup is hot.", "note": "It ends in い."},
+    {"id": 40, "type": "tap", "instruction": "Tap the adverbial noun", "options": ["先生は", "はっきり", "話した"], "answer": 1, "en": "The teacher spoke clearly.", "note": "It drops に."},
+    {"id": 41, "type": "tap", "instruction": "Tap the adjectival noun with な", "options": ["きれいな", "花を", "買った"], "answer": 0, "en": "(I) bought pretty flowers.", "note": "きれい + な."},
+    {"id": 42, "type": "tap", "instruction": "Tap the する noun", "options": ["毎日", "運動", "する"], "answer": 1, "en": "(I) exercise every day.", "note": "運動 + する."}
   ]
 }

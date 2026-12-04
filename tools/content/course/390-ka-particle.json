@@ -1,77 +1,105 @@
 {
   "id": 390,
-  "format": 1,
+  "format": 2,
   "number": "39",
   "kind": "lesson",
   "jlpt": 3,
-  "title": "The か particle",
-  "summary": "か turns a statement into a question-like idea that can sit inside another sentence: whether, or, maybe, I wonder, as if. It is always uncertain, never a confirmed fact.",
+  "title": "The か Particle: Buried Questions, かな, もんか, かどうか",
+  "summary": "In casual speech か at the end sounds blunt, so questions go by tone; but か is used all the time inside sentences. It bundles a proposition into a noun-like question and takes the place of が or を: さくらが来るかわからない. かどうか: whether or how. お茶かコーヒー: or is always uncertain. かも知れない: the question, even, can't be known. かな: the question, said to yourself. かのような: as if. もんか / ものか: is that a thing?, a rough denial. どころか: hasn't even reached that place, and something nearer is denied too.",
   "video": "https://www.youtube.com/watch?v=TOv3voBcEv8",
+  "source": "39-the-か-particle-buried-questions-かな-もんか-かどうか.md",
   "related": [482, 481, 734],
   "sentences": {
-    "s1": {"segments": [{"role": "flag", "text": "私", "particle": "は", "unseen": true, "label": "unseen"}, {"role": "a", "text": "さくらが来るか", "label": "whether she comes"}, {"role": "b", "text": "分からない", "engine": "adjective", "label": "do not know"}], "caption": "The whole question sits in one carriage. The engine 分からない is about that carriage."}
+    "s1": {"segments": [{"role": "white", "text": "さくら", "particle": "が"}, {"role": "a", "text": "来る", "particle": "か"}, {"role": "b", "text": "わからない", "engine": "adjective"}], "gloss": "Sakura-が come-か not-clear.", "en": "(I) don't know if Sakura will come."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "stands": "you"}, {"role": "white", "text": "さくら", "particle": "が"}, {"role": "white", "text": "来る", "particle": "か"}, {"role": "b", "text": "知っていますか", "engine": "verb"}], "gloss": "(∅が) Sakura-が come-か know?", "en": "Do (you) know if Sakura will come?"},
+    "s3": {"segments": [{"role": "white", "text": "さくら", "particle": "が"}, {"role": "a", "text": "来るかどう", "particle": "か"}, {"role": "b", "text": "わからない", "engine": "adjective"}], "gloss": "Sakura-が come-か how-か not-clear.", "en": "(I) don't know whether Sakura will come or not."},
+    "s4": {"segments": [{"role": "white", "text": "お茶", "particle": "か"}, {"role": "white", "text": "コーヒー"}, {"role": "a", "text": "どちら", "particle": "が"}, {"role": "b", "text": "いい", "engine": "adjective"}], "gloss": "Tea-か coffee, which-が is-good?", "en": "Tea or coffee, which would you like?"},
+    "s5": {"segments": [{"role": "white", "text": "さくら", "particle": "が"}, {"role": "flag", "text": "来るか", "particle": "も"}, {"role": "b", "text": "知れない", "engine": "adjective"}], "gloss": "Sakura-が come-か, even, can't-be-known.", "en": "Maybe Sakura will come."},
+    "s6": {"segments": [{"role": "a", "text": "さくら", "particle": "が"}, {"role": "b", "text": "来るかな", "engine": "verb", "label": "to myself"}], "gloss": "Sakura-が come-か-な?", "en": "I wonder if Sakura will come."},
+    "s7": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "それ", "particle": "を"}, {"role": "b", "text": "食べるもんか", "engine": "verb"}], "gloss": "(∅が) that-を eat, is that a thing?", "en": "I'm not eating that!"},
+    "s8": {"segments": [{"role": "linked", "text": "漢字が読めるどころか"}, {"role": "flag", "text": "ひらがな", "particle": "も"}, {"role": "zero", "particle": "が", "stands": "it, hiragana"}, {"role": "b", "text": "読めない", "engine": "adjective"}], "gloss": "Kanji-が readable not-that-far, hiragana too, (∅が) isn't readable.", "en": "Not only can't (I) read kanji, (I) can't even read hiragana."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "At the end of a polite sentence **か** marks a question. In casual speech your tone of voice does that job, because a bare か at the end of a casual sentence sounds blunt and rough. But か does most of its work **inside** sentences, and every use grows from one idea: **it turns a statement into something uncertain, like a question**."}
+    {"title": "Questions that aren't questions", "train": "s1", "blocks": [
+      {"type": "text", "text": "**Today: questions that aren't questions.** They come up all the time, so it's important to see how they work. The particle is **か.**"},
+      {"type": "text", "text": "We know か as a spoken question mark at the end of です/ます sentences. **But in ordinary casual Japanese, as we saw last time, we don't end questions with か.** Why not? At the end of a casual sentence it sounds blunt and rough. It isn't ungrammatical, and some male speakers use it to sound rough, but **casual questions are shown by tone.**"},
+      {"type": "text", "text": "**We still use か all the time, just not at the end.** It marks a question, but not quite what we usually mean by question."},
+      {"type": "text", "text": "さくらが来るかわからない: I don't know if Sakura will come. **か turns the proposition さくらが来る, Sakura will come, into a question,** and then we say わからない: the question of whether Sakura comes isn't clear to me."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "text", "text": "**It can sit inside a real question.** In です/ます form, a second か at the end marks the real question: the question of whether Sakura comes, do you know?"},
+      {"type": "text", "text": "**Notice two things.** First, か turns the proposition into **something noun-like** that a new sentence can be built on."},
+      {"type": "text", "text": "**Second, か usually takes the place of the logical particle.** Normally it's something が わからない, something を 知っている. **Here we say さくらが来るかわからない, not さくらが来るかがわからない.** Ending in か, the bundle needs no logical particle."}
     ]},
-    {"title": "Buried questions", "blocks": [
-      {"type": "text", "text": "Put か after a clause and the clause becomes a noun-like \"whether ...\". It can then be the object of words like 分からない (do not know) or 知っている (know). You normally add no が or を after か."},
-      {"type": "example", "jp": "さくらが来るか分からない。", "en": "I do not know whether Sakura will come."},
-      {"type": "example", "jp": "これは誰の本か分かりますか。", "en": "Do you know whose book this is?"},
-      {"type": "train", "sentence": "s1"},
-      {"type": "text", "text": "**かどうか** spells out \"or not\" and makes the uncertainty explicit."},
-      {"type": "example", "jp": "来るかどうか分からない。", "en": "I do not know whether (she) will come or not."}
+    {"title": "かどうか", "train": "s3", "blocks": [
+      {"type": "text", "text": "**か is also in the common expression かどうか.** We can learn it as a lump meaning whether or not: さくらが来るかどうかわからない, I don't know whether Sakura's coming or not."},
+      {"type": "text", "text": "**Literally it's Sakura comes (question), how (question), not clear:** I don't know if Sakura's coming, or how it will be."},
+      {"type": "train", "sentence": "s4"},
+      {"type": "text", "text": "**From this we see how か between nouns means or.** お茶かコーヒーどちらがいい? is short for お茶かコーヒーか, whether tea or whether coffee: two propositions side by side, then which is good?"},
+      {"type": "text", "text": "**It looks like a different use, but か does the same job: it bundles something up as a proposition.** And in English too, or is always a question, never a certainty. A and B: we know both are there. **A or B: it might be A, it might be B.** か keeps marking a possibility: something that might or might not be."}
     ]},
-    {"title": "A か B: or", "blocks": [
-      {"type": "text", "text": "\"Or\" always means uncertain: it might be A, it might be B. That is why か fits between two nouns."},
-      {"type": "example", "jp": "お茶かコーヒー、どっちがいい？", "en": "Tea or coffee, which do you want?"}
+    {"title": "かも知れない", "train": "s5", "blocks": [
+      {"type": "text", "text": "**We see this at work in かも知れない.** It's taught as a lump meaning maybe. It does mean that, **but teaching it as a lump hides what the か is doing: it's attached to the proposition we're talking about.**"},
+      {"type": "text", "text": "さくらが来るかも知れない: perhaps Sakura will come. **さくらが来るか is the question, the proposition. Then も知れない.**"},
+      {"type": "text", "text": "**も gives even, as much as,** as it very often does. 知れない is 知る, know, made 知れる, can be known, plus the helper adjective ない."},
+      {"type": "text", "text": "**The whole: the question of whether Sakura comes, I can't even go so far as to know.** Maybe Sakura will come, maybe she won't."}
     ]},
-    {"title": "かもしれない: might", "blocks": [
-      {"type": "text", "text": "It is built from three pieces. か gives \"whether she comes\", も adds \"even\", and 知れない means \"cannot be known\". Put together: \"even whether she comes cannot be known\", so \"she might come\"."},
-      {"type": "example", "jp": "田中さんは来るかもしれない。", "en": "Mr. Tanaka might come."}
+    {"title": "かな", "train": "s6", "blocks": [
+      {"type": "text", "text": "**かな is sometimes given as a particle meaning I wonder.** See how it really works: か takes the proposition, さくらが来るか, the question of whether Sakura comes, **and な, as we've seen in another lesson, marks something addressed to yourself.**"},
+      {"type": "text", "text": "**So you ask yourself: will Sakura come?** In English: I wonder if Sakura will come."},
+      {"type": "text", "text": "It's fine to learn かな and かも知れない as lumps to memorize, as textbooks do. **But seeing what they really do helps with structure as a whole.** They bundle a proposition into a question, a noun-like thing, and add do you know, I don't know, I can't be sure, or I wonder."},
+      {"type": "example", "jp": "まるでゆうれいを見たかのような顔", "en": "a face as if (she)'d seen a ghost"},
+      {"type": "text", "text": "**か's question-making gives us expressions like this one,** from an earlier lesson. ゆうれいを見た is marked as a question, something uncertain; **in fact here something that didn't happen.** We don't say she saw a ghost, only that her face looked as if she had."},
+      {"type": "text", "text": "**And here we do attach a logical particle to the か bundle: の.** Unlike が and を, の can go onto a か-marked bundle."}
     ]},
-    {"title": "かな: I wonder", "blocks": [
-      {"type": "text", "text": "か plus the soft ending な, which is how we talk to ourselves. The result is \"I wonder ...\"."},
-      {"type": "example", "jp": "明日は雨が降るかな。", "en": "I wonder if it will rain tomorrow."}
+    {"title": "もんか / ものか", "train": "s7", "blocks": [
+      {"type": "text", "text": "**Another use of か, still close to its question-making, makes what we say negative.** One you'll probably have met in anime or manga is **もんか,** short for ものか, which in more formal speech is ものですか."},
+      {"type": "table", "rows": [["Said", "Means"], ["そちらへ行くものですか", "I'm not going there"], ["さくらが来るものですか", "Sakura's not coming, no chance"]]},
+      {"type": "text", "text": "**ものですか literally means is that a thing?** A question, but the denying kind we have in English too: Do you think I'm going to do that? Would I do that? How likely is that? **Turning something into a question denies it.**"},
+      {"type": "text", "text": "ものか works the same way and often shrinks to もんか: それを食べるもんか, I'm not eating that. **Here か does end a casual sentence, because もんか is a rough way of talking:** a forceful denial, often against somebody."}
     ]},
-    {"title": "ものか / もんか: as if!", "blocks": [
-      {"type": "text", "text": "もの is a \"thing\", so this asks \"is that a thing?\" and expects the answer \"of course not\". It is a question used to deny, like English \"Would I do that?\". It sounds rough and emphatic."},
-      {"type": "example", "jp": "そんな物を食べるもんか。", "en": "As if I would eat such a thing!"}
-    ]},
-    {"title": "どころか: far from", "blocks": [
-      {"type": "text", "text": "ところ is a \"point\", so どころか says \"not even at this point\", and then names something even smaller or nearer."},
-      {"type": "example", "jp": "漢字どころか、ひらがなも読めない。", "en": "Far from kanji, I cannot even read hiragana."},
-      {"type": "table", "rows": [["Phrase", "Parts", "Meaning"], ["お茶かコーヒー", "A か B", "tea or coffee"], ["来るかもしれない", "か + も + しれない", "might come"], ["来るかな", "か + な", "I wonder if (he) will come"], ["行くものか", "ものか", "As if I would go!"], ["漢字どころか", "ところ + か", "far from (kanji)"]], "title": "Set phrases made of か"}
-    ]},
-    {"title": "Pretend situations", "blocks": [
-      {"type": "text", "text": "As in lesson 26, か marks a situation as imagined, not real: ゆうれいを見た**か**のような顔, \"a face as if she had seen a ghost\"."},
-      {"type": "keypoints", "items": ["**Clause + か + 分からない / 知らない**: whether ...", "**か + どうか**: whether or not.", "**A か B**: A or B; **かもしれない**: might; **かな**: I wonder.", "**ものか / もんか**: strong rhetorical denial."]}
+    {"title": "どころか", "train": "s8", "blocks": [
+      {"type": "text", "text": "**か also denies in どころか.** どころ is a form of ところ, from lesson 36: not just a literal place, but a time, a circumstance, a condition."},
+      {"type": "text", "text": "**Said as どころ, it's usually negative. どころか denies what came before it, and usually puts an even stronger negative after it.**"},
+      {"type": "text", "text": "漢字が読めるどころかひらがなも読めない: not only can't I read kanji, I can't even read hiragana. **It uses the idea of place, a place in thought:** not only can't I get as far as reading kanji, I can't even reach the point of reading hiragana. The situation hasn't reached the far place; it hasn't even reached a nearer one."},
+      {"type": "text", "text": "**か has many uses, but all of them come from its power to make a question and turn it into a proposition: never one that actually exists, always a possibility.**"},
+      {"type": "keypoints", "title": "Remember", "items": ["At the end of a casual sentence か sounds blunt: casual questions go by tone.", "Inside a sentence, か bundles a proposition into a noun-like question: さくらが来るかわからない.", "That か takes the place of が or を: not 来るかがわからない.", "かどうか: whether, or how. お茶かコーヒー: or is always uncertain.", "かも知れない: the question, even, can't be known: maybe.", "かな: the question, addressed to yourself: I wonder.", "かのような: as if. の can follow a か bundle.", "もんか / ものか: is that a thing? A rough, forceful denial.", "どころか: hasn't reached that place, and doesn't even reach a nearer one."]}
     ]}
   ],
   "questions": [
-    {"type": "choice", "instruction": "What does か do here?", "prompt": "あした雨が降るか、知っていますか。", "options": ["Marks the subject", "Turns the clause into \"whether\"", "Marks the past", "Means \"and\""], "answer": 1, "note": "A buried question.", "en": "Do you know whether it will rain tomorrow?", "id": 21},
-    {"type": "choice", "instruction": "What does かどうか add?", "prompt": "このカレーが辛いかどうか、聞いてみた。", "options": ["\"Whether or not\"", "\"Because\"", "\"Even\"", "\"Already\""], "answer": 0, "note": "かどうか: whether or not.", "en": "I asked whether this curry is spicy or not.", "id": 22},
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "駅はどこ＿＿教えてください。", "options": ["を", "が", "は", "か"], "answer": 3, "note": "A buried question uses か.", "en": "Please tell me where the station is.", "id": 23},
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "テストが難しい＿＿どうか、まだ分かりません。", "options": ["が", "を", "か", "に"], "answer": 2, "note": "か + どうか: whether or not.", "en": "I do not know yet whether the test is hard or not.", "id": 24},
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "コーヒー＿＿お茶、どちらがいいですか。", "options": ["を", "か", "が", "に"], "answer": 1, "note": "A か B: A or B.", "en": "Coffee or tea, which would you like?", "id": 25},
-    {"type": "choice", "instruction": "What does this mean?", "prompt": "田中さんは、もう帰ったかもしれない。", "options": ["Mr. Tanaka may have already gone home", "Mr. Tanaka must have gone home", "Mr. Tanaka has not gone home", "Did Mr. Tanaka go home?"], "answer": 0, "note": "か + も + しれない: might.", "en": "Mr. Tanaka may have already gone home.", "id": 26},
-    {"type": "choice", "instruction": "What does かな express?", "prompt": "明日は晴れるかな。", "options": ["\"It will be sunny for sure\"", "\"Please be sunny\"", "\"It was sunny\"", "\"I wonder if it will be sunny\""], "answer": 3, "note": "か + な: said to oneself.", "en": "I wonder if it will be sunny tomorrow.", "id": 27},
-    {"type": "choice", "instruction": "What does this mean?", "prompt": "あんな高い車、買うものか。", "options": ["I want to buy it", "Will you buy it?", "As if I would buy such an expensive car!", "I bought it"], "answer": 2, "note": "ものか: a rhetorical denial.", "en": "As if I would buy such an expensive car!", "id": 28},
-    {"type": "choice", "instruction": "What does どころか do?", "prompt": "お金どころか、時間もない。", "options": ["Both X and Y", "Far from X, not even Y", "Because of X", "If X"], "answer": 1, "note": "どころか: far from the nearer thing.", "en": "Far from money, I do not even have time.", "id": 29},
-    {"type": "choice", "instruction": "What does かのよう suggest?", "prompt": "まるで雪が降っているかのようだ。", "options": ["An imagined situation, not a real one", "A confirmed fact", "A past habit", "An order"], "answer": 0, "note": "か marks the situation as pretend.", "en": "It is as if snow were falling.", "id": 30},
-    {"type": "choice", "instruction": "Does か here state a fact?", "prompt": "雨が降るかもしれない。", "options": ["Yes, it is raining", "No, it is only possible"], "answer": 1, "note": "か keeps things uncertain.", "en": "It might rain.", "id": 31},
-    {"type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["誰が来るか知りません。", "何を食べたか忘れた。", "誰が来るを知りません。", "いつ行くか決めた。"], "answer": 2, "note": "After a buried question use か, not を.", "id": 32},
-    {"type": "choice", "instruction": "What does A か B mean?", "prompt": "りんごかみかん", "options": ["Apples and mandarins", "Apples or mandarins", "Apples but not mandarins", "Neither"], "answer": 1, "note": "か between nouns: or.", "en": "Apples or mandarins.", "id": 33},
-    {"type": "choice", "instruction": "What does this express?", "prompt": "今、何時かな。", "options": ["\"I wonder what time it is\"", "\"What time is it, sir?\"", "\"It is nine o'clock\"", "\"Do not ask the time\""], "answer": 0, "note": "かな: wondering to oneself.", "en": "I wonder what time it is.", "id": 34},
-    {"type": "choice", "instruction": "What does this mean?", "prompt": "どこへ行くか決めましたか。", "options": ["Where did you go?", "I decided not to go", "Please go somewhere", "Have you decided where to go?"], "answer": 3, "note": "か buries the question \"where to go\".", "en": "Have you decided where to go?", "id": 35},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "I don't know what he ate.", "options": ["彼が", "何を", "食べたか", "分かりません"], "note": "Clause + か + 分かりません.", "en": "I don't know what he ate.", "id": 36},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "I wonder if Mom is home.", "options": ["お母さんは", "家に", "いるかな"], "note": "Clause + かな.", "en": "I wonder if Mom is home.", "id": 37},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "Please tell me if you can come or not.", "options": ["来られるか", "どうか", "教えて", "ください"], "note": "か + どうか.", "en": "Please tell me if you can come or not.", "id": 38},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "He might be sick.", "options": ["彼は", "病気かも", "しれない"], "note": "か + も + しれない.", "en": "He might be sick.", "id": 39},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "Far from tea, we do not even have water.", "options": ["お茶どころか", "水も", "ない"], "note": "どころか: far from.", "en": "Far from tea, we do not even have water.", "id": 40},
-    {"type": "tap", "instruction": "Tap the clause that became \"when\" (a buried question)", "options": ["いつ", "終わるか", "分からない"], "answer": 1, "note": "Clause + か.", "en": "I do not know when it will end.", "id": 41},
-    {"type": "tap", "instruction": "Tap the part that means \"might\"", "options": ["あの人は", "学生", "かもしれない"], "answer": 2, "note": "か + も + しれない.", "en": "That person might be a student.", "id": 42},
-    {"type": "tap", "instruction": "Tap the part that denies strongly", "options": ["そんな", "話を", "聞くものか"], "answer": 2, "note": "ものか: a rhetorical denial.", "en": "As if I would listen to such a story!", "id": 43}
+    {"id": 44, "type": "train", "instruction": "Build the train: (I) don't know if Sakura will come", "sentence": "s1", "distractors": [{"role": "a", "text": "来る", "particle": "が"}, {"role": "b", "text": "わかる", "engine": "verb"}], "note": "か takes the place of が."},
+    {"id": 45, "type": "train", "instruction": "Build the train: whether or not", "sentence": "s3", "distractors": [{"role": "a", "text": "来るかどう", "particle": "を"}, {"role": "white", "text": "さくら", "particle": "を"}], "note": "かどうか."},
+    {"id": 46, "type": "train", "instruction": "Build the train: tea or coffee?", "sentence": "s4", "distractors": [{"role": "white", "text": "お茶", "particle": "と"}, {"role": "a", "text": "どちら", "particle": "を"}], "note": "か between nouns: or."},
+    {"id": 47, "type": "train", "instruction": "Build the train: maybe Sakura will come", "sentence": "s5", "distractors": [{"role": "flag", "text": "来るか", "particle": "は"}, {"role": "b", "text": "知る", "engine": "verb"}], "note": "か + も + 知れない."},
+    {"id": 48, "type": "train", "instruction": "Build the train: I'm not eating that!", "sentence": "s7", "distractors": [{"role": "white", "text": "それ", "particle": "が"}, {"role": "b", "text": "食べるもの", "engine": "copula"}], "note": "もんか: is that a thing?"},
+    {"id": 49, "type": "train", "instruction": "Build the train: not even hiragana", "sentence": "s8", "distractors": [{"role": "linked", "text": "漢字が読めるところで"}, {"role": "flag", "text": "ひらがな", "particle": "は"}], "note": "どころか."},
+    {"id": 50, "type": "gap", "instruction": "Bundle it into a question:", "sentence": "s1", "blank": {"segment": 1, "part": "particle"}, "options": ["か", "が"], "answer": 0, "why": {"が": "か bundles Sakura comes into a question, and that か takes the place of が: not 来るかが, and not 来るが."}, "note": "Clause + か."},
+    {"id": 51, "type": "gap", "instruction": "The question of whether she comes, do you know?", "sentence": "s2", "blank": {"segment": 2, "part": "particle"}, "options": ["か", "を"], "answer": 0, "why": {"を": "A verb can't carry を. か makes it a noun-like question, and takes the place of を."}, "note": "か takes the place of を."},
+    {"id": 52, "type": "gap", "instruction": "Tea or coffee:", "sentence": "s4", "blank": {"segment": 0, "part": "particle"}, "options": ["か", "と"], "answer": 0, "why": {"と": "と is and: we'd know it's both. Or is never certain: it's か."}, "note": "か: or."},
+    {"id": 53, "type": "gap", "instruction": "Can't even go so far as to know:", "sentence": "s5", "blank": {"segment": 1, "part": "particle"}, "options": ["も", "は"], "answer": 0, "why": {"は": "かも知れない uses も, even: (I) can't even go so far as to know."}, "note": "かも知れない."},
+    {"id": 54, "type": "unmask", "instruction": "At the station, asking a friend:", "sentence": "s2", "options": ["You, the friend", "Sakura", "I, the speaker"], "answer": 0, "why": {"Sakura": "Sakura is inside the question: whether she comes. The one who might know is you.", "I, the speaker": "I'm asking because I don't know: the question is whether you know."}, "note": "Do (you) know?"},
+    {"id": 55, "type": "unmask", "instruction": "Shown a plate of something strange:", "sentence": "s7", "options": ["I, the speaker", "That food", "You, the cook"], "answer": 0, "why": {"That food": "それ has を: it's what (won't) be eaten.", "You, the cook": "The cook isn't the one refusing to eat. It's me."}, "note": "(I)'m not eating that!"},
+    {"id": 21, "type": "choice", "instruction": "What does か do here?", "prompt": "あした雨が降るか、知っていますか。", "en": "Do (you) know whether it will rain tomorrow?", "options": ["Marks the subject", "Turns the clause into whether", "Marks the past", "Means and"], "answer": 1, "why": {"Marks the subject": "The subject is 雨が. か bundles 雨が降る into a question.", "Marks the past": "降る is non-past, and か has no tense.", "Means and": "か is never and; between nouns it's or."}, "note": "A buried question."},
+    {"id": 22, "type": "choice", "instruction": "What does かどうか add?", "prompt": "このカレーが辛いかどうか、聞いてみた。", "en": "(I) asked whether this curry is spicy or not.", "options": ["Whether or not", "Because", "Even", "Already"], "answer": 0, "why": {"Because": "か makes a question, not a reason.", "Even": "Even is も. かどうか is whether, or how.", "Already": "Already is もう."}, "note": "かどうか."},
+    {"id": 23, "type": "choice", "instruction": "Fill the gap", "prompt": "駅はどこ＿＿教えてください。", "en": "Please tell me where the station is.", "options": ["を", "が", "は", "か"], "answer": 3, "why": {"を": "駅はどこ is a question: か bundles it, and takes the place of を.", "が": "The question needs か to be bundled.", "は": "駅は already has は. The question is bundled with か."}, "note": "A buried question."},
+    {"id": 24, "type": "choice", "instruction": "Fill the gap", "prompt": "テストが難しい＿＿どうか、まだ分かりません。", "en": "(I) don't know yet whether the test is hard.", "options": ["が", "を", "か", "に"], "answer": 2, "why": {"が": "どうか needs the question か before it: かどうか.", "を": "どうか needs the question か before it: かどうか.", "に": "どうか needs the question か before it: かどうか."}, "note": "かどうか."},
+    {"id": 25, "type": "choice", "instruction": "Fill the gap", "prompt": "ジュース＿＿水、どちらがいいですか。", "en": "Juice or water, which would you like?", "options": ["を", "か", "が", "に"], "answer": 1, "why": {"を": "Nothing is done to the juice. Or is か.", "が": "が goes on どちら, the main carriage. Or is か.", "に": "に is a target. Or is か."}, "note": "A か B: A or B."},
+    {"id": 26, "type": "choice", "instruction": "What does this mean?", "prompt": "田中さんは、もう帰ったかもしれない。", "en": "Mr. Tanaka may have already gone home.", "options": ["He may have already gone home", "He must have gone home", "He hasn't gone home", "Did he go home?"], "answer": 0, "why": {"He must have gone home": "かもしれない: can't even know it. That's maybe, not must.", "He hasn't gone home": "There's no denial: it's uncertain.", "Did he go home?": "It isn't asked: the speaker wonders aloud."}, "note": "かもしれない: maybe."},
+    {"id": 27, "type": "choice", "instruction": "What does かな say?", "prompt": "明日は晴れるかな。", "en": "I wonder if it'll be sunny tomorrow.", "options": ["It'll surely be sunny", "Please be sunny", "It was sunny", "I wonder if it'll be sunny"], "answer": 3, "why": {"It'll surely be sunny": "か makes it a question, never a certainty.", "Please be sunny": "Nothing is asked of anyone: な addresses it to yourself.", "It was sunny": "晴れる isn't past."}, "note": "かな: asked of yourself."},
+    {"id": 28, "type": "choice", "instruction": "What does this mean?", "prompt": "あんな高い車、買うものか。", "en": "As if (I)'d buy such an expensive car!", "options": ["I want to buy it", "Will you buy it?", "As if I'd buy such an expensive car!", "I bought it"], "answer": 2, "why": {"I want to buy it": "ものか is is that a thing?: a denial.", "Will you buy it?": "It's a question only in form: it denies.", "I bought it": "買う isn't past, and ものか denies it."}, "note": "ものか: a forceful denial."},
+    {"id": 29, "type": "choice", "instruction": "What does どころか do?", "prompt": "お金どころか、時間もない。", "en": "Forget money: (I) don't even have time.", "options": ["Both X and Y", "Not X, and not even Y", "Because of X", "If X"], "answer": 1, "why": {"Both X and Y": "どころか denies: neither money nor time.", "Because of X": "どころか isn't a cause: it denies, then denies more.", "If X": "どころか isn't a condition."}, "note": "どころか."},
+    {"id": 30, "type": "choice", "instruction": "What does かのよう suggest?", "prompt": "まるで雪が降っているかのようだ。", "en": "It's as if snow were falling.", "options": ["Something imagined, not real", "A certain fact", "A past habit", "An order"], "answer": 0, "why": {"A certain fact": "か marks it a question: as if, not is.", "A past habit": "There's no habit here: as if.", "An order": "Nothing is ordered: か marks something imagined."}, "note": "か: never a certain fact."},
+    {"id": 31, "type": "choice", "instruction": "Does か here state a fact?", "prompt": "雨が降るかもしれない。", "en": "It might rain.", "options": ["Yes, it's raining", "No, it's only possible"], "answer": 1, "why": {"Yes, it's raining": "か makes it a question: it might rain, it might not."}, "note": "か: a possibility."},
+    {"id": 32, "type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["誰が来るか知りません。", "何を食べたか忘れた。", "誰が来るを知りません。", "いつ行くか決めた。"], "answer": 2, "why": {"誰が来るか知りません。": "That's right: か bundles the question.", "何を食べたか忘れた。": "That's right: (I) forgot what (I) ate.", "いつ行くか決めた。": "That's right: (I) decided when to go."}, "note": "A verb can't carry を: bundle it with か."},
+    {"id": 33, "type": "choice", "instruction": "What does A か B mean?", "prompt": "りんごかみかん", "en": "apples or mandarins", "options": ["Apples and mandarins", "Apples or mandarins", "Apples but not mandarins", "Neither"], "answer": 1, "why": {"Apples and mandarins": "And would be と. か is or: uncertain.", "Apples but not mandarins": "か doesn't deny either: it might be one or the other.", "Neither": "か keeps both possible."}, "note": "か between nouns: or."},
+    {"id": 34, "type": "choice", "instruction": "What does this say?", "prompt": "今、何時かな。", "en": "I wonder what time it is.", "options": ["I wonder what time it is", "What time is it, sir?", "It's nine o'clock", "Don't ask the time"], "answer": 0, "why": {"What time is it, sir?": "な addresses it to yourself, not to anyone else.", "It's nine o'clock": "か makes it a question; no time is given.", "Don't ask the time": "Nothing is forbidden: you wonder."}, "note": "かな."},
+    {"id": 35, "type": "choice", "instruction": "What does this mean?", "prompt": "どこへ行くか決めましたか。", "en": "Have (you) decided where to go?", "options": ["Where did you go?", "I decided not to go", "Please go somewhere", "Have you decided where to go?"], "answer": 3, "why": {"Where did you go?": "行く isn't past; the question is about deciding.", "I decided not to go": "The final か makes it a question to you.", "Please go somewhere": "Nothing is requested: it asks whether you've decided."}, "note": "A buried question inside a real one."},
+    {"id": 36, "type": "order", "instruction": "Build the sentence", "prompt": "(I) don't know what he ate.", "en": "(I) don't know what he ate.", "options": ["彼が", "何を", "食べたか", "分かりません"], "note": "Clause + か."},
+    {"id": 37, "type": "order", "instruction": "Build the sentence", "prompt": "I wonder if Mom is home.", "en": "I wonder if Mom is home.", "options": ["お母さんは", "家に", "いるかな"], "note": "Clause + かな."},
+    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "Please tell me whether (you) can come or not.", "en": "Please tell me whether (you) can come or not.", "options": ["来られるか", "どうか", "教えて", "ください"], "note": "かどうか."},
+    {"id": 39, "type": "order", "instruction": "Build the sentence", "prompt": "He might be sick.", "en": "He might be sick.", "options": ["彼は", "病気かも", "しれない"], "note": "かもしれない."},
+    {"id": 40, "type": "order", "instruction": "Build the sentence", "prompt": "Forget tea: we don't even have water.", "en": "Forget tea: we don't even have water.", "options": ["お茶どころか", "水も", "ない"], "note": "どころか."},
+    {"id": 41, "type": "tap", "instruction": "Tap the buried question", "options": ["いつ", "終わるか", "分からない"], "answer": 1, "en": "(I) don't know when it will end.", "note": "Clause + か."},
+    {"id": 42, "type": "tap", "instruction": "Tap the part that means maybe", "options": ["あの人は", "学生", "かもしれない"], "answer": 2, "en": "That person might be a student.", "note": "かもしれない."},
+    {"id": 43, "type": "tap", "instruction": "Tap the part that denies strongly", "options": ["そんな", "話を", "聞くものか"], "answer": 2, "en": "As if (I)'d listen to a story like that!", "note": "ものか."}
   ]
 }

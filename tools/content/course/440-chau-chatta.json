@@ -1,65 +1,93 @@
 {
   "id": 440,
-  "format": 1,
+  "format": 2,
   "number": "44",
   "kind": "lesson",
   "jlpt": 4,
-  "title": "ちゃう / ちゃった: the helper verb しまう",
-  "summary": "ちゃう is しまう squeezed onto the て-form: \"it is done\". It can describe regrets, surprises, good news, and even the future.",
+  "title": "How to Use Natural Japanese: ちゃう, ちゃった",
+  "summary": "Textbooks list ちゃった as finished, regretted, accidental or unexpected: the blind men and the elephant. The elephant is しまう, finish (おしまい, the end; しまった!, that's done it). As a helper on the て-form, てしまった shrinks to ちゃった, or じゃった after で. One English word covers nearly every case: done. 忘れちゃった, I done forgot; 猫を踏んじゃった; スーパーヒーローになっちゃった. Unlike English done, it also works in the future: 夏休みが終わってしまう, 笑っちゃうだろう, どんどん飲んじゃう.",
   "video": "https://www.youtube.com/watch?v=VyZWoJCSQ5Q",
+  "source": "44-how-to-use-natural-japanese-ちゃう-ちゃった.md",
   "related": [463, 739],
   "sentences": {
-    "s1": {"segments": [{"role": "zero", "particle": "が", "label": "I"}, {"role": "b", "text": "寝ちゃった", "engine": "verb", "label": "寝て + しまった"}], "jp": "寝ちゃった。", "caption": "(I) went and fell asleep."}
+    "s1": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "b", "text": "忘れちゃった", "engine": "verb"}], "gloss": "(∅が) done forgot.", "en": "(I) forgot!"},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "猫", "particle": "を"}, {"role": "b", "text": "踏んじゃった", "engine": "verb"}], "gloss": "(∅が) cat-を done trod on.", "en": "(I) trod on the cat."},
+    "s3": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "スーパーヒーロー", "particle": "に"}, {"role": "b", "text": "なっちゃった", "engine": "verb"}], "gloss": "(∅が) superhero-に done became.", "en": "(I) became a superhero!"},
+    "s4": {"segments": [{"role": "a", "text": "夏休み", "particle": "が"}, {"role": "b", "text": "終わってしまう", "engine": "verb"}], "gloss": "Summer-vacation-が will done end.", "en": "Summer vacation is going to end."},
+    "s5": {"segments": [{"role": "flag", "text": "君", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "you"}, {"role": "b", "text": "笑っちゃうだろう", "engine": "verb"}], "gloss": "As for you, (∅が) will probably done laugh.", "en": "You'll probably laugh."},
+    "s6": {"segments": [{"role": "flag", "text": "今日", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "どんどん"}, {"role": "b", "text": "飲んじゃう", "engine": "verb"}], "gloss": "As for today, (∅が) one after another will done drink.", "en": "Today (I)'m going to drink like crazy."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "Textbooks hand you separate meanings of ちゃった (\"finished\", \"by accident\", \"regret\") like the blind men describing an elephant. Look at the elephant instead. **ちゃう** is a contraction of **てしまう**, the helper verb **しまう** (finish, put away) attached to the て-form."}
+    {"title": "The blind men and the elephant", "blocks": [
+      {"type": "text", "text": "**Today: something you meet all the time in anime, manga, light novels and everyday talk, wherever there's real casual Japanese.** We'll use a little English trick to understand it. Standard explanations can't offer one, because they don't explain the principles underneath."},
+      {"type": "text", "text": "**So we get the three blind men and the elephant.** One feels a leg and says an elephant is like a tree; one feels the trunk, like a snake; one feels the tail, like a rope. **None is exactly wrong, but give those as separate facts without the elephant that makes sense of them,** and everything is much harder than it needs to be."},
+      {"type": "text", "text": "**English so-called Japanese grammar does this with the basic structure, and then again and again with grammar points.** Calling them points is part of the problem: **mostly they're logical structures, and understanding the structure means not memorizing them as separate, meaningless points.**"},
+      {"type": "text", "text": "**Today: ちゃった, or じゃった, on the end of verbs.** Conventional explanations say it shows an action finished, regretted, done by accident, or unexpected. They rarely add that it can be something very good, **or that it works in the future as ちゃう / じゃう,** which seems to contradict the rest."}
     ]},
-    {"title": "How it is built", "blocks": [
-      {"type": "text", "text": "The ちゃう form is a shortened て-form plus しまう, and the table shows how each ending contracts."},
-      {"type": "table", "rows": [["Full form", "Contracted", "Example"], ["〜てしまう", "〜ちゃう", "忘れてしまう → 忘れちゃう"], ["〜てしまった", "〜ちゃった", "忘れてしまった → 忘れちゃった"], ["〜でしまう (て-form ends in で)", "〜じゃう", "飲んでしまう → 飲んじゃう"], ["〜でしまった", "〜じゃった", "踏んでしまった → 踏んじゃった"]]},
-      {"type": "text", "text": "The word しまった on its own is an exclamation: \"That's done it!\" And おしまい, the \"end\" of a fairy tale, is the noun made from しまう."},
-      {"type": "text", "text": "Notice that the contraction is one engine: the whole verb plus its helper sits in a single car."},
-      {"type": "train", "sentence": "s1"}
+    {"title": "The elephant: しまう", "blocks": [
+      {"type": "text", "text": "**So let's look at the elephant itself. ちゃう and ちゃった are contractions of しまう, finish, complete, and its past.**"},
+      {"type": "text", "text": "**Japanese fairy tales often end with おしまい.** しまい is the い-stem of しまう, which makes it a noun: the finish, the ending, the end."},
+      {"type": "text", "text": "**In the past tense it's しまった, which can stand alone as an exclamation:** something's gone badly wrong, this is not at all good. **しまった! In English, perhaps: that's done it! or that's the end!**"}
     ]},
-    {"title": "One idea: \"it's done\"", "blocks": [
-      {"type": "text", "text": "Imagine English with a helper word **done**: \"I done forgot\", \"I done became a superhero\". The sentence says the thing happened, is finished, is a fact, and usually that it was not what anyone expected. The result can be a regret (忘れちゃった), an accident, or great news (なっちゃった). You never need to memorize separate meanings, only the idea \"it is done\"."},
-      {"type": "text", "text": "The sentence says the thing happened, is finished, is a fact, and usually that it was not what anyone expected."},
-      {"type": "example", "jp": "大事な本を電車に忘れちゃった。", "en": "(I) left my important book on the train, oh no."},
-      {"type": "example", "jp": "猫のしっぽを踏んじゃった。", "en": "(I) stepped on the cat's tail."},
-      {"type": "example", "jp": "まだ七時なのに、もう寝ちゃった。", "en": "It is only seven and (he's) already gone to sleep."},
-      {"type": "text", "text": "The result can also be great news. English with \"done\" does the same: \"I done passed the exam!\""},
-      {"type": "example", "jp": "試験に受かっちゃった！", "en": "I passed the exam!"}
+    {"title": "ちゃった, じゃった", "train": "s1", "blocks": [
+      {"type": "text", "text": "**しまった is also a helper verb, put on the て-form of another verb.** Put the verb in its て-form and add しまった. **てしまった shrinks to ちゃった.**"},
+      {"type": "text", "text": "**If the て-form ends in で,** as it does in some verbs (lessons 5 and 40), **it becomes じゃった instead,** just as では becomes じゃ."},
+      {"type": "table", "rows": [["て-form", "+ しまった", "Shrinks to"], ["忘れて", "忘れてしまった", "忘れちゃった"], ["踏んで", "踏んでしまった", "踏んじゃった"]]},
+      {"type": "text", "text": "**This has a much wider range than しまった alone.**"}
     ]},
-    {"title": "It can point to the future", "blocks": [
-      {"type": "text", "text": "しまう itself is a plain present-tense verb, so ちゃう can look ahead. It says that something will happen before we know it, and nothing can stop it."},
-      {"type": "example", "jp": "この漫画は読んだら笑っちゃうよ。", "en": "(You) will end up laughing if you read this comic."},
-      {"type": "example", "jp": "夏休みが終わっちゃう。", "en": "The summer vacation will be over before we know it."},
-      {"type": "keypoints", "items": ["**〜てしまう** becomes **〜ちゃう**; **〜でしまう** becomes **〜じゃう**.", "The core idea is \"it is done / it happened\", often something unexpected.", "It can be regret, accident, surprise or good news.", "In the present tense it points to the future."]}
+    {"title": "One idea: done", "train": "s2", "blocks": [
+      {"type": "text", "text": "**It's used for things done by accident or that we wish we hadn't done.** We often say 忘れちゃった: 忘れる, forget, plus ちゃった. **There's a famous, very fun song, 猫踏んじゃった,** 踏む being tread on: I trod on the cat."},
+      {"type": "train", "sentence": "s3"},
+      {"type": "text", "text": "**So it can be negative, but it can also be something very good: スーパーヒーローになっちゃった, I became a superhero.** Accidents, regrets, things we're delighted about: what do they share?"},
+      {"type": "text", "text": "**The English word that covers practically every ちゃった is done.**"},
+      {"type": "table", "rows": [["Japanese", "Done English"], ["忘れちゃった", "I done forgot"], ["猫を踏んじゃった", "I done trod on the cat"], ["スーパーヒーローになっちゃった", "I done became a superhero"]]},
+      {"type": "text", "text": "**Each time the idea is much the same: it happened, it's done, it's complete, it's a fact.** Usually the hint is that we didn't expect it, or most people wouldn't have, but there it is. It done happened. **Understand that, and every situation ちゃった is used in is easy.**"}
+    ]},
+    {"title": "Done, in the future too", "train": "s4", "blocks": [
+      {"type": "text", "text": "**The only real difference from English done: it isn't only about the past. It's used about the future too.**"},
+      {"type": "text", "text": "**夏休みが終わってしまう: summer vacation will done end.** You can't say that in English, but that's what it says: it'll just up and end, it'll be done, and there's nothing we can do about it."},
+      {"type": "train", "sentence": "s5"},
+      {"type": "text", "text": "**About to tell someone something embarrassing, you might say: you'll probably laugh,** you'll probably done laugh, just up and laugh. Same idea, projected into the future."},
+      {"type": "train", "sentence": "s6"},
+      {"type": "text", "text": "**今日はどんどん飲んじゃう: today I'm going to drink like crazy.** どんどん is one after another, fast; 飲んじゃう, done drink. English can't put done in the future; Japanese can."},
+      {"type": "text", "text": "**Understand how these work, and there's no need for complicated explanations of all the different cases.** They always work the same way, if we think about how they work rather than what they turn into in English."},
+      {"type": "keypoints", "title": "Remember", "items": ["ちゃう / ちゃった come from しまう, finish: おしまい, the end; しまった!, that's done it.", "On the て-form: てしまった shrinks to ちゃった; after で, じゃった (飲んじゃった).", "One idea covers nearly every case: done. 忘れちゃった, I done forgot.", "It can be an accident, a regret, a surprise, or great news: スーパーヒーローになっちゃった.", "Unlike English done, it works in the future: 夏休みが終わってしまう, どんどん飲んじゃう."]}
     ]}
   ],
   "questions": [
-    {"id": 13, "type": "choice", "instruction": "What does ちゃう contract?", "prompt": "", "options": ["てしまう", "ている", "てある", "ておく"], "answer": 0, "note": "ちゃう is てしまう: the helper verb しまう on the て-form."},
-    {"id": 14, "type": "choice", "instruction": "Pick the contracted form", "prompt": "読んでしまった。", "options": ["読んちゃった", "読みちゃった", "読んでちゃった", "読んじゃった"], "answer": 3, "note": "A て-form ending in で contracts to じゃ.", "en": "I ended up reading it."},
-    {"id": 15, "type": "choice", "instruction": "Pick the contracted form", "prompt": "ケーキを食べてしまった。", "options": ["ケーキを食べちゃった", "ケーキを食べじゃった", "ケーキを食べりゃった", "ケーキを食べってしまった"], "answer": 0, "note": "食べて + しまった becomes 食べちゃった.", "en": "I ended up eating the cake."},
-    {"id": 16, "type": "choice", "instruction": "Fill the gap", "prompt": "ジュースを全部飲ん＿＿った。", "options": ["ちゃ", "しゃ", "じゃ", "にゃ"], "answer": 2, "note": "飲んで ends in で, so it contracts to じゃ.", "en": "I drank all the juice."},
-    {"id": 17, "type": "choice", "instruction": "Fill the gap", "prompt": "かぎをなくし＿＿った。", "options": ["じゃ", "ちゃ", "きゃ", "みゃ"], "answer": 1, "note": "なくして ends in て, so it contracts to ちゃ.", "en": "I lost my key, oh no."},
-    {"id": 18, "type": "choice", "instruction": "Which meaning fits?", "prompt": "もうすぐ時間がなくなっちゃうよ。", "options": ["Something will be over before we know it", "Something already happened", "A habit from the past", "A polite request"], "answer": 0, "note": "しまう is a present-tense verb, so ちゃう can look ahead.", "en": "We'll run out of time before we know it!"},
-    {"id": 19, "type": "choice", "instruction": "What does ちゃった show here?", "prompt": "宿題が早く終わっちゃった！", "options": ["Regret only", "Surprising good news", "A request", "A question"], "answer": 1, "note": "ちゃった does not always mean regret: it can be a happy surprise.", "en": "My homework is finished already, wow!"},
-    {"id": 20, "type": "choice", "instruction": "Which meaning is NOT a use of ちゃった?", "prompt": "", "options": ["Regret", "Accident", "A polite request", "Surprising good news"], "answer": 2, "note": "The core idea is \"it is done\"; a request is not part of it."},
-    {"id": 21, "type": "choice", "instruction": "What is the one idea behind ちゃう?", "prompt": "", "options": ["I want to", "It is done / it happened", "I have to", "I am trying"], "answer": 1, "note": "Like the English \"I done forgot\", it says the thing is finished."},
-    {"id": 22, "type": "choice", "instruction": "What is しまった on its own?", "prompt": "", "options": ["A question", "A greeting", "An exclamation: That's done it!", "A request"], "answer": 2, "note": "It is the past form of しまう used as an exclamation."},
-    {"id": 23, "type": "choice", "instruction": "What does おしまい, the end of a fairy tale, come from?", "prompt": "", "options": ["する", "しまう", "ある", "いる"], "answer": 1, "note": "おしまい is the noun made from しまう: the thing is finished."},
-    {"id": 24, "type": "choice", "instruction": "Which contraction is wrong?", "prompt": "", "options": ["書いちゃった", "飲んちゃった", "食べちゃった", "読んじゃった"], "answer": 1, "note": "で-endings take じゃ: 飲んじゃった."},
-    {"id": 25, "type": "choice", "instruction": "Pick the full form of 笑っちゃった", "prompt": "", "options": ["笑っておいた", "笑っている", "笑ってしまった", "笑ってみた"], "answer": 2, "note": "ちゃった is てしまった."},
-    {"id": 26, "type": "choice", "instruction": "Pick the contraction of 踏んでしまう", "prompt": "", "options": ["踏んじゃう", "踏んちゃう", "踏みじゃう", "踏んでちゃう"], "answer": 0, "note": "んで becomes んじゃ."},
-    {"id": 27, "type": "tap", "instruction": "Tap the word that holds the contraction of しまう", "options": ["弟が", "ケーキを", "全部", "食べちゃった"], "answer": 3, "note": "食べちゃった = 食べてしまった.", "en": "My little brother ate all the cake."},
-    {"id": 28, "type": "tap", "instruction": "Tap the word that is a contracted helper-verb form", "options": ["友達と", "雨の中で", "遊んじゃった"], "answer": 2, "note": "遊んで + しまった becomes 遊んじゃった.", "en": "(We) ended up playing with friends in the rain."},
-    {"id": 29, "type": "tap", "instruction": "Tap the word that makes it \"it is done\"", "options": ["もう", "宿題を", "やっちゃった"], "answer": 2, "note": "やって + しまった becomes やっちゃった.", "en": "(I) already did my homework."},
-    {"id": 30, "type": "order", "instruction": "Build the sentence", "prompt": "I left my bag at home.", "options": ["かばんを", "家に", "忘れちゃった"], "note": "The engine, with the contracted helper verb, goes last.", "en": "(I) left my bag at home, oh no.", "alt": [["家に", "かばんを", "忘れちゃった"]]},
-    {"id": 31, "type": "order", "instruction": "Build the sentence", "prompt": "I spilled the coffee on the table.", "options": ["テーブルの上に", "コーヒーを", "こぼしちゃった"], "note": "The engine is last; the particle pieces modify it.", "en": "(I) spilled the coffee on the table.", "alt": [["コーヒーを", "テーブルの上に", "こぼしちゃった"]]},
-    {"id": 32, "type": "order", "instruction": "Build the sentence", "prompt": "I ate all the ice cream.", "options": ["アイスを", "全部", "食べちゃった"], "note": "The engine is last; 全部 can come before アイスを or just before the verb.", "en": "(I) ate all the ice cream.", "alt": [["全部", "アイスを", "食べちゃった"]]},
-    {"id": 33, "type": "order", "instruction": "Build the sentence", "prompt": "I went to sleep too early today.", "options": ["今日は", "早く", "寝ちゃった"], "note": "寝て + しまった becomes 寝ちゃった.", "en": "(I) went to sleep too early today."},
-    {"id": 34, "type": "choice", "instruction": "Fill the gap", "prompt": "宿題をやっ＿＿った。", "options": ["ちゃ", "じゃ", "きゃ", "しゃ"], "answer": 0, "note": "やって ends in て, so the contraction is ちゃ.", "en": "(I) ended up doing the homework."}
+    {"id": 35, "type": "train", "instruction": "Build the train: (I) forgot!", "sentence": "s1", "distractors": [{"role": "b", "text": "忘れじゃった", "engine": "verb"}, {"role": "b", "text": "忘れてちゃった", "engine": "verb"}], "note": "忘れて + しまった."},
+    {"id": 36, "type": "train", "instruction": "Build the train: (I) trod on the cat", "sentence": "s2", "distractors": [{"role": "b", "text": "踏んちゃった", "engine": "verb"}, {"role": "b", "text": "踏みじゃった", "engine": "verb"}], "note": "踏んで + しまった."},
+    {"id": 37, "type": "train", "instruction": "Build the train: (I) became a superhero!", "sentence": "s3", "distractors": [{"role": "white", "text": "スーパーヒーロー", "particle": "を"}, {"role": "b", "text": "なりちゃった", "engine": "verb"}], "note": "なって + しまった."},
+    {"id": 38, "type": "train", "instruction": "Build the train: summer vacation will done end", "sentence": "s4", "distractors": [{"role": "a", "text": "夏休み", "particle": "を"}, {"role": "b", "text": "終わてしまう", "engine": "verb"}], "note": "In the future: しまう."},
+    {"id": 39, "type": "train", "instruction": "Build the train: drink like crazy today", "sentence": "s6", "distractors": [{"role": "b", "text": "飲んちゃう", "engine": "verb"}, {"role": "b", "text": "飲みじゃう", "engine": "verb"}], "note": "飲んで + しまう."},
+    {"id": 40, "type": "gap", "instruction": "忘れて + しまった, shrunk:", "sentence": "s1", "blank": {"segment": 1, "part": "end", "chars": 4}, "options": ["ちゃった", "じゃった"], "answer": 0, "why": {"じゃった": "忘れて ends in て, so it shrinks to ちゃった. じゃった is for で-endings."}, "note": "て: ちゃった."},
+    {"id": 41, "type": "gap", "instruction": "踏んで + しまった, shrunk:", "sentence": "s2", "blank": {"segment": 2, "part": "end", "chars": 4}, "options": ["じゃった", "ちゃった"], "answer": 0, "why": {"ちゃった": "踏んで ends in で, so it's じゃった, just as では becomes じゃ."}, "note": "で: じゃった."},
+    {"id": 42, "type": "gap", "instruction": "It hasn't ended yet, but it will:", "sentence": "s4", "blank": {"segment": 1, "part": "end", "chars": 3}, "options": ["しまう", "しまった"], "answer": 0, "why": {"しまった": "しまった is past: already over. Will done end is しまう."}, "note": "The future: しまう."},
+    {"id": 43, "type": "gap", "instruction": "Plans for tonight:", "sentence": "s6", "blank": {"segment": 3, "part": "end", "chars": 3}, "options": ["じゃう", "じゃった"], "answer": 0, "why": {"じゃった": "じゃった is past: already drunk. Going to, today, is じゃう."}, "note": "The future: じゃう."},
+    {"id": 44, "type": "unmask", "instruction": "Searching your bag for homework:", "sentence": "s1", "options": ["I, the speaker", "The homework", "The teacher"], "answer": 0, "why": {"The homework": "Homework can't forget. The one who forgot is me.", "The teacher": "The teacher isn't in the sentence: I'm the one who forgot."}, "note": "(I) forgot."},
+    {"id": 45, "type": "unmask", "instruction": "Before telling a friend something embarrassing:", "sentence": "s5", "options": ["You, the friend", "I, the speaker", "The story"], "answer": 0, "why": {"I, the speaker": "The flag is 君, you: the one who'll laugh.", "The story": "A story can't laugh: you will."}, "note": "(You)'ll laugh."},
+    {"id": 46, "type": "unmask", "instruction": "Waking up able to fly:", "sentence": "s3", "options": ["I, the speaker", "A superhero", "The sky"], "answer": 0, "why": {"A superhero": "スーパーヒーロー has に: what I became, not who became it.", "The sky": "The sky isn't in the sentence: I'm the one who became a superhero."}, "note": "(I) became a superhero."},
+    {"id": 13, "type": "choice", "instruction": "What does ちゃう shrink from?", "prompt": "", "options": ["てしまう", "ている", "てある", "ておく"], "answer": 0, "why": {"ている": "ている is being in a state; it shrinks to てる.", "てある": "てある has been done and is there; it doesn't become ちゃう.", "ておく": "ておく is do in advance; it shrinks to とく."}, "note": "ちゃう = てしまう."},
+    {"id": 14, "type": "choice", "instruction": "Pick the shortened form", "prompt": "読んでしまった。", "en": "(I) ended up reading it.", "options": ["読んちゃった", "読みちゃった", "読んでちゃった", "読んじゃった"], "answer": 3, "why": {"読んちゃった": "読んで ends in で, so it's じゃ, not ちゃ.", "読みちゃった": "It's built on the て-form, 読んで, not the stem.", "読んでちゃった": "The で is swallowed: でしまった becomes じゃった."}, "note": "で: じゃった."},
+    {"id": 15, "type": "choice", "instruction": "Pick the shortened form", "prompt": "ケーキを食べてしまった。", "en": "(I) ate the cake.", "options": ["ケーキを食べちゃった", "ケーキを食べじゃった", "ケーキを食べりゃった", "ケーキを食べってしまった"], "answer": 0, "why": {"ケーキを食べじゃった": "食べて ends in て, so it's ちゃ, not じゃ.", "ケーキを食べりゃった": "りゃ isn't part of it: てしまった becomes ちゃった.", "ケーキを食べってしまった": "That isn't a て-form, and it isn't shortened."}, "note": "て: ちゃった."},
+    {"id": 16, "type": "choice", "instruction": "Fill the gap", "prompt": "ジュースを全部飲ん＿＿った。", "en": "(I) drank all the juice.", "options": ["ちゃ", "しゃ", "じゃ", "にゃ"], "answer": 2, "why": {"ちゃ": "飲んで ends in で: じゃ.", "しゃ": "しゃ isn't part of it: で becomes じゃ.", "にゃ": "にゃ isn't part of it: で becomes じゃ."}, "note": "で: じゃった."},
+    {"id": 17, "type": "choice", "instruction": "Fill the gap", "prompt": "かぎをなくし＿＿った。", "en": "(I) lost my key!", "options": ["じゃ", "ちゃ", "きゃ", "みゃ"], "answer": 1, "why": {"じゃ": "なくして ends in て: ちゃ.", "きゃ": "きゃ isn't part of it: て becomes ちゃ.", "みゃ": "みゃ isn't part of it: て becomes ちゃ."}, "note": "て: ちゃった."},
+    {"id": 18, "type": "choice", "instruction": "Which meaning fits?", "prompt": "もうすぐ時間がなくなっちゃうよ。", "en": "We're about to run out of time!", "options": ["Something will soon be over", "Something already happened", "A habit from the past", "A polite request"], "answer": 0, "why": {"Something already happened": "ちゃう isn't past: it's done in the future.", "A habit from the past": "There's no past here: なくなっちゃう will done run out.", "A polite request": "Nothing is asked: time will just run out."}, "note": "ちゃう in the future."},
+    {"id": 19, "type": "choice", "instruction": "What does ちゃった show here?", "prompt": "宿題が早く終わっちゃった！", "en": "My homework's done already!", "options": ["Regret only", "Surprising good news", "A request", "A question"], "answer": 1, "why": {"Regret only": "ちゃった is done: it can be good news, like becoming a superhero.", "A request": "Nothing is asked: it done happened.", "A question": "It's an exclamation, not a question."}, "note": "Done can be good news."},
+    {"id": 20, "type": "choice", "instruction": "Which is NOT a use of ちゃった?", "prompt": "", "options": ["Regret", "An accident", "A polite request", "Surprising good news"], "answer": 2, "why": {"Regret": "Regret is one use: something done we wish hadn't been.", "An accident": "Accidents are a use: I done trod on the cat.", "Surprising good news": "Good news is a use: I done became a superhero."}, "note": "The one idea: done."},
+    {"id": 21, "type": "choice", "instruction": "What is the one idea behind ちゃう?", "prompt": "", "options": ["I want to", "It's done, it happened", "I have to", "I'm trying"], "answer": 1, "why": {"I want to": "Want is たい. ちゃう is しまう: done.", "I have to": "Have to is なければいけない. ちゃう is done.", "I'm trying": "Trying is てみる. ちゃう is done."}, "note": "Done."},
+    {"id": 22, "type": "choice", "instruction": "What is しまった on its own?", "prompt": "", "options": ["A question", "A greeting", "An exclamation: that's done it!", "A request"], "answer": 2, "why": {"A question": "しまった! is the past of finish, as an exclamation.", "A greeting": "It's said when something goes wrong, not to greet anyone.", "A request": "It asks nothing: that's done it!"}, "note": "The past of しまう."},
+    {"id": 23, "type": "choice", "instruction": "Where does おしまい, the end of a fairy tale, come from?", "prompt": "", "options": ["する", "しまう", "ある", "いる"], "answer": 1, "why": {"する": "する is do. しまい is the い-stem of しまう.", "ある": "ある is exist. しまい is from しまう, finish.", "いる": "いる is exist, for living things. しまい is from しまう."}, "note": "しまう: finish."},
+    {"id": 24, "type": "choice", "instruction": "Which shortened form is wrong?", "prompt": "", "options": ["書いちゃった", "飲んちゃった", "食べちゃった", "読んじゃった"], "answer": 1, "why": {"書いちゃった": "That's right: 書いて ends in て.", "食べちゃった": "That's right: 食べて ends in て.", "読んじゃった": "That's right: 読んで ends in で."}, "note": "飲んで: 飲んじゃった."},
+    {"id": 25, "type": "choice", "instruction": "Pick the full form of 笑っちゃった", "prompt": "", "options": ["笑っておいた", "笑っている", "笑ってしまった", "笑ってみた"], "answer": 2, "why": {"笑っておいた": "ておいた would shrink to といた.", "笑っている": "ている would shrink to てる.", "笑ってみた": "てみた is tried; it doesn't shrink to ちゃった."}, "note": "ちゃった = てしまった."},
+    {"id": 26, "type": "choice", "instruction": "Pick the shortened form of 踏んでしまう", "prompt": "", "options": ["踏んじゃう", "踏んちゃう", "踏みじゃう", "踏んでちゃう"], "answer": 0, "why": {"踏んちゃう": "踏んで ends in で: じゃ.", "踏みじゃう": "It's built on the て-form, 踏んで.", "踏んでちゃう": "The で is swallowed: でしまう becomes じゃう."}, "note": "で: じゃう."},
+    {"id": 34, "type": "choice", "instruction": "Fill the gap", "prompt": "宿題をやっ＿＿った。", "en": "(I) done did the homework.", "options": ["ちゃ", "じゃ", "きゃ", "しゃ"], "answer": 0, "why": {"じゃ": "やって ends in て: ちゃ.", "きゃ": "きゃ isn't part of it: て becomes ちゃ.", "しゃ": "しゃ isn't part of it: て becomes ちゃ."}, "note": "て: ちゃった."},
+    {"id": 27, "type": "tap", "instruction": "Tap the word holding the shortened しまう", "options": ["弟が", "ケーキを", "全部", "食べちゃった"], "answer": 3, "en": "My little brother ate all the cake.", "note": "食べちゃった."},
+    {"id": 28, "type": "tap", "instruction": "Tap the shortened helper verb form", "options": ["友達と", "雨の中で", "遊んじゃった"], "answer": 2, "en": "(We) ended up playing in the rain with friends.", "note": "遊んじゃった."},
+    {"id": 29, "type": "tap", "instruction": "Tap the word that says it's done", "options": ["もう", "宿題を", "やっちゃった"], "answer": 2, "en": "(I) already did my homework.", "note": "やっちゃった."},
+    {"id": 30, "type": "order", "instruction": "Build the sentence", "prompt": "(I) left my bag at home!", "en": "(I) left my bag at home!", "options": ["かばんを", "家に", "置いてきちゃった"], "alt": [["家に", "かばんを", "置いてきちゃった"]], "note": "The engine goes last."},
+    {"id": 31, "type": "order", "instruction": "Build the sentence", "prompt": "(I) spilled coffee on the table.", "en": "(I) spilled coffee on the table.", "options": ["テーブルの上に", "コーヒーを", "こぼしちゃった"], "alt": [["コーヒーを", "テーブルの上に", "こぼしちゃった"]], "note": "The engine goes last."},
+    {"id": 32, "type": "order", "instruction": "Build the sentence", "prompt": "(I) ate all the ice cream.", "en": "(I) ate all the ice cream.", "options": ["アイスを", "全部", "食べちゃった"], "alt": [["全部", "アイスを", "食べちゃった"]], "note": "The engine goes last."},
+    {"id": 33, "type": "order", "instruction": "Build the sentence", "prompt": "(I) went to sleep too early today.", "en": "(I) went to sleep too early today.", "options": ["今日は", "早く", "寝ちゃった"], "note": "寝て + しまった."}
   ]
 }
