@@ -1,64 +1,117 @@
 {
   "id": 230,
-  "format": 1,
+  "format": 2,
   "number": "23",
   "kind": "lesson",
   "jlpt": 4,
   "title": "だって, だから and それから",
-  "summary": "だって is だ plus って, \"it is said\": it accepts what came before and then reports, argues or gives an example. だから and それから are built the same way, from だ and から.",
+  "summary": "だって isn't really a word: it's だ plus って, the short という. At the end of a sentence it reports what is said (明日は晴れだって). Alone at the start of a reply, だ points back at what was just said and って says it was said: I accept that, but (or because)... Attached to a noun it means even (私だってできる). だから is short for それはそうだから, because that is so; それから means after that.",
   "video": "https://www.youtube.com/watch?v=kO89HzRQygQ",
+  "source": "23-だって-だから-それから.md",
   "related": [713, 439, 483],
   "sentences": {
-    "s1": {"segments": [{"role": "plain", "text": "明日は晴れ", "label": "what was said"}, {"role": "b", "text": "だ", "engine": "copula", "label": "it is so"}, {"role": "particle", "text": "って", "label": "it is said"}], "jp": "明日は晴れだって。", "caption": "They say tomorrow will be sunny."}
+    "s1": {"segments": [{"role": "flag", "text": "明日", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, the weather"}, {"role": "b", "text": "晴れだって", "engine": "copula"}], "gloss": "As for tomorrow, (∅が) = sunny, it's said.", "en": "They say tomorrow will be sunny."},
+    "s2": {"segments": [{"role": "flag", "text": "明日", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, the weather"}, {"role": "b", "text": "晴れだ", "engine": "copula"}], "gloss": "As for tomorrow, (∅が) = sunny.", "en": "Tomorrow will be sunny."},
+    "s3": {"segments": [{"role": "a", "text": "さくら", "particle": "が"}, {"role": "b", "text": "きれいだ", "engine": "copula"}], "gloss": "Sakura-が = pretty.", "en": "Sakura is pretty."},
+    "s4": {"segments": [{"role": "plain", "text": "だって"}, {"role": "a", "text": "頭", "particle": "が"}, {"role": "b", "text": "弱い", "engine": "adjective"}], "gloss": "(That's what you say), head-が is-weak.", "en": "But she's not very smart."},
+    "s5": {"segments": [{"role": "zero", "particle": "が", "stands": "that, what you just said"}, {"role": "b", "text": "そうです", "engine": "copula"}], "gloss": "(∅が) = so.", "en": "That's so. That's right."},
+    "s6": {"segments": [{"role": "plain", "text": "だから"}, {"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "うち", "particle": "に"}, {"role": "b", "text": "いる", "engine": "verb"}], "gloss": "(That is so,) from that: (∅が) home-に stay.", "en": "So (I)'m staying home."},
+    "s7": {"segments": [{"role": "plain", "text": "それから"}, {"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "テレビ", "particle": "を"}, {"role": "b", "text": "見た", "engine": "verb"}], "gloss": "From that (in time): (∅が) TV-を watched.", "en": "After that, (I) watched TV."},
+    "s8": {"segments": [{"role": "white", "text": "私", "particle": "だって"}, {"role": "zero", "particle": "が", "stands": "it, that thing"}, {"role": "b", "text": "できる", "engine": "verb"}], "gloss": "Say it's me, (∅が) can-be-done.", "en": "Even I can do that."},
+    "s9": {"segments": [{"role": "flag", "text": "私", "particle": "も"}, {"role": "zero", "particle": "が", "stands": "it, that thing"}, {"role": "b", "text": "できる", "engine": "verb"}], "gloss": "Me too, (∅が) can-be-done.", "en": "I can do that too."},
+    "s10": {"segments": [{"role": "white", "text": "私", "particle": "だって"}, {"role": "a", "text": "ホットケーキ", "particle": "が"}, {"role": "b", "text": "作れる", "engine": "verb"}], "gloss": "Say it's me, hotcakes-が can-make.", "en": "Even I can make hotcakes."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "Dictionaries list many meanings for **だって**: because, but, even, \"I hear\". They all come from one idea once you see the parts."}
+    {"title": "A pile of meanings", "blocks": [
+      {"type": "text", "text": "Dictionaries say **だって** means because, and but, and even, and also somebody said. That's a confusing pile of meanings for one word."},
+      {"type": "text", "text": "**But だって isn't really a word at all.** Once we see what it's made of, we can see why it carries all those meanings. We'll start with the last one on the list: somebody said."}
     ]},
-    {"title": "The parts: だ + って", "blocks": [
-      {"type": "text", "text": "**だ** is the copula, and it points back at what was just said: \"that is so\" (like the そう in そうですね). **って** is a casual shortening of the quotation particle と plus いう (\"say\"). Together: \"it is said that so\"."},
-      {"type": "train", "sentence": "s1"},
-      {"type": "example", "jp": "明日は雨だって。", "en": "They say tomorrow will be rainy."}
+    {"title": "だって: somebody said", "train": "s1", "blocks": [
+      {"type": "text", "text": "**だって is the copula だ plus って.** This って isn't a て-form. It's the contraction we met in lesson 18: **the quotation particle と plus いう. So って means という: says.** と bundles something up as a quotation, and いう says that somebody says it."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "text", "text": "**晴れ means sunny, clear skies, and it's a noun.** When we aren't sure what kind of word something is, it usually turns out to be a noun. So 明日は晴れだ is tomorrow will be sunny."},
+      {"type": "text", "text": "**Add って and we're saying: it's said that tomorrow will be sunny.** Someone in particular may say it, or it may be said in general: I hear tomorrow will be sunny, they say tomorrow will be sunny."},
+      {"type": "text", "text": "**That's what だって is: だ plus って, the short という.** And that's what it is in all the other uses too."}
     ]},
-    {"title": "Because and but", "blocks": [
-      {"type": "text", "text": "At the start of a reply, だって works like a child's protest. The speaker **accepts** the other person's statement and then adds something that pushes back. That is why it can mean \"but...\" or \"because...\": both accept the first line and add a second."},
-      {"type": "dialogue", "lines": [{"who": "A", "jp": "このケーキ、おいしいね。", "en": "This cake is delicious, isn't it?"}, {"who": "B", "jp": "だって、さくらが作ったから。", "en": "Well, because Sakura made it."}]},
-      {"type": "dialogue", "lines": [{"who": "A", "jp": "宿題は？", "en": "What about your homework?"}, {"who": "B", "jp": "だって、時間がなかった。", "en": "But I had no time."}]}
+    {"title": "だって: but", "blocks": [
+      {"type": "text", "text": "**だって means but when it's used on its own, at the start of what we say,** not at the end of a sentence. It has a slightly childish, usually somewhat negative or argumentative feel."},
+      {"type": "dialogue", "lines": [{"who": "A", "jp": "さくらがきれいだね。", "en": "Sakura is pretty, isn't she?"}, {"who": "B", "jp": "だって頭が弱い。", "en": "But she's not very smart."}]},
+      {"type": "text", "text": "**頭が弱い is literally head is weak: she isn't very smart.** What B really does here is take what A just said and **add the copula だ to it.** To see how, let's look at something else first."},
+      {"type": "heading", "text": "ですね"},
+      {"type": "text", "text": "When we agree with someone, we often just say **ですね**: literally, is, isn't it? **But だ or です on its own doesn't mean anything.** It's an equals sign: it has to join two things, and neither one is said here."},
+      {"type": "train", "sentence": "s5"},
+      {"type": "text", "text": "**What です is joined to, by implication, is what the other person just said. And what it joins it to is something like 本当 (true) or そう (so): そうですね.** We're saying: that's true, isn't it? That's how it is, isn't it?"}
     ]},
-    {"title": "Even", "blocks": [
-      {"type": "text", "text": "Attached to one noun, だって means \"even\": \"take the case of me\". It has a casual, slightly defensive tone, unlike the neutral も."},
-      {"type": "table", "rows": [["Sentence", "Feel"], ["私もできる。", "I can do it too (neutral)"], ["私だってできる。", "Even I can do it (a bit defensive)"]]},
-      {"type": "example", "jp": "子供だって知っている。", "en": "Even a child knows that."}
+    {"title": "それから and だから / ですから", "train": "s6", "blocks": [
+      {"type": "text", "text": "We do the same when we say **だから** or **ですから**, which mean because, so."},
+      {"type": "text", "text": "We know **から means from, and so also because. From A, B: from fact A, fact B follows.**"},
+      {"type": "text", "text": "We may be tempted to say **それから**, a word-for-word because of that. **But それから isn't used to mean because of that. It usually means after that:** から in its literal sense, from, here from a point in time. From that forward in time: after that."},
+      {"type": "train", "sentence": "s7"},
+      {"type": "text", "text": "**To say because of that, we say ですから or だから. It's short for それはそうですから or それは本当ですから: because that is the case.**"},
+      {"type": "table", "title": "Cut short", "rows": [["Said", "In full", "Meaning"], ["ですから", "それはそうですから", "because that is so"], ["だから", "それは本当だから", "because that is true"], ["それから", "(from that, in time)", "after that"]]},
+      {"type": "text", "text": "If you think about it, that's more logical than the English. **Because of that really means because that is the case. English cuts it down to because of that; Japanese cuts it down to ですから.**"}
     ]},
-    {"title": "だから and それから", "blocks": [
-      {"type": "text", "text": "**だから** is a short form of \"since that is so\": だ points back at what was said, and **から** originally means \"from\", so \"from that, this follows\". **それから** is also \"from that\", but in time: **after that**. It does **not** mean \"because of that\"."},
-      {"type": "example", "jp": "雨だから、家にいる。", "en": "It is raining, so I am staying home."},
-      {"type": "example", "jp": "ご飯を食べて、それから寝た。", "en": "I ate, and after that I went to bed."},
-      {"type": "keypoints", "items": ["**だ + って**: \"it is said\" (hearsay).", "A reply starting with だって accepts, then pushes back: \"but / because\".", "**Noun + だって**: even (casual).", "**だから**: so; **それから**: after that (not \"because\")."]}
+    {"title": "Back to だって: but", "train": "s4", "blocks": [
+      {"type": "text", "text": "Now we can understand だって as but. **だ points back at whatever the other person just said, and って simply says that they said it.**"},
+      {"type": "train", "sentence": "s3"},
+      {"type": "text", "text": "So when A says さくらがきれいだね and B replies だって頭が弱い, **the but is B saying: you said that...** And since だって sounds childish and argumentative, **we know that what comes next will push against what was said.**"},
+      {"type": "text", "text": "This works just like English but. **But doesn't say that what came before is untrue. It accepts that it's true, then adds something that goes against the impression it gives.**"},
+      {"type": "text", "text": "Sakura is pretty. だって... **You said that, and I'm not disputing it, but she's not very smart.**"}
+    ]},
+    {"title": "だって: because", "blocks": [
+      {"type": "text", "text": "How can it also mean because, which seems almost the opposite of but? **One thing but and because have in common: both accept the first statement.** But adds something that contrasts with it. **Because adds something that explains it.**"},
+      {"type": "text", "text": "The explanation can simply give more information, **or it can push against the statement.** Someone says: you haven't done much of your homework. You reply: because you keep talking to me! **That reply could start with だって.**"},
+      {"type": "text", "text": "Again it says: you say that and I don't dispute it, **but here is something that undermines the story you're telling.**"},
+      {"type": "text", "text": "**So だって doesn't really mean but or because. It means: I accept your statement, and now I'm going to add something a bit argumentative.** In English that comes out as but or because, depending on the situation."}
+    ]},
+    {"title": "だって: even", "train": "s8", "blocks": [
+      {"type": "text", "text": "Meaning even, だって is used a bit differently. **The だ doesn't point back at the last statement, as in だから or the だって we've just seen. It's attached to one thing inside the sentence we're making.**"},
+      {"type": "dialogue", "lines": [{"who": "A", "jp": "さくらはできる。", "en": "Sakura can do that."}, {"who": "B", "jp": "私だってできる。", "en": "Even I can do that."}]},
+      {"type": "text", "text": "**私だって is literally say it's me: take the case of me.** Say it's me, I can do that."},
+      {"type": "train", "sentence": "s9"},
+      {"type": "text", "text": "**That's not the same as 私もできる, which just says, neutrally, I can do that too.** 私だって is very casual and carries that slightly negative, contradicting ring, so it means **even I can do that.**"},
+      {"type": "train", "sentence": "s10"},
+      {"type": "text", "text": "**It doesn't have to contradict anybody.** Away from Sakura, we can just say 私だってホットケーキが作れる. Nothing negative is meant, **but 私だって still has its slightly self-belittling ring: even someone like me, who can't usually make much, can make hotcakes.**"},
+      {"type": "text", "text": "So だ (and です) can accept and affirm what was said before, by someone else or by ourselves, and then add something to it."},
+      {"type": "keypoints", "title": "Remember", "items": ["だって isn't a word: it's だ plus って, the short という (says).", "At the end of a sentence it reports what is said: 明日は晴れだって, they say tomorrow will be sunny.", "ですね: です joins what the other person just said to something like そう or 本当. That's right, isn't it?", "だから / ですから is short for それはそうだから: because that is so.", "それから means after that (from that, in time), not because of that.", "Alone at the start of a reply, だって means: I accept what you said, and now something argumentative. In English, but or because.", "Noun + だって is even, with a casual, slightly negative ring: 私だってできる. 私もできる is a neutral I can too."]}
     ]}
   ],
   "questions": [
-    {"id": 20, "type": "choice", "instruction": "What does this say?", "prompt": "来週は雪だって。", "options": ["It is snowing now", "Because of snow, ...", "They say it will snow next week", "Even snow ..."], "answer": 2, "note": "だ + って: it is said.", "en": "They say it will be snowy next week."},
-    {"id": 21, "type": "choice", "instruction": "Fill the gap: accept, then protest", "prompt": "A：もう寝なさい。　B：＿＿、まだ眠くない。", "options": ["だって", "だから", "それから", "ところで"], "answer": 0, "note": "A reply starting with だって accepts and pushes back.", "en": "A: Go to bed now. B: But I am not sleepy yet."},
-    {"id": 22, "type": "choice", "instruction": "Fill the gap", "prompt": "今日は雨だ。＿＿、家にいる。", "options": ["それから", "だって", "ところで", "だから"], "answer": 3, "note": "だから: since that is so.", "en": "It is raining today. So I will stay home."},
-    {"id": 23, "type": "choice", "instruction": "Fill the gap", "prompt": "朝ご飯を食べた。＿＿、学校へ行った。", "options": ["だから", "それから", "だって", "ところで"], "answer": 1, "note": "それから: after that, in time.", "en": "I ate breakfast. After that, I went to school."},
-    {"id": 24, "type": "choice", "instruction": "Fill the gap to say \"even\"", "prompt": "私＿＿、そんなことはできない。", "options": ["だから", "だって", "それから", "ところで"], "answer": 1, "note": "Noun + だって: even.", "en": "Even I can't do that."},
-    {"id": 25, "type": "choice", "instruction": "Fill the gap (I heard that)", "prompt": "友達は来週日本へ行く＿＿。", "options": ["から", "まで", "ので", "って"], "answer": 3, "note": "A casual って at the end reports what you heard.", "en": "I hear my friend is going to Japan next week."},
-    {"id": 26, "type": "choice", "instruction": "Which two parts make だって?", "prompt": "", "options": ["だ + って", "で + て", "だ + から", "た + って"], "answer": 0, "note": "だ points back at what was said; って is the casual quote."},
-    {"id": 27, "type": "choice", "instruction": "Which word is the second part of だから?", "prompt": "", "options": ["って", "まで", "から", "ので"], "answer": 2, "note": "\"From that, this follows.\""},
-    {"id": 28, "type": "choice", "instruction": "What does それから add?", "prompt": "宿題をして、それからゲームをした。", "options": ["Because of that", "But", "After that", "Even"], "answer": 2, "note": "それから: from that, in time.", "en": "I did my homework, and after that I played a game."},
-    {"id": 29, "type": "choice", "instruction": "Which reply accepts what was said and then pushes back?", "prompt": "A：明日は学校だよ。", "options": ["だって、行きたくない。", "それから、行きたくない。", "だから、行きたくない。", "では、行きたくない。"], "answer": 0, "note": "だって starts a protest: \"but / because\".", "en": "A: Tomorrow is a school day. B: ..."},
-    {"id": 30, "type": "choice", "instruction": "What does だって mean here?", "prompt": "彼だって人間だよ。", "options": ["Because he", "After he", "So he", "Even he"], "answer": 3, "note": "Noun + だって: even.", "en": "Even he is a human being."},
-    {"id": 31, "type": "choice", "instruction": "True or false?", "prompt": "だって always means \"because\".", "options": ["True", "False"], "answer": 1, "note": "It can also mean \"but\", \"even\" or \"I hear\"."},
-    {"id": 42, "type": "choice", "instruction": "Which word does NOT mean \"because\"?", "prompt": "", "options": ["だから", "だって", "それから"], "answer": 2, "note": "それから only means after that, in time."},
-    {"id": 33, "type": "tap", "instruction": "Tap the word that means \"after that\"", "options": ["お風呂に入って、", "それから", "寝た"], "answer": 1, "note": "それから links two events in time.", "en": "I took a bath, and after that I went to sleep."},
-    {"id": 34, "type": "tap", "instruction": "Tap the word that means \"so\"", "options": ["雨だった。", "だから、", "行かなかった。"], "answer": 1, "note": "だから gives the result.", "en": "It was rainy. So I did not go."},
-    {"id": 35, "type": "tap", "instruction": "Tap the word that means \"even\"", "options": ["先生だって", "間違えるよ"], "answer": 0, "note": "Noun + だって: even.", "en": "Even teachers make mistakes."},
-    {"id": 36, "type": "tap", "instruction": "Tap the word that reports what you heard", "options": ["田中さんは", "今日", "休みだって"], "answer": 2, "note": "だって at the end: it is said.", "en": "I hear Tanaka is off today."},
-    {"id": 37, "type": "order", "instruction": "Build the sentence", "prompt": "I hear the teacher is off tomorrow.", "options": ["先生は", "明日", "休みだって"], "note": "Plain sentence + だって: hearsay.", "en": "I hear the teacher is off tomorrow.", "alt": [["明日", "先生は", "休みだって"]]},
-    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "I did my homework, and after that I slept.", "options": ["宿題をして、", "それから", "寝た。"], "note": "それから joins events in time.", "en": "I did my homework, and after that I slept."},
-    {"id": 39, "type": "order", "instruction": "Build the sentence", "prompt": "Even I get tired sometimes.", "options": ["私だって", "時々", "疲れるよ"], "note": "Noun + だって: even.", "en": "Even I get tired sometimes.", "alt": [["時々", "私だって", "疲れるよ"]]},
-    {"id": 40, "type": "choice", "instruction": "Which sentence means \"I heard he is a student\"?", "prompt": "", "options": ["彼は学生だから", "彼は学生だって", "彼は学生それから", "彼は学生までだ"], "answer": 1, "note": "だ + って at the end reports hearsay."},
-    {"id": 41, "type": "choice", "instruction": "Which one means \"even I\" (a bit defensive)?", "prompt": "", "options": ["私も", "私だって", "私から", "私まで"], "answer": 1, "note": "Noun + だって: even."}
+    {"id": 43, "type": "train", "instruction": "Build the train", "sentence": "s1", "distractors": [{"role": "b", "text": "晴れだから", "engine": "copula"}, {"role": "a", "text": "明日", "particle": "が"}], "note": "だ + って: it's said."},
+    {"id": 44, "type": "train", "instruction": "Build the train: you argue back", "sentence": "s4", "distractors": [{"role": "plain", "text": "それから"}, {"role": "b", "text": "弱いだ", "engine": "copula"}], "note": "だって at the start: you said that, but..."},
+    {"id": 45, "type": "train", "instruction": "Build the train", "sentence": "s6", "distractors": [{"role": "plain", "text": "それから"}, {"role": "white", "text": "うち", "particle": "を"}], "note": "だから: because that is so."},
+    {"id": 46, "type": "train", "instruction": "Build the train", "sentence": "s7", "distractors": [{"role": "plain", "text": "だから"}, {"role": "white", "text": "テレビ", "particle": "に"}], "note": "それから: after that."},
+    {"id": 47, "type": "train", "instruction": "Build the train: even I", "sentence": "s8", "distractors": [{"role": "flag", "text": "私", "particle": "も"}, {"role": "b", "text": "できるだ", "engine": "copula"}], "note": "Noun + だって: even."},
+    {"id": 48, "type": "train", "instruction": "Build the train", "sentence": "s10", "distractors": [{"role": "white", "text": "ホットケーキ", "particle": "を"}, {"role": "b", "text": "作られる", "engine": "verb"}], "note": "Even I + the potential: 作れる."},
+    {"id": 49, "type": "gap", "instruction": "Report what you heard", "sentence": "s1", "blank": {"segment": 2, "part": "end", "chars": 2}, "options": ["って", "から", "ね"], "answer": 0, "why": {"から": "晴れだから is because it will be sunny: a reason, not something said.", "ね": "晴れだね is your own comment: it'll be sunny, won't it? Nobody is quoted."}, "note": "って = という: says."},
+    {"id": 50, "type": "gap", "instruction": "Your friend says Sakura is pretty. You argue back:", "sentence": "s4", "blank": {"segment": 0, "part": "text"}, "options": ["だって", "だから", "それから"], "answer": 0, "why": {"だから": "だから is because that is so: it would agree, as if she's pretty and so not smart.", "それから": "それから is after that, in time. It doesn't push back."}, "note": "だって: I accept that, but..."},
+    {"id": 51, "type": "gap", "instruction": "It's raining. Which word gives the result?", "sentence": "s6", "blank": {"segment": 0, "part": "text"}, "options": ["だから", "それから", "だって"], "answer": 0, "why": {"それから": "それから means after that, in time. It isn't used for because of that.", "だって": "だって at the start argues back against what someone said. Here we just draw a result."}, "note": "だから = それはそうだから."},
+    {"id": 52, "type": "gap", "instruction": "(I) ate dinner. Which word comes next?", "sentence": "s7", "blank": {"segment": 0, "part": "text"}, "options": ["それから", "だから", "だって"], "answer": 0, "why": {"だから": "だから gives a reason: because of that. Eating dinner isn't why (I) watched TV; it just came first.", "だって": "だって argues back against what someone said."}, "note": "それから: from that, in time."},
+    {"id": 53, "type": "gap", "instruction": "Sakura can do it. You say: even I can.", "sentence": "s8", "blank": {"segment": 0, "part": "particle"}, "options": ["だって", "も", "から"], "answer": 0, "why": {"も": "私も is a neutral I can too. Even I, with its slightly argumentative ring, is 私だって.", "から": "私から is from me. It doesn't say even."}, "note": "Noun + だって: say it's me."},
+    {"id": 54, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s10", "blank": {"segment": 1, "part": "particle"}, "options": ["が", "を", "は"], "answer": 0, "why": {"を": "With a potential engine, the thing that can be made is the A-car, with が.", "は": "The sentence is about what can be made: the A-car, with が. Nothing is being set apart here."}, "note": "Potential: the thing is the A-car."},
+    {"id": 55, "type": "unmask", "instruction": "Looking at the rain, someone says:", "sentence": "s6", "options": ["I, the speaker", "The rain", "Home"], "answer": 0, "why": {"The rain": "The rain is the reason behind だから, back in what was said before. It isn't staying anywhere.", "Home": "うち takes に: it's where (I) stay."}, "note": "(I)'m staying home."},
+    {"id": 56, "type": "unmask", "instruction": "Your friend says Sakura can do it. You reply:", "sentence": "s8", "options": ["It, that thing", "I, the speaker", "Sakura"], "answer": 0, "why": {"I, the speaker": "私 has its own particle, だって: say it's me. With できる, the A-car is the thing that can be done.", "Sakura": "Sakura was in your friend's sentence. Here, it's about you."}, "note": "With できる, the thing is the A-car."},
+    {"id": 20, "type": "choice", "instruction": "What does this say?", "prompt": "来週は雪だって。", "en": "They say it will be snowy next week.", "options": ["It is snowing now", "Because of snow, ...", "They say it will snow next week", "Even snow ..."], "answer": 2, "why": {"It is snowing now": "来週 is next week, and って reports what is said.", "Because of snow, ...": "Because would be 雪だから.", "Even snow ...": "Even would attach だって to a noun inside a longer sentence. At the end, だって reports what is said."}, "note": "だ + って: it's said."},
+    {"id": 21, "type": "choice", "instruction": "Fill the gap: accept, then protest", "prompt": "A：もう寝なさい。　B：＿＿、まだ眠くない。", "en": "A: Go to bed now. B: But I'm not sleepy yet.", "options": ["だって", "だから", "それから", "ところで"], "answer": 0, "why": {"だから": "だから would say because of that: it would agree with A.", "それから": "それから is after that, in time.", "ところで": "ところで changes the subject; it doesn't push back."}, "note": "だって: I accept that, but..."},
+    {"id": 22, "type": "choice", "instruction": "Fill the gap", "prompt": "今日は雨だ。＿＿、家にいる。", "en": "It's raining today. So (I)'ll stay home.", "options": ["それから", "だって", "ところで", "だから"], "answer": 3, "why": {"それから": "それから is after that, in time, not because of that.", "だって": "だって argues back against what someone said.", "ところで": "ところで changes the subject."}, "note": "だから: because that is so."},
+    {"id": 23, "type": "choice", "instruction": "Fill the gap", "prompt": "朝ご飯を食べた。＿＿、学校へ行った。", "en": "(I) ate breakfast. After that, (I) went to school.", "options": ["だから", "それから", "だって", "ところで"], "answer": 1, "why": {"だから": "だから gives a reason. Breakfast isn't why (I) went to school; it came first.", "だって": "だって argues back against what someone said.", "ところで": "ところで changes the subject."}, "note": "それから: after that."},
+    {"id": 24, "type": "choice", "instruction": "Fill the gap to say \"even\"", "prompt": "私＿＿、そんなことはできない。", "en": "Even I can't do a thing like that.", "options": ["だから", "だって", "それから", "ところで"], "answer": 1, "why": {"だから": "私だから is because it's me, not even me.", "それから": "それから is after that.", "ところで": "ところで changes the subject."}, "note": "Noun + だって: even."},
+    {"id": 25, "type": "choice", "instruction": "Fill the gap (I heard that)", "prompt": "友達は来週日本へ行く＿＿。", "en": "I hear my friend is going to Japan next week.", "options": ["から", "まで", "ので", "って"], "answer": 3, "why": {"から": "行くから is because (he) is going: a reason, not something said.", "まで": "まで is until, as far as.", "ので": "ので gives a reason too."}, "note": "って = という: (it's) said."},
+    {"id": 26, "type": "choice", "instruction": "Which two parts make だって?", "prompt": "", "options": ["だ + って", "で + て", "だ + から", "た + って"], "answer": 0, "why": {"で + て": "It isn't a て-form: it's the copula だ plus って, the short という.", "だ + から": "That makes だから, because.", "た + って": "The first part is the copula だ, not the past た."}, "note": "だ + って (という)."},
+    {"id": 28, "type": "choice", "instruction": "What does それから add?", "prompt": "宿題をして、それからゲームをした。", "en": "(I) did my homework, and after that (I) played a game.", "options": ["Because of that", "But", "After that", "Even"], "answer": 2, "why": {"Because of that": "それから isn't used for because of that. That's だから or ですから.", "But": "But, at the start of a reply, would be だって.", "Even": "Even is a noun + だって."}, "note": "それから: from that, in time."},
+    {"id": 29, "type": "choice", "instruction": "Which reply accepts what was said and then pushes back?", "prompt": "A：明日は学校だよ。", "en": "A: Tomorrow is a school day.", "options": ["だって、行きたくない。", "それから、行きたくない。", "だから、行きたくない。"], "answer": 0, "why": {"それから、行きたくない。": "それから is after that, in time: it doesn't argue.", "だから、行きたくない。": "だから is because that is so: it calmly draws a result instead of pushing back."}, "note": "だって: I accept that, but..."},
+    {"id": 30, "type": "choice", "instruction": "What does だって mean here?", "prompt": "彼だって人間だよ。", "en": "Even he is a human being.", "options": ["Because he", "After he", "So he", "Even he"], "answer": 3, "why": {"Because he": "だって is attached to 彼, inside the sentence: say it's him.", "After he": "After that is それから.", "So he": "So is だから."}, "note": "Noun + だって: even."},
+    {"id": 31, "type": "choice", "instruction": "True or false?", "prompt": "だって always means \"because\".", "options": ["True", "False"], "answer": 1, "why": {"True": "It can come out as but, because, even, or I hear: it's だ plus って, not a word with one meaning."}, "note": "だ + って: many uses, one structure."},
+    {"id": 42, "type": "choice", "instruction": "Which word does NOT mean \"because\"?", "prompt": "", "options": ["だから", "ですから", "それから"], "answer": 2, "why": {"だから": "だから is short for それはそうだから: because that is so.", "ですから": "ですから is the polite だから: because that is so."}, "note": "それから means after that."},
+    {"id": 40, "type": "choice", "instruction": "Which sentence means \"I hear he is a student\"?", "prompt": "", "options": ["彼は学生だから", "彼は学生だって", "彼は学生だね", "彼は学生でも"], "answer": 1, "why": {"彼は学生だから": "だから is because he is a student.", "彼は学生だね": "ね is your own comment: he's a student, isn't he? Nothing is reported.", "彼は学生でも": "でも is even though he is a student."}, "note": "だ + って: it's said."},
+    {"id": 57, "type": "choice", "instruction": "Agree with your friend", "prompt": "A：寒いですね。　B：＿＿ですね。", "en": "A: It's cold, isn't it? B: That's right, isn't it?", "options": ["そう", "だって", "だから"], "answer": 0, "why": {"だって": "だって would push back: you said that, but...", "だから": "だから is because that is so: it would need something to follow."}, "note": "そうですね: what you said = so."},
+    {"id": 58, "type": "choice", "instruction": "At the start of a reply, what does だって do with the other person's words?", "prompt": "", "options": ["Accepts them, then adds something argumentative", "Says they are untrue", "Repeats them as a question", "Ignores them"], "answer": 0, "why": {"Says they are untrue": "Like English but, だって doesn't deny what was said: it accepts it and adds something against it.", "Repeats them as a question": "って says they were said; it doesn't turn them into a question.", "Ignores them": "だ points right back at what was just said."}, "note": "だ points back; って says it was said."},
+    {"id": 33, "type": "tap", "instruction": "Tap the word that means \"after that\"", "options": ["お風呂に入って、", "それから", "寝た"], "answer": 1, "en": "(I) took a bath, and after that (I) went to sleep.", "note": "それから: from that, in time."},
+    {"id": 34, "type": "tap", "instruction": "Tap the word that means \"so\"", "options": ["雨だった。", "だから、", "行かなかった。"], "answer": 1, "en": "It was rainy. So (I) didn't go.", "note": "だから: because that is so."},
+    {"id": 35, "type": "tap", "instruction": "Tap the word that means \"even\"", "options": ["先生だって", "間違えるよ"], "answer": 0, "en": "Even teachers make mistakes.", "note": "Noun + だって: even."},
+    {"id": 36, "type": "tap", "instruction": "Tap the word that reports what you heard", "options": ["田中さんは", "今日", "休みだって"], "answer": 2, "en": "I hear Tanaka is off today.", "note": "だって at the end: it's said."},
+    {"id": 37, "type": "order", "instruction": "Build the sentence", "prompt": "I hear the teacher is off tomorrow.", "en": "I hear the teacher is off tomorrow.", "options": ["先生は", "明日", "休みだって"], "alt": [["明日", "先生は", "休みだって"]], "note": "Sentence + だって: it's said."},
+    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "(I) did my homework, and after that (I) slept.", "en": "(I) did my homework, and after that (I) slept.", "options": ["宿題をして、", "それから", "寝た。"], "note": "それから: after that."},
+    {"id": 39, "type": "order", "instruction": "Build the sentence", "prompt": "Even I get tired sometimes.", "en": "Even I get tired sometimes.", "options": ["私だって", "時々", "疲れるよ"], "alt": [["時々", "私だって", "疲れるよ"]], "note": "Noun + だって: even."}
   ]
 }

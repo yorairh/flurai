@@ -1,66 +1,102 @@
 {
   "id": 240,
-  "format": 1,
+  "format": 2,
   "number": "24",
   "kind": "lesson",
   "jlpt": 4,
   "title": "Hearsay and guesses: そう, そうだ, そうです",
-  "summary": "そう after the stem of a word means \"looks like\"; そうだ after a whole sentence means \"I heard that\". Two different jobs that look alike.",
+  "summary": "そう is the そう of こう, そう, ああ, どう: like that. Put on the end of an engine (drop だ/な, drop い, or a verb's い-stem), it makes a new adjectival noun meaning seems, looks: 元気そうな学生, おいしそう, 雨が降りそうだ. A regular noun can't take it. As hearsay, そうだ / そうです is not a suffix: it goes after a whole, complete sentence, which becomes the A-car, and そうだ is the B-engine: さくらが日本人だそうだ, I've heard Sakura is Japanese.",
   "video": "https://www.youtube.com/watch?v=uSJukXcyccw",
+  "source": "24-hearsay-guesses-そう-そうだ-そうです.md",
   "related": [406, 439],
   "sentences": {
-    "s1": {"segments": [{"role": "plain", "text": "おいし", "label": "the word, trimmed"}, {"role": "b", "text": "そうだ", "engine": "copula", "label": "looks"}], "jp": "おいしそうだ。", "caption": "It looks tasty."},
-    "s2": {"segments": [{"role": "a", "text": "さくらは日本人だ", "label": "what I heard"}, {"role": "b", "text": "そうだ", "engine": "copula", "label": "I heard"}], "jp": "さくらは日本人だそうだ。", "caption": "I heard that Sakura is Japanese."}
+    "s1": {"segments": [{"role": "a", "text": "雨", "particle": "が"}, {"role": "b", "text": "降りそうだ", "engine": "copula"}], "gloss": "Rain-が = about-to-fall-seeming.", "en": "It looks as if it's about to rain."},
+    "s2": {"segments": [{"role": "a", "text": "子ども", "particle": "が"}, {"role": "b", "text": "泣きそうだ", "engine": "copula"}], "gloss": "Child-が = about-to-cry-seeming.", "en": "The child looks as if she's about to cry."},
+    "s3": {"segments": [{"role": "zero", "particle": "が", "stands": "it, the food"}, {"role": "b", "text": "おいしそうだ", "engine": "copula"}], "gloss": "(∅が) = delicious-looking.", "en": "(It) looks delicious."},
+    "s4": {"segments": [{"role": "zero", "particle": "が", "stands": "it, the activity"}, {"role": "b", "text": "面白そうだ", "engine": "copula"}], "gloss": "(∅が) = interesting-seeming.", "en": "(It) seems interesting."},
+    "s5": {"segments": [{"role": "a", "text": "さくらが日本人だ", "label": "the whole sentence"}, {"role": "b", "text": "そうだ", "engine": "copula", "label": "I've heard"}], "gloss": "[Sakura-が = Japanese person] = so (I've heard).", "en": "I've heard that Sakura is Japanese."},
+    "s6": {"segments": [{"role": "a", "text": "雨が降る", "label": "the whole sentence"}, {"role": "b", "text": "そうだ", "engine": "copula", "label": "I've heard"}], "gloss": "[Rain-が falls] = so (I've heard).", "en": "I hear it's going to rain."},
+    "s7": {"segments": [{"role": "zero", "particle": "が", "stands": "she, the girl"}, {"role": "b", "text": "静かそうだ", "engine": "copula"}], "gloss": "(∅が) = quiet-seeming.", "en": "(She) seems quiet."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "**そう** belongs to the family こう, そう, ああ, どう (lesson 20): it means \"that way\". From that it grows two jobs, and the trick is to know which one you are looking at."}
+    {"title": "そう: like that", "blocks": [
+      {"type": "text", "text": "This lesson is about the helper noun **そう**, which can mean two things: **that something seems like something, or that we're passing on something we've heard**, not our own view."},
+      {"type": "text", "text": "Textbooks give long lists of what connects to what. **Once you see what そう really is, you don't need to memorize them.**"},
+      {"type": "text", "text": "**It's the same そう we met in lesson 20, in こう, そう, ああ, どう. そう means like that,** which makes it a natural word for saying something seems like something."}
     ]},
-    {"title": "Job 1: how it looks (appearance)", "blocks": [
-      {"type": "text", "text": "Here **そう** is attached to a **single word** and makes an adjectival noun. How the word is trimmed depends on its engine:"},
-      {"type": "table", "rows": [["Word", "Rule", "Result", "Means"], ["静か", "drop だ / な", "静かそう", "looks quiet"], ["おいしい", "drop い", "おいしそう", "looks tasty"], ["降る", "い-stem", "降りそう", "looks like rain"], ["食べる", "drop る", "食べそう", "looks about to eat"]]},
-      {"type": "text", "text": "Plain nouns cannot take this そう. Japanese is careful about what you claim: you can only say おいしい after tasting, but おいしそう from the look of it."},
-      {"type": "example", "jp": "このケーキはおいしそうだ。", "en": "This cake looks delicious."},
-      {"type": "example", "jp": "空が暗くて、雨が降りそうだ。", "en": "The sky is dark and it looks like rain."},
-      {"type": "text", "text": "With a verb, it means \"about to happen\". The result is an adjectival noun, so before a noun it takes **な**."},
-      {"type": "example", "jp": "子供が泣きそうだ。", "en": "The child looks about to cry."},
-      {"type": "example", "jp": "静かそうな女の子が来た。", "en": "A quiet-looking girl came."},
-      {"type": "train", "sentence": "s1"}
+    {"title": "Seeming: onto any of the three engines", "train": "s1", "blocks": [
+      {"type": "text", "text": "**To say seems, we attach そう to any of the three engines.** Remember from lesson 6 that each engine can be moved in front of a car to describe it. **Once そう is attached, the engine becomes a new adjectival noun.**"},
+      {"type": "text", "text": "**The attaching is the same every time: take off the engine's last kana,** the one that makes it what it is, its active part, **and put そう on.**"},
+      {"type": "table", "title": "Take off the last kana", "rows": [["Engine", "Take off", "Add"], ["だ / な engine", "だ or な", "そう"], ["い engine", "い", "そう"], ["verb engine", "the last う-row kana", "そう"]]}
     ]},
-    {"title": "Job 2: I heard (hearsay)", "blocks": [
-      {"type": "text", "text": "Here **そうだ / そうです** is **not** a suffix. It attaches to a **whole sentence** in its plain form, and that sentence becomes the content of what you heard. The sentence itself keeps its own tense. English does the same: \"It seems masked people drove it away\" means someone told me."},
-      {"type": "train", "sentence": "s2"},
-      {"type": "example", "jp": "先生は来週戻るそうだ。", "en": "I hear the teacher will be back next week."},
-      {"type": "example", "jp": "さくらは日本人だそうだ。", "en": "I have heard that Sakura is Japanese."}
+    {"title": "With adjectival nouns", "train": "s7", "blocks": [
+      {"type": "text", "text": "**With nouns there's one thing to remember: a regular noun can't take this そう. Only an adjectival noun can.** An adjectival noun can be turned into another adjectival noun with そう; a noun that wasn't one to start with can't become one."},
+      {"type": "text", "text": "**元気 is lively or healthy, and 静か is quiet. 元気だ: is lively. 元気な学生: a lively-is student.**"},
+      {"type": "text", "text": "**Take off the だ or な and put on そう: 元気そうな学生, a lively-looking student.** The new word, 元気そう, is an adjectival noun itself, so it takes its own な before a noun, or だ at the end."},
+      {"type": "table", "rows": [["Plain", "With そう"], ["元気な学生 (a lively student)", "元気そうな学生 (a lively-looking student)"], ["静かな女の子 (a quiet girl)", "静かそうな女の子 (a quiet-looking girl)"]]}
     ]},
-    {"title": "Looks or heard?", "blocks": [
-      {"type": "text", "text": "The same verb gives two different meanings. Look at what comes before そう: a stem means \"looks\", a plain verb means \"I heard\"."},
-      {"type": "table", "rows": [["Sentence", "Attaches to", "Meaning"], ["雨が降りそうだ。", "the い-stem", "It looks like rain."], ["雨が降るそうだ。", "the plain verb", "I hear it will rain."]]},
-      {"type": "keypoints", "items": ["**Stem + そう** = looks like (appearance); no noun allowed.", "**Plain sentence + そうだ** = I heard that (hearsay).", "い-adjective: drop **い**; verb: use the **い-stem**; adjectival noun: drop **だ / な**.", "降りそう (about to rain) and 降るそう (I hear it rains) are different."]}
+    {"title": "With adjectives", "train": "s3", "blocks": [
+      {"type": "text", "text": "**With an adjective ending in い, we just take off the い and put on そう.**"},
+      {"type": "table", "rows": [["Plain", "With そう"], ["面白い (is interesting, amusing)", "面白そう (seems interesting)"], ["おいしい (is delicious)", "おいしそう (looks delicious)"]]},
+      {"type": "train", "sentence": "s4"},
+      {"type": "text", "text": "**These matter, because Japanese is much stricter than English about saying only what we can know for ourselves.**"},
+      {"type": "text", "text": "**Unless you've tasted something, you can't say it's おいしい. Unless you've done something, you can't say it's 面白い.** So before we've tasted the food or done the activity, we need おいしそう and 面白そう."}
+    ]},
+    {"title": "With verbs", "train": "s2", "blocks": [
+      {"type": "text", "text": "**With a verb we cut off the う-row kana. For an ichidan verb that's all. For a godan verb we use the い-stem.**"},
+      {"type": "text", "text": "The い-stem is the pure stem of a verb. Japanese calls it **連用形 (れんようけい), the connective-use form.** All four stems connect things, but besides its own uses, **the い-stem can connect almost anything: verbs to nouns to make new nouns, verbs to verbs to make new verbs, and so on.**"},
+      {"type": "text", "text": "**So そう goes onto the い-stem. With a verb, it usually means something looks as if it's about to happen.**"},
+      {"type": "table", "rows": [["Verb", "い-stem + そう", "Meaning"], ["降る", "降りそうだ", "looks as if it's about to fall"], ["泣く", "泣きそうだ", "looks as if (she)'s about to cry"]]},
+      {"type": "train", "sentence": "s1"},
+      {"type": "text", "text": "That's close to English: **it looks like rain, it seems as if it's about to rain.**"}
+    ]},
+    {"title": "そうだ: hearsay", "train": "s5", "blocks": [
+      {"type": "text", "text": "Now そう for hearsay: **I'm not reporting what I saw or felt, I'm passing on what I got second-hand.** Some say this is a suffix too, with its own connection rules. **It isn't.**"},
+      {"type": "text", "text": "**The そう of seems is a suffix: we join it onto a word to make a new word, an adjectival noun.** That's not what happens with hearsay."},
+      {"type": "text", "text": "**For hearsay we put そうだ or そうです after an entire, complete sentence. The whole sentence becomes the A-car, and そうだ is the B-engine.** The sentence's content is now inside the bigger sentence."},
+      {"type": "text", "text": "**さくらが日本人だそうだ: I've heard that Sakura is Japanese.** Sakura is a Japanese person is taken together as the A-car, the subject, and what we say about it is that we've heard it."},
+      {"type": "train", "sentence": "s6"},
+      {"type": "text", "text": "Why そうだ for I've heard? English does something similar. Why isn't that car in the street any more? **It seems some masked people came and drove it away.** If you'd seen it, you'd just say they drove it away. **It seems tells us that's the story you heard.**"},
+      {"type": "text", "text": "Japanese is just a bit more systematic: **そうだ / そうです as the B-engine of a whole, complete sentence always says: this is what I've heard, for what it's worth.**"},
+      {"type": "table", "title": "Seems or heard?", "rows": [["Sentence", "そう goes onto", "Meaning"], ["雨が降りそうだ", "the い-stem (a suffix)", "it looks like rain"], ["雨が降るそうだ", "a whole sentence", "I hear it's going to rain"]]},
+      {"type": "keypoints", "title": "Remember", "items": ["そう is the そう of こう, そう, ああ, どう: like that.", "Seems: take off an engine's last kana and add そう. The result is a new adjectival noun (元気そうな学生, 元気そうだ).", "だ / な engine: drop だ or な (静かそう). い engine: drop い (おいしそう). Verb: the い-stem (降りそう; ichidan: drop る).", "A regular noun can't take the seems そう: only an adjectival noun can.", "Japanese only lets you say what you know: before tasting, おいしそう, not おいしい.", "With a verb, そう usually means about to happen: 雨が降りそうだ.", "Hearsay: そうだ / そうです after a whole, complete sentence. The sentence is the A-car, そうだ the B-engine: さくらが日本人だそうだ."]}
     ]}
   ],
   "questions": [
-    {"id": 20, "type": "choice", "instruction": "Make \"looks like\"", "prompt": "高い", "options": ["高いそう", "高くそう", "高そう", "高さそう"], "answer": 2, "note": "い-adjective: drop い, add そう."},
-    {"id": 21, "type": "choice", "instruction": "Make \"looks like\"", "prompt": "元気", "options": ["元気そう", "元気だそう", "元気なそう", "元気にそう"], "answer": 0, "note": "Adjectival noun: drop だ / な."},
-    {"id": 22, "type": "choice", "instruction": "Make \"looks like\"", "prompt": "泣く", "options": ["泣くそう", "泣かそう", "泣いそう", "泣きそう"], "answer": 3, "note": "Verb: い-stem + そう."},
-    {"id": 23, "type": "choice", "instruction": "Fill the gap", "prompt": "この本は難し＿＿だ。", "options": ["いそう", "そう", "くそう", "なそう"], "answer": 1, "note": "Drop the い of 難しい before そう.", "en": "This book looks difficult."},
-    {"id": 24, "type": "choice", "instruction": "Fill the gap", "prompt": "このかばんはじょうぶ＿＿だ。", "options": ["なそう", "そう", "だそう", "にそう"], "answer": 1, "note": "Adjectival noun: drop だ / な, add そう.", "en": "This bag looks sturdy."},
-    {"id": 25, "type": "choice", "instruction": "Which says \"I heard that it will snow\"?", "prompt": "", "options": ["雪が降りそうだ", "雪が降そうだ", "雪が降ますそうだ", "雪が降るそうだ"], "answer": 3, "note": "Plain sentence + そうだ is hearsay."},
-    {"id": 26, "type": "choice", "instruction": "Which says \"The cup looks like it will fall\"?", "prompt": "", "options": ["コップが落ちそうだ", "コップが落ちるそうだ", "コップが落そうだ", "コップが落ちたそうだ"], "answer": 0, "note": "い-stem + そうだ: it looks about to happen."},
-    {"id": 27, "type": "choice", "instruction": "Which can NOT take the \"looks like\" そう?", "prompt": "", "options": ["静か", "おいしい", "学生 (a plain noun)", "降り (the stem of 降る)"], "answer": 2, "note": "Plain nouns cannot take appearance そう."},
-    {"id": 28, "type": "choice", "instruction": "Which says \"I heard that my friend came yesterday\"?", "prompt": "", "options": ["友達は昨日来そうだ", "友達は昨日来るそうだ", "友達は昨日来たそうだ", "友達は昨日来たそうに"], "answer": 2, "note": "Past plain form + そうだ: the sentence keeps its own tense."},
-    {"id": 29, "type": "choice", "instruction": "Fill the gap", "prompt": "あの店は人が多＿＿ですね。", "options": ["そう", "さそう", "いそう", "ようそう"], "answer": 0, "note": "多い: drop い, add そう.", "en": "That shop looks crowded, doesn't it?"},
-    {"id": 30, "type": "choice", "instruction": "Fill the gap (I heard that)", "prompt": "田中さんは病気だ＿＿。", "options": ["のそうだ", "そうなだ", "ですそうだ", "そうだ"], "answer": 3, "note": "Plain sentence + そうだ: 病気だ keeps its だ.", "en": "I hear Mr. Tanaka is ill."},
-    {"id": 31, "type": "choice", "instruction": "What does this say?", "prompt": "友達は来月結婚するそうだ。", "options": ["It looks like …", "I heard that …", "Because …", "Even if …"], "answer": 1, "note": "A whole plain sentence + そうだ: hearsay.", "en": "I hear my friend is getting married next month."},
-    {"id": 32, "type": "tap", "instruction": "Tap the word that says how it looks", "options": ["あの子は、", "とても", "元気そうだ"], "answer": 2, "note": "Stem + そう: appearance.", "en": "That child looks very healthy."},
-    {"id": 33, "type": "tap", "instruction": "Tap the part that is hearsay", "options": ["先生は", "旅行に", "行くそうだ"], "answer": 2, "note": "Plain form + そうだ: I heard.", "en": "I hear the teacher is going on a trip."},
-    {"id": 42, "type": "tap", "instruction": "Tap the word that means \"looks about to\"", "options": ["バスが", "もうすぐ", "来そうだ"], "answer": 2, "note": "い-stem + そうだ.", "en": "The bus looks like it is about to come soon."},
-    {"id": 35, "type": "order", "instruction": "Build the sentence", "prompt": "This curry looks very delicious.", "options": ["このカレーは", "とても", "おいしそうだ"], "note": "い-adjective: drop い + そうだ.", "en": "This curry looks very delicious."},
-    {"id": 36, "type": "order", "instruction": "Build the sentence", "prompt": "I hear that Mr. Tanaka is a teacher.", "options": ["田中さんは", "先生だ", "そうだ"], "note": "Plain sentence 先生だ + そうだ.", "en": "I hear that Mr. Tanaka is a teacher."},
-    {"id": 37, "type": "order", "instruction": "Build the sentence", "prompt": "A kind-looking man came.", "options": ["やさしそうな", "男の人が", "来た"], "note": "そうな before a noun.", "en": "A kind-looking man came."},
-    {"id": 38, "type": "choice", "instruction": "True or false?", "prompt": "The \"looks like\" ending can follow a plain noun such as \"student\".", "options": ["True", "False"], "answer": 1, "note": "Plain nouns need another word, such as らしい or ようだ."},
-    {"id": 39, "type": "choice", "instruction": "True or false?", "prompt": "The two kinds of そう in this lesson mean the same thing.", "options": ["True", "False"], "answer": 1, "note": "One is how it looks, the other is I heard."},
-    {"id": 40, "type": "choice", "instruction": "Make \"looks like\"", "prompt": "寝る", "options": ["寝るそう", "寝そう", "寝りそう", "寝いそう"], "answer": 1, "note": "Ichidan verb: drop る, add そう."},
-    {"id": 41, "type": "choice", "instruction": "Which says \"The weather looks bad\"?", "prompt": "", "options": ["天気が悪いそうだ", "天気が悪くそうだ", "天気が悪いそう", "天気が悪そうだ"], "answer": 3, "note": "い-adjective: drop い, add そうだ."}
+    {"id": 43, "type": "train", "instruction": "Build the train: it looks like rain", "sentence": "s1", "distractors": [{"role": "b", "text": "降るそうだ", "engine": "copula"}, {"role": "white", "text": "雨", "particle": "を"}], "note": "い-stem + そう: about to happen."},
+    {"id": 44, "type": "train", "instruction": "Build the train", "sentence": "s2", "distractors": [{"role": "b", "text": "泣くそうだ", "engine": "copula"}, {"role": "b", "text": "泣かそうだ", "engine": "copula"}], "note": "泣く → 泣き + そう."},
+    {"id": 45, "type": "train", "instruction": "Build the train: you haven't tasted it yet", "sentence": "s3", "distractors": [{"role": "b", "text": "おいしい", "engine": "adjective"}, {"role": "b", "text": "おいしいそうだ", "engine": "copula"}], "note": "Drop い + そう."},
+    {"id": 46, "type": "train", "instruction": "Build the train", "sentence": "s4", "distractors": [{"role": "b", "text": "面白い", "engine": "adjective"}, {"role": "b", "text": "面白くそうだ", "engine": "copula"}], "note": "面白い → 面白そう."},
+    {"id": 47, "type": "train", "instruction": "Build the train: I've heard it", "sentence": "s5", "distractors": [{"role": "b", "text": "日本人そうだ", "engine": "copula"}, {"role": "a", "text": "さくらが日本人", "label": "the whole sentence"}], "note": "A whole sentence + そうだ."},
+    {"id": 48, "type": "train", "instruction": "Build the train: I've heard it", "sentence": "s6", "distractors": [{"role": "a", "text": "雨が降り", "label": "the whole sentence"}, {"role": "b", "text": "そうな", "engine": "copula"}], "note": "Hearsay: the complete sentence 雨が降る + そうだ."},
+    {"id": 49, "type": "gap", "instruction": "The sky is dark. You say it looks like rain:", "sentence": "s1", "blank": {"segment": 1, "part": "text"}, "options": ["降りそうだ", "降るそうだ", "降そうだ"], "answer": 0, "why": {"降るそうだ": "そうだ after the complete sentence 雨が降る is hearsay: I hear it will rain.", "降そうだ": "A godan verb takes そう on its い-stem: 降り."}, "note": "い-stem + そう: looks about to."},
+    {"id": 50, "type": "gap", "instruction": "The forecast said rain. You pass it on:", "sentence": "s6", "blank": {"segment": 0, "part": "text"}, "options": ["雨が降る", "雨が降り", "雨"], "answer": 0, "why": {"雨が降り": "Onto the い-stem, そう is the seems suffix: it looks like rain. Hearsay needs a complete sentence.", "雨": "Hearsay needs a whole sentence, with its engine: 雨が降る."}, "note": "Hearsay: a complete sentence + そうだ."},
+    {"id": 51, "type": "gap", "instruction": "How does 泣く take そう?", "sentence": "s2", "blank": {"segment": 1, "part": "end", "chars": 4}, "options": ["きそうだ", "くそうだ", "かそうだ"], "answer": 0, "why": {"くそうだ": "く is the う-row kana we cut off. A godan verb takes そう on its い-stem: 泣き.", "かそうだ": "か is the あ-stem. そう goes onto the い-stem, the connecting stem."}, "note": "泣く → 泣き + そう."},
+    {"id": 52, "type": "gap", "instruction": "How does おいしい take そう?", "sentence": "s3", "blank": {"segment": 1, "part": "end", "chars": 3}, "options": ["そうだ", "いそうだ", "くそうだ"], "answer": 0, "why": {"いそうだ": "The い is the last kana of the engine: it comes off before そう.", "くそうだ": "く is the adverb form. Just take off the い and add そう."}, "note": "Drop い, add そう."},
+    {"id": 53, "type": "gap", "instruction": "How does 静か take そう?", "sentence": "s7", "blank": {"segment": 1, "part": "end", "chars": 3}, "options": ["そうだ", "なそうだ", "だそうだ"], "answer": 0, "why": {"なそうだ": "The な comes off: そう goes straight onto 静か. The new word gets its own な or だ after そう.", "だそうだ": "静かだそうだ would be hearsay: I hear she's quiet. For seems, take off the だ."}, "note": "Drop だ / な, add そう."},
+    {"id": 54, "type": "unmask", "instruction": "Looking at a cake in a shop window, someone says:", "sentence": "s3", "options": ["The cake", "I, the speaker", "The shop"], "answer": 0, "why": {"I, the speaker": "おいしそう describes what looks delicious: not the person looking.", "The shop": "It's the food that looks delicious, not the shop."}, "note": "(The cake) looks delicious."},
+    {"id": 55, "type": "unmask", "instruction": "Reading about a new game, someone says:", "sentence": "s4", "options": ["The game", "I, the speaker", "The person who wrote about it"], "answer": 0, "why": {"I, the speaker": "面白そう describes what seems interesting, not the one who thinks so.", "The person who wrote about it": "This isn't hearsay: そう is on 面白, a single word. It's the game that seems interesting."}, "note": "(The game) seems interesting."},
+    {"id": 20, "type": "choice", "instruction": "Make \"looks like\"", "prompt": "高い", "options": ["高いそう", "高くそう", "高そう", "高さそう"], "answer": 2, "why": {"高いそう": "The い is the engine's last kana: take it off before そう.", "高くそう": "く is the adverb form. Just take off the い.", "高さそう": "さ makes a noun, height. そう goes straight onto 高."}, "note": "い-adjective: drop い, add そう."},
+    {"id": 21, "type": "choice", "instruction": "Make \"looks like\"", "prompt": "元気", "options": ["元気そう", "元気だそう", "元気なそう", "元気にそう"], "answer": 0, "why": {"元気だそう": "元気だそう is hearsay (I hear he's well). For seems, take off the だ.", "元気なそう": "Take off the な: そう goes straight onto 元気.", "元気にそう": "に isn't part of the engine. そう goes straight onto 元気."}, "note": "Adjectival noun: drop だ / な."},
+    {"id": 22, "type": "choice", "instruction": "Make \"looks like\"", "prompt": "泣く", "options": ["泣くそう", "泣かそう", "泣いそう", "泣きそう"], "answer": 3, "why": {"泣くそう": "泣くそう is hearsay after a sentence. For seems, cut off the く and use the い-stem.", "泣かそう": "か is the あ-stem. そう goes on the い-stem.", "泣いそう": "泣い is the start of the て-form. The い-stem of 泣く is 泣き."}, "note": "Verb: い-stem + そう."},
+    {"id": 23, "type": "choice", "instruction": "Fill the gap", "prompt": "この本は難し＿＿だ。", "en": "This book looks difficult.", "options": ["いそう", "そう", "くそう", "なそう"], "answer": 1, "why": {"いそう": "Take off the い of 難しい before そう.", "くそう": "く is the adverb form. Just take off the い.", "なそう": "難しい is an い-adjective: there's no な to put on."}, "note": "Drop the い of 難しい."},
+    {"id": 24, "type": "choice", "instruction": "Fill the gap", "prompt": "このかばんはじょうぶ＿＿だ。", "en": "This bag looks sturdy.", "options": ["なそう", "そう", "だそう", "にそう"], "answer": 1, "why": {"なそう": "Take off the な: そう goes straight onto じょうぶ.", "だそう": "じょうぶだそうだ would be hearsay: I hear it's sturdy.", "にそう": "に isn't part of the engine."}, "note": "Adjectival noun: drop だ / な, add そう."},
+    {"id": 25, "type": "choice", "instruction": "Which says \"I hear it will snow\"?", "prompt": "", "options": ["雪が降りそうだ", "雪が降ったそうだ", "雪が降るそうだ"], "answer": 2, "why": {"雪が降りそうだ": "そう on the い-stem is seems: it looks like snow.", "雪が降ったそうだ": "That's hearsay too, but of a past sentence: I hear it snowed."}, "note": "A complete sentence + そうだ: hearsay."},
+    {"id": 26, "type": "choice", "instruction": "Which says \"The cup looks as if it will fall\"?", "prompt": "", "options": ["コップが落ちそうだ", "コップが落ちるそうだ", "コップが落そうだ", "コップが落ちたそうだ"], "answer": 0, "why": {"コップが落ちるそうだ": "After the complete sentence, そうだ is hearsay: I hear the cup will fall.", "コップが落そうだ": "落ちる is ichidan: cut off only the る, giving 落ち.", "コップが落ちたそうだ": "That's hearsay: I hear the cup fell."}, "note": "い-stem + そうだ: about to happen."},
+    {"id": 27, "type": "choice", "instruction": "Which can NOT take the \"looks like\" そう?", "prompt": "", "options": ["静か", "おいしい", "学生 (a regular noun)", "降る"], "answer": 2, "why": {"静か": "静か is an adjectival noun: it can become 静かそう.", "おいしい": "An い engine: drop the い, おいしそう.", "降る": "A verb engine: its い-stem takes it, 降りそう."}, "note": "A regular noun can't take the seems そう."},
+    {"id": 28, "type": "choice", "instruction": "Which says \"I've heard my friend came yesterday\"?", "prompt": "", "options": ["友達は昨日来そうだ", "友達は昨日来るそうだ", "友達は昨日来たそうだ"], "answer": 2, "why": {"友達は昨日来そうだ": "来 + そう is seems: looks as if (he)'s about to come.", "友達は昨日来るそうだ": "来る is will come. Yesterday needs the past: the whole sentence keeps its own tense, 来た."}, "note": "Hearsay: the whole sentence, with its own tense, + そうだ."},
+    {"id": 29, "type": "choice", "instruction": "Fill the gap", "prompt": "あの店は人が多＿＿ですね。", "en": "That shop looks crowded, doesn't it?", "options": ["そう", "さそう", "いそう", "くそう"], "answer": 0, "why": {"さそう": "多い: just take off the い and add そう.", "いそう": "The い comes off before そう.", "くそう": "く is the adverb form, not what そう joins."}, "note": "多い → 多そう."},
+    {"id": 30, "type": "choice", "instruction": "Fill the gap (I've heard)", "prompt": "田中さんは病気だ＿＿。", "en": "I hear Mr. Tanaka is ill.", "options": ["のそうだ", "そうなだ", "ですそうだ", "そうだ"], "answer": 3, "why": {"のそうだ": "No の: そうだ goes straight after the complete sentence 田中さんは病気だ.", "そうなだ": "な and だ never come together. Hearsay is just そうだ.", "ですそうだ": "The sentence before そうだ is plain: 病気だ, then そうだ (or そうです)."}, "note": "A complete sentence + そうだ."},
+    {"id": 31, "type": "choice", "instruction": "What does this say?", "prompt": "友達は来月結婚するそうだ。", "en": "I hear my friend is getting married next month.", "options": ["It looks like …", "I've heard that …", "Because …", "Even if …"], "answer": 1, "why": {"It looks like …": "そうだ comes after a complete sentence, 結婚する: that's hearsay. Seems would use the い-stem.", "Because …": "Because would be から.", "Even if …": "Even if would be ても."}, "note": "A whole sentence + そうだ: hearsay."},
+    {"id": 32, "type": "tap", "instruction": "Tap the word that says how it looks", "options": ["あの子は、", "とても", "元気そうだ"], "answer": 2, "en": "That child looks very healthy.", "note": "元気 + そう: seems."},
+    {"id": 33, "type": "tap", "instruction": "Tap the part that is hearsay", "options": ["先生は", "旅行に", "行くそうだ"], "answer": 2, "en": "I hear the teacher is going on a trip.", "note": "A complete sentence + そうだ."},
+    {"id": 42, "type": "tap", "instruction": "Tap the word that means \"looks about to\"", "options": ["バスが", "もうすぐ", "来そうだ"], "answer": 2, "en": "The bus looks as if it's about to come.", "note": "い-stem + そうだ."},
+    {"id": 35, "type": "order", "instruction": "Build the sentence", "prompt": "This curry looks very spicy.", "en": "This curry looks very spicy.", "options": ["このカレーは", "とても", "からそうだ"], "note": "Drop い + そうだ."},
+    {"id": 36, "type": "order", "instruction": "Build the sentence", "prompt": "I've heard that Mr. Tanaka is a teacher.", "en": "I've heard that Mr. Tanaka is a teacher.", "options": ["田中さんは", "先生だ", "そうだ"], "note": "A complete sentence + そうだ."},
+    {"id": 37, "type": "order", "instruction": "Build the sentence", "prompt": "A kind-looking man came.", "en": "A kind-looking man came.", "options": ["やさしそうな", "男の人が", "来た"], "note": "そう makes an adjectival noun: そうな before a noun."},
+    {"id": 38, "type": "choice", "instruction": "True or false?", "prompt": "The \"seems\" ending can follow a regular noun such as 学生.", "options": ["True", "False"], "answer": 1, "why": {"True": "Only an adjectival noun can take it. A noun that wasn't an adjectival noun to start with can't be made into one."}, "note": "Regular nouns can't take the seems そう."},
+    {"id": 39, "type": "choice", "instruction": "True or false?", "prompt": "The hearsay そうだ is a suffix joined to one word.", "options": ["True", "False"], "answer": 1, "why": {"True": "The seems そう is the suffix. Hearsay そうだ goes after a whole, complete sentence: that sentence is the A-car."}, "note": "Hearsay: after a whole sentence."},
+    {"id": 40, "type": "choice", "instruction": "Make \"looks like\"", "prompt": "寝る", "options": ["寝るそう", "寝そう", "寝りそう", "寝いそう"], "answer": 1, "why": {"寝るそう": "寝るそうだ is hearsay after a sentence. For seems, cut off the る.", "寝りそう": "寝る is ichidan: just cut off the る.", "寝いそう": "Ichidan: cut off the る, nothing more to add."}, "note": "Ichidan: drop る, add そう."},
+    {"id": 41, "type": "choice", "instruction": "Which says \"The weather looks bad\"?", "prompt": "", "options": ["天気が悪いそうだ", "天気が悪くそうだ", "天気が悪いそう", "天気が悪そうだ"], "answer": 3, "why": {"天気が悪いそうだ": "After the complete sentence 天気が悪い, そうだ is hearsay: I hear the weather is bad.", "天気が悪くそうだ": "く is the adverb form. Just take off the い.", "天気が悪いそう": "Take off the い before the seems そう."}, "note": "Drop い + そうだ."}
   ]
 }

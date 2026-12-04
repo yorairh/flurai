@@ -1,63 +1,99 @@
 {
   "id": 310,
-  "format": 1,
+  "format": 2,
   "number": "31",
   "kind": "lesson",
   "jlpt": 4,
   "title": "The ば / れば conditional",
-  "summary": "ば is the hypothetical \"if\". Its hypothetical nature gives you advice (どうすればいい), regret (ばよかった) and obligation (なければいけない).",
+  "summary": "ば / れば goes on a godan verb's え-stem (飲めば); an ichidan verb drops る and adds れば (見れば), and 来る and する do the same (来れば, すれば). An adjective drops い and adds ければ (面白ければ), from the か-row like くない and かった. Its quality: it's hypothetical. It always means if, never when, and in the past it's something that didn't happen. So it gives Japanese its should: どうすればいい (what should I do?), かさを持ってくればよかった (I should have brought an umbrella), and its must: 勉強しなければいけない, cut down to しなければ or しなきゃ.",
   "video": "https://www.youtube.com/watch?v=O81EPCsPUpw",
+  "source": "31-the-ば-れば-conditional.md",
   "related": [418, 756, 429],
   "sentences": {
-    "s1": {"segments": [{"role": "whiteEngine", "text": "勉強しなければ", "label": "if I don't study"}, {"role": "b", "text": "いけない", "engine": "adjective", "label": "it won't do"}], "jp": "勉強しなければいけない。", "caption": "I have to study."}
+    "s1": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "どう"}, {"role": "linked", "text": "すれば"}, {"role": "b", "text": "いい", "engine": "adjective"}], "gloss": "(∅が) how acting-if, is-good?", "en": "What should (I) do?"},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "かさ", "particle": "を"}, {"role": "linked", "text": "持ってくれば"}, {"role": "b", "text": "よかった", "engine": "adjective"}], "gloss": "(∅が) umbrella-を carry-come-if, was-good.", "en": "(I) should have brought an umbrella."},
+    "s3": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "linked", "text": "勉強しなければ"}, {"role": "b", "text": "いけない", "engine": "adjective"}], "gloss": "(∅が) not-studying-if, can't go.", "en": "(I) must study."},
+    "s4": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "linked", "text": "行かなきゃ"}, {"role": "b", "text": "いけない", "engine": "adjective", "unseen": true}], "gloss": "(∅が) not-going-if, (can't go).", "en": "(I)'ve got to go."},
+    "s5": {"segments": [{"role": "white", "text": "なぜ"}, {"role": "zero", "particle": "が", "stands": "I"}, {"role": "linked", "text": "行かなければ"}, {"role": "b", "text": "いけない", "engine": "adjective"}], "gloss": "Why (∅が) not-going-if, can't go?", "en": "Why have (I) got to go?"}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "Where と says \"this always leads to that\", **ば** (also called れば) says **\"suppose this\"**. It is always \"if\", never \"when\", because it states a hypothesis, not a fact."}
+    {"title": "Each conditional has its quality", "blocks": [
+      {"type": "text", "text": "This lesson is about the conditional **ば / れば**. Last time we saw that the special quality of と is that it's exclusive: only one outcome is possible."},
+      {"type": "text", "text": "**Often we could use most of the conditionals without changing the meaning much. But each one has its own particular quality.** So: what's special about ば / れば, what it does, and why."}
     ]},
-    {"title": "How to make it", "blocks": [
-      {"type": "text", "text": "ば is a helper that sits on the え-stem (the stem from lesson 7.5: 行く → 行け). Ichidan verbs drop る and take れば, and adjectives follow the same pattern as くない, かった, ければ."},
-      {"type": "table", "rows": [["Word", "Rule", "Example"], ["Godan verb", "え-stem + ば", "行く → 行けば"], ["Ichidan verb", "drop る + れば", "食べる → 食べれば"], ["する / 来る", "すれば / 来れば", "すれば"], ["い-adjective", "drop い + ければ", "高い → 高ければ"], ["Negative ない", "なければ", "しない → しなければ"]]}
+    {"title": "Making the ば form: verbs", "blocks": [
+      {"type": "text", "text": "**ば / れば is a helper that goes on the え-stem of a verb.** The え-stem is one of the less used stems, and ば is one of the things that uses it."},
+      {"type": "text", "text": "**Godan verbs: the え-stem + ば. Ichidan verbs, as always: take off る and add the ichidan form, れば.**"},
+      {"type": "table", "rows": [["Verb", "Kind", "ば form"], ["飲む", "godan: え-stem + ば", "飲めば"], ["見る", "ichidan: drop る + れば", "見れば"], ["来る", "like ichidan", "来れば"], ["する", "like ichidan", "すれば"]]},
+      {"type": "text", "text": "**The two irregular verbs work here exactly like regular ichidan verbs: 来れば, すれば.** In fact 来る and する are ichidan verbs, but strong ones."},
+      {"type": "text", "text": "**A strong verb can change its vowel sound,** like English come and came, eat and ate. 来る and する sometimes do: **こない, しない. But here they don't change at all,** so they just work like the ichidan verbs they really are."}
     ]},
-    {"title": "Hypothetical, so not about what happened", "blocks": [
-      {"type": "text", "text": "Because ば only supposes, using it about the past means the thing did **not** happen. That is the reason ばよかった is regret: \"if I had done it, it would have been good (but I did not)\"."}
+    {"title": "Making the ば form: adjectives", "blocks": [
+      {"type": "text", "text": "**For an adjective, take off the い and add the helper ければ.**"},
+      {"type": "text", "text": "**Whenever we do more to an adjective than take off い and add something, the change comes from the か, き, く, け, こ row.**"},
+      {"type": "table", "rows": [["Form", "Ending", "面白い"], ["negative", "くない", "面白くない"], ["past", "かった", "面白かった"], ["ば conditional", "ければ", "面白ければ"]]},
+      {"type": "text", "text": "**So if adjectives had an え-stem, it would be け, and that's what we use here.**"}
     ]},
-    {"title": "Three expressions that come from hypotheticals", "blocks": [
-      {"type": "text", "text": "Japanese has no single word for \"should\" or \"must\". It uses a hypothetical instead, and that is why ば appears in so many set phrases. Think of する as \"act\" here."},
-      {"type": "text", "text": "**どうすればいい?** is literally \"if I act how, would it be good?\", which is \"What should I do?\""},
-      {"type": "example", "jp": "どうすればいいですか。", "en": "What should I do?"},
-      {"type": "text", "text": "**〜ばよかった** is \"if I had done it, it would have been good\", which is regret: \"I should have\"."},
-      {"type": "example", "jp": "傘を持ってくればよかった。", "en": "I should have brought an umbrella."},
-      {"type": "text", "text": "**〜なければいけない** unpacks like this: しなければ is \"if I do not do it\", and いけない is \"it will not do\". Together: \"I must\". Lesson 30 had the same idea with と (しないといけない); this is the ば version. Casually the end is dropped: **〜なきゃ**."},
-      {"type": "train", "sentence": "s1"},
-      {"type": "example", "jp": "もう行かなければいけない。", "en": "I have to go now."},
-      {"type": "example", "jp": "早く寝なきゃ。", "en": "I have to go to bed early."},
-      {"type": "keypoints", "items": ["**ば** = hypothetical \"if\"; never a known fact.", "**どうすればいい**: what should I do?", "**〜ばよかった**: I should have / I wish I had.", "**〜なければいけない / 〜なきゃ**: must."]}
+    {"title": "If, never when", "blocks": [
+      {"type": "text", "text": "**と's quality is being exclusive. The quality of ば / れば is that it's for hypotheticals. So it always means if. It can never mean when.**"},
+      {"type": "text", "text": "**We never know for sure whether the condition will happen.** So if we use it about the past, **it has to be something that didn't happen.** If it had happened, it wouldn't be a hypothesis but a fact."}
+    ]},
+    {"title": "どうすればいい", "train": "s1", "blocks": [
+      {"type": "text", "text": "**Being hypothetical lets ば make many common, very important Japanese expressions.** For example **どうすればいい: literally, how, if I act, will be good?**"},
+      {"type": "text", "text": "**する is usually translated do, but often the best English is act. 静かにする isn't do quietly; it's act quietly.**"},
+      {"type": "text", "text": "**In English we'd say: what should I do? Japanese doesn't say that.** Partly because the idea of should isn't quite the same in Japanese, **and ば / れば is often how it's solved.**"}
+    ]},
+    {"title": "ばよかった: should have", "train": "s2", "blocks": [
+      {"type": "text", "text": "**Another common use is すればよかった. かさを持ってくればよかった: in English, I should have brought an umbrella.**"},
+      {"type": "text", "text": "**What we really say is: if I had brought an umbrella, it would have been good.** 持ってくる joins carry and come: bring, carry to here. **And よかった puts it in the past.**"},
+      {"type": "text", "text": "**Japanese marks the past at the end of a logical clause.** If it's raining right now, having brought an umbrella would still be good. **But the final よかった puts the whole thing in the past: I should have, I wish I had, brought an umbrella.**"},
+      {"type": "text", "text": "**In both どうすればいい and かさを持ってくればよかった, we use if it were done, it would be good to mean should.**"}
+    ]},
+    {"title": "なければいけない: must", "train": "s3", "blocks": [
+      {"type": "text", "text": "**The same happens in an even commoner construction. 勉強しなければいけない: if I don't study, it won't go, it won't do. What we're saying is I must study.**"},
+      {"type": "text", "text": "**Japanese has no word for must, so we always build it this way: if I don't (do whatever it is), and then it won't be good, it'll be bad, it'll be a disaster...** Some negative follows, and what we mean is I must, I've got to: なければダメ."},
+      {"type": "train", "sentence": "s4"},
+      {"type": "text", "text": "**Because it's such a long-winded way of saying something as common as must, casual speech often cuts it down to しなければ, or even しなきゃ (short for しなければ), leaving the negative ending to be understood.** 行かなきゃ: I've got to go."},
+      {"type": "train", "sentence": "s5"},
+      {"type": "text", "text": "**But even very casual speech often says it in full, probably to stress the must: なぜ行かなければいけない? Why have I got to go?**"},
+      {"type": "text", "text": "**That's the special quality of ば / れば: it deals with hypotheticals.**"},
+      {"type": "keypoints", "title": "Remember", "items": ["Godan: え-stem + ば (飲めば). Ichidan: drop る + れば (見れば). 来る and する work like ichidan: 来れば, すれば.", "Adjectives: drop い + ければ (面白ければ), from the か-row like くない and かった.", "ば is hypothetical: always if, never when. In the past, it's something that didn't happen.", "する is often best read as act: どうすればいい, how, if I act, will be good? What should I do?", "ばよかった: should have. かさを持ってくればよかった.", "Japanese has no must: なければいけない, if I don't, it won't do.", "Cut down: しなければ, しなきゃ (行かなきゃ)."]}
     ]}
   ],
   "questions": [
-    {"type": "choice", "instruction": "Pick the ば form of 飲む", "prompt": "", "options": ["飲むば", "飲めば", "飲みば", "飲まば"], "answer": 1, "note": "Godan: え-stem + ば.", "id": 21},
-    {"type": "choice", "instruction": "Pick the ば form of 見る", "prompt": "", "options": ["見れば", "見ば", "見るば", "見けば"], "answer": 0, "note": "Ichidan: drop る, add れば.", "id": 22},
-    {"type": "choice", "instruction": "Pick the ば form of 安い", "prompt": "", "options": ["安いば", "安くれば", "安かれば", "安ければ"], "answer": 3, "note": "Drop い, add ければ.", "id": 23},
-    {"type": "choice", "instruction": "Pick the ば form of 読まない", "prompt": "", "options": ["読まないれば", "読まなくれば", "読まなければ", "読まなけば"], "answer": 2, "note": "ない works like an い-adjective: なければ.", "id": 24},
-    {"type": "choice", "instruction": "What does this mean?", "prompt": "もっと早く起きればよかった。", "options": ["I got up early", "I should have gotten up earlier", "I will get up early tomorrow", "I do not need to get up early"], "answer": 1, "note": "ばよかった: regret.", "en": "I should have gotten up earlier.", "id": 25},
-    {"type": "choice", "instruction": "What does ば express here?", "prompt": "この薬を飲めば、すぐ治りますよ。", "options": ["A hypothesis: if you take it", "A past habit", "A request", "A known fact"], "answer": 0, "note": "ば is hypothetical.", "en": "If you take this medicine, you'll get better soon.", "id": 26},
-    {"type": "choice", "instruction": "What does this mean?", "prompt": "明日までに宿題を出さなければいけません。", "options": ["I must not hand it in", "I handed it in already", "I may hand it in", "I have to hand in my homework by tomorrow"], "answer": 3, "note": "なければいけない: must.", "en": "I have to hand in my homework by tomorrow.", "id": 27},
-    {"type": "choice", "instruction": "What does this express?", "prompt": "友達に聞けばよかった。", "options": ["A plan to ask", "A request to ask", "Regret: I should have asked", "A question"], "answer": 2, "note": "ば + よかった: it would have been good.", "en": "I should have asked my friend.", "id": 28},
-    {"type": "choice", "instruction": "What does this mean?", "prompt": "駅までどう行けばいいですか。", "options": ["How did you get to the station?", "How should I get to the station?", "I got to the station somehow", "Go to the station"], "answer": 1, "note": "どうすればいい: what should I do?", "en": "How should I get to the station?", "id": 29},
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "もっと勉強すれ＿＿よかった。", "options": ["ば", "と", "て", "を"], "answer": 0, "note": "ば + よかった: regret.", "en": "I should have studied more.", "id": 30},
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "お金がなけれ＿＿、買えない。", "options": ["と", "は", "も", "ば"], "answer": 3, "note": "なければ: if there is not.", "en": "If I have no money, I cannot buy it.", "id": 31},
-    {"type": "choice", "instruction": "True or false?", "prompt": "ば is used for something certain to happen at a known time.", "options": ["True", "False"], "answer": 1, "note": "ば is always hypothetical: if.", "id": 32},
-    {"type": "choice", "instruction": "What does 寝なきゃ stand for?", "prompt": "", "options": ["寝れば", "寝なければいけない", "寝ない", "寝よう"], "answer": 1, "note": "なければ shrinks to なきゃ.", "id": 33},
-    {"type": "choice", "instruction": "Which sentence says \"I should not have said that\"?", "prompt": "", "options": ["言わなければよかった。", "言えばよかった。", "言わなければいけない。", "言わなかった。"], "answer": 0, "note": "Negative ば + よかった.", "id": 34},
-    {"type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["寒ければ、ストーブをつける。", "安ければ、買います。", "行けば、分かる。", "寒いば、ストーブをつける。"], "answer": 3, "note": "い-adjectives use ければ.", "id": 35},
-    {"type": "choice", "instruction": "What does どうすればいい literally ask?", "prompt": "", "options": ["How did I act?", "Why did I act?", "If I act how, would it be good?", "Who acted?"], "answer": 2, "note": "する = act: if I act how is it good.", "id": 36},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "If you go by taxi, you can make it in time.", "options": ["タクシーで", "行けば", "間に合います"], "note": "Hypothetical clause, then result.", "en": "If you go by taxi, you can make it in time.", "id": 37},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "I should have eaten more.", "options": ["もっと", "食べれば", "よかった"], "note": "ば + よかった.", "en": "I should have eaten more.", "id": 38},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "I have to wash the dishes.", "options": ["お皿を", "洗わなければ", "いけない"], "note": "なければいけない.", "en": "I have to wash the dishes.", "id": 39},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "If this book is cheap, I will buy it.", "options": ["この本が", "安ければ", "買います"], "note": "い-adjective: ければ.", "en": "If this book is cheap, I will buy it.", "id": 40},
-    {"type": "tap", "instruction": "Tap the part that says \"it would have been good\"", "options": ["もう少し", "勉強すれば", "よかった"], "answer": 2, "note": "Past よかった: it would have been good.", "en": "I should have studied a little more.", "id": 41},
-    {"type": "tap", "instruction": "Tap the ば clause", "options": ["急がなければ", "電車に", "間に合わない"], "answer": 0, "note": "なければ: if we do not.", "en": "If we don't hurry, we won't make the train.", "id": 42},
-    {"id": 43, "type": "choice", "instruction": "What does ば tell you about the past here?", "prompt": "早く寝ればよかった。", "options": ["I did not go to bed early", "I went to bed early", "I always go to bed early", "I will go to bed early"], "answer": 0, "note": "ば is hypothetical: used about the past, it means it did not happen.", "en": "I should have gone to bed early."}
+    {"id": 44, "type": "train", "instruction": "Build the train: what should (I) do?", "sentence": "s1", "distractors": [{"role": "linked", "text": "するば"}, {"role": "b", "text": "よかった", "engine": "adjective"}], "note": "どうすればいい."},
+    {"id": 45, "type": "train", "instruction": "Build the train: should have", "sentence": "s2", "distractors": [{"role": "linked", "text": "持ってくると"}, {"role": "b", "text": "いい", "engine": "adjective"}], "note": "ばよかった."},
+    {"id": 46, "type": "train", "instruction": "Build the train: (I) must study", "sentence": "s3", "distractors": [{"role": "linked", "text": "勉強すれば"}, {"role": "b", "text": "いい", "engine": "adjective"}], "note": "なければいけない."},
+    {"id": 47, "type": "train", "instruction": "Build the train (casual)", "sentence": "s4", "distractors": [{"role": "linked", "text": "行けば"}, {"role": "linked", "text": "行かなくて"}], "note": "なきゃ: short for なければ."},
+    {"id": 48, "type": "train", "instruction": "Build the train: why must (I)?", "sentence": "s5", "distractors": [{"role": "linked", "text": "行けなければ"}, {"role": "b", "text": "よかった", "engine": "adjective"}], "note": "なぜ...なければいけない?"},
+    {"id": 49, "type": "gap", "instruction": "Which ば form of する?", "sentence": "s1", "blank": {"segment": 2, "part": "text"}, "options": ["すれば", "するば", "しれば"], "answer": 0, "why": {"するば": "する works like an ichidan verb: take off る and add れば.", "しれば": "Here する doesn't change its vowel: す + れば."}, "note": "する → すれば."},
+    {"id": 50, "type": "gap", "instruction": "It's raining and you have no umbrella. Which engine?", "sentence": "s2", "blank": {"segment": 3, "part": "text"}, "options": ["よかった", "いい"], "answer": 0, "why": {"いい": "持ってくればいい is if (you) bring one, it'll be good: advice for later. The past よかった makes it should have."}, "note": "ばよかった: should have."},
+    {"id": 51, "type": "gap", "instruction": "Which ば form of 持ってくる?", "sentence": "s2", "blank": {"segment": 2, "part": "text"}, "options": ["持ってくれば", "持ってくるば", "持ってこれば"], "answer": 0, "why": {"持ってくるば": "来る works like ichidan: take off る and add れば.", "持ってこれば": "Here 来る doesn't change its vowel: く + れば."}, "note": "来る → 来れば."},
+    {"id": 52, "type": "gap", "instruction": "How does ない take ば?", "sentence": "s3", "blank": {"segment": 1, "part": "end", "chars": 4}, "options": ["なければ", "ないば", "なくれば"], "answer": 0, "why": {"ないば": "ない ends like an adjective: take off い and add ければ.", "なくれば": "く is the adverb form. The adjective's え-stem would be け: ければ."}, "note": "ない → なければ."},
+    {"id": 53, "type": "unmask", "instruction": "Caught in the rain, someone says:", "sentence": "s2", "options": ["I, the speaker", "The umbrella", "The rain"], "answer": 0, "why": {"The umbrella": "かさ takes を: it's what (I) should have brought.", "The rain": "The rain isn't in the sentence: it's the speaker who didn't bring an umbrella."}, "note": "(I) should have brought one."},
+    {"id": 54, "type": "unmask", "instruction": "Lost in a new city, someone says:", "sentence": "s1", "options": ["I, the speaker", "The city", "The person being asked"], "answer": 0, "why": {"The city": "The city isn't in the sentence: it's about how the speaker should act.", "The person being asked": "They'd answer; the one who should act is the speaker."}, "note": "How, if (I) act, will be good?"},
+    {"id": 21, "type": "choice", "instruction": "Pick the ば form of 飲む", "prompt": "", "options": ["飲むば", "飲めば", "飲みば", "飲まば"], "answer": 1, "why": {"飲むば": "A godan verb takes ば on its え-stem: 飲め.", "飲みば": "み is the い-stem. ば needs the え-stem: 飲め.", "飲まば": "ま is the あ-stem. ば needs the え-stem: 飲め."}, "note": "Godan: え-stem + ば."},
+    {"id": 22, "type": "choice", "instruction": "Pick the ば form of 見る", "prompt": "", "options": ["見れば", "見ば", "見るば", "見けば"], "answer": 0, "why": {"見ば": "Ichidan: take off る and add the ichidan form, れば.", "見るば": "Take off the る first, then add れば.", "見けば": "け is for adjectives (ければ)."}, "note": "Ichidan: drop る + れば."},
+    {"id": 23, "type": "choice", "instruction": "Pick the ば form of 安い", "prompt": "", "options": ["安いば", "安くれば", "安かれば", "安ければ"], "answer": 3, "why": {"安いば": "Take off the い first, then add ければ.", "安くれば": "く is the adverb form. The adjective's え-stem would be け.", "安かれば": "か is the past (かった). The ば form uses け."}, "note": "Adjective: drop い + ければ."},
+    {"id": 24, "type": "choice", "instruction": "Pick the ば form of 読まない", "prompt": "", "options": ["読まないれば", "読まなくれば", "読まなければ", "読まなけば"], "answer": 2, "why": {"読まないれば": "ない ends like an adjective: take off い, add ければ.", "読まなくれば": "く is the adverb form. Use け: なければ.", "読まなけば": "The helper is ければ, with れ."}, "note": "ない → なければ."},
+    {"id": 25, "type": "choice", "instruction": "What does this say?", "prompt": "もっと早く起きればよかった。", "en": "If (I) had got up earlier, it would have been good.", "options": ["I got up early", "I should have got up earlier", "I'll get up early tomorrow"], "answer": 1, "why": {"I got up early": "In the past, ば is something that didn't happen: (I) didn't get up early.", "I'll get up early tomorrow": "よかった puts it in the past: should have."}, "note": "ばよかった: should have."},
+    {"id": 26, "type": "choice", "instruction": "What does ば express here?", "prompt": "この薬を飲めば、すぐ治りますよ。", "en": "If (you) take this medicine, (you)'ll get better soon.", "options": ["A hypothesis: if you take it", "A past habit", "A known fact about when"], "answer": 0, "why": {"A past habit": "治ります is non-past, and ば is hypothetical.", "A known fact about when": "ば is never when: it's always a hypothetical if."}, "note": "ば: if."},
+    {"id": 27, "type": "choice", "instruction": "What does this say?", "prompt": "明日までに宿題を出さなければいけません。", "en": "If (I) don't hand in the homework by tomorrow, it won't do.", "options": ["I must not hand it in", "I already handed it in", "I have to hand in my homework by tomorrow"], "answer": 2, "why": {"I must not hand it in": "出さなければ is if (I) don't hand it in: it won't do. So (I) must.", "I already handed it in": "It's a hypothesis about tomorrow: it hasn't happened."}, "note": "なければいけない: must."},
+    {"id": 28, "type": "choice", "instruction": "What does this express?", "prompt": "友達に聞けばよかった。", "en": "If (I) had asked my friend, it would have been good.", "options": ["A plan to ask", "Regret: I should have asked", "A request to ask"], "answer": 1, "why": {"A plan to ask": "よかった is past: it's about something that didn't happen.", "A request to ask": "There's no request: it's what would have been good."}, "note": "ばよかった."},
+    {"id": 29, "type": "choice", "instruction": "What does this say?", "prompt": "駅までどう行けばいいですか。", "en": "How, if (I) go, will (it) be good, to the station?", "options": ["How did you get to the station?", "How should I get to the station?", "Go to the station"], "answer": 1, "why": {"How did you get to the station?": "ば is hypothetical and いい is non-past: it's about what to do.", "Go to the station": "It's a question: how, if I go, will it be good?"}, "note": "どう〜ばいい: how should I?"},
+    {"id": 30, "type": "choice", "instruction": "Fill the gap", "prompt": "もっと勉強すれ＿＿よかった。", "en": "(I) should have studied more.", "options": ["ば", "と", "て"], "answer": 0, "why": {"と": "と would need the plain form, 勉強すると. すれ is the え-stem form for ば.", "て": "The て-form of する is して, not すれて."}, "note": "すれば."},
+    {"id": 31, "type": "choice", "instruction": "Fill the gap", "prompt": "お金がなけれ＿＿、買えない。", "en": "If (I) have no money, (I) can't buy (it).", "options": ["と", "は", "も", "ば"], "answer": 3, "why": {"と": "と needs the plain form: ないと. なけれ is the ば stem.", "は": "なければ: ければ is the adjective's ば helper.", "も": "Even if would be なくても."}, "note": "なければ."},
+    {"id": 32, "type": "choice", "instruction": "True or false?", "prompt": "ば can mean when, for something sure to happen.", "options": ["True", "False"], "answer": 1, "why": {"True": "ば is always hypothetical: if, never when. We never know for sure the condition will happen."}, "note": "ば: always if."},
+    {"id": 33, "type": "choice", "instruction": "What is 寝なきゃ short for?", "prompt": "", "options": ["寝れば", "寝なければいけない", "寝ない"], "answer": 1, "why": {"寝れば": "なきゃ is the negative: なければ, if (I) don't sleep.", "寝ない": "なきゃ is なければ, with it won't do understood after it."}, "note": "なきゃ = なければ (いけない)."},
+    {"id": 34, "type": "choice", "instruction": "Which says \"(I) shouldn't have said that\"?", "prompt": "", "options": ["言わなければよかった。", "言えばよかった。", "言わなければいけない。"], "answer": 0, "why": {"言えばよかった。": "That's (I) should have said it.", "言わなければいけない。": "That's (I) must say it."}, "note": "If (I) hadn't said it, it would have been good."},
+    {"id": 35, "type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["寒ければ、ストーブをつける。", "安ければ、買います。", "行けば、分かる。", "寒いば、ストーブをつける。"], "answer": 3, "why": {"寒ければ、ストーブをつける。": "That's right: if it's cold, (I) turn on the heater.", "安ければ、買います。": "That's right: if it's cheap, (I)'ll buy it.", "行けば、分かる。": "That's right: if (you) go, (you)'ll see."}, "note": "Adjective: drop い + ければ."},
+    {"id": 36, "type": "choice", "instruction": "What does どうすればいい literally ask?", "prompt": "", "options": ["How did I act?", "How, if I act, will it be good?", "Who acted?"], "answer": 1, "why": {"How did I act?": "ば is hypothetical, and いい is non-past.", "Who acted?": "どう is how."}, "note": "する: act."},
+    {"id": 43, "type": "choice", "instruction": "What does ば tell you about the past here?", "prompt": "早く寝ればよかった。", "en": "(I) should have gone to bed early.", "options": ["I didn't go to bed early", "I went to bed early", "I always go to bed early"], "answer": 0, "why": {"I went to bed early": "ば about the past is something that didn't happen: if it had, it'd be a fact, not a hypothesis.", "I always go to bed early": "よかった is about one past time that didn't happen."}, "note": "In the past, ば didn't happen."},
+    {"id": 37, "type": "order", "instruction": "Build the sentence", "prompt": "If (you) go by taxi, (you)'ll make it in time.", "en": "If (you) go by taxi, (you)'ll make it in time.", "options": ["タクシーで", "行けば", "間に合います"], "note": "ば: if."},
+    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "(I) should have eaten more.", "en": "(I) should have eaten more.", "options": ["もっと", "食べれば", "よかった"], "note": "ばよかった."},
+    {"id": 39, "type": "order", "instruction": "Build the sentence", "prompt": "(I) have to wash the dishes.", "en": "(I) have to wash the dishes.", "options": ["お皿を", "洗わなければ", "いけない"], "note": "なければいけない."},
+    {"id": 40, "type": "order", "instruction": "Build the sentence", "prompt": "If this book is cheap, (I)'ll buy (it).", "en": "If this book is cheap, (I)'ll buy (it).", "options": ["この本が", "安ければ", "買います"], "note": "Adjective + ければ."},
+    {"id": 41, "type": "tap", "instruction": "Tap the part that says \"it would have been good\"", "options": ["もう少し", "勉強すれば", "よかった"], "answer": 2, "en": "(I) should have studied a little more.", "note": "よかった puts it in the past."},
+    {"id": 42, "type": "tap", "instruction": "Tap the ば clause", "options": ["急がなければ", "電車に", "間に合わない"], "answer": 0, "en": "If (we) don't hurry, (we) won't make the train.", "note": "なければ: if not."}
   ]
 }

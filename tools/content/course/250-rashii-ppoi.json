@@ -1,70 +1,111 @@
 {
   "id": 250,
-  "format": 1,
+  "format": 2,
   "number": "25",
   "kind": "lesson",
-  "jlpt": 3,
+  "jlpt": 4,
   "title": "らしい versus そうだ, and っぽい",
-  "summary": "らしい is a helper adjective for inference, hearsay and \"typical of\". Next to そうだ it is more subjective and takes any noun; っぽい is its casual, often negative cousin.",
+  "summary": "らしい is a helper adjective of the しい kind, the subjective ones. It goes straight after a word or a complete clause, with no change. After a clause it means it appears: that may be what I heard or what I conclude, as in English, while そうだ can only be hearsay. After any noun it likens: ウサギらしい, rabbit-like, without saying it is one; 先生らしい, behaving as a teacher should; らしくない, not like that. っぽい goes only after a word, is more casual, and tends to the negative: 子どもっぽい, childish.",
   "video": "https://www.youtube.com/watch?v=y3KlZ6IwtQ0",
+  "source": "25-らしい-vs-そうだ-そうです-っぽい-ppoi.md",
   "related": [440, 441],
-  "sentences": {},
+  "sentences": {
+    "s1": {"segments": [{"role": "a", "text": "あの動物はウサギだ", "label": "the whole sentence"}, {"role": "b", "text": "そうだ", "engine": "copula", "label": "I've heard"}], "gloss": "[As for that animal, = rabbit] = so (I've heard).", "en": "I've heard that animal is a rabbit."},
+    "s2": {"segments": [{"role": "a", "text": "あの動物はウサギだ", "label": "the whole sentence"}, {"role": "b", "text": "らしい", "engine": "adjective", "label": "it seems"}], "gloss": "[As for that animal, = rabbit] seems.", "en": "It seems that animal is a rabbit."},
+    "s3": {"segments": [{"role": "a", "text": "ウサギだった", "label": "the whole clause"}, {"role": "b", "text": "らしい", "engine": "adjective", "label": "it appears"}], "gloss": "[(∅が) = rabbit was] seems.", "en": "It appears it was a rabbit."},
+    "s4": {"segments": [{"role": "a", "text": "ウサギだった", "label": "the whole clause"}, {"role": "b", "text": "そうだ", "engine": "copula", "label": "I've heard"}], "gloss": "[(∅が) = rabbit was] = so (I've heard).", "en": "I heard it was a rabbit."},
+    "s5": {"segments": [{"role": "flag", "text": "あの動物", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, that animal"}, {"role": "b", "text": "ウサギらしい", "engine": "adjective"}], "gloss": "As for that animal, (∅が) is-rabbit-like.", "en": "That animal is like a rabbit."},
+    "s6": {"segments": [{"role": "flag", "text": "さくら先生", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "she, Sakura-sensei"}, {"role": "b", "text": "先生らしい", "engine": "adjective"}], "gloss": "As for Sakura-sensei, (∅が) is-teacher-like.", "en": "Sakura-sensei behaves the way a teacher should."},
+    "s7": {"segments": [{"role": "flag", "text": "さくら先生", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "she, Sakura-sensei"}, {"role": "b", "text": "先生らしくない", "engine": "adjective"}], "gloss": "As for Sakura-sensei, (∅が) is-not-teacher-like.", "en": "Sakura-sensei doesn't act like a teacher."},
+    "s8": {"segments": [{"role": "flag", "text": "それ", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, what Sakura just said"}, {"role": "b", "text": "さくららしくない", "engine": "adjective"}], "gloss": "As for that, (∅が) is-not-Sakura-like.", "en": "That isn't like you, Sakura."},
+    "s9": {"segments": [{"role": "zero", "particle": "が", "stands": "it, this body"}, {"role": "b", "text": "人間っぽい", "engine": "adjective"}], "gloss": "(∅が) is-human-ish.", "en": "(It) looks very human (more than it really is)."},
+    "s10": {"segments": [{"role": "flag", "text": "あの人", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "he, that person"}, {"role": "b", "text": "子どもっぽい", "engine": "adjective"}], "gloss": "As for that person, (∅が) is-child-ish.", "en": "That person is childish."}
+  },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "Lesson 24 gave you そう. This lesson adds two more words that sit on the same sliding scale between \"it looks\" and \"it is\": **らしい** and **っぽい**."}
+    {"title": "Other ways to say seems", "blocks": [
+      {"type": "text", "text": "In lesson 24 we met the helper adjectival noun **そう**: how something seems, our impression of it, and hearsay."},
+      {"type": "text", "text": "**This lesson looks at other ways to say a similar range of things: らしい and っぽい.** How they work, how they're like そう, and how they're different."}
     ]},
-    {"title": "What らしい is", "blocks": [
-      {"type": "text", "text": "**らしい** is a helper adjective, a member of the **-しい** family (悲しい, 嬉しい, 難しい), a family that expresses personal impressions. It attaches to a single word or a whole sentence **without changing** the form before it."},
-      {"type": "example", "jp": "あの動物はウサギらしい。", "en": "That animal seems to be a rabbit."}
+    {"title": "らしい: a しい adjective", "train": "s2", "blocks": [
+      {"type": "text", "text": "**らしい is a helper adjective.** All real adjectives end in い (ones that don't, like きれい, are really adjectival nouns). **Some of them end in しい, and らしい is one.**"},
+      {"type": "text", "text": "**しい adjectives mostly express subjectivities: not exact, measurable qualities, but things that depend on someone's impression.** 悲しい, sad. 嬉しい, happy. 難しい, difficult, sounds more objective, **but it's still subjective: whether you find a thing hard depends on who you are and what you can do.** That tells us what kind of word らしい is, and how it differs from そう."},
+      {"type": "text", "text": "**Like そう, it can go after a single word or after a complete logical clause or sentence.** And attaching it couldn't be easier: **just put らしい after the word or the clause. Nothing changes.**"},
+      {"type": "text", "text": "**After a single word, it gives our impression of that thing. After a complete clause, it says: it seems to be that way.**"}
     ]},
-    {"title": "After a whole sentence", "blocks": [
-      {"type": "text", "text": "Here らしい means \"it seems that\". The same words can come from two situations, and context decides. Scene 1: people around you tell you about it, so らしい is \"apparently\". Scene 2: you study footprints in the snow yourself, so らしい is \"it seems, from the evidence\"."},
-      {"type": "example", "jp": "みんなの話では、あの動物はウサギらしい。", "en": "From what everyone says, that animal is apparently a rabbit."},
-      {"type": "example", "jp": "足あとを見ると、あの動物はウサギだったらしい。", "en": "Looking at the footprints, it seems that animal was a rabbit."},
-      {"type": "text", "text": "If you want to say only \"I heard\", use **そうだ**: it is clearer. らしい can be heard or inferred."},
-      {"type": "table", "rows": [["Sentence", "Meaning"], ["ウサギだそうだ。", "I heard it is a rabbit."], ["ウサギらしい。", "Heard or worked out: it seems a rabbit."]]},
-      {"type": "example", "jp": "あの店は閉まったらしい。", "en": "That shop seems to have closed."}
+    {"title": "After a clause: らしい versus そうだ", "train": "s1", "blocks": [
+      {"type": "text", "text": "As we know, **そうだ after a complete clause (finished, if it needs it, with its own だ) means we've heard that it's so.** あの動物はウサギだそうだ: I've heard that animal is a rabbit."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "text", "text": "**あの動物はウサギだらしい: it seems that animal is a rabbit.** That can mean the same as ウサギだそうだ. Textbooks get tangled over whether らしい means I've heard or it seems. **It's simple: らしい says it appears, it seems, with exactly the same ambiguity, and lack of it, as in English.**"},
+      {"type": "text", "text": "Say I look at the mysterious animal with a group of people. Later you ask me what it was, and I say ウサギだらしい. **The natural meaning: those people told me it was a rabbit.** Just as in English: it appears that it's a rabbit."},
+      {"type": "train", "sentence": "s3"},
+      {"type": "text", "text": "Now say the rabbit has gone and I'm studying its footprints. You ask what it was, and I say ウサギだったらしい: it appears it was a rabbit. **This time you'd take it that I'm drawing a conclusion from the evidence in front of me.**"},
+      {"type": "text", "text": "**Nothing grammatical about it: context tells you whether らしい means I heard it or I concluded it.**"},
+      {"type": "train", "sentence": "s4"},
+      {"type": "text", "text": "**To be completely clear that it's hearsay, something you heard from other people, say ウサギだったそうだ. That can only mean I heard it from somebody.**"}
     ]},
-    {"title": "After a single noun: likeness and quality", "blocks": [
-      {"type": "text", "text": "Appearance そう cannot follow a plain noun, but **らしい** can follow any noun. It means \"like X\" or \"having the qualities X ought to have\". It does not claim the thing IS X: ウサギらしい動物 is \"a rabbit-like animal\"."},
-      {"type": "example", "jp": "あの人は男らしい。", "en": "That person is manly."},
-      {"type": "example", "jp": "先生らしくない先生だ。", "en": "He is a teacher who does not act like a teacher."},
-      {"type": "example", "jp": "それはさくららしくない。", "en": "That is not like Sakura."}
+    {"title": "After a single word", "train": "s5", "blocks": [
+      {"type": "text", "text": "After a single word, the first difference is this: **そう can't go on a regular noun, only on an adjectival noun. らしい can go on any noun,** and it really comes into its own with regular nouns."},
+      {"type": "text", "text": "As a しい adjective, more subjective, **らしい can liken one thing to another.** あの動物はウサギらしい: that animal is rabbit-like, it's like a rabbit."},
+      {"type": "text", "text": "**Here's the difference from そう, and why そう can't go on a regular noun: with ウサギらしい we aren't necessarily guessing that it is a rabbit.** We may know very well that it isn't, and just say it's like one."},
+      {"type": "example", "jp": "ウサギらしい動物", "en": "a rabbit-like animal"},
+      {"type": "text", "text": "**We can move it in front of a noun, like any adjective.** Again just like English: that animal looks like a rabbit can mean I guess it is one, or it probably isn't, but it looks like one."}
     ]},
-    {"title": "っぽい: the casual one", "blocks": [
-      {"type": "text", "text": "**っぽい** is casual and attaches only to single words, never to a whole sentence. As a tendency, らしい praises (\"as it should be\") while っぽい points to a quality you might not like."},
-      {"type": "example", "jp": "彼は子供っぽい。", "en": "He is childish."},
-      {"type": "example", "jp": "このスープは水っぽい。", "en": "This soup is watery."},
-      {"type": "table", "rows": [["Word", "Meaning"], ["子供らしい", "child-like, as a child should be"], ["子供っぽい", "childish"]]}
+    {"title": "More subjective: the qualities of something", "train": "s6", "blocks": [
+      {"type": "text", "text": "This widens into even more subjective areas. **らしい can say that something has the qualities of something.**"},
+      {"type": "example", "jp": "男らしい男", "en": "a manly man (a man with the qualities of a man)"},
+      {"type": "text", "text": "**About someone who isn't a teacher, 先生らしい says that person is like a teacher.** We may or may not be guessing she is one. **But if we know Sakura-sensei is a teacher, さくら先生は先生らしい says she behaves like one:** she has the right qualities and manner for it."},
+      {"type": "train", "sentence": "s7"},
+      {"type": "text", "text": "**The other way round, さくら先生は先生らしくない: we know she's a teacher, but she doesn't act like one.**"},
+      {"type": "train", "sentence": "s8"},
+      {"type": "text", "text": "If Sakura, usually a very sweet girl, says something unpleasant, we might say **それはさくららしくない: that isn't like you, Sakura.**"},
+      {"type": "text", "text": "**With らしい we aren't just guessing whether something is delicious or interesting, which experience can confirm. We're talking about our impressions, beliefs and feelings about a thing.** So in some areas it overlaps with そうだ, and in others it goes further, into subtler, more subjective ground."}
     ]},
-    {"title": "Side by side", "blocks": [
-      {"type": "text", "text": "The same word can mean different things depending on what it follows, so compare them in one table."},
-      {"type": "table", "rows": [["Word", "After a sentence?", "After a plain noun?", "Feel"], ["そう (looks)", "no", "no", "how it looks"], ["そうだ (heard)", "yes", "yes (with だ)", "I heard"], ["らしい", "yes", "yes", "seems / typical of"], ["っぽい", "no", "yes", "-ish, casual, often negative"]]},
-      {"type": "keypoints", "items": ["**Sentence + らしい**: it seems / apparently (inference or hearsay).", "**Noun + らしい**: like / typical of that noun.", "**Noun + っぽい**: -ish, often a little negative; casual.", "For clear hearsay use **そうだ**; appearance そう takes no plain nouns."]}
+    {"title": "っぽい", "train": "s10", "blocks": [
+      {"type": "text", "text": "**っぽい is a small っ followed by ぽい,** giving a little break before it. For childish, we might say 子どもっぽい."},
+      {"type": "text", "text": "**It works much like らしい, and it's also a helper adjective. It's far more casual,** and we mostly hear it just like that: 子どもっぽい, ウサギっぽい."},
+      {"type": "text", "text": "**っぽい can't go at the end of a complete clause. It only attaches to a word.**"},
+      {"type": "text", "text": "Besides being colloquial, it leans a different way: **らしい tends to suggest a quality something ought to have; っぽい often suggests the opposite, a quality you'd rather it didn't have.** There's no hard rule, and you'll hear them used the other way round, but that's the tendency."},
+      {"type": "table", "rows": [["Word", "Leans", "Feel"], ["子どもらしい", "positive", "child-like, as a child should be"], ["子どもっぽい", "negative", "childish"]]},
+      {"type": "train", "sentence": "s9"},
+      {"type": "text", "text": "Showing her new body for the first time, Cure Dolly asked, 人間っぽいね? **Not quite disparaging, but the sense was: in this body I look more human than I really am, don't I?**"},
+      {"type": "keypoints", "title": "Remember", "items": ["らしい is a helper adjective of the しい kind: the subjective ones.", "It goes straight after a word or a complete clause. Nothing changes.", "Clause + らしい: it appears. Context says whether I heard it or concluded it: ウサギだったらしい.", "Clause + そうだ can only be hearsay: ウサギだったそうだ.", "そう can't go on a regular noun; らしい can go on any noun.", "Noun + らしい likens, without saying it is one: ウサギらしい動物, a rabbit-like animal.", "It can mean having the right qualities: 先生らしい, behaving as a teacher should; らしくない, not like that.", "っぽい: only after a word, casual, and tends to the negative. 子どもらしい is child-like; 子どもっぽい is childish."]}
     ]}
   ],
   "questions": [
-    {"id": 20, "type": "choice", "instruction": "What does this say?", "prompt": "雨が降ったらしい。", "options": ["It is typical of rain", "It looks like rain is coming", "It seems that it rained", "It is watery"], "answer": 2, "note": "Sentence + らしい: it seems (inference or hearsay).", "en": "It seems it rained."},
-    {"id": 42, "type": "choice", "instruction": "Fill the gap (\"as a teacher should be\": praise)", "prompt": "田中さんはとても先生＿＿。", "options": ["らしい", "っぽい", "そう", "ようだ"], "answer": 0, "note": "Noun + らしい: having the qualities it ought to have.", "en": "Mr. Tanaka is very much like a teacher should be."},
-    {"id": 22, "type": "choice", "instruction": "Fill the gap (a complaint: too watery)", "prompt": "このジュースは水＿＿。", "options": ["らしい", "そう", "ようだ", "っぽい"], "answer": 3, "note": "Noun + っぽい: -ish, often a little negative.", "en": "This juice is watery."},
-    {"id": 23, "type": "choice", "instruction": "Fill the gap (a typical spring day, as it should be)", "prompt": "今日は春＿＿天気ですね。", "options": ["っぽい", "らしい", "そう", "ようだ"], "answer": 1, "note": "Noun + らしい praises: it is just what it should be.", "en": "Today is a real spring day, isn't it?"},
-    {"id": 24, "type": "choice", "instruction": "Fill the gap (it seems that)", "prompt": "あの店は明日休む＿＿。", "options": ["っぽい", "らしい", "たい", "ような"], "answer": 1, "note": "らしい follows a whole sentence and means \"it seems\".", "en": "That shop seems to be closed tomorrow."},
-    {"id": 25, "type": "choice", "instruction": "Which is clearer if you only want to say \"I heard\"?", "prompt": "", "options": ["らしい", "っぽい", "みたい", "そうだ"], "answer": 3, "note": "らしい can also be inference; そうだ is clearly hearsay."},
-    {"id": 26, "type": "choice", "instruction": "Which one can NOT follow a whole sentence?", "prompt": "", "options": ["っぽい", "らしい", "そうだ", "ようだ"], "answer": 0, "note": "っぽい attaches only to single words."},
-    {"id": 27, "type": "choice", "instruction": "What does this say?", "prompt": "それは兄らしくない。", "options": ["That is not my brother's", "My brother does not like it", "That is not typical of my older brother", "My brother is not there"], "answer": 2, "note": "Noun + らしくない: not like that person.", "en": "That is not like my older brother."},
-    {"id": 43, "type": "choice", "instruction": "Which is the present negative of 学生らしい?", "prompt": "", "options": ["学生らしいない", "学生らしでない", "学生らしくない", "学生らしないです"], "answer": 2, "note": "らしい is an い-adjective: らしくない."},
-    {"id": 29, "type": "choice", "instruction": "Which says \"It seems that he went home\"?", "prompt": "", "options": ["彼は帰ったらしい", "彼は帰るっぽい", "彼は帰ったらしだ", "彼は帰ったらしく"], "answer": 0, "note": "Past plain + らしい."},
-    {"id": 30, "type": "choice", "instruction": "Which one is casual and often a little negative?", "prompt": "", "options": ["らしい", "そうだ", "ようだ", "っぽい"], "answer": 3, "note": "っぽい points at a quality you may not like."},
-    {"id": 31, "type": "choice", "instruction": "Which one means \"childish\"?", "prompt": "", "options": ["子供らしい", "子供っぽい", "子供そう", "子供のような"], "answer": 1, "note": "っぽい points at a quality you might not like; 子供らしい is \"as a child should be\"."},
-    {"id": 32, "type": "choice", "instruction": "True or false?", "prompt": "っぽい can attach to a whole sentence.", "options": ["True", "False"], "answer": 1, "note": "っぽい attaches to single words only."},
-    {"id": 33, "type": "choice", "instruction": "True or false?", "prompt": "Noun + らしい can mean \"typical of that noun\".", "options": ["True", "False"], "answer": 0, "note": "男らしい: manly."},
-    {"id": 34, "type": "choice", "instruction": "True or false?", "prompt": "らしい tends to praise, while っぽい often points to a quality you might not like.", "options": ["True", "False"], "answer": 0, "note": "As a tendency, yes.", "en": "\"Typical of\" tends to praise; \"-ish\" often points to a quality you might not like."},
-    {"id": 35, "type": "tap", "instruction": "Tap the word that means \"typical of\"", "options": ["あの人は", "父親らしい", "人です"], "answer": 1, "note": "Noun + らしい.", "en": "That person is fatherly."},
-    {"id": 36, "type": "tap", "instruction": "Tap the casual \"-ish\" word", "options": ["この色は", "赤っぽい"], "answer": 1, "note": "Noun + っぽい.", "en": "This color is reddish."},
-    {"id": 37, "type": "tap", "instruction": "Tap the word that marks inference (\"it seems\")", "options": ["雨が", "降る", "らしい"], "answer": 2, "note": "Sentence + らしい.", "en": "It seems it will rain."},
-    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "This shop seems to be closed tomorrow.", "options": ["この店は", "明日", "休みらしい"], "note": "Noun + らしい.", "en": "This shop seems to be closed tomorrow.", "alt": [["明日", "この店は", "休みらしい"]]},
-    {"id": 39, "type": "order", "instruction": "Build the sentence", "prompt": "This tea is a bit watery.", "options": ["このお茶は", "ちょっと", "水っぽい"], "note": "Noun + っぽい.", "en": "This tea is a bit watery."},
-    {"id": 40, "type": "order", "instruction": "Build the sentence", "prompt": "That is not like you.", "options": ["それは", "あなたらしく", "ない"], "note": "らしい → らしくない.", "en": "That is not like you."},
-    {"id": 41, "type": "order", "instruction": "Build the sentence", "prompt": "She is very childish.", "options": ["彼女は", "とても", "子供っぽい"], "note": "Noun + っぽい.", "en": "She is very childish.", "alt": [["とても", "彼女は", "子供っぽい"]]}
+    {"id": 44, "type": "train", "instruction": "Build the train: it seems", "sentence": "s2", "distractors": [{"role": "b", "text": "っぽい", "engine": "adjective"}, {"role": "b", "text": "らしいだ", "engine": "copula"}], "note": "A complete sentence + らしい."},
+    {"id": 45, "type": "train", "instruction": "Build the train: you heard it from someone", "sentence": "s4", "distractors": [{"role": "b", "text": "らしい", "engine": "adjective"}, {"role": "a", "text": "ウサギ", "label": "the whole clause"}], "note": "Only hearsay: そうだ."},
+    {"id": 46, "type": "train", "instruction": "Build the train", "sentence": "s5", "distractors": [{"role": "b", "text": "ウサギそうだ", "engine": "copula"}, {"role": "a", "text": "あの動物", "particle": "を"}], "note": "らしい goes on any noun; そう can't."},
+    {"id": 47, "type": "train", "instruction": "Build the train", "sentence": "s7", "distractors": [{"role": "b", "text": "先生らしいない", "engine": "adjective"}, {"role": "b", "text": "先生そうじゃない", "engine": "adjective"}], "note": "らしい → らしくない."},
+    {"id": 48, "type": "train", "instruction": "Build the train", "sentence": "s8", "distractors": [{"role": "b", "text": "さくらっぽい", "engine": "adjective"}, {"role": "flag", "text": "それ", "particle": "も"}], "note": "Not like Sakura: らしくない."},
+    {"id": 49, "type": "train", "instruction": "Build the train", "sentence": "s10", "distractors": [{"role": "b", "text": "子どもらしい", "engine": "adjective"}, {"role": "b", "text": "子どもぽい", "engine": "adjective"}], "note": "Childish: っぽい, with its small っ."},
+    {"id": 50, "type": "gap", "instruction": "Complete the sentence: it seems", "sentence": "s2", "blank": {"segment": 1, "part": "text"}, "options": ["らしい", "っぽい"], "answer": 0, "why": {"っぽい": "っぽい can't go after a complete clause, only after a word."}, "note": "Clause + らしい."},
+    {"id": 51, "type": "gap", "instruction": "Make it clear you heard it from someone", "sentence": "s4", "blank": {"segment": 1, "part": "text"}, "options": ["そうだ", "らしい"], "answer": 0, "why": {"らしい": "らしい says it appears: it could be what I heard or what I worked out from the evidence. Only そうだ is clearly hearsay."}, "note": "Only hearsay: そうだ."},
+    {"id": 52, "type": "gap", "instruction": "Complete the word", "sentence": "s5", "blank": {"segment": 2, "part": "end", "chars": 3}, "options": ["らしい", "そうだ"], "answer": 0, "why": {"そうだ": "そう can't go on a regular noun like ウサギ, only on an adjectival noun."}, "note": "らしい goes on any noun."},
+    {"id": 53, "type": "gap", "instruction": "Make らしい negative", "sentence": "s7", "blank": {"segment": 2, "part": "end", "chars": 5}, "options": ["らしくない", "らしいない", "らしじゃない"], "answer": 0, "why": {"らしいない": "らしい is an adjective: its い becomes く before ない.", "らしじゃない": "じゃない belongs to nouns. An adjective's negative is くない."}, "note": "らしい → らしくない."},
+    {"id": 54, "type": "gap", "instruction": "He's acting childish, and you don't like it", "sentence": "s10", "blank": {"segment": 2, "part": "end", "chars": 3}, "options": ["っぽい", "らしい"], "answer": 0, "why": {"らしい": "子どもらしい leans positive: child-like, as a child should be."}, "note": "っぽい tends to the negative: childish."},
+    {"id": 55, "type": "unmask", "instruction": "At the zoo, someone points and says:", "sentence": "s5", "options": ["That animal", "A rabbit", "I, the speaker"], "answer": 0, "why": {"A rabbit": "ウサギ is inside the engine: rabbit-like. The animal itself may not be a rabbit at all.", "I, the speaker": "It's the animal that is rabbit-like, not the person looking."}, "note": "(That animal) is rabbit-like."},
+    {"id": 56, "type": "unmask", "instruction": "Sakura says something unkind. Her friend says:", "sentence": "s8", "options": ["What Sakura just said", "Sakura", "The friend"], "answer": 0, "why": {"Sakura": "さくら is inside the engine: Sakura-like. What isn't Sakura-like is what she said.", "The friend": "The friend is the speaker, judging what Sakura said."}, "note": "(What you said) isn't like you."},
+    {"id": 20, "type": "choice", "instruction": "What does this say?", "prompt": "雨が降ったらしい。", "en": "It seems it rained.", "options": ["It is typical of rain", "It looks as if it's about to rain", "It seems that it rained"], "answer": 2, "why": {"It is typical of rain": "らしい is after a complete clause, 雨が降った: it seems that.", "It looks as if it's about to rain": "That would be 降りそうだ, そう on the い-stem."}, "note": "Clause + らしい: it seems."},
+    {"id": 42, "type": "choice", "instruction": "Fill the gap (praise: as a teacher should be)", "prompt": "田中さんはとても先生＿＿。", "en": "Mr. Tanaka is very much like a teacher should be.", "options": ["らしい", "っぽい", "そうだ"], "answer": 0, "why": {"っぽい": "っぽい tends to the negative: it wouldn't sound like praise.", "そうだ": "そう can't go on a regular noun like 先生."}, "note": "Noun + らしい: the qualities it ought to have."},
+    {"id": 22, "type": "choice", "instruction": "Fill the gap (a complaint: too watery)", "prompt": "このジュースは水＿＿。", "en": "This juice is watery.", "options": ["らしい", "そうだ", "っぽい"], "answer": 2, "why": {"らしい": "らしい leans positive: what something ought to be. Watery juice is a complaint.", "そうだ": "そう can't go on a regular noun like 水."}, "note": "っぽい: -ish, often negative."},
+    {"id": 23, "type": "choice", "instruction": "Fill the gap (a real spring day, as it should be)", "prompt": "今日は春＿＿天気ですね。", "en": "Today is real spring weather, isn't it?", "options": ["っぽい", "らしい", "そうな"], "answer": 1, "why": {"っぽい": "っぽい tends to the negative: spring-ish.", "そうな": "そう can't go on a regular noun like 春."}, "note": "らしい: just what it should be."},
+    {"id": 24, "type": "choice", "instruction": "Fill the gap (it seems that)", "prompt": "あの店は明日休む＿＿。", "en": "It seems that shop is closed tomorrow.", "options": ["っぽい", "らしい", "たい"], "answer": 1, "why": {"っぽい": "っぽい can't go after a complete clause.", "たい": "たい goes on a verb's stem: want to. It doesn't say it seems."}, "note": "Clause + らしい: it seems."},
+    {"id": 25, "type": "choice", "instruction": "Which is unambiguous if you only mean \"I heard\"?", "prompt": "", "options": ["らしい", "っぽい", "そうだ"], "answer": 2, "why": {"らしい": "らしい is it appears: it could be heard or concluded from evidence.", "っぽい": "っぽい goes only after a word: -ish."}, "note": "そうだ can only be hearsay."},
+    {"id": 26, "type": "choice", "instruction": "Which one can NOT follow a complete clause?", "prompt": "", "options": ["っぽい", "らしい", "そうだ"], "answer": 0, "why": {"らしい": "らしい goes after a word or a complete clause.", "そうだ": "Hearsay そうだ goes after a complete clause."}, "note": "っぽい: only after a word."},
+    {"id": 27, "type": "choice", "instruction": "What does this say?", "prompt": "それは兄らしくない。", "en": "That isn't like my older brother.", "options": ["That isn't my brother's", "My brother doesn't like it", "That isn't like my older brother", "My brother isn't there"], "answer": 2, "why": {"That isn't my brother's": "Belonging would be 兄の. らしくない is not like.", "My brother doesn't like it": "Liking would be 好き. らしい is about qualities.", "My brother isn't there": "Being there would be いない."}, "note": "Noun + らしくない: not like that person."},
+    {"id": 43, "type": "choice", "instruction": "Which is the negative of 学生らしい?", "prompt": "", "options": ["学生らしいない", "学生らしでない", "学生らしくない"], "answer": 2, "why": {"学生らしいない": "らしい is an adjective: its い becomes く before ない.", "学生らしでない": "でない belongs to nouns. An adjective takes くない."}, "note": "らしい → らしくない."},
+    {"id": 29, "type": "choice", "instruction": "Which says \"It seems he went home\"?", "prompt": "", "options": ["彼は帰ったらしい", "彼は帰るっぽい", "彼は帰ったらしだ"], "answer": 0, "why": {"彼は帰るっぽい": "っぽい can't go after a complete clause; 帰る is also not past.", "彼は帰ったらしだ": "らしい is an adjective: it stays らしい, no だ."}, "note": "Clause + らしい, unchanged."},
+    {"id": 30, "type": "choice", "instruction": "Which one is casual and tends to the negative?", "prompt": "", "options": ["らしい", "そうだ", "っぽい"], "answer": 2, "why": {"らしい": "らしい tends to the positive: the quality something ought to have.", "そうだ": "そうだ is seems or hearsay: no leaning either way."}, "note": "っぽい: casual, often negative."},
+    {"id": 31, "type": "choice", "instruction": "Which one means \"childish\"?", "prompt": "", "options": ["子どもらしい", "子どもっぽい", "子どもそう"], "answer": 1, "why": {"子どもらしい": "子どもらしい leans positive: child-like, as a child should be.", "子どもそう": "そう can't go on a regular noun like 子ども."}, "note": "っぽい: childish."},
+    {"id": 32, "type": "choice", "instruction": "True or false?", "prompt": "っぽい can go after a complete clause.", "options": ["True", "False"], "answer": 1, "why": {"True": "っぽい only attaches to a word. らしい can go after a word or a clause."}, "note": "っぽい: only after a word."},
+    {"id": 33, "type": "choice", "instruction": "True or false?", "prompt": "Noun + らしい can mean having the qualities of that noun.", "options": ["True", "False"], "answer": 0, "why": {"False": "It can: 男らしい男 is a manly man, a man with the qualities of a man."}, "note": "男らしい: manly."},
+    {"id": 34, "type": "choice", "instruction": "True or false?", "prompt": "らしい tends to praise, while っぽい often points to a quality you'd rather not see.", "en": "(らしい: as it should be; っぽい: -ish.)", "options": ["True", "False"], "answer": 0, "why": {"False": "As a tendency it's true, though not a hard rule: you'll sometimes hear them the other way round."}, "note": "A tendency, not a law."},
+    {"id": 35, "type": "tap", "instruction": "Tap the word that means \"as it should be\"", "options": ["あの人は", "父親らしい", "人です"], "answer": 1, "en": "That person is a fatherly person.", "note": "Noun + らしい."},
+    {"id": 36, "type": "tap", "instruction": "Tap the casual \"-ish\" word", "options": ["この色は", "赤っぽい"], "answer": 1, "en": "This color is reddish.", "note": "Noun + っぽい."},
+    {"id": 37, "type": "tap", "instruction": "Tap the word that says \"it seems\"", "options": ["雨が", "降る", "らしい"], "answer": 2, "en": "It seems it will rain.", "note": "Clause + らしい."},
+    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "It seems this shop is closed tomorrow.", "en": "It seems this shop is closed tomorrow.", "options": ["この店は", "明日", "休みらしい"], "alt": [["明日", "この店は", "休みらしい"]], "note": "Noun + らしい."},
+    {"id": 39, "type": "order", "instruction": "Build the sentence", "prompt": "This tea is a bit watery.", "en": "This tea is a bit watery.", "options": ["このお茶は", "ちょっと", "水っぽい"], "note": "Noun + っぽい."},
+    {"id": 40, "type": "order", "instruction": "Build the sentence", "prompt": "That isn't like you.", "en": "That isn't like you.", "options": ["それは", "あなたらしく", "ない"], "note": "らしい → らしくない."},
+    {"id": 41, "type": "order", "instruction": "Build the sentence", "prompt": "She is very childish.", "en": "She is very childish.", "options": ["彼女は", "とても", "子どもっぽい"], "note": "Noun + っぽい."}
   ]
 }

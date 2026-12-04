@@ -1,68 +1,105 @@
 {
   "id": 330,
-  "format": 1,
+  "format": 2,
   "number": "33",
   "kind": "lesson",
   "jlpt": 4,
   "title": "Limiting terms: だけ, しか, ばかり, のみ",
-  "summary": "Four ways to say \"only\", each with its own mood: だけ is neutral, しか feels too little, ばかり feels a lot, のみ is formal.",
+  "summary": "だけ is a noun meaning limit: 千円だけ持っている, a thousand yen is the limit of what I have. しか means the opposite, more than, and is only used with a negative: 千円しか持っていない, I don't have more than a thousand yen, with the stress on what I lack; にげるしかない, nothing for it but to run. できるだけ is to the limit of the possible; だけあって is precisely and only because. On a scale: パンしか売らない (too little), パンだけ売る (neutral), パンばかり売る (an awful lot). のみ is a formal, written だけ.",
   "video": "https://www.youtube.com/watch?v=OoJLexUR_o0",
+  "source": "33-limiting-terms-だけ-しか-ばかり-のみ.md",
   "related": [567, 488, 328],
-  "sentences": {},
+  "sentences": {
+    "s1": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "千円だけ"}, {"role": "b", "text": "持っている", "engine": "verb"}], "gloss": "(∅が) thousand-yen-limit have.", "en": "(I) only have a thousand yen."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "千円しか"}, {"role": "b", "text": "持っていない", "engine": "adjective"}], "gloss": "(∅が) more-than-thousand-yen don't have.", "en": "(I) don't have more than a thousand yen."},
+    "s3": {"segments": [{"role": "zero", "particle": "が", "stands": "we"}, {"role": "white", "text": "にげるしか"}, {"role": "b", "text": "ない", "engine": "adjective"}], "gloss": "(∅が) more-than-running isn't.", "en": "There's nothing for it but to run."},
+    "s4": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "できるだけ"}, {"role": "b", "text": "勉強します", "engine": "verb"}], "gloss": "(∅が) possible-limit study.", "en": "(I)'ll study as much as (I) can."},
+    "s5": {"segments": [{"role": "linked", "text": "留学しただけあって"}, {"role": "flag", "text": "英語", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, her English"}, {"role": "b", "text": "うまい", "engine": "adjective"}], "gloss": "Studied-abroad-limit being, as for English, (∅が) is-excellent.", "en": "Precisely because she studied abroad, her English is excellent."},
+    "s6": {"segments": [{"role": "linked", "text": "安いだけあって"}, {"role": "zero", "particle": "が", "stands": "it"}, {"role": "white", "text": "すぐに"}, {"role": "b", "text": "壊れちゃった", "engine": "verb"}], "gloss": "Cheap-limit being, (∅が) right away broke.", "en": "Precisely because it was cheap, it broke right away."},
+    "s7": {"segments": [{"role": "flag", "text": "あのお店", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, that shop"}, {"role": "white", "text": "パンだけ"}, {"role": "b", "text": "売る", "engine": "verb"}], "gloss": "As for that shop, (∅が) bread-limit sells.", "en": "That shop only sells bread."},
+    "s8": {"segments": [{"role": "flag", "text": "あのお店", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, that shop"}, {"role": "white", "text": "パンしか"}, {"role": "b", "text": "売らない", "engine": "adjective"}], "gloss": "As for that shop, (∅が) more-than-bread doesn't sell.", "en": "That shop doesn't sell anything but bread."},
+    "s9": {"segments": [{"role": "flag", "text": "あのお店", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, that shop"}, {"role": "white", "text": "パンばかり"}, {"role": "b", "text": "売る", "engine": "verb"}], "gloss": "As for that shop, (∅が) bread-nothing-but sells.", "en": "That shop sells nothing but bread (an awful lot of it)."},
+    "s10": {"segments": [{"role": "flag", "text": "あのお店", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, that shop"}, {"role": "white", "text": "パンのみ"}, {"role": "b", "text": "売る", "engine": "verb"}], "gloss": "As for that shop, (∅が) bread-only sells.", "en": "That shop sells only bread. (formal)"}
+  },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "All four mean \"only\" in English, which is why they confuse people. In Japanese each one has a character."}
+    {"title": "Terms of limitation", "blocks": [
+      {"type": "text", "text": "This lesson is about the limiting words **だけ, しか, ばかり** (it had its own lesson, 27; here we see how it fits in) **and のみ.** のみ is very easy, and you won't need to use it, but you do need to understand it."},
+      {"type": "text", "text": "**Many people find these words confusing, but only because they're taught confusingly.** Once you see how they really work, they aren't hard at all."}
     ]},
-    {"title": "だけ: the limit", "blocks": [
-      {"type": "text", "text": "**だけ** is a noun meaning \"limit\". It adds no feeling: just where something stops."},
-      {"type": "example", "jp": "千円だけ持っている。", "en": "I have a thousand yen, no more (a plain fact)."},
-      {"type": "text", "text": "Two common phrases: **できるだけ** (to the limit of what is possible: as much as I can) and **だけあって** (precisely because of that limit)."},
-      {"type": "example", "jp": "できるだけ勉強します。", "en": "I will study as much as I can."},
-      {"type": "example", "jp": "留学しただけあって、英語がうまい。", "en": "Precisely because she studied abroad, her English is good."},
-      {"type": "example", "jp": "安いだけあって、すぐに壊れてしまった。", "en": "Precisely because it was cheap, it broke right away."},
-      {"type": "text", "text": "The textbook gloss \"no wonder\" only fits the good result. The second sentence shows the real meaning: the result matches the cause, good or bad."}
+    {"title": "だけ: limit", "train": "s1", "blocks": [
+      {"type": "text", "text": "**だけ means limit.** We're sometimes told it means only, and in its most basic use, only is what we'd say in English. **But for its other uses it matters that it really means limit.**"},
+      {"type": "text", "text": "**千円だけ持っている: I have a thousand-yen limit, a thousand yen is the limit of what I have.**"},
+      {"type": "text", "text": "**だけ is a noun, and 千円 in front of it describes it.** A limit of a thousand yen: a thousand yen is all I have. Simple enough. We'll come back to だけ."}
     ]},
-    {"title": "しか: nothing beyond (always negative)", "blocks": [
-      {"type": "text", "text": "**しか** means \"more than\" and is used with a **negative** ending, so the sentence says \"not more than\". It feels like \"too little\"."},
-      {"type": "example", "jp": "千円しか持っていない。", "en": "I have only a thousand yen (that is not much)."},
-      {"type": "example", "jp": "もう逃げるしかない。", "en": "There is nothing to do but run."}
+    {"title": "しか: more than", "train": "s2", "blocks": [
+      {"type": "text", "text": "**しか confuses people because they're led to think it means more or less the same as だけ. In fact it means the opposite: しか means more than.**"},
+      {"type": "text", "text": "**Understand that and しか never confuses you. The point is, it's only ever used in negative sentences,** always with a ない or ありません, **so it ends up saying not more than.** That's what makes it so like だけ; but if we don't know it means more than, its place in the sentence makes no sense."},
+      {"type": "table", "rows": [["Japanese", "Says"], ["千円だけ持っている", "a thousand yen is the limit of what I have"], ["千円しか持っていない", "I don't have more than a thousand yen"]]},
+      {"type": "text", "text": "**It's like English: I only have a thousand yen, or I don't have any more than a thousand yen. The difference is exactly the same in Japanese.**"},
+      {"type": "text", "text": "**だけ says nothing about whether a thousand yen is a lot or a little:** that's what I have, and that's all. **しか...ない stresses that it may be too little,** or that if you wanted more, you won't get it. **All the emphasis is on what I don't have, not on what I do have.**"},
+      {"type": "train", "sentence": "s3"},
+      {"type": "text", "text": "**しか...ない also works like this: 逃げる (にげる) is run away, escape, and にげるしかない is there's nothing for it but to run.** Just as 千円しかない is (I) have nothing more than a thousand yen, **にげるしかない is there's nothing we can do other than, more than, run.**"}
     ]},
-    {"title": "ばかり: so much of one thing", "blocks": [
-      {"type": "text", "text": "**ばかり** exaggerates the other way: \"just that\", with a feel of abundance (lesson 27)."},
-      {"type": "example", "jp": "この店はパンばかり売っている。", "en": "This shop sells nothing but bread (so much bread)."}
+    {"title": "Other uses of だけ", "train": "s4", "blocks": [
+      {"type": "text", "text": "**One of the commonest is できるだけ: as much as possible, if at all possible.** If we think だけ means only, we get confused here. **It's the same だけ: できるだけ is to the limit of the possible.**"},
+      {"type": "text", "text": "**できるだけ勉強します: I'll study as much as I can, to the limit of what's possible.**"},
+      {"type": "train", "sentence": "s5"},
+      {"type": "text", "text": "**You'll also often see だけあって. あって is ある, be.** We're usually told it means something like not for nothing."},
+      {"type": "text", "text": "**留学しただけあって英語はうまい: literally, because of the limit of her having studied abroad, her English is excellent.** The because is the て-form, which often gives the cause of what follows. **We're given: not for nothing did she study abroad. What it really says: precisely, and only, because she studied abroad, her English is excellent.**"},
+      {"type": "train", "sentence": "s6"},
+      {"type": "text", "text": "Hair-splitting? Take 安いだけあってすぐに壊れちゃった. **Not for nothing was it cheap, it broke quickly makes no sense. It says: precisely because it was cheap, it broke quickly.**"},
+      {"type": "text", "text": "**だけ limits it down to something precise.** And here's the only: only by studying abroad would you get that good; only something really cheap would break that fast. **だけあって: it is so because of, and limited to, this fact.**"}
     ]},
-    {"title": "のみ: written and formal", "blocks": [
-      {"type": "text", "text": "**のみ** means the same as だけ but belongs to signs, rules and writing. Recognize it; you will rarely say it."},
-      {"type": "example", "jp": "会員のみ入場できます。", "en": "Members only may enter."}
+    {"title": "ばかり on the scale", "train": "s7", "blocks": [
+      {"type": "text", "text": "**ばかり expresses the same kind of limit: just such-and-such.** Let's compare it with the other two."},
+      {"type": "train", "sentence": "s8"},
+      {"type": "train", "sentence": "s9"},
+      {"type": "text", "text": "**パンばかり売る again says that shop only sells bread, but as we know from lesson 27, what we likely mean is it sells an awful lot of bread.** It may not even be true that it sells only bread: ばかり can be a hyperbole. 東京は外人ばかりだ doesn't mean there are no Japanese people in Tokyo."},
+      {"type": "table", "title": "A sliding scale", "rows": [["Said", "Feel"], ["パンしか売らない", "only bread is too little"], ["パンだけ売る", "neutral: only bread"], ["パンばかり売る", "an awful lot of bread"]]},
+      {"type": "text", "text": "**パンしか売らない suggests only bread is too little:** maybe we want something else and can't get it. **パンだけ売る has no such hint.** It could mean the shop specializes in bread, so it's very good, or that we can't get anything else: it's just neutral."},
+      {"type": "text", "text": "**パンばかり売る suggests there's a great deal of bread there,** so much that we might say, as a hyperbole, there's nothing else, though with ばかり there could be."}
     ]},
-    {"title": "Side by side", "blocks": [
-      {"type": "text", "text": "The same shop and the same bread, with four different feelings."},
-      {"type": "table", "rows": [["Sentence", "Feel"], ["パンだけ売る", "Only bread; neutral"], ["パンしか売らない", "Only bread; that is too little"], ["パンばかり売る", "Only bread; so much of it"], ["パンのみ販売", "Only bread; formal sign"]]},
-      {"type": "keypoints", "items": ["**だけ**: neutral limit.", "**しか + negative**: not more than; feels scarce.", "**ばかり**: just that, abundance.", "**のみ**: formal だけ."]}
+    {"title": "のみ", "train": "s10", "blocks": [
+      {"type": "text", "text": "**のみ is very easy: it just means だけ in its simplest sense. パンだけ売る and パンのみ売る mean the same: only sells bread, with no special hint.**"},
+      {"type": "text", "text": "**のみ is formal, mostly written.** Unless you're aiming for very formal Japanese, you won't need it. **But know it: if a sign says only members may enter, knowing のみ means だけ could save a lot of embarrassment.** That's just the formal, official kind of place where のみ is used."},
+      {"type": "keypoints", "title": "Remember", "items": ["だけ is a noun meaning limit: 千円だけ持っている, a thousand yen is the limit of what I have.", "しか means more than, and is only used with a negative: 千円しか持っていない, not more than. The stress is on what is lacking.", "しか...ない: にげるしかない, there's nothing for it but to run.", "できるだけ: to the limit of the possible, as much as I can.", "だけあって: precisely, and only, because. 留学しただけあって英語はうまい.", "A scale: パンしか売らない (too little), パンだけ売る (neutral), パンばかり売る (an awful lot).", "のみ is a formal, written だけ: signs and notices."]}
     ]}
   ],
   "questions": [
-    {"type": "choice", "instruction": "What feeling does this have?", "prompt": "ケーキを一つだけ食べた。", "options": ["Far too little", "A neutral fact: just one", "A great deal of cake", "A formal sign"], "answer": 1, "note": "だけ is a plain limit.", "en": "I ate just one cake.", "id": 21},
-    {"type": "choice", "instruction": "What feeling does this have?", "prompt": "ケーキを一つしか食べなかった。", "options": ["It was too little", "It was plenty", "A neutral fact", "A formal notice"], "answer": 0, "note": "しか + negative: scarcity.", "en": "I ate only one cake (that was too few).", "id": 22},
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "今日は朝ごはんを少し＿＿食べなかった。", "options": ["だけ", "ばかり", "のみ", "しか"], "answer": 3, "note": "しか needs a negative ending.", "en": "I ate only a little breakfast today.", "id": 23},
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "弟はゲーム＿＿している。勉強はしない。", "options": ["しか", "まで", "ばかり", "ほど"], "answer": 2, "note": "ばかり: nothing but one thing, in abundance.", "en": "My little brother does nothing but play games. He does not study.", "id": 24},
-    {"type": "choice", "instruction": "Which sentence feels like \"there were too few students\"?", "prompt": "", "options": ["学生が三人だけ来た。", "学生が三人しか来なかった。", "学生ばかり来た。", "学生のみ来た。"], "answer": 1, "note": "しか + negative: scarcity.", "id": 25},
-    {"type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["水しか飲む。", "水しか飲まない。", "水だけ飲む。", "水ばかり飲む。"], "answer": 0, "note": "しか needs a negative ending.", "id": 26},
-    {"type": "choice", "instruction": "Which sentence sounds the most formal, like a sign?", "prompt": "", "options": ["学生だけ入れる。", "学生ばかり入る。", "学生しか入れない。", "学生のみ入れます。"], "answer": 3, "note": "のみ is a written, formal だけ.", "id": 27},
-    {"type": "choice", "instruction": "What does できるだけ mean?", "prompt": "できるだけ早く返事をください。", "options": ["Only when it is possible", "It is impossible", "As much as possible", "Never"], "answer": 2, "note": "To the limit of what is possible.", "en": "Please reply as soon as possible.", "id": 28},
-    {"type": "choice", "instruction": "What does だけあって say?", "prompt": "毎日練習しているだけあって、ピアノが上手だ。", "options": ["Although he practices, he is bad", "Precisely because of the cause, the result follows", "Practice is the only thing he does", "He wants to practice"], "answer": 1, "note": "だけあって: precisely because of that.", "en": "Precisely because he practices every day, he is good at the piano.", "id": 29},
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "田中さんは十年住んだ＿＿、道をよく知っている。", "options": ["だけあって", "だけなのに", "しかなくて", "のみで"], "answer": 0, "note": "A result that fits its cause.", "en": "Precisely because he lived there for ten years, Mr. Tanaka knows the streets well.", "id": 30},
-    {"type": "choice", "instruction": "What feeling does ばかり give?", "prompt": "彼は肉ばかり食べている。", "options": ["Too little", "A formal tone", "A plain fact", "Too much of one thing"], "answer": 3, "note": "ばかり: a feeling of abundance.", "en": "He eats nothing but meat.", "id": 31},
-    {"type": "choice", "instruction": "True or false?", "prompt": "しか can be followed by a positive verb ending.", "options": ["True", "False"], "answer": 1, "note": "しか always goes with a negative.", "id": 32},
-    {"type": "choice", "instruction": "What does this mean?", "prompt": "もう少し待つしかない。", "options": ["We should not wait", "There is nothing to do but wait a little longer", "We waited a little", "We only wait sometimes"], "answer": 1, "note": "Verb + しかない: no choice but to.", "en": "There is nothing to do but wait a little longer.", "id": 33},
-    {"type": "choice", "instruction": "What does だけ mean at its root?", "prompt": "", "options": ["A limit", "A reason", "A place", "A time"], "answer": 0, "note": "だけ is a noun meaning \"limit\".", "id": 34},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "I only ate one apple.", "options": ["りんごを", "一つだけ", "食べた"], "note": "Amount + だけ: a plain limit.", "en": "I only ate one apple.", "id": 35},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "Yesterday I could sleep only two hours.", "options": ["昨日は", "二時間しか", "ねられなかった"], "note": "しか + negative.", "en": "Yesterday I could sleep only two hours.", "id": 36},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "My older sister reads nothing but manga.", "options": ["姉は", "マンガばかり", "読んでいる"], "note": "ばかり: just that, in abundance.", "en": "My older sister reads nothing but manga.", "id": 37},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "There is nothing to do but go by bus.", "options": ["バスで", "行くしか", "ない"], "note": "Verb + しかない.", "en": "There is nothing to do but go by bus.", "id": 38},
-    {"type": "tap", "instruction": "Tap the part that means \"too little\"", "options": ["今月は", "一日しか", "休めなかった"], "answer": 1, "note": "しか + negative: scarcity.", "en": "This month I could rest only one day.", "id": 39},
-    {"type": "tap", "instruction": "Tap the part that shows abundance", "options": ["この子は", "甘い物ばかり", "食べる"], "answer": 1, "note": "ばかり: so much of one thing.", "en": "This child eats nothing but sweets.", "id": 40},
-    {"type": "tap", "instruction": "Tap the part that is a neutral limit", "options": ["ここには", "三人だけ", "入れます"], "answer": 1, "note": "だけ: just where it stops.", "en": "Only three people can enter here.", "id": 41},
-    {"id": 42, "type": "choice", "instruction": "What does だけあって say here?", "prompt": "安いだけあって、すぐ壊れた。", "options": ["Although it was cheap, it did not break", "Precisely because it was cheap, it broke", "It broke only once", "It was cheap, so I bought it"], "answer": 1, "note": "だけあって matches result to cause, even a bad result.", "en": "Precisely because it was cheap, it broke soon."}
+    {"id": 43, "type": "train", "instruction": "Build the train: a neutral limit", "sentence": "s1", "distractors": [{"role": "white", "text": "千円しか"}, {"role": "b", "text": "持っていない", "engine": "adjective"}], "note": "だけ: limit."},
+    {"id": 44, "type": "train", "instruction": "Build the train: and that's not much", "sentence": "s2", "distractors": [{"role": "white", "text": "千円だけ"}, {"role": "b", "text": "持っている", "engine": "verb"}], "note": "しか + a negative."},
+    {"id": 45, "type": "train", "instruction": "Build the train: nothing for it but to run", "sentence": "s3", "distractors": [{"role": "white", "text": "にげるだけ"}, {"role": "b", "text": "ある", "engine": "verb"}], "note": "しかない."},
+    {"id": 46, "type": "train", "instruction": "Build the train: as much as (I) can", "sentence": "s4", "distractors": [{"role": "white", "text": "できるしか"}, {"role": "white", "text": "できるばかり"}], "note": "できるだけ: to the limit of the possible."},
+    {"id": 47, "type": "train", "instruction": "Build the train: precisely because", "sentence": "s5", "distractors": [{"role": "linked", "text": "留学しただけなくて"}, {"role": "b", "text": "うまくない", "engine": "adjective"}], "note": "だけあって."},
+    {"id": 48, "type": "train", "instruction": "Build the train: an awful lot of bread", "sentence": "s9", "distractors": [{"role": "white", "text": "パンしか"}, {"role": "white", "text": "パンのみ"}], "note": "ばかり: abundance."},
+    {"id": 49, "type": "gap", "instruction": "Just a fact: a thousand yen is what (I) have", "sentence": "s1", "blank": {"segment": 1, "part": "end", "chars": 2}, "options": ["だけ", "しか"], "answer": 0, "why": {"しか": "しか means more than and needs a negative engine: 持っていない. With 持っている, it's だけ."}, "note": "だけ: limit."},
+    {"id": 50, "type": "gap", "instruction": "Stress that it's not much:", "sentence": "s2", "blank": {"segment": 1, "part": "end", "chars": 2}, "options": ["しか", "だけ"], "answer": 0, "why": {"だけ": "With the negative engine, 千円だけ持っていない would be I don't have just a thousand yen. Not more than is しか."}, "note": "しか...ない: not more than."},
+    {"id": 51, "type": "gap", "instruction": "Which engine goes with しか?", "sentence": "s8", "blank": {"segment": 3, "part": "text"}, "options": ["売らない", "売る"], "answer": 0, "why": {"売る": "しか is only ever used with a negative: not more than bread."}, "note": "しか + a negative."},
+    {"id": 52, "type": "gap", "instruction": "To the limit of the possible:", "sentence": "s4", "blank": {"segment": 1, "part": "end", "chars": 2}, "options": ["だけ", "しか"], "answer": 0, "why": {"しか": "できるしか would need a negative after it. To the limit of what's possible is できるだけ."}, "note": "できるだけ."},
+    {"id": 53, "type": "gap", "instruction": "Lots of bread, maybe other things too:", "sentence": "s9", "blank": {"segment": 2, "part": "end", "chars": 3}, "options": ["ばかり", "だけ"], "answer": 0, "why": {"だけ": "パンだけ is a neutral only bread, with no hint of abundance."}, "note": "ばかり: an awful lot."},
+    {"id": 54, "type": "unmask", "instruction": "Chased by a bear, someone says:", "sentence": "s3", "options": ["We, the people being chased", "The bear", "It, the bread"], "answer": 0, "why": {"The bear": "The bear isn't in the sentence: the ones with nothing to do but run are us.", "It, the bread": "There's no bread here: it's about what we can do."}, "note": "(We) have nothing for it but to run."},
+    {"id": 55, "type": "unmask", "instruction": "Talking about a friend back from abroad:", "sentence": "s5", "options": ["Her English", "She, the friend", "The country she studied in"], "answer": 0, "why": {"She, the friend": "英語は is the topic: what's excellent is her English.", "The country she studied in": "The country isn't mentioned; it's her English that's excellent."}, "note": "(Her English) is excellent."},
+    {"id": 21, "type": "choice", "instruction": "What feeling does this have?", "prompt": "ケーキを一つだけ食べた。", "en": "(I) ate just one cake.", "options": ["Far too little", "A neutral fact: just one", "A great deal of cake"], "answer": 1, "why": {"Far too little": "That's the feel of しか...ない. だけ says nothing about a lot or a little.", "A great deal of cake": "That's the feel of ばかり."}, "note": "だけ: neutral."},
+    {"id": 22, "type": "choice", "instruction": "What feeling does this have?", "prompt": "ケーキを一つしか食べなかった。", "en": "(I) didn't eat more than one cake.", "options": ["It was too little", "It was plenty", "A neutral fact"], "answer": 0, "why": {"It was plenty": "しか...ない puts the stress on what wasn't eaten: no more than one.", "A neutral fact": "That's だけ. しか...ない stresses what is lacking."}, "note": "しか...ない: too little."},
+    {"id": 23, "type": "choice", "instruction": "Fill the gap", "prompt": "今日は朝ごはんを少し＿＿食べなかった。", "en": "Today (I) didn't eat more than a little breakfast.", "options": ["だけ", "ばかり", "のみ", "しか"], "answer": 3, "why": {"だけ": "With a negative engine, not more than is しか.", "ばかり": "ばかり is a great deal: it doesn't fit a little.", "のみ": "のみ is a formal だけ: not with the negative here."}, "note": "しか + negative."},
+    {"id": 24, "type": "choice", "instruction": "Fill the gap", "prompt": "弟はゲーム＿＿している。勉強はしない。", "en": "My little brother does nothing but play games. Studying, he doesn't do.", "options": ["しか", "だけ", "ばかり"], "answer": 2, "why": {"しか": "しか needs a negative: している is positive.", "だけ": "だけ is a neutral only; nothing-but, an awful lot, is ばかり."}, "note": "ばかり: an awful lot."},
+    {"id": 25, "type": "choice", "instruction": "Which feels like \"too few students came\"?", "prompt": "", "options": ["学生が三人だけ来た。", "学生が三人しか来なかった。", "学生ばかり来た。"], "answer": 1, "why": {"学生が三人だけ来た。": "だけ is neutral: three came, and that's all.", "学生ばかり来た。": "ばかり is nothing but students: a lot of them."}, "note": "しか...ない: too few."},
+    {"id": 26, "type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["水しか飲む。", "水しか飲まない。", "水だけ飲む。", "水ばかり飲む。"], "answer": 0, "why": {"水しか飲まない。": "That's right: (I) drink nothing more than water.", "水だけ飲む。": "That's right: (I) only drink water.", "水ばかり飲む。": "That's right: (I) drink nothing but water."}, "note": "しか needs a negative."},
+    {"id": 27, "type": "choice", "instruction": "Which sounds most formal, like a sign?", "prompt": "", "options": ["学生だけ入れる。", "学生ばかり入る。", "学生しか入れない。", "学生のみ入れます。"], "answer": 3, "why": {"学生だけ入れる。": "だけ is everyday. The formal, written word is のみ.", "学生ばかり入る。": "ばかり is a great deal, not formal.", "学生しか入れない。": "しか...ない is everyday, and stresses who can't."}, "note": "のみ: formal."},
+    {"id": 28, "type": "choice", "instruction": "What does できるだけ mean?", "prompt": "できるだけ早く返事をください。", "en": "Please reply as soon as possible.", "options": ["Only when it's possible", "It's impossible", "As much as possible"], "answer": 2, "why": {"Only when it's possible": "だけ is limit: to the limit of the possible, as much as possible.", "It's impossible": "There's no negative: できる is possible."}, "note": "できるだけ."},
+    {"id": 29, "type": "choice", "instruction": "What does だけあって say?", "prompt": "毎日練習しているだけあって、ピアノが上手だ。", "en": "Precisely because (he) practices every day, (he)'s good at the piano.", "options": ["Although he practices, he's bad", "Precisely because of that, the result follows", "Practice is the only thing he does"], "answer": 1, "why": {"Although he practices, he's bad": "上手 is good: the result follows from the cause.", "Practice is the only thing he does": "だけ limits the cause down to something precise: it doesn't say he does nothing else."}, "note": "だけあって: precisely because."},
+    {"id": 30, "type": "choice", "instruction": "Fill the gap", "prompt": "田中さんは十年住んだ＿＿、道をよく知っている。", "en": "Precisely because (he) lived (there) ten years, Mr. Tanaka knows the streets well.", "options": ["だけあって", "しかなくて", "のみで"], "answer": 0, "why": {"しかなくて": "しかない is nothing but: it doesn't give the cause.", "のみで": "のみ is a formal だけ but doesn't make だけあって's precisely because."}, "note": "だけあって."},
+    {"id": 31, "type": "choice", "instruction": "What feeling does ばかり give?", "prompt": "彼は肉ばかり食べている。", "en": "He eats nothing but meat.", "options": ["Too little", "A formal tone", "Too much of one thing"], "answer": 2, "why": {"Too little": "That's しか...ない.", "A formal tone": "That's のみ."}, "note": "ばかり: abundance."},
+    {"id": 32, "type": "choice", "instruction": "True or false?", "prompt": "しか can be used in a positive sentence.", "options": ["True", "False"], "answer": 1, "why": {"True": "しか means more than and is only ever used with a negative: not more than."}, "note": "しか + a negative."},
+    {"id": 33, "type": "choice", "instruction": "What does this say?", "prompt": "もう少し待つしかない。", "en": "There's nothing for it but to wait a little longer.", "options": ["We shouldn't wait", "There's nothing to do but wait a little longer", "We waited a little"], "answer": 1, "why": {"We shouldn't wait": "しかない is nothing more than waiting: so we wait.", "We waited a little": "待つ is non-past."}, "note": "しかない."},
+    {"id": 34, "type": "choice", "instruction": "What does だけ mean at its root?", "prompt": "", "options": ["A limit", "A reason", "A place"], "answer": 0, "why": {"A reason": "だけ is a noun meaning limit. だけあって gives a reason, but from that limit.", "A place": "だけ is a limit, not a place."}, "note": "だけ: limit."},
+    {"id": 42, "type": "choice", "instruction": "What does だけあって say here?", "prompt": "古いだけあって、よく止まる。", "en": "Precisely because (it)'s old, (it) often stops.", "options": ["Although it's old, it runs well", "Precisely because it's old, it often stops", "It stopped only once"], "answer": 1, "why": {"Although it's old, it runs well": "止まる is stops: the result follows from its being old.", "It stopped only once": "だけ limits the cause: precisely because it's old."}, "note": "だけあって."},
+    {"id": 35, "type": "order", "instruction": "Build the sentence", "prompt": "(I) only ate one apple.", "en": "(I) only ate one apple.", "options": ["りんごを", "一つだけ", "食べた"], "note": "だけ: limit."},
+    {"id": 36, "type": "order", "instruction": "Build the sentence", "prompt": "Yesterday (I) couldn't sleep more than two hours.", "en": "Yesterday (I) couldn't sleep more than two hours.", "options": ["昨日は", "二時間しか", "ねられなかった"], "note": "しか + negative."},
+    {"id": 37, "type": "order", "instruction": "Build the sentence", "prompt": "My older sister reads nothing but manga.", "en": "My older sister reads nothing but manga.", "options": ["姉は", "マンガばかり", "読んでいる"], "note": "ばかり."},
+    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "There's nothing for it but to go by bus.", "en": "There's nothing for it but to go by bus.", "options": ["バスで", "行くしか", "ない"], "note": "しかない."},
+    {"id": 39, "type": "tap", "instruction": "Tap the part that means \"too little\"", "options": ["今月は", "一日しか", "休めなかった"], "answer": 1, "en": "This month (I) couldn't rest more than one day.", "note": "しか...ない."},
+    {"id": 40, "type": "tap", "instruction": "Tap the part that shows abundance", "options": ["この子は", "甘い物ばかり", "食べる"], "answer": 1, "en": "This child eats nothing but sweets.", "note": "ばかり."},
+    {"id": 41, "type": "tap", "instruction": "Tap the part that is a neutral limit", "options": ["ここには", "三人だけ", "入れます"], "answer": 1, "en": "Only three people can go in here.", "note": "だけ."}
   ]
 }
