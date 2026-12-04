@@ -1,64 +1,109 @@
 {
   "id": 640,
-  "format": 1,
+  "format": 2,
   "number": "64",
   "kind": "lesson",
   "jlpt": 3,
-  "title": "もの and こと: advanced uses",
-  "summary": "もの is a noun, a thing, even an abstract one. こと is a fact or state of affairs: したことがある, することがある, and sentence-ending ものだ.",
+  "title": "Things Get Strange! もの and こと: Advanced Secrets: ものだ, ことがある, こと as Sentence Ender",
+  "summary": "もの is a thing, a noun, concrete or abstract: 愛はすばらしいものだ. こと is a fact or state of affairs. したことがある: the fact of having done it exists, I have done it; することがある: it sometimes happens. Japanese needs no perfect tense for this. ものだ after a clause makes it a thing to accept: 冬は寒いものだ, that's how it is. In the past, たものだ is a fond memory: used to. こと alone after a clause marks a rule: ペンギンをくすぐらないこと. A こと is a decided thing, like a 決まり.",
   "video": "https://www.youtube.com/watch?v=aYlgQaK7lS4",
+  "source": "64-things-get-strange-もの-and-こと-advanced-secrets-ものだ-ことがある-こと-as-sentence-ender.md",
   "related": [401, 449],
-  "sentences": {},
+  "sentences": {
+    "s1": {"segments": [{"role": "flag", "text": "愛", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, love"}, {"role": "b", "text": "すばらしいものだ", "engine": "copula"}], "gloss": "As for love, (∅が) = wonderful thing.", "en": "Love is a wonderful thing."},
+    "s2": {"segments": [{"role": "white", "text": "日本", "particle": "に"}, {"role": "whiteEngine", "text": "行った"}, {"role": "a", "text": "こと", "particle": "が"}, {"role": "b", "text": "ある", "engine": "verb"}], "gloss": "Japan-に went fact-が exists.", "en": "I've been to Japan."},
+    "s3": {"segments": [{"role": "white", "text": "どんな人", "particle": "にも"}, {"role": "whiteEngine", "text": "失敗する"}, {"role": "a", "text": "こと", "particle": "が"}, {"role": "b", "text": "ある", "engine": "verb"}], "gloss": "Whatever-person-に-too, failing fact-が exists.", "en": "Everybody makes mistakes sometimes."},
+    "s4": {"segments": [{"role": "flag", "text": "冬", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, winter"}, {"role": "b", "text": "寒いものだ", "engine": "copula"}], "gloss": "As for winter, (∅が) = cold thing.", "en": "Winter is cold: that's how it is."},
+    "s5": {"segments": [{"role": "white", "text": "子供のころ", "particle": "には"}, {"role": "zero", "particle": "が", "stands": "I"}, {"role": "plain", "text": "よく"}, {"role": "white", "text": "こちら", "particle": "に"}, {"role": "b", "text": "来たものだ", "engine": "copula"}], "gloss": "Child-time-に, as for that, (∅が) often here-に came, a thing.", "en": "When I was a child, I often used to come here."},
+    "s6": {"segments": [{"role": "zero", "particle": "が", "stands": "you, the customers"}, {"role": "white", "text": "ペンギン", "particle": "を"}, {"role": "b", "text": "くすぐらないこと", "engine": "copula"}], "gloss": "(∅が) penguins-を not-tickle, the rule.", "en": "Do not tickle the penguins."}
+  },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "The usual advice says **もの** is concrete (a pencil) and **こと** abstract (a situation). That is a fine start, but it breaks down. What もの really means is **a thing**, a noun: it can be an apple or it can be love. **こと** is a **state of affairs**, a fact, something that happens or exists."},
-      {"type": "example", "jp": "愛は素晴らしいものだ。", "en": "Love is a wonderful thing. (love is a noun, a thing)"}
+    {"title": "もの is a thing", "train": "s1", "blocks": [
+      {"type": "text", "text": "**Today: もの and こと in some of their more advanced senses.**"},
+      {"type": "text", "text": "**Near the start of the course we said what people usually say: もの is a concrete thing, like a pencil, an apple, a tree; こと is an abstract thing, like a situation, a circumstance, an action.** Broadly true, and the best way to grasp it at first. But some uses don't seem to fit."},
+      {"type": "text", "text": "**A patron asked about 愛はすばらしいもの: love is a wonderful thing.** Surely love is abstract: you can't put it in a box and carry it from Kyoto to Tokyo. **Learning sites couldn't explain it; they said you just have to learn when to use もの and when こと.**"},
+      {"type": "text", "text": "**Not so. What もの really means is a thing. And a thing is a noun: concrete, like an apple, a book, a universe, or abstract, like love or happiness.** All nouns."},
+      {"type": "text", "text": "**So 愛はすばらしいものだ is the only way to say it: love is a もの, not a こと. It's a noun, a thing:** not a state, an action or a condition."},
+      {"type": "text", "text": "**Keep that in mind as we look at the extended meanings, where もの and こと sometimes act like sentence enders.**"}
     ]},
-    {"title": "ことがある: the fact exists", "blocks": [
-      {"type": "text", "text": "Japanese has no separate perfect tense. It says that **the fact of having done it exists**. Put the verb in the **past** and you have experience; put it in the **present** and you have something that sometimes happens."},
-      {"type": "example", "jp": "日本に行ったことがある。", "en": "I have been to Japan. (the fact of having gone exists)"},
-      {"type": "example", "jp": "日本に行くことがある。", "en": "I sometimes go to Japan. (the fact of going exists)"},
-      {"type": "example", "jp": "誰でも失敗することがある。", "en": "Anyone can fail sometimes."},
-      {"type": "text", "text": "The tense is what matters. Compare the same place with the same helper, in two memories:"},
-      {"type": "example", "jp": "東京に行ったことがある。", "en": "I have been to Tokyo. (a plain fact of experience)"},
-      {"type": "example", "jp": "東京によく行ったものだ。", "en": "I used to go to Tokyo a lot. (a fond memory)"}
+    {"title": "したことがある", "train": "s2", "blocks": [
+      {"type": "text", "text": "**First, other extended uses of こと. One of the most common is したことがある. 日本に行ったことがある: I have been to Japan.**"},
+      {"type": "text", "text": "**I have been to Japan is a different statement from I went to Japan.** I went is one particular time. **I have been says that at some time in the past, once or many times, going to Japan is something I've done.** Literally: the fact of my having gone to Japan exists."},
+      {"type": "text", "text": "**Japanese has only three tenses. An Italian patron once objected: then how do you say I have been to Japan, as against I went?** Hearing how, he said Japanese must have perfect tenses, pluperfects and the rest, like Italian or French, and should be taught that way."},
+      {"type": "text", "text": "**That's exactly what's wrong with Western teaching of Japanese: treating it as a European language gone wrong.** Any sophisticated language can express just about any time relation. **But Japanese doesn't do it by conjugating verbs:** it doesn't conjugate verbs at all."},
+      {"type": "text", "text": "**It uses an entirely different strategy: the fact of my having been to Japan exists.**"}
     ]},
-    {"title": "ものだ as a sentence ender", "blocks": [
-      {"type": "text", "text": "Adding **ものだ** to a full sentence turns it into a **thing**: a reality you have to accept, \"that's just how it is\". The generalization has to be in the present. In the **past**, **〜たものだ** becomes a personal memory: \"I used to...\", with feeling."},
-      {"type": "example", "jp": "冬は寒いものだ。", "en": "Winter is cold, that's just how it is."},
-      {"type": "example", "jp": "人は誰でも間違えるものだ。", "en": "Everyone makes mistakes. (that's just how people are)"},
-      {"type": "example", "jp": "子供のころ、よくここに来たものだ。", "en": "As a child I used to come here often."},
-      {"type": "table", "rows": [["", "Past", "Present"], ["ことがある", "行ったことがある: have done it", "行くことがある: sometimes happens"], ["ものだ", "行ったものだ: used to, with feeling", "行くものだ: that's how it is"]]}
+    {"title": "することがある", "train": "s3", "blocks": [
+      {"type": "text", "text": "**Go from したことがある to the present, することがある. 日本に行くことがある: the fact of my going to Japan exists.** That is, I sometimes go to Japan."},
+      {"type": "text", "text": "**どんな人にも失敗することがある: everybody sometimes makes mistakes.** Whatever kind of person, the fact of failing exists."},
+      {"type": "text", "text": "**Call these tenses and this one would be the past-present-and-future-occasionally-happening tense:** nonsense, like the rest. **It's simply how Japanese says a kind of event sometimes happens: the fact of its happening exists.**"},
+      {"type": "table", "title": "ことがある", "rows": [["Before こと", "Meaning"], ["行ったことがある", "I have been (there)"], ["行くことがある", "I sometimes go"]]}
     ]},
-    {"title": "こと as an order", "blocks": [
-      {"type": "text", "text": "At the end of a written rule or notice, **こと** states what has been decided: \"the matter is that you do this\". It is a rule (like a 決まり, cf. ことにする in lesson 29), not an order from one person to another."},
-      {"type": "example", "jp": "宿題は必ず出すこと。", "en": "Hand in your homework without fail."},
-      {"type": "example", "jp": "動物にえさをやらないこと。", "en": "Do not feed the animals. (a sign)"},
-      {"type": "keypoints", "items": ["**もの**: a thing (any noun, concrete or abstract).", "**こと**: a fact or situation. **〜たことがある** = have done; **〜ることがある** = sometimes happens.", "**〜ものだ** (present) = that's how it is; **〜たものだ** = used to, with feeling.", "Rules and notices can end in **こと**: it states a decided rule, not a personal command."]}
+    {"title": "ものだ: that's how it is", "train": "s4", "blocks": [
+      {"type": "text", "text": "**もの is sometimes used in ways that really do look like a sentence ender. The first: ものだ added to a complete logical clause.**"},
+      {"type": "text", "text": "**It says the clause, as a generalization, is a reality: a もの, a thing, something we have to contend with and accept.**"},
+      {"type": "text", "text": "**That's why it's もの, not こと. ことがある talks about a こと, a state of affairs that happens. Here we consolidate what we're saying into a thing.** Not literally something you could hold: it's hyperbole."},
+      {"type": "text", "text": "**冬は寒いものだ: winter is cold, that's just a thing, come to terms with it.** Someone says ooh, it's cold, and you say 冬は寒いものだ: winter is cold, winter's a cold thing."},
+      {"type": "text", "text": "**We can parse it either way: 冬は寒い, then ものだ; or winter is a cold thing, a complete logical sentence.** We can't always tell which is meant, and it hardly matters: the meaning is much the same."},
+      {"type": "example", "jp": "希望のあるところには必ず試練があるものだ。", "en": "Where there's hope, there's always a trial."},
+      {"type": "text", "text": "**But some sentences can't be read as plain grammar. Here the trial is something we must overcome to reach the hope.** There's no tying it up logically: we have the complete sentence 希望のあるところには必ず試練がある, **and ものだ added as a kind of ender.**"},
+      {"type": "text", "text": "**It makes the statement, then stresses it in a particular way: that's just how it is, it's a thing, something to understand and get used to, something that doesn't change, something inevitable.**"}
+    ]},
+    {"title": "たものだ: it used to be a thing", "train": "s5", "blocks": [
+      {"type": "text", "text": "**That's ものだ in the present. In the past, it implies something different. Again, not a strange rule: like することがある and したことがある, there are good reasons.**"},
+      {"type": "text", "text": "**The ものだ we just saw has to be present, because it's a generalization.** And the present isn't really a present: it covers present and future, and can cover the past too, as long as it also covers present and future. **It's really an indefinite tense: here, a generalization tense.**"},
+      {"type": "text", "text": "**子供のころには、よくこちらに来たものだ: when I was a child, I often used to come here. ものだ here is about the past.**"},
+      {"type": "text", "text": "**It says in the past it was a thing, with a personal feel: a thing I think about, a thing I remember. To me, those memories are a thing, a reality.** Again もの for something essentially abstract."},
+      {"type": "table", "title": "Two ways to look back", "rows": [["Japanese", "Feeling"], ["東京に行ったことがある", "A plain fact: I have been to Tokyo"], ["東京に行ったものだ", "I used to go to Tokyo: emotional weight"]]},
+      {"type": "text", "text": "**ことがある is simply literal: the fact of my having been to Tokyo exists. 行ったものだ is like I used to go to Tokyo,** with much more weight: a thing I used to do. **We make it solid by calling it, figuratively, a thing.**"}
+    ]},
+    {"title": "こと as a rule", "train": "s6", "blocks": [
+      {"type": "text", "text": "**Sentences topped off with ということ or というもの take us into the extended meanings of という and quoting: another area, not covered here.**"},
+      {"type": "text", "text": "**But こと also appears alone, after a logical clause, like a sentence ender. People say it marks an order. Not exactly: it marks a rule, a regulation.** An important difference."},
+      {"type": "text", "text": "**A list of rules on a dojo wall might be numbered 一何々こと, 二何々こと, 三何々こと:** Rule 1, rule 2, and so on."},
+      {"type": "text", "text": "**In a café where the waiters are all penguins, a sign says ペンギンをくすぐらないこと: don't tickle the penguins.** It's marked with こと because it's a rule of the place. **Go in, and you're bound never to tickle the penguins, however tempting, because it's a こと.**"},
+      {"type": "text", "text": "**What is a こと here? A decision, which also means a rule. ことにする on a clause: one has decided to do it. ことになる: it has been decided.** English must say that passively; Japanese has no passive. **The same こと: a decided thing.**"},
+      {"type": "text", "text": "**One of the commonest words for a rule is 決まり, the い-stem, the noun form, of 決まる.** 決める is decide something; 決まる, the self-move partner, is something gets decided (English must use a passive again: see lesson 59)."},
+      {"type": "text", "text": "**So a こと is like a 決まり: a decided thing, a rule, a regulation. On the end of a logical clause, it marks that clause as a rule.**"},
+      {"type": "keypoints", "title": "Remember", "items": ["もの is a thing, a noun, concrete or abstract: 愛はすばらしいものだ.", "こと is a fact, a state of affairs.", "したことがある: the fact of having done it exists. I have been: 日本に行ったことがある.", "することがある: it sometimes happens. どんな人にも失敗することがある.", "Japanese needs no perfect tenses: it says the fact exists.", "ものだ on a clause: a thing to accept. 冬は寒いものだ.", "たものだ in the past: a fond memory, used to. 来たものだ.", "こと alone after a clause marks a rule: ペンギンをくすぐらないこと.", "A こと is a decided thing, like a 決まり."]}
     ]}
   ],
   "questions": [
-    {"id": 101, "type": "choice", "instruction": "Which sentence says \"I have (once) eaten sushi\"?", "prompt": "", "options": ["すしを食べることがある。", "すしを食べたことがある。", "すしを食べるものだ。", "すしを食べたものがある。"], "answer": 1, "note": "Past verb + ことがある = the fact of having done it exists."},
-    {"id": 102, "type": "choice", "instruction": "What does this sentence say?", "prompt": "朝ごはんを食べないことがある。", "options": ["Eating breakfast is a rule", "(I) have never eaten breakfast", "There are times when (I) don't eat breakfast", "(I) used to skip breakfast"], "answer": 2, "en": "There are times when (I) don't eat breakfast.", "note": "Present tense + ことがある = it sometimes happens."},
-    {"id": 103, "type": "choice", "instruction": "Fill the gap", "prompt": "一度もパンダを見た＿＿がない。", "options": ["もの", "ところ", "こと", "よう"], "answer": 2, "en": "I have never seen a panda.", "note": "たことがない: the fact of having done it does not exist."},
-    {"id": 104, "type": "choice", "instruction": "Fill the gap", "prompt": "年を取ると、体が弱くなる＿＿だ。", "options": ["こと", "もの", "とき", "ところ"], "answer": 1, "en": "As you get older, the body gets weaker; that's just how it is.", "note": "Present ものだ states how things are."},
-    {"id": 105, "type": "choice", "instruction": "Fill the gap", "prompt": "学生のころ、毎日この道を歩いた＿＿だ。", "options": ["こと", "ばかり", "もの", "うち"], "answer": 2, "en": "When I was a student, I used to walk this road every day.", "note": "Past たものだ is a personal memory: I used to."},
-    {"id": 106, "type": "choice", "instruction": "Fill the gap", "prompt": "ここでは大きい声を出さない＿＿。", "options": ["もの", "こと", "ところ", "とき"], "answer": 1, "en": "Do not raise your voice here.", "note": "こと at the end of a written rule is a firm instruction."},
-    {"id": 107, "type": "choice", "instruction": "Which sentence is a general \"that's how it is\"?", "prompt": "", "options": ["子供は元気なものだ。", "子供のころ、よく泣いたものだ。", "宿題は出すこと。", "日本へ行ったことがある。"], "answer": 0, "note": "Present ものだ states reality; past たものだ is a memory."},
-    {"id": 108, "type": "choice", "instruction": "What does 〜たものだ express?", "prompt": "", "options": ["A rule", "A question", "A command", "A personal memory: \"I used to...\""], "answer": 3, "note": "In the past, ものだ turns into a memory with feeling."},
-    {"id": 109, "type": "choice", "instruction": "What does もの really mean?", "prompt": "", "options": ["Only concrete objects", "A state of affairs", "A thing, a noun (concrete or abstract)", "A particle"], "answer": 2, "note": "もの can be an apple or love."},
-    {"id": 110, "type": "choice", "instruction": "What does こと mean?", "prompt": "", "options": ["A fact or state of affairs", "Only abstract ideas", "A counter", "A verb"], "answer": 0, "note": "こと is something that happens or exists."},
-    {"id": 111, "type": "choice", "instruction": "True or false? A past verb + ことがある means \"have done\".", "prompt": "", "options": ["True", "False"], "answer": 0, "note": "The fact of having done it exists."},
-    {"id": 112, "type": "tap", "instruction": "Tap the word whose tense makes this an experience", "options": ["外国に", "住んだ", "ことが", "ある"], "answer": 1, "en": "I have lived abroad.", "note": "The past 住んだ before ことがある gives \"have done\"."},
-    {"id": 113, "type": "tap", "instruction": "Tap the word that turns the sentence into an order", "options": ["ここに", "名前を", "書く", "こと"], "answer": 3, "en": "Write your name here.", "note": "こと at the end of a rule is a firm instruction."},
-    {"id": 114, "type": "order", "instruction": "Build the sentence", "prompt": "I sometimes forget my keys.", "options": ["かぎを", "忘れる", "ことが", "ある"], "en": "I sometimes forget my keys.", "note": "Present verb + ことがある = it sometimes happens."},
-    {"id": 115, "type": "order", "instruction": "Build the sentence", "prompt": "I have never eaten fish.", "options": ["魚を", "食べた", "ことが", "ない"], "en": "I have never eaten fish.", "note": "Past verb + ことがない = never."},
-    {"id": 116, "type": "order", "instruction": "Build the sentence", "prompt": "Children love to play; that's just how it is.", "options": ["子供は", "遊ぶのが", "好きな", "ものだ"], "en": "Children love to play; that's just how it is.", "note": "Present ものだ states a reality to accept."},
-    {"id": 117, "type": "order", "instruction": "Build the sentence", "prompt": "When I was little, I used to swim every day.", "options": ["小さいころ、", "毎日", "泳いだ", "ものだ"], "en": "When I was little, I used to swim every day.", "note": "Past たものだ is a nostalgic \"used to\"."},
-    {"id": 118, "type": "choice", "instruction": "True or false? もの can only be a physical object.", "prompt": "", "options": ["True", "False"], "answer": 1, "note": "もの is a noun: it can be an apple or love."},
-    {"id": 119, "type": "choice", "instruction": "Which sentence is a written rule on a notice?", "prompt": "", "options": ["廊下を走ったことがある。", "廊下を走ることがある。", "廊下を走るものだ。", "廊下を走らないこと。"], "answer": 3, "note": "こと at the end is a firm instruction."},
-    {"id": 120, "type": "choice", "instruction": "Why can ことがある mean both \"have done\" and \"sometimes does\"?", "prompt": "", "options": ["The tense of the verb before it changes the meaning", "It depends on the particle", "It is always past", "こと changes its meaning"], "answer": 0, "note": "Past gives experience; present gives something that sometimes happens."},
-    {"id": 121, "type": "choice", "instruction": "Fill the gap", "prompt": "ここで写真をとった＿＿がありますか。", "options": ["こと", "もの", "とき", "うち"], "answer": 0, "en": "Have you ever taken a photo here?", "note": "たことがある asks about experience."},
-    {"id": 122, "type": "choice", "instruction": "Which form of the verb before ことがある means \"sometimes happens\"?", "prompt": "", "options": ["Past", "Present", "Te-form", "Negative only"], "answer": 1, "note": "Present gives something that sometimes happens."}
+    {"id": 101, "type": "choice", "instruction": "Which sentence says \"I have eaten sushi\"?", "prompt": "", "options": ["すしを食べることがある。", "すしを食べたことがある。", "すしを食べるものだ。"], "answer": 1, "note": "Past + ことがある: the fact of having done it exists.", "why": {"すしを食べることがある。": "Non-past + ことがある is I sometimes eat it.", "すしを食べるものだ。": "ものだ says that's how things are: you eat sushi."}},
+    {"id": 102, "type": "choice", "instruction": "What does this sentence say?", "prompt": "朝ごはんを食べないことがある。", "options": ["Eating breakfast is a rule", "I used to skip breakfast", "Sometimes I don't eat breakfast"], "answer": 2, "en": "Sometimes I don't eat breakfast.", "note": "Non-past + ことがある: it sometimes happens.", "why": {"Eating breakfast is a rule": "A rule would be こと on its own. ことがある: the fact exists.", "I used to skip breakfast": "Used to would be たものだ."}},
+    {"id": 104, "type": "choice", "instruction": "Fill the gap", "prompt": "年を取ると、体が弱くなる＿＿だ。", "options": ["こと", "もの", "とき"], "answer": 1, "en": "As you get older, the body gets weaker: that's how it is.", "note": "ものだ: a thing to accept.", "why": {"こと": "ことだ isn't the that's-how-it-is ender. It's ものだ: a thing.", "とき": "ときだ would be it's the time when. That's how it is: ものだ."}},
+    {"id": 105, "type": "choice", "instruction": "Fill the gap", "prompt": "学生のころ、毎日この道を歩いた＿＿だ。", "options": ["こと", "ばかり", "もの"], "answer": 2, "en": "When I was a student, I used to walk this road every day.", "note": "たものだ: a fond memory.", "why": {"こと": "A fact of the past would be ことがある. Used to, with feeling: ものだ.", "ばかり": "たばかり is just did. Used to: たものだ."}},
+    {"id": 106, "type": "choice", "instruction": "Fill the gap (a notice on the wall)", "prompt": "ここでは大きい声を出さない＿＿。", "options": ["もの", "こと", "ところ"], "answer": 1, "en": "Do not raise your voice here.", "note": "こと marks a rule.", "why": {"もの": "ものだ says that's how it is. A rule: こと.", "ところ": "ところ is a place or moment. A rule: こと."}},
+    {"id": 107, "type": "choice", "instruction": "Which sentence is a general \"that's how it is\"?", "prompt": "", "options": ["子供は元気なものだ。", "子供のころ、よく泣いたものだ。", "宿題は出すこと。"], "answer": 0, "en": "Kids are full of energy: that's how they are.", "note": "Non-past ものだ: a generalization.", "why": {"子供のころ、よく泣いたものだ。": "Past ものだ is a memory: I used to cry a lot.", "宿題は出すこと。": "こと alone is a rule: hand in your homework."}},
+    {"id": 108, "type": "choice", "instruction": "What does たものだ express?", "prompt": "", "options": ["A rule", "A question", "A memory: I used to..."], "answer": 2, "note": "It was a thing, to me.", "why": {"A rule": "A rule is こと alone after a clause.", "A question": "Nothing here asks: it remembers."}},
+    {"id": 109, "type": "choice", "instruction": "What does もの really mean?", "prompt": "", "options": ["Only physical objects", "A state of affairs", "A thing, a noun, concrete or abstract"], "answer": 2, "note": "Love is a もの.", "why": {"Only physical objects": "Love is a もの, and you can't carry it in a box.", "A state of affairs": "That's こと."}},
+    {"id": 110, "type": "choice", "instruction": "What does こと mean?", "prompt": "", "options": ["A fact, a state of affairs", "Any noun", "A counter"], "answer": 0, "note": "ことがある: the fact exists.", "why": {"Any noun": "A noun, a thing, is もの.", "A counter": "こと isn't a counter."}},
+    {"id": 111, "type": "choice", "instruction": "True or false? A past verb + ことがある means \"have done\".", "prompt": "", "options": ["True", "False"], "answer": 0, "note": "The fact of having done it exists.", "why": {"False": "行ったことがある: the fact of having gone exists. I have been."}},
+    {"id": 112, "type": "tap", "instruction": "Tap the word whose tense makes this \"have done\"", "options": ["外国に", "住んだ", "ことが", "ある"], "answer": 1, "en": "I've lived abroad.", "note": "Past before こと: have done."},
+    {"id": 113, "type": "tap", "instruction": "Tap the word that marks the sentence as a rule", "options": ["ここに", "名前を", "書く", "こと"], "answer": 3, "en": "Write your name here.", "note": "こと: a rule, a decided thing."},
+    {"id": 114, "type": "order", "instruction": "Build the sentence", "prompt": "I sometimes forget my keys.", "options": ["かぎを", "忘れる", "ことが", "ある"], "en": "I sometimes forget my keys.", "note": "Non-past + ことがある: sometimes."},
+    {"id": 116, "type": "order", "instruction": "Build the sentence", "prompt": "Children love to play: that's how they are.", "options": ["子供は", "遊ぶのが", "好きな", "ものだ"], "en": "Children love to play: that's how they are.", "note": "ものだ: a thing to accept."},
+    {"id": 117, "type": "order", "instruction": "Build the sentence", "prompt": "When I was little, I used to swim every day.", "options": ["小さいころ、", "毎日", "泳いだ", "ものだ"], "en": "When I was little, I used to swim every day.", "note": "たものだ: a memory."},
+    {"id": 118, "type": "choice", "instruction": "True or false? もの can only be a physical object.", "prompt": "", "options": ["True", "False"], "answer": 1, "note": "Any noun: love, happiness.", "why": {"True": "Love is a もの, and it isn't physical."}},
+    {"id": 119, "type": "choice", "instruction": "Which sentence is a rule on a notice?", "prompt": "", "options": ["廊下を走ったことがある。", "廊下を走るものだ。", "廊下を走らないこと。"], "answer": 2, "en": "Do not run in the hallway.", "note": "こと alone: a rule.", "why": {"廊下を走ったことがある。": "That's I have run in the hallway: a fact.", "廊下を走るものだ。": "That's you run in hallways: that's how it is."}},
+    {"id": 120, "type": "choice", "instruction": "Why can ことがある mean \"have done\" and \"sometimes does\"?", "prompt": "", "options": ["The verb before it is past or non-past", "The particle changes", "こと changes meaning"], "answer": 0, "note": "行ったことがある, 行くことがある.", "why": {"The particle changes": "It's ことが both times. The verb before it differs.", "こと changes meaning": "こと is a fact both times. The verb before it differs."}},
+    {"id": 121, "type": "choice", "instruction": "Fill the gap", "prompt": "ここで写真をとった＿＿がありますか。", "options": ["こと", "もの", "とき"], "answer": 0, "en": "Have you ever taken a photo here?", "note": "Does the fact of having taken one exist?", "why": {"もの": "A fact, a state of affairs, is こと: ことがある.", "とき": "ときがある is there are times. Have you ever: ことがある."}},
+    {"id": 122, "type": "choice", "instruction": "Which verb form before ことがある means \"sometimes happens\"?", "prompt": "", "options": ["Past", "Non-past"], "answer": 1, "note": "行くことがある: I sometimes go.", "why": {"Past": "Past gives have done: 行ったことがある."}},
+    {"id": 123, "type": "choice", "instruction": "Why 愛はすばらしいもの and not こと?", "prompt": "", "options": ["Love is a noun, a thing", "Love is concrete", "It's a rule to memorize"], "answer": 0, "note": "A thing can be abstract.", "why": {"Love is concrete": "Love is abstract; もの covers abstract things too.", "It's a rule to memorize": "No list needed: love is a thing, a noun."}},
+    {"id": 124, "type": "choice", "instruction": "Does Japanese need a perfect tense to say \"I have been\"?", "prompt": "", "options": ["No: it says the fact exists", "Yes: it conjugates the verb", "Yes: it adds a perfect ending"], "answer": 0, "note": "行ったことがある.", "why": {"Yes: it conjugates the verb": "Japanese doesn't conjugate verbs: it says the fact exists.", "Yes: it adds a perfect ending": "No ending: the fact of having gone exists."}},
+    {"id": 125, "type": "choice", "instruction": "What is a こと, as in a rule?", "prompt": "", "options": ["A decided thing, like a 決まり", "A request", "A memory"], "answer": 0, "note": "ことにする, ことになる: decided.", "why": {"A request": "It's stronger than asking: a rule of the place.", "A memory": "That's たものだ."}},
+    {"id": 126, "type": "train", "instruction": "Build the train: Love is a wonderful thing.", "sentence": "s1", "distractors": [{"role": "b", "text": "すばらしいことだ", "engine": "copula"}], "note": "Love is a thing, a noun: もの."},
+    {"id": 127, "type": "train", "instruction": "Build the train: I've been to Japan.", "sentence": "s2", "distractors": [{"role": "whiteEngine", "text": "行く"}], "note": "Have been: past before こと."},
+    {"id": 128, "type": "train", "instruction": "Build the train: Everybody makes mistakes sometimes.", "sentence": "s3", "distractors": [{"role": "whiteEngine", "text": "失敗した"}], "note": "Sometimes: non-past before こと."},
+    {"id": 129, "type": "train", "instruction": "Build the train: Winter is cold: that's how it is.", "sentence": "s4", "distractors": [{"role": "b", "text": "寒いことだ", "engine": "copula"}], "note": "A thing to accept: ものだ."},
+    {"id": 130, "type": "train", "instruction": "Build the train: When I was a child, I often used to come here.", "sentence": "s5", "distractors": [{"role": "b", "text": "来るものだ", "engine": "copula"}], "note": "A memory: past + ものだ."},
+    {"id": 131, "type": "train", "instruction": "Build the train: Do not tickle the penguins.", "sentence": "s6", "distractors": [{"role": "b", "text": "くすぐらないもの", "engine": "copula"}], "note": "A rule: こと."},
+    {"id": 132, "type": "gap", "instruction": "A fact that exists:", "sentence": "s2", "blank": {"segment": 2, "part": "text"}, "options": ["こと", "もの"], "answer": 0, "why": {"もの": "The fact of having gone is a state of affairs: こと."}, "note": "行ったことがある."},
+    {"id": 133, "type": "gap", "instruction": "Have been, not sometimes go:", "sentence": "s2", "blank": {"segment": 1, "part": "text"}, "options": ["行った", "行く"], "answer": 0, "why": {"行く": "行くことがある is I sometimes go. Have been: 行った."}, "note": "Past before こと: have done."},
+    {"id": 134, "type": "gap", "instruction": "Winter's a thing to accept:", "sentence": "s4", "blank": {"segment": 2, "part": "end", "chars": 3}, "options": ["ものだ", "ことだ"], "answer": 0, "why": {"ことだ": "That's how it is is ものだ: winter's a cold thing."}, "note": "寒いものだ."},
+    {"id": 135, "type": "gap", "instruction": "A rule of the café:", "sentence": "s6", "blank": {"segment": 2, "part": "end", "chars": 2}, "options": ["こと", "もの"], "answer": 0, "why": {"もの": "A rule is a decided thing: こと."}, "note": "くすぐらないこと."},
+    {"id": 136, "type": "gap", "instruction": "A fond memory:", "sentence": "s5", "blank": {"segment": 4, "part": "end", "chars": 3}, "options": ["ものだ", "ことだ"], "answer": 0, "why": {"ことだ": "I used to, with feeling, is たものだ."}, "note": "来たものだ."},
+    {"id": 137, "type": "unmask", "instruction": "An old man, visiting the park he played in, says:", "sentence": "s5", "options": ["I, the old man", "Children today", "The park"], "answer": 0, "why": {"Children today": "He remembers his own childhood: the zero is him.", "The park": "The park is こちら, with に: where he came."}, "note": "(∅が)よくこちらに来たものだ."},
+    {"id": 138, "type": "unmask", "instruction": "A sign at the penguin café says:", "sentence": "s6", "options": ["You, the customers", "The penguins", "The waiters' boss"], "answer": 0, "why": {"The penguins": "The penguins have を: they're the ones not to be tickled.", "The waiters' boss": "The rule binds whoever comes in: the customers."}, "note": "(∅が)ペンギンをくすぐらないこと."}
   ]
 }
