@@ -1,49 +1,69 @@
 {
   "id": 450,
-  "format": 1,
+  "format": 2,
   "number": "45",
   "kind": "note",
-  "title": "Note: your first step into immersion",
-  "summary": "A short greedy-dog fable, read one sentence at a time with the tools from the earlier lessons.",
+  "title": "First-Step Guide into Self-Immersion",
+  "summary": "The plunge from grammar into real Japanese, through a short fable about a greedy dog, read sentence by sentence. Along the way: a clause before a noun describes it (肉をくわえた犬); Japanese stories slip into the present for vividness; a new character takes が, a known one は; のほう compares; 悔しくてたまりません, annoyed beyond bearing; てやろう, a rude doing for; 落ちてしまいました, done fell; のです, the fact is; and the い-stem joining two clauses. Then listen to it again and again until the structure turns instinctive.",
   "video": "https://www.youtube.com/watch?v=g5uyGx5OnuE",
+  "source": "45-first-step-guide-into-self-immersion-technique.md",
   "sentences": {
-    "s1": {"segments": [{"role": "whiteEngine", "text": "お肉をくわえた", "label": "which dog?"}, {"role": "a", "text": "犬", "particle": "が", "label": "new character"}, {"role": "white", "text": "橋", "particle": "を", "label": "crossed what?"}, {"role": "b", "text": "渡っていました", "engine": "verb"}], "caption": "A clause in front of a noun is only a describer. The engine is 渡っていました."},
-    "s2": {"segments": [{"role": "flag", "text": "犬", "particle": "は", "label": "known"}, {"role": "a", "text": "あの肉のほう", "particle": "が", "label": "that meat"}, {"role": "b", "text": "大きそうだ", "engine": "copula", "label": "looks big"}], "jp": "「あの肉のほうが大きそうだ。", "caption": "」 The thought, with its own carriage and engine."},
-    "s3": {"segments": [{"role": "a", "text": "お肉", "particle": "が", "label": "the meat"}, {"role": "white", "text": "川", "particle": "に", "label": "where to"}, {"role": "b", "text": "落ちてしまいました", "engine": "verb", "label": "fell and it's done"}], "jp": "すると、お肉が川に落ちてしまいました。", "caption": "The meat went and fell into the river."}
+    "s1": {"segments": [{"role": "white", "text": "肉", "particle": "を"}, {"role": "whiteEngine", "text": "くわえた"}, {"role": "a", "text": "犬", "particle": "が"}, {"role": "white", "text": "橋", "particle": "を"}, {"role": "b", "text": "渡っていました", "engine": "verb"}], "gloss": "Meat-を held-in-mouth dog-が bridge-を was crossing.", "en": "A dog with meat in its mouth was crossing a bridge."},
+    "s2": {"segments": [{"role": "linked", "text": "ふと下を見ると"}, {"role": "white", "text": "川の中", "particle": "にも"}, {"role": "white", "text": "肉", "particle": "を"}, {"role": "whiteEngine", "text": "くわえた"}, {"role": "a", "text": "犬", "particle": "が"}, {"role": "b", "text": "います", "engine": "verb"}], "gloss": "Suddenly looking down, also in the river, meat-を held-in-mouth dog-が exists.", "en": "When it suddenly looked down, there in the river too was a dog with meat in its mouth."},
+    "s3": {"segments": [{"role": "flag", "text": "犬", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, the dog"}, {"role": "white", "text": "それ", "particle": "を"}, {"role": "linked", "text": "見て"}, {"role": "b", "text": "思いました", "engine": "verb"}], "gloss": "As for the dog, (∅が) that-を saw and thought.", "en": "The dog saw that and thought:"},
+    "s4": {"segments": [{"role": "a", "text": "あいつの肉のほう", "particle": "が"}, {"role": "b", "text": "大きそうだ", "engine": "copula"}], "gloss": "That-fellow's-meat's-side-が = looks big.", "en": "That fellow's meat looks bigger."},
+    "s5": {"segments": [{"role": "flag", "text": "犬", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, the dog"}, {"role": "b", "text": "悔しくてたまりません", "engine": "verb"}], "gloss": "As for the dog, (∅が) annoyed, can't bear it.", "en": "The dog was unbearably annoyed."},
+    "s6": {"segments": [{"role": "flag", "text": "くわえていた肉", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, the meat"}, {"role": "white", "text": "ポチャン", "particle": "と"}, {"role": "white", "text": "川の中", "particle": "に"}, {"role": "b", "text": "落ちてしまいました", "engine": "verb"}], "gloss": "As for the held meat, (∅が) splash-と into-the-river-に done fell.", "en": "The meat it had been holding fell, splash, into the river."},
+    "s7": {"segments": [{"role": "flag", "text": "さっきの川の中の犬", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, the dog in the river"}, {"role": "whiteEngine", "text": "水に映った"}, {"role": "b", "text": "自分の顔だったのです", "engine": "copula"}], "gloss": "As for the earlier dog in the river, (∅が) = water-reflected own face, the fact is.", "en": "The dog in the river had been its own face, reflected in the water."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "This page is not a new rule. It is a first real reading: a short fable about a greedy dog, written for FluRai, taken apart one sentence at a time. Even a children's story holds words you have never met, so the method matters more than the story. Read the whole story first, then see how each sentence is built."}
+    {"title": "Taking the plunge", "blocks": [
+      {"type": "text", "text": "**Today we leave abstract Japanese, grammar, structure and vocabulary, and plunge straight into real Japanese material made for Japanese people.** Do this as early as you can. It's hard at first: even very simple material is full of words you don't know."},
+      {"type": "text", "text": "**Small Japanese children have a huge vocabulary,** bigger than many foreigners who've passed high-level exams. That's why core vocabulary decks aren't the way. **Beyond a small base, pick up vocabulary as you go through real material:** then it's the vocabulary you'll actually meet and use."},
+      {"type": "text", "text": "**Our material is a simple story, not rewritten for foreigners, that has audio.** Go through it until it's clear, then listen to the audio over and over. **That moves structure and vocabulary from the place where you must think hard about them into the place where they become instinctive.**"},
+      {"type": "text", "text": "Even a short, simple story uses a lot of the structure from these lessons. **It's a fable about a greedy dog,** told here in our own words, sentence by sentence."}
     ]},
-    {"title": "The story", "blocks": [
-      {"type": "text", "text": "Seven short sentences. Try to find the engine and the main carriage of each one before reading on."},
-      {"type": "example", "jp": "ある日、お肉をくわえた犬が橋を渡っていました。", "en": "One day, a dog with a piece of meat in its mouth was crossing a bridge."},
-      {"type": "example", "jp": "川の中を見ると、お肉をくわえた犬がいます。", "en": "When he looked into the river, there was a dog with a piece of meat."},
-      {"type": "example", "jp": "「あの肉のほうが大きそうだ。」と犬は思いました。", "en": "\"That meat looks bigger,\" the dog thought."},
-      {"type": "example", "jp": "犬は、その肉もほしくなりました。", "en": "The dog came to want that meat too."},
-      {"type": "example", "jp": "そして、思いっきり吠えました。", "en": "And he barked with all his might."},
-      {"type": "example", "jp": "すると、お肉が川に落ちてしまいました。", "en": "Then the meat fell into the river."},
-      {"type": "example", "jp": "犬はお腹がすいたまま、家に帰りました。", "en": "The dog went home still hungry."}
+    {"title": "A describer before the noun", "train": "s1", "blocks": [
+      {"type": "text", "text": "**The story is in です/ます style.** 肉 is meat, and くわえる is hold in one's mouth: one of those words you could study a huge core deck and still not know."},
+      {"type": "text", "text": "**Here's the very common trick of turning a simple sentence round to make a describer.** 犬が肉をくわえた is a dog held meat in its mouth. **肉をくわえた犬 is a dog that was holding meat in its mouth.**"},
+      {"type": "text", "text": "**That dog is the A-car, marked with が.** 橋 (はし) is bridge and 渡る (わたる) is cross: **the dog was crossing (ている) the bridge.** The scene is set."}
     ]},
-    {"title": "A describer before the noun", "blocks": [
-      {"type": "text", "text": "The first sentence opens with お肉をくわえた犬. A whole clause stands in front of 犬 and tells you which dog. That clause is a describer, not the engine, so くわえた is drawn white."},
-      {"type": "train", "sentence": "s1"}
+    {"title": "Stories slip into the present", "train": "s2", "blocks": [
+      {"type": "text", "text": "**This sentence is non-past: います, not いました.** In English, a story told in the past stays in the past. **A Japanese story can switch to the present to make a moment more vivid.** English narration doesn't allow that; Japanese does, so don't let it confuse you."},
+      {"type": "text", "text": "ふと is suddenly. **ふと下を見ると: (the dog) suddenly looked down. The zero is it, the dog.** と is the conditional connector, if or when (lesson 30): when the dog suddenly looked down..."},
+      {"type": "text", "text": "**川の中に is in the river, and も is also:** not just on the bridge, but in the river too, there's a dog with meat in its mouth."}
     ]},
-    {"title": "が for the new, は for the known", "blocks": [
-      {"type": "text", "text": "A thing that appears for the first time takes **が**. Once the reader knows it, the same thing takes **は**. That is why the dog is 犬が in sentence 1 and 犬は in sentences 3, 4 and 7. (Lesson 3 and lesson 61 explain this.)"}
+    {"title": "が for a new character, は for a known one", "train": "s3", "blocks": [
+      {"type": "text", "text": "**The dog is now 犬は, not 犬が.** It's been introduced: no longer a dog, but the dog."},
+      {"type": "text", "text": "**犬はそれを見て is the first half of a compound sentence:** the dog saw that, and... The て-form gives the and. Then 思いました: thought, or felt."},
+      {"type": "train", "sentence": "s4"},
+      {"type": "text", "text": "**あいつ is that fellow, that character.** あいつの肉のほうが: that fellow's meat's side, as opposed to my meat. **大きそうだ is そう on the adjective 大きい: it looks big.** How do we know it compares? **ほう: one side, against the other side, my meat** (lesson 35)."}
     ]},
-    {"title": "A story in the present tense", "blocks": [
-      {"type": "text", "text": "Sentence 2 ends in います, not いました. Japanese narration often slips into the non-past to make a scene vivid, as if you were watching it now. Do not read it as a mistake."}
+    {"title": "Annoyed beyond bearing", "train": "s5", "blocks": [
+      {"type": "text", "text": "**悔しい (くやしい) is an adjective: something is irritating, annoying.** Like every adjective of feeling, said of a person it can mean the person feels it (lesson 43). **犬は悔しい: the dog was annoyed.** It could mean annoying, but here it's annoyed."},
+      {"type": "text", "text": "**たまる is bear, endure, so たまりません is can't bear. てたまりません says to an unbearable degree:** the dog was unbearably annoyed at the other dog's bigger-looking meat."},
+      {"type": "example", "jp": "「よし、あいつをおどかして、あの肉を取ってやろう。」", "en": "\"Right: I'll scare that fellow and take that meat off him.\""},
+      {"type": "text", "text": "**おどかす is scare, intimidate. 取ってやろう is like てあげる, doing something for someone,** but instead of being respectful it's the reverse: **doing down to someone you think beneath you.** It's right for feeding a dog, which really is beneath us; here it's just rude."},
+      {"type": "text", "text": "And it's no favor: he means to steal from the poor dog in the river. **It's like English I'll punch your head for you:** said as if it were a favor, when it's anything but."}
     ]},
-    {"title": "ほうが, そう and と", "blocks": [
-      {"type": "text", "text": "In sentence 3 the dog compares two pieces of meat. あの肉のほうが picks the one that is bigger (lesson 35). 大きそうだ says it looks big (lesson 24), judged by its appearance. The dog's words end in と思いました, which quotes a thought (lesson 12)."},
-      {"type": "train", "sentence": "s2"}
+    {"title": "Barking with all its heart", "train": "s6", "blocks": [
+      {"type": "example", "jp": "そこで犬は、川の中の犬に向かって、思いっきり吠えました。「ワンワン！」", "en": "So the dog faced the dog in the river and barked with all its might: \"Woof woof!\""},
+      {"type": "text", "text": "**向かう is face toward:** the dog aimed its action at the dog in the river. 吠える (ほえる) is bark. **思いっきり: 思い is thought or feeling, and っきり is 切り, cut:** doing something completely, to the cutting point. Putting its whole heart into barking, to scare the other dog. ワンワン is woof woof."},
+      {"type": "text", "text": "**そのとたん: at that moment.** とたん is just as, or just after, something happens."},
+      {"type": "text", "text": "**At that moment the meat it had been holding, くわえていた肉, went ポチャン, a splash, marked with と as sound effects are, into the river.** 落ちる is fall, and **しまいました is it done fell** (lesson 44)."}
     ]},
-    {"title": "Surprise endings", "blocks": [
-      {"type": "text", "text": "すると is \"when he did so\": the verb する plus the conditional と (lesson 30). 落ちてしまいました uses the helper しまう from lesson 44: the meat fell, and nobody could take it back. And お腹がすいたまま uses まま from lesson 42: the dog's hunger stayed unchanged."},
-      {"type": "train", "sentence": "s3"},
-      {"type": "table", "rows": [["Phrase in the story", "What it shows", "Lesson"], ["お肉をくわえた犬", "clause before a noun", "46, 47"], ["犬が … 犬は", "が for new, は for known", "3, 61"], ["あの肉のほうが", "comparing with ほう", "35"], ["大きそうだ", "looks, by appearance", "24"], ["〜と思いました", "quoting a thought", "12"], ["すると", "する + と, \"when\"", "30"], ["落ちてしまいました", "helper しまう", "44"], ["お腹がすいたまま", "unchanged condition", "42"]], "title": "Phrase → lesson it comes from"},
-      {"type": "keypoints", "items": ["Pick material that is short and not rewritten for learners.", "Take one sentence at a time and find its engine and main carriage first.", "A clause before a noun is a describer.", "Expect new vocabulary, then listen to the story again and again so the rhythm settles in."]}
+    {"title": "It was its own face", "train": "s7", "blocks": [
+      {"type": "example", "jp": "川の中には、がっかりした犬の顔が映っています。", "en": "In the river, the face of a disappointed dog is reflected."},
+      {"type": "text", "text": "**Present tense again, for vividness.** がっかり is dejected, disappointed; 映る (うつる) is be reflected; 顔 is face. In the river, a miserable dog's face is reflected."},
+      {"type": "text", "text": "**のです: the fact is that it was...** What? さっき here is just before: さっきの川の中の犬, the dog in the river from just before. **自分 is oneself: 水に映った自分の顔, its own face reflected in the water.** The fact is, the earlier dog in the river was its own face, reflected."}
+    ]},
+    {"title": "Two morals", "blocks": [
+      {"type": "example", "jp": "同じ物を持っていても、人の物のほうが良く見え、また、欲張ると結局損をする、というお話です。", "en": "It's a story that says: even if we have the same thing, other people's things look better; and if we're greedy, in the end we lose."},
+      {"type": "text", "text": "**Two morals in one long compound sentence.** It looks hard, so split it in two. **見え is the い-stem of 見える, look, appear.** It doesn't look like an い-stem because 見える is ichidan, whose stems all look the same. **The い-stem can join two clauses, like the て-form, especially in writing.** So 見え ends the first moral and leads into the second."},
+      {"type": "text", "text": "**ても is even though: 同じ物を持っていても, even though (they) have the same thing.** 人 here means other people, as it often does: people other than oneself. **人の物のほうが良く見え: the side of other people's things looks good,** good compared with one's own. English would put it the other way round: other people's things look better, though really they're the same."},
+      {"type": "text", "text": "**また is again, or here, also.** 欲張る (よくばる) is be greedy, full of wants. **欲張ると: if one is greedy,** the if-or-when と again. 結局 (けっきょく) is in the end; 損 (そん) is loss, and 損をする is suffer a loss. **というお話です: it's a story that says** if you're greedy, you lose in the end."},
+      {"type": "text", "text": "**A very short story, and so much in it,** all from the structure lessons. Using what we've learned, we can understand every bit of it."},
+      {"type": "keypoints", "title": "Remember", "items": ["Plunge into real Japanese early; pick up vocabulary from real material, not core decks.", "A clause before a noun describes it: 肉をくわえた犬.", "Japanese stories slip into the present to make a moment vivid.", "A new character takes が; once known, は.", "のほう compares: あいつの肉のほうが大きそうだ.", "てたまりません: to an unbearable degree. てやろう: doing down to someone.", "落ちてしまいました: done fell. のです: the fact is.", "The い-stem can join two clauses, like the て-form: 良く見え、...", "Then listen again and again, until the structure becomes instinctive."]}
     ]}
   ]
 }

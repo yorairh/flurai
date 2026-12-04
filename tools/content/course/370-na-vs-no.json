@@ -1,73 +1,122 @@
 {
   "id": 370,
-  "format": 1,
+  "format": 2,
   "number": "37",
   "kind": "lesson",
   "jlpt": 3,
-  "title": "な versus の, and なる / たる adjectives",
-  "summary": "Japanese is noun-centered: な-adjectives, の-adjectives and する-verbs are all nouns. な is the copula before a noun, の links a noun to a noun, and なる / たる are old-style forms.",
+  "title": "New Structure Secrets: な vs の, なる and たる Adjectives",
+  "summary": "Almost every word is one of three kinds: the い-engine (adjectives), the う-engine (verbs), and everything else, a noun. Japanese is noun-centric: every imported word comes in as a noun. 勉強 + する welds into a true verb. な-adjectives are adjectival nouns: な is the connective form of だ, so きれいな女の子 is is-pretty girl. Any noun can describe with の: 魔法の帽子; 不思議の国 leaves 不思議 more of a noun than 不思議な国. なる and たる come from ある: old-fashioned and grand. Kanji with no kana are almost always nouns, and nouns pile up to describe each other: 日本語能力試験.",
   "video": "https://www.youtube.com/watch?v=GB8fWjQuz9A",
+  "source": "37-new-structure-secrets-な-vs-の-なる-たる-adjectives.md",
   "related": [532, 535],
-  "sentences": {},
+  "sentences": {
+    "s1": {"segments": [{"role": "flag", "text": "女の子", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "she, the girl"}, {"role": "b", "text": "きれいだ", "engine": "copula"}], "gloss": "As for the girl, (∅が) = pretty.", "en": "The girl is pretty."},
+    "s2": {"segments": [{"role": "a", "text": "子ども", "particle": "が"}, {"role": "b", "text": "元気だ", "engine": "copula"}], "gloss": "Child-が = lively.", "en": "The child is lively."},
+    "s3": {"segments": [{"role": "zero", "particle": "が", "stands": "you"}, {"role": "white", "text": "元気", "particle": "を"}, {"role": "b", "text": "出して", "engine": "verb"}], "gloss": "(∅が) liveliness-を get out.", "en": "Cheer up."},
+    "s4": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "勉強", "particle": "を"}, {"role": "b", "text": "する", "engine": "verb"}], "gloss": "(∅が) studying-を do.", "en": "(I) do studying."},
+    "s5": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "b", "text": "勉強する", "engine": "verb"}], "gloss": "(∅が) study.", "en": "(I) study."},
+    "s6": {"segments": [{"role": "whiteEngine", "text": "元気な"}, {"role": "a", "text": "子ども", "particle": "が"}, {"role": "b", "text": "来た", "engine": "verb"}], "gloss": "Is-lively child-が came.", "en": "A lively child came."},
+    "s7": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "魔法の帽子", "particle": "を"}, {"role": "b", "text": "かぶった", "engine": "verb"}], "gloss": "(∅が) magic's-hat-を put on.", "en": "(I) put on a magic hat."}
+  },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "The course models a sentence as a **train**: three kinds of **engines** (verbs, い-adjectives, and noun + だ) pull noun **carriages** marked by particles. So everything that is not a verb or an い-adjective is a noun, even words dictionaries file under \"adjective\"."}
+    {"title": "Three kinds of word", "blocks": [
+      {"type": "text", "text": "**Going a little deeper into structure is going to make things even simpler.** A page of Japanese that looks complicated becomes much clearer: you see what the parts are and how they fit."},
+      {"type": "text", "text": "Our trains have only a few kinds of car. **Three engines: the verb engine, the adjective engine and the noun-plus-copula engine.** And cars, all of them nouns with their logical particles, which say what each noun does in the sentence."},
+      {"type": "text", "text": "**These cars boil down to only three kinds of word:** the い-engine, adjectives; the う-engine, verbs; **and everything else is a noun.** The copula engine and every carriage are nouns."},
+      {"type": "table", "rows": [["Kind", "Ends in", "Example"], ["verb", "う sound", "食べる"], ["adjective", "い", "高い"], ["noun", "anything else", "きれい, 元気, 勉強"]]},
+      {"type": "text", "text": "**There's no adverb car,** because most adverbs, not all, are forms of an adjective or a noun. There are a few other genuine kinds of word, but most of what you see boils down to these three, whatever the dictionaries say."}
     ]},
-    {"title": "Adjectival nouns (\"な-adjectives\")", "blocks": [
-      {"type": "text", "text": "A word like 綺麗 is a **noun** that is used as a description. The copula だ becomes **な** before a noun, so だ and な are the same word."},
-      {"type": "example", "jp": "あの女の子は綺麗だ。", "en": "That girl is pretty."},
-      {"type": "example", "jp": "綺麗な女の子が来た。", "en": "A pretty girl came."},
-      {"type": "text", "text": "Some such words also work as ordinary nouns and take particles: 元気 (healthy) can be 元気な子供, but also 元気を出して. Only nouns take case particles like を, so that proves it."},
-      {"type": "example", "jp": "元気を出して。", "en": "Cheer up! (を only marks nouns.)"}
+    {"title": "A noun-centric language", "blocks": [
+      {"type": "text", "text": "**If it isn't a verb or an adjective, it's likely a noun.** What dictionaries call な-adjectives are nouns, の-adjectives are nouns, する-verbs are nouns. **Japanese is a very noun-centric language.**"},
+      {"type": "text", "text": "A great part of Japanese vocabulary comes from Chinese, much as a lot of English comes from Latin, directly or through French. There are words from English, German and others too, but far fewer."},
+      {"type": "text", "text": "**Everything that comes in from another language comes in as a noun.** We might think that's what makes Japanese noun-centric. **It's the other way round: Japanese is so noun-centric that importing anything as a noun feels natural.**"},
+      {"type": "text", "text": "Once a word is in as a noun, there are ways to use it like a verb or like an adjective. We already know them."}
     ]},
-    {"title": "の: noun to noun", "blocks": [
-      {"type": "text", "text": "Any noun can describe another with **の**."},
-      {"type": "example", "jp": "魔法の帽子をかぶった。", "en": "I put on a magic hat."},
-      {"type": "text", "text": "Some words take either な or の, and the feel changes:"},
-      {"type": "table", "rows": [["Form", "Feel"], ["不思議な国", "a country that is itself strange"], ["不思議の国", "a country of wonder (more noun-like)"]]}
+    {"title": "する verbs", "train": "s4", "blocks": [
+      {"type": "text", "text": "**To use a Chinese noun as a verb, we make it what dictionaries call a する verb.** Here there's no quarrel with the dictionaries: **a する verb is a real thing.**"},
+      {"type": "text", "text": "勉強 comes in as a noun meaning the act of studying. **勉強をする is do the act of studying.**"},
+      {"type": "train", "sentence": "s5"},
+      {"type": "text", "text": "**We can also glue them together: 勉強する, study.** Welding する onto the noun turns the pair into a true verb. Here a noun from Chinese really became naturalized as a verb."},
+      {"type": "text", "text": "**This is the exception.** Almost everywhere else, a noun used for another job stays a noun."}
     ]},
-    {"title": "する-verbs", "blocks": [
-      {"type": "text", "text": "A noun + **する** becomes a verb: 勉強 + する = 勉強する. It is the one big exception where an imported noun really acts as a verb. Because 勉強 is a noun, it can also take を."},
-      {"type": "example", "jp": "毎日日本語を勉強する。", "en": "I study Japanese every day."},
-      {"type": "example", "jp": "毎日、勉強をする。", "en": "I do studying every day."}
+    {"title": "Adjectival nouns: な", "train": "s1", "blocks": [
+      {"type": "text", "text": "To use a noun as an adjective, take きれい, prettiness or cleanness. **It never stops being a noun.**"},
+      {"type": "text", "text": "**Textbooks talk about な-adjectives, but there's no such thing.** There is an adjectival noun, which acts in almost every way like any other noun. The one difference is that it can take な."},
+      {"type": "text", "text": "**な is simply the connective form of だ.** 女の子はきれいだ, the girl is pretty; きれいな女の子, a pretty girl. きれいだ is is-pretty, and so is きれいな: **girl is-pretty, or is-pretty girl. な and だ are the same copula.**"},
+      {"type": "train", "sentence": "s6"},
+      {"type": "text", "text": "We call them adjectival nouns because other nouns can't do exactly this. But they can do something very close, as we'll see."},
+      {"type": "text", "text": "**There are two sorts.** Some, like きれい, are hardly used as ordinary nouns at all: we don't talk about a person's きれい. **Others still work as independent nouns, like 元気.**"},
+      {"type": "train", "sentence": "s2"},
+      {"type": "text", "text": "子どもが元気だ: the child is lively. 元気な子ども: a lively child. **But we also say 元気を出して: loosely, cheer up; literally, get out your 元気.**"},
+      {"type": "train", "sentence": "s3"},
+      {"type": "text", "text": "**Here 元気 is a thing, marked by を, and a logical particle can only go on a noun.** So 元気, though mostly used adjectivally, works both ways."}
     ]},
-    {"title": "Compounds with no particle", "blocks": [
-      {"type": "text", "text": "Two nouns can simply sit side by side: 本棚 (bookshelf), 日本語 (the Japanese language). In longer chains each noun describes the one after it. A word written only in kanji, with no okurigana, is almost always a noun."},
-      {"type": "example", "jp": "本棚に本がある。", "en": "There are books on the bookshelf."},
-      {"type": "table", "rows": [["Step", "Word", "Meaning"], ["1", "日本", "Japan"], ["2", "日本語", "the Japanese language"], ["3", "日本語能力", "Japanese-language ability"], ["4", "日本語能力試験", "the Japanese-language ability test"]]}
+    {"title": "の: any noun can describe", "train": "s7", "blocks": [
+      {"type": "text", "text": "**A noun that isn't an adjectival noun can still describe.** 魔法 is magic. We can talk about magic as a thing, as in English. **And we can say 魔法の帽子: a magic hat.** Not an adjectival noun, but with の instead of な we get much the same effect."},
+      {"type": "text", "text": "**Some words take either の or な.** 不思議, a mystery or a wonder, is often used as an adjective: 不思議な屋敷, a mysterious mansion. **It's often a noun too:** a school's 七不思議 are its seven wonders or mysteries, usually ghost stories, like the girl said to haunt the school toilets."},
+      {"type": "text", "text": "**Used adjectivally, 不思議 takes な or の. Is there a difference? A subtle one.**"},
+      {"type": "table", "rows": [["Title", "Feels like"], ["不思議の国のアリス", "Alice of the country of wonders"], ["不思議な国のアリス", "Alice of the is-mysterious country"]]},
+      {"type": "text", "text": "Alice in Wonderland is 不思議の国のアリス, and that's the better title. **With の, 不思議 stays more of a noun in itself, given to the country.** It's subtle, but worth bearing in mind where there's a choice."},
+      {"type": "text", "text": "**The main thing: adjectival noun or ordinary noun with の, it always works as a noun.**"}
     ]},
-    {"title": "なる and たる: the literary forms", "blocks": [
-      {"type": "text", "text": "Words like 華麗なる探偵 or 堂々たる態度 sound old-fashioned and grand. They are nouns too, in an old-style attributive form, and work like \"magnificent\" in a title."},
-      {"type": "example", "jp": "華麗なる探偵が現れた。", "en": "The magnificent detective appeared."},
-      {"type": "example", "jp": "堂々たる態度で話した。", "en": "He spoke with a dignified manner."},
-      {"type": "keypoints", "items": ["**Noun + な + noun**: an adjectival noun described by the copula.", "**Noun + の + noun**: any noun modifies another.", "**Noun + する**: a verb.", "**なる / たる**: grand, literary descriptive forms."]}
+    {"title": "なる and たる adjectives", "blocks": [
+      {"type": "text", "text": "**Dictionaries also list なる-adjectives and たる-adjectives.** They're less common. **And again, they're simply nouns.**"},
+      {"type": "example", "jp": "アリスとペンギン：華麗なる探偵", "en": "Alice and Penguin: The Magnificent Detectives"},
+      {"type": "text", "text": "華麗 (かれい) is an adjectival noun, so it could take な, **but the author chose なる.** It isn't なる, become. **It's a contraction with ある, exist: detectives in whom 華麗 exists.** 華麗 is splendor, magnificence."},
+      {"type": "text", "text": "The book's own English title says Excellent Detectives, not a great translation. **In a modern text, なる is chosen because it sounds old-fashioned, literary, a bit grand.** 華麗 is already an overblown word, and なる blows it up further: magnificent."},
+      {"type": "text", "text": "**たる is a contraction of とある.** There, the ある belongs to the thing being described: it exists in the way the describing noun says. In practice the difference isn't huge."},
+      {"type": "example", "jp": "堂々たる態度", "en": "a dignified manner"}
+    ]},
+    {"title": "Kanji piled up", "blocks": [
+      {"type": "text", "text": "**We're playing with very few elements: verbs, adjectives, and most of the rest nouns.** Even a word working as an adverb is at heart a noun or an adjective."},
+      {"type": "text", "text": "**Every word imported from Chinese is a noun. So a word of kanji with no okurigana, no kana attached, is almost certain to be a noun.**"},
+      {"type": "text", "text": "**What about groups of kanji sitting together with no kana between them?** Free-standing kanji are nouns, so it's one noun describing another. Nouns can describe each other with な, の, なる or たる, **and also with nothing,** as in 日本語: 日本, Japan, + 語, language."},
+      {"type": "table", "rows": [["Word", "Parts", "English"], ["本棚", "book + shelf", "bookshelf"], ["海草", "sea + grass", "seaweed"], ["指輪", "finger + ring", "ring"]]},
+      {"type": "text", "text": "It works just like English bookshelf and seaweed. 海 and 草 are read with their 音読み here: かい, そう. Grass can mean any plant life, which is why there are Grass Pokemon. 指輪, a finger ring, has no English twin."},
+      {"type": "text", "text": "**Longer blocks make phrases, again just as in English.** 大学教育: 大学, university, + 教育, education. We don't say education at a university every time; we say university education. Not every pair can do this, just as not every noun is an adjectival noun."},
+      {"type": "table", "title": "日本語能力試験", "rows": [["Step", "What kind?"], ["日本 + 語", "Japanese language"], ["日本語 + 能力", "Japanese language proficiency"], ["日本語能力 + 試験", "Japanese Language Proficiency Test"]]},
+      {"type": "text", "text": "**Long blocks are common in the names of institutions.** Each noun describes the next, then the pair describes the third, and so on. **When kanji pile up, there's no need to panic: take a breath and see what it's made of.**"},
+      {"type": "keypoints", "title": "Remember", "items": ["Three kinds of word: verbs (う-engine), adjectives (い-engine), and nearly everything else, nouns.", "Japanese is noun-centric: every imported word comes in as a noun.", "する verbs are real: 勉強をする, or welded, 勉強する.", "There are no な-adjectives: adjectival nouns. な is the connective form of だ: きれいな女の子, is-pretty girl.", "Some adjectival nouns still act as nouns: 元気を出して.", "Any noun can describe with の: 魔法の帽子. 不思議の国 keeps 不思議 more of a noun than 不思議な国.", "なる and たる come from ある: old-fashioned, literary, grand. 華麗なる探偵.", "Kanji with no okurigana are almost always nouns; piled up, each describes the next: 日本語能力試験."]}
     ]}
   ],
   "questions": [
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "静か＿＿町に住んでいる。", "options": ["の", "な", "に", "を"], "answer": 1, "note": "Adjectival noun + な + noun.", "en": "I live in a quiet town.", "id": 21},
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "子供＿＿おもちゃを買った。", "options": ["の", "な", "に", "が"], "answer": 0, "note": "An ordinary noun uses の to describe another noun.", "en": "I bought a child's toy.", "id": 22},
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "有名＿＿歌手が来た。", "options": ["の", "に", "を", "な"], "answer": 3, "note": "有名 is an adjectival noun: だ becomes な.", "en": "A famous singer came.", "id": 23},
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "紙＿＿コップでお茶を飲んだ。", "options": ["な", "に", "の", "が"], "answer": 2, "note": "紙 is an ordinary noun: の.", "en": "I drank tea from a paper cup.", "id": 24},
-    {"type": "choice", "instruction": "Which word takes な before a noun?", "prompt": "", "options": ["学生", "親切", "朝", "水"], "answer": 1, "note": "親切な人: an adjectival noun.", "id": 25},
-    {"type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["元気の子供が来た。", "元気な子供が来た。", "学生の友達が来た。", "便利な店がある。"], "answer": 0, "note": "元気 takes な before a noun.", "id": 26},
-    {"type": "choice", "instruction": "Which verb is made from the noun 料理 (cooking)?", "prompt": "", "options": ["料理ある", "料理れる", "料理いる", "料理する"], "answer": 3, "note": "Noun + する makes a verb.", "id": 27},
-    {"type": "choice", "instruction": "What is the な here?", "prompt": "有名な店で食べた。", "options": ["A particle meaning \"and\"", "A verb ending", "The copula だ before a noun", "A question marker"], "answer": 2, "note": "だ and な are the same word.", "en": "I ate at a famous shop.", "id": 28},
-    {"type": "choice", "instruction": "Which of these is a compound of two nouns with no particle?", "prompt": "", "options": ["静かな町", "電話番号", "学校の先生", "高い山"], "answer": 1, "note": "Two nouns side by side.", "id": 29},
-    {"type": "choice", "instruction": "Which is the normal, everyday way to say \"a quiet night\"?", "prompt": "", "options": ["静かな夜", "静かの夜", "静かだ夜", "静かに夜"], "answer": 0, "note": "静か takes な before a noun.", "en": "a quiet night", "id": 45},
-    {"type": "choice", "instruction": "True or false?", "prompt": "A word written only in kanji, with no okurigana, is almost always a noun.", "options": ["True", "False"], "answer": 0, "note": "That is a quick test for nouns.", "id": 31},
-    {"type": "choice", "instruction": "Which word takes な before a noun?", "prompt": "", "options": ["有名", "学生", "本", "先生"], "answer": 0, "note": "有名な店, but 学生の本.", "id": 46},
-    {"type": "choice", "instruction": "Which of these is a する-noun?", "prompt": "", "options": ["親切", "運動", "静か", "有名"], "answer": 1, "note": "運動する: noun + する.", "id": 33},
-    {"type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["彼女は親切の人だ。", "彼女は親切だ。", "彼女は親切な人だ。", "彼女は親切で優しい。"], "answer": 0, "note": "親切 takes な, not の.", "id": 34},
-    {"type": "choice", "instruction": "What does な do here?", "prompt": "彼は親切な人です。", "options": ["Asks a question", "Marks the past", "Marks the object", "Links 親切 to the noun 人"], "answer": 3, "note": "Adjectival noun + な + noun.", "en": "He is a kind person.", "id": 35},
-    {"type": "choice", "instruction": "Which of these is NOT a noun?", "prompt": "", "options": ["静か", "本", "高い", "運動"], "answer": 2, "note": "高い is an い-adjective, one of the three engines.", "id": 36},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "He is a famous singer.", "options": ["彼は", "有名な", "歌手です"], "note": "Adjectival noun + な + noun.", "en": "He is a famous singer.", "id": 37},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "I live in a quiet town.", "options": ["静かな", "町に", "住んでいます"], "note": "な before the noun.", "en": "I live in a quiet town.", "id": 38},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "This is my friend's bag.", "options": ["これは", "友達の", "かばんです"], "note": "Noun + の + noun.", "en": "This is my friend's bag.", "id": 39},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "I exercise every morning.", "options": ["毎朝", "運動を", "します"], "note": "Noun + する.", "en": "I exercise every morning.", "id": 40, "alt": [["運動を", "毎朝", "します"]]},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "That child is a lively kid.", "options": ["あの子は", "元気な", "子供です"], "note": "元気 + な + noun.", "en": "That child is a lively kid.", "id": 41},
-    {"type": "tap", "instruction": "Tap the word that has な joining it to the noun after it", "options": ["有名な", "店で", "食べた"], "answer": 0, "note": "有名 + な before the noun 店.", "en": "I ate at a famous shop.", "id": 42},
-    {"type": "tap", "instruction": "Tap the noun that describes the next noun with の", "options": ["紙の", "袋に", "入れた"], "answer": 0, "note": "Noun + の + noun.", "en": "I put it in a paper bag.", "id": 43},
-    {"type": "tap", "instruction": "Tap the noun that carries を (proof it is a noun)", "options": ["毎日", "散歩を", "する"], "answer": 1, "note": "Only nouns take を.", "en": "I take a walk every day.", "id": 44},
-    {"id": 47, "type": "choice", "instruction": "What kind of phrase is this?", "prompt": "華麗なる探偵", "options": ["A grand, literary way to say \"magnificent detective\"", "A detective who became splendid", "A casual spoken phrase", "A question"], "answer": 0, "note": "なる / たる are old-style, grand attributive forms.", "en": "The magnificent detective."}
+    {"id": 48, "type": "train", "instruction": "Build the train: the girl is pretty", "sentence": "s1", "distractors": [{"role": "b", "text": "きれいな", "engine": "copula"}, {"role": "b", "text": "きれい", "engine": "copula"}], "note": "At the end, the copula is だ."},
+    {"id": 49, "type": "train", "instruction": "Build the train: the child is lively", "sentence": "s2", "distractors": [{"role": "b", "text": "元気な", "engine": "copula"}, {"role": "a", "text": "子ども", "particle": "を"}], "note": "元気だ."},
+    {"id": 50, "type": "train", "instruction": "Build the train: cheer up", "sentence": "s3", "distractors": [{"role": "white", "text": "元気", "particle": "が"}, {"role": "b", "text": "出る", "engine": "verb"}], "note": "元気 carries を: it's a noun."},
+    {"id": 51, "type": "train", "instruction": "Build the train: (I) study, welded", "sentence": "s5", "distractors": [{"role": "b", "text": "勉強だ", "engine": "copula"}, {"role": "white", "text": "勉強", "particle": "が"}], "note": "勉強する."},
+    {"id": 52, "type": "train", "instruction": "Build the train: a lively child came", "sentence": "s6", "distractors": [{"role": "whiteEngine", "text": "元気だ"}, {"role": "a", "text": "子ども", "particle": "を"}], "note": "な before a noun."},
+    {"id": 53, "type": "train", "instruction": "Build the train: (I) put on a magic hat", "sentence": "s7", "distractors": [{"role": "white", "text": "魔法な帽子", "particle": "を"}, {"role": "white", "text": "魔法の帽子", "particle": "が"}], "note": "魔法 describes with の."},
+    {"id": 54, "type": "gap", "instruction": "Before the noun 子ども:", "sentence": "s6", "blank": {"segment": 0, "part": "end", "chars": 1}, "options": ["な", "だ"], "answer": 0, "why": {"だ": "だ and な are the same copula, but before a noun it takes its connective form: な."}, "note": "な: the connective だ."},
+    {"id": 55, "type": "gap", "instruction": "At the end of the sentence:", "sentence": "s1", "blank": {"segment": 2, "part": "end", "chars": 1}, "options": ["だ", "な"], "answer": 0, "why": {"な": "な is the copula's connective form, used before a noun. Ending the sentence, it's だ."}, "note": "きれいだ."},
+    {"id": 56, "type": "gap", "instruction": "Get out your 元気:", "sentence": "s3", "blank": {"segment": 1, "part": "particle"}, "options": ["を", "が"], "answer": 0, "why": {"が": "The one who gets it out is you. 元気 is the thing got out: を, which only a noun can carry."}, "note": "元気を: 元気 is a noun."},
+    {"id": 57, "type": "gap", "instruction": "Do the act of studying:", "sentence": "s4", "blank": {"segment": 1, "part": "particle"}, "options": ["を", "に"], "answer": 0, "why": {"に": "勉強 is the act that is done: を."}, "note": "勉強をする."},
+    {"id": 58, "type": "unmask", "instruction": "A friend looks down; you say:", "sentence": "s3", "options": ["You, the friend", "元気, the energy", "I, the speaker"], "answer": 0, "why": {"元気, the energy": "元気 has を: it's what gets got out, not who does it.", "I, the speaker": "It's a request: you, my friend, get out your 元気."}, "note": "(You) get out your 元気."},
+    {"id": 59, "type": "unmask", "instruction": "Looking at a photo of a girl:", "sentence": "s1", "options": ["She, the girl", "The photo", "I, the speaker"], "answer": 0, "why": {"The photo": "The flag is 女の子: it's the girl who is pretty.", "I, the speaker": "The flag is 女の子: the girl is pretty, not me."}, "note": "(The girl) = pretty."},
+    {"id": 60, "type": "unmask", "instruction": "Getting ready for a costume party:", "sentence": "s7", "options": ["I, the speaker", "The magic hat", "Magic"], "answer": 0, "why": {"The magic hat": "The hat has を: it's what gets put on.", "Magic": "魔法 only describes the hat, with の."}, "note": "(I) put on a magic hat."},
+    {"id": 21, "type": "choice", "instruction": "Fill the gap", "prompt": "静か＿＿町に住んでいる。", "en": "(I) live in a quiet town.", "options": ["の", "な", "に", "を"], "answer": 1, "why": {"の": "静か is an adjectival noun: before a noun it takes な, the connective だ.", "に": "に would make 静か a target or a manner, not a describer of 町.", "を": "を marks a thing acted on; 静か describes the town."}, "note": "Adjectival noun + な + noun."},
+    {"id": 22, "type": "choice", "instruction": "Fill the gap", "prompt": "子どもの＿＿を買った。", "en": "(I) bought a child's toy.", "options": ["おもちゃ", "な", "だ", "する"], "answer": 0, "why": {"な": "の already joins 子ども to what follows: a noun comes next.", "だ": "の joins a noun to a noun: the noun goes in the gap.", "する": "する makes a verb from a noun; の needs a noun after it."}, "note": "Noun + の + noun."},
+    {"id": 23, "type": "choice", "instruction": "Fill the gap", "prompt": "有名＿＿歌手が来た。", "en": "A famous singer came.", "options": ["の", "に", "を", "な"], "answer": 3, "why": {"の": "有名 is an adjectival noun: it takes な before a noun.", "に": "に doesn't describe the singer.", "を": "を marks a thing acted on; 有名 describes the singer."}, "note": "有名な."},
+    {"id": 24, "type": "choice", "instruction": "Fill the gap", "prompt": "紙＿＿コップでお茶を飲んだ。", "en": "(I) drank tea from a paper cup.", "options": ["な", "に", "の", "が"], "answer": 2, "why": {"な": "紙 isn't an adjectival noun: an ordinary noun describes with の.", "に": "に doesn't make 紙 describe the cup.", "が": "が marks the main carriage; 紙 only describes the cup."}, "note": "Ordinary noun + の."},
+    {"id": 25, "type": "choice", "instruction": "Which word takes な before a noun?", "prompt": "", "options": ["学生", "親切", "朝", "水"], "answer": 1, "why": {"学生": "学生 is an ordinary noun: 学生の本.", "朝": "朝 is an ordinary noun: 朝のご飯.", "水": "水 is an ordinary noun: 水の音."}, "note": "親切な人: an adjectival noun."},
+    {"id": 26, "type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["元気の子どもが来た。", "元気な子どもに会った。", "学生の友達が来た。", "便利な店がある。"], "answer": 0, "why": {"元気な子どもに会った。": "That's right: 元気 takes な before a noun.", "学生の友達が来た。": "That's right: 学生 is an ordinary noun, so の.", "便利な店がある。": "That's right: 便利 is an adjectival noun, so な."}, "note": "元気 takes な before a noun."},
+    {"id": 27, "type": "choice", "instruction": "Which verb is made from the noun 料理 (cooking)?", "prompt": "", "options": ["料理ある", "料理れる", "料理いる", "料理する"], "answer": 3, "why": {"料理ある": "ある is exist, not do. Welding する makes the verb.", "料理れる": "れる isn't a word on its own. The verb is 料理する.", "料理いる": "いる is exist, for living things. The verb is 料理する."}, "note": "Noun + する: a true verb."},
+    {"id": 28, "type": "choice", "instruction": "What is the な here?", "prompt": "有名な店で食べた。", "en": "(I) ate at a famous shop.", "options": ["A particle meaning and", "A verb ending", "The copula だ before a noun", "A question marker"], "answer": 2, "why": {"A particle meaning and": "な is the copula: is-famous shop.", "A verb ending": "有名 is a noun; な is the copula's connective form.", "A question marker": "Nothing is asked; な joins 有名 to 店."}, "note": "な and だ are the same copula."},
+    {"id": 29, "type": "choice", "instruction": "Which is two nouns joined with nothing between them?", "prompt": "", "options": ["静かな町", "電話番号", "学校の先生", "高い山"], "answer": 1, "why": {"静かな町": "That's joined with な.", "学校の先生": "That's joined with の.", "高い山": "高い is an adjective, not a noun."}, "note": "電話 + 番号: phone number."},
+    {"id": 45, "type": "choice", "instruction": "Which is the everyday way to say a quiet night?", "prompt": "", "options": ["静かな夜", "静かの夜", "静かだ夜", "静かに夜"], "answer": 0, "why": {"静かの夜": "静か is an adjectival noun: before a noun it takes な.", "静かだ夜": "Before a noun, だ takes its connective form: な.", "静かに夜": "に doesn't describe a noun."}, "note": "静かな夜."},
+    {"id": 31, "type": "choice", "instruction": "True or false?", "prompt": "A word written only in kanji, with no okurigana, is almost always a noun.", "options": ["True", "False"], "answer": 0, "why": {"False": "Every word imported from Chinese is a noun, so a kanji word with no kana attached is almost certainly one."}, "note": "A quick test for nouns."},
+    {"id": 46, "type": "choice", "instruction": "Which word takes な before a noun?", "prompt": "", "options": ["有名", "学生", "本", "先生"], "answer": 0, "why": {"学生": "学生 is an ordinary noun: 学生の本.", "本": "本 is an ordinary noun: 本の名前.", "先生": "先生 is an ordinary noun: 先生の車."}, "note": "有名な店."},
+    {"id": 33, "type": "choice", "instruction": "Which of these is a する verb noun?", "prompt": "", "options": ["親切", "運動", "静か", "有名"], "answer": 1, "why": {"親切": "親切 is an adjectival noun: 親切な人.", "静か": "静か is an adjectival noun: 静かな町.", "有名": "有名 is an adjectival noun: 有名な歌手."}, "note": "運動する."},
+    {"id": 34, "type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["彼女は親切の人だ。", "彼女は親切だ。", "彼女は親切な人だ。", "彼女は親切でやさしい。"], "answer": 0, "why": {"彼女は親切だ。": "That's right: 親切だ at the end.", "彼女は親切な人だ。": "That's right: な before a noun.", "彼女は親切でやさしい。": "That's right: で is the て-form of the copula."}, "note": "親切 takes な, not の."},
+    {"id": 35, "type": "choice", "instruction": "What does な do here?", "prompt": "彼は親切な人です。", "en": "He's a kind person.", "options": ["Asks a question", "Marks the past", "Marks the object", "Joins 親切 to the noun 人"], "answer": 3, "why": {"Asks a question": "Nothing is asked: な is the copula, is-kind person.", "Marks the past": "な is the connective copula; it has no tense.", "Marks the object": "The object particle is を. な makes 親切 describe 人."}, "note": "Adjectival noun + な + noun."},
+    {"id": 36, "type": "choice", "instruction": "Which of these is NOT a noun?", "prompt": "", "options": ["静か", "本", "高い", "運動"], "answer": 2, "why": {"静か": "静か is an adjectival noun: still a noun.", "本": "本 is a noun.", "運動": "運動 is a noun; 運動する is the verb."}, "note": "高い is an adjective, an い-engine."},
+    {"id": 47, "type": "choice", "instruction": "What does なる do here?", "prompt": "華麗なる歌手", "en": "the magnificent singer", "options": ["It sounds literary and grand", "It means became splendid", "It makes it casual", "It makes a question"], "answer": 0, "why": {"It means became splendid": "It isn't なる, become: it comes from ある. In a modern text it sounds old-fashioned and grand.", "It makes it casual": "The opposite: なる is literary, a bit grand.", "It makes a question": "Nothing is asked: なる describes the singer."}, "note": "なる: old-fashioned, grand."},
+    {"id": 37, "type": "order", "instruction": "Build the sentence", "prompt": "He's a famous singer.", "en": "He's a famous singer.", "options": ["彼は", "有名な", "歌手です"], "note": "Adjectival noun + な + noun."},
+    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "(I) live in a quiet town.", "en": "(I) live in a quiet town.", "options": ["静かな", "町に", "住んでいます"], "note": "な before the noun."},
+    {"id": 39, "type": "order", "instruction": "Build the sentence", "prompt": "This is my friend's bag.", "en": "This is my friend's bag.", "options": ["これは", "友達の", "かばんです"], "note": "Noun + の + noun."},
+    {"id": 40, "type": "order", "instruction": "Build the sentence", "prompt": "(I) exercise every morning.", "en": "(I) exercise every morning.", "options": ["毎朝", "運動を", "します"], "alt": [["運動を", "毎朝", "します"]], "note": "Noun + を + する."},
+    {"id": 41, "type": "order", "instruction": "Build the sentence", "prompt": "That child is a lively kid.", "en": "That child is a lively kid.", "options": ["あの子は", "元気な", "子どもです"], "note": "元気 + な + noun."},
+    {"id": 42, "type": "tap", "instruction": "Tap the word joined to the next noun by な", "options": ["有名な", "店で", "食べた"], "answer": 0, "en": "(I) ate at a famous shop.", "note": "有名 + な."},
+    {"id": 43, "type": "tap", "instruction": "Tap the noun that describes the next noun with の", "options": ["紙の", "ふくろに", "入れた"], "answer": 0, "en": "(I) put it in a paper bag.", "note": "Noun + の + noun."},
+    {"id": 44, "type": "tap", "instruction": "Tap the noun that carries を, proof that it's a noun", "options": ["毎日", "散歩を", "する"], "answer": 1, "en": "(I) take a walk every day.", "note": "Only nouns carry を."}
   ]
 }

@@ -1,62 +1,107 @@
 {
   "id": 360,
-  "format": 1,
+  "format": 2,
   "number": "36",
   "kind": "lesson",
   "jlpt": 4,
-  "title": "所: the concept of place",
-  "summary": "ところ is a place, and then a point in a thing or a point in time: ところだ means about to, in the middle of, or just done.",
+  "title": "所: the Concept of Place",
+  "summary": "ところ is a place: 私のところ, my place. It stretches much further than English: an aspect of something, even of a person (さくらのいいところ), and a place in time. 食べるところだ is an A is B sentence whose zero is it, the present time: (I)'m just about to eat. 食べているところだ: eating right now. 食べたところだ: just ate, like 食べたばかりだ. ところ can't follow a plain noun because a bread place makes no sense. Casually it shrinks to とこ, and context decides between place and time.",
   "video": "https://www.youtube.com/watch?v=z2cgY9o-cO0",
+  "source": "36-所-the-concept-of-place.md",
   "related": [436, 363],
   "sentences": {
-    "s1": {"segments": [{"role": "zero", "particle": "が", "label": "the present moment"}, {"role": "whiteEngine", "text": "食べる", "label": "the clause"}, {"role": "b", "text": "ところだ", "engine": "copula", "label": "is the point"}], "jp": "食べるところだ。", "caption": "It is the moment of eating."}
+    "s1": {"segments": [{"role": "zero", "particle": "が", "stands": "it, the present time"}, {"role": "white", "text": "昼ご飯", "particle": "を"}, {"role": "whiteEngine", "text": "食べる"}, {"role": "b", "text": "ところだ", "engine": "copula"}], "gloss": "(∅が) lunch-を will-eat place = is.", "en": "(I)'m just about to eat lunch."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "stands": "it, the present time"}, {"role": "white", "text": "昼ご飯", "particle": "を"}, {"role": "whiteEngine", "text": "食べている"}, {"role": "b", "text": "ところだ", "engine": "copula"}], "gloss": "(∅が) lunch-を am-eating place = is.", "en": "(I)'m eating lunch right now."},
+    "s3": {"segments": [{"role": "zero", "particle": "が", "stands": "it, the present time"}, {"role": "white", "text": "昼ご飯", "particle": "を"}, {"role": "whiteEngine", "text": "食べた"}, {"role": "b", "text": "ところだ", "engine": "copula"}], "gloss": "(∅が) lunch-を ate place = is.", "en": "(I) just ate lunch."},
+    "s4": {"segments": [{"role": "zero", "particle": "が", "stands": "it, the present time"}, {"role": "white", "text": "昼ご飯", "particle": "を"}, {"role": "whiteEngine", "text": "食べた"}, {"role": "b", "text": "ばかりだ", "engine": "copula"}], "gloss": "(∅が) lunch-を ate just = is.", "en": "(I) just ate lunch."},
+    "s5": {"segments": [{"role": "a", "text": "分からないところ", "particle": "が"}, {"role": "b", "text": "ありました", "engine": "verb"}], "gloss": "Don't-understand-places-が existed.", "en": "There were places (I) didn't understand."},
+    "s6": {"segments": [{"role": "zero", "particle": "が", "stands": "it, the present time"}, {"role": "white", "text": "名古屋", "particle": "に"}, {"role": "whiteEngine", "text": "着陸した"}, {"role": "b", "text": "とこ", "engine": "copula", "label": "ところだ"}], "gloss": "(∅が) Nagoya-に landed place.", "en": "(We)'ve just landed at Nagoya."},
+    "s7": {"segments": [{"role": "zero", "particle": "が", "stands": "you"}, {"role": "white", "text": "いいところ", "particle": "に"}, {"role": "b", "text": "来たね", "engine": "verb"}], "gloss": "(∅が) good-place-に came, didn't you.", "en": "You came at a good time, didn't you."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "**ところ** (所) begins as a physical **place**: 私のところ, \"my place\". Japanese stretches the idea much further than English does."},
-      {"type": "example", "jp": "私のところに遊びに来て。", "en": "Come over to my place."}
+    {"title": "The word for place", "blocks": [
+      {"type": "text", "text": "**The concept of place in everyday Japanese often confuses people;** even quite good amateur translators get it wrong. The word for place is **所, ところ,** and we learn it early."},
+      {"type": "text", "text": "**It means a literal place, and quickly takes on metaphors.** 私のところ is my place: my flat or house, where I live."},
+      {"type": "example", "jp": "私のところに遊びに来て。", "en": "Come and hang out at my place."},
+      {"type": "text", "text": "English has that much too. **But in Japanese the figurative place goes a lot further than in English.**"}
     ]},
-    {"title": "A place in a thing: an aspect", "blocks": [
-      {"type": "text", "text": "A person or object has \"places\" too: the parts or points of it. Asking どこが好き? about a person means \"which point do you like?\"."},
-      {"type": "dialogue", "lines": [{"who": "A", "jp": "さくらのどこが好き？", "en": "Which part of Sakura do you like?"}, {"who": "B", "jp": "やさしいところ。", "en": "Her kind side."}]},
-      {"type": "example", "jp": "分からないところがあった。", "en": "There were parts I did not understand."}
+    {"title": "A place in a person", "blocks": [
+      {"type": "dialogue", "lines": [{"who": "A", "jp": "さくらのどこが好きなの？", "en": "What do you like about Sakura?"}, {"who": "B", "jp": "やさしいところ。", "en": "That she's gentle."}]},
+      {"type": "text", "text": "どこ means what it always means: what place? So literally, **what place of Sakura do you like?** Nobody expects the answer her left ear. A fitting answer is that she's gentle: **the place I like about her is that she's gentle.**"},
+      {"type": "example", "jp": "やさしいのはさくらのいいところだ。", "en": "Being gentle is one of Sakura's good points."},
+      {"type": "text", "text": "**Here place means nothing like a physical spot. It means an aspect of something,** even something as abstract as a person's character."},
+      {"type": "text", "text": "After a hard lecture, someone may ask 分かりましたか？ Did you understand it? You might answer:"},
+      {"type": "train", "sentence": "s5"},
+      {"type": "example", "jp": "分かるところがあったが、分からないところもありました。", "en": "There were places I understood and places I didn't."},
+      {"type": "text", "text": "This is closer to English: I mostly got it, but there were places I didn't. **But the Japanese most likely means aspects or subtleties I didn't grasp,** not moments of the lecture when I lost the thread. Especially as you get more advanced, be aware of how deep the place metaphor goes."}
     ]},
-    {"title": "A place in time: ところだ", "blocks": [
-      {"type": "text", "text": "Put a clause before ところ and you point at a **moment**. The sentence ends in だ, so it is an \"A is B\" sentence: \"the present moment is the place of ...\". The main carriage is a hidden zero, \"it, the present moment\", like \"It's time to leave\" in English. The tense of the clause chooses the point."},
-      {"type": "train", "sentence": "s1"},
-      {"type": "table", "rows": [["Clause form", "Meaning", "Example"], ["Dictionary form", "about to", "食べるところだ"], ["〜ている", "in the middle of", "食べているところだ"], ["Past た", "just did", "食べたところだ"]]},
-      {"type": "example", "jp": "今から昼ご飯を食べるところだ。", "en": "I am just about to eat lunch."},
-      {"type": "example", "jp": "今、昼ご飯を食べているところだ。", "en": "I am in the middle of eating lunch right now."},
-      {"type": "example", "jp": "昼ご飯を食べたところだ。", "en": "I have just eaten lunch."},
-      {"type": "text", "text": "Compare **ばかり** (lesson 27): 食べたばかり is close to 食べたところ. But ばかり can follow a plain noun (パンばかり) and ところ cannot, because \"a place of bread\" says nothing about amount."}
+    {"title": "A place in time: ところだ", "train": "s1", "blocks": [
+      {"type": "text", "text": "**Place also often means a place not in space but in time.** Understand that picture, and some uses usually given as a list to memorize make sense."},
+      {"type": "text", "text": "**ところ works with A does B sentences in all three tenses:** past, present and future. Take 食べる, eat, in its plain dictionary form, which, as we saw in the lesson on tenses, is future by default."},
+      {"type": "text", "text": "**昼ご飯を食べるところだ: I'm just about to eat lunch.** It ends in だ, so it's an A is B sentence, even though the sentence sandwiched inside it is an A does B sentence."},
+      {"type": "text", "text": "So something is place. **The zero car is it, just as in English, and it means the present time,** as in It's time to leave: the present time is time to leave."},
+      {"type": "text", "text": "**It, the present time, is the will-eat-lunch place.** So: I'm just about to eat lunch. 昼ご飯を食べる alone could be in half an hour. ところだ says we are right now at the place where I eat lunch."}
     ]},
-    {"title": "Casual speech and context", "blocks": [
-      {"type": "text", "text": "In casual speech だ may vanish and ところ shortens to **とこ**: 今、着いたとこ. And context decides between meanings: いいところに来たね is probably \"you came at a good moment\"."},
-      {"type": "keypoints", "items": ["**ところ** = place, a part of something, or a moment.", "**Dictionary form + ところだ**: about to.", "**〜ているところだ**: in the middle of.", "**〜たところだ**: just did."]}
+    {"title": "All three tenses", "train": "s2", "blocks": [
+      {"type": "text", "text": "**With the present continuous, 食べている, we say we're doing it right this moment.** 昼ご飯を食べているところだ: I'm eating lunch right now. Again ところだ makes it immediate: the difference between I'm eating lunch and I'm eating lunch right now."},
+      {"type": "train", "sentence": "s3"},
+      {"type": "text", "text": "**In the past, 昼ご飯を食べたところだ is I just ate lunch.** ところだ adds immediacy to the past: the place in time we're at now is the place where I ate lunch."},
+      {"type": "table", "rows": [["Before ところだ", "Says"], ["食べる", "just about to eat"], ["食べている", "eating right now"], ["食べた", "just ate"]]},
+      {"type": "train", "sentence": "s4"},
+      {"type": "text", "text": "**Here we could also say 昼ご飯を食べたばかりだ: I just ate lunch.** The two mean pretty much the same."}
+    ]},
+    {"title": "Why ところ can't follow a noun", "blocks": [
+      {"type": "text", "text": "Textbooks give a rule: **ばかり can go with a noun,** このお店はパンばかり売る, this shop sells nothing but bread, and also 食べたばかりだ. **But remember, ところ can't go with a noun.**"},
+      {"type": "text", "text": "True, but it's put as if someone made it up long ago for lack of anything better to do. **Understand the logic and you don't even need telling.** I just ate lunch, or I'm at the place where I've eaten lunch: both fine. This shop just sells bread, fine. **This shop sells a bread place makes no sense at all.**"},
+      {"type": "example", "jp": "このお店はパンばかり売る。", "en": "This shop sells nothing but bread."},
+      {"type": "text", "text": "Are you meant to work out all this structure in every sentence you speak or read? **No. You get used to Japanese by reading, listening, and preferably speaking too.** Without that, no number of textbooks will make the grammar feel natural."},
+      {"type": "text", "text": "**But knowing the structure means things like ところ with a noun never confuse you,** because you understand how it actually works."}
+    ]},
+    {"title": "とこ, and context", "train": "s6", "blocks": [
+      {"type": "text", "text": "**Knowing the structure, it also matters to know when bits of it get left off.** As with many set expressions, the copula だ can go, and **even the ろ can go: ところだ becomes とこ.**"},
+      {"type": "text", "text": "Every language leaves bits out in casual speech. Know the structure, and the gaps are easy. **We often say とこ to give a sense of immediacy:** 名古屋に着陸したとこ, (we)'ve just landed at Nagoya."},
+      {"type": "text", "text": "So ところ can be literal, a place in space; **it can be an aspect, even of someone's character; and very often it's a place in time.**"},
+      {"type": "train", "sentence": "s7"},
+      {"type": "text", "text": "**いいところに来たね most likely means you came at a good time,** not you came to a good place, though it can mean either. In Japanese, context is king."},
+      {"type": "keypoints", "title": "Remember", "items": ["ところ is a place: 私のところ, my place.", "It can be an aspect of something, even of a person: さくらのいいところ, 分からないところ.", "It's often a place in time. 食べるところだ is an A is B sentence; its zero is it, the present time.", "食べるところだ: just about to eat. 食べているところだ: eating right now. 食べたところだ: just ate (like 食べたばかりだ).", "ところ can't follow a plain noun: a bread place makes no sense. ばかり can: パンばかり.", "Casually, ところだ shrinks to とこ: 着陸したとこ.", "いいところに来たね: most likely a good time. Context is king."]}
     ]}
   ],
   "questions": [
-    {"type": "choice", "instruction": "What does this mean?", "prompt": "今、出かけるところです。", "options": ["I am out right now", "I am just about to go out", "I just came back", "I never go out"], "answer": 1, "note": "Dictionary form + ところ: about to.", "en": "I am just about to go out.", "id": 21},
-    {"type": "choice", "instruction": "What does this mean?", "prompt": "今、お風呂に入っているところです。", "options": ["I am in the middle of taking a bath", "I am about to take a bath", "I just took a bath", "I will take a bath tomorrow"], "answer": 0, "note": "〜ているところ: in the middle of.", "en": "I am in the middle of taking a bath.", "id": 22},
-    {"type": "choice", "instruction": "What does this mean?", "prompt": "さっき、家に着いたところです。", "options": ["I am about to get home", "I am on my way home", "I never go home", "I have just gotten home"], "answer": 3, "note": "Past + ところ: just did.", "en": "I have just gotten home.", "id": 23},
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "今、駅に着く＿＿です。", "options": ["ほど", "より", "ところ", "まで"], "answer": 2, "note": "Dictionary form + ところ: about to.", "en": "I am just about to arrive at the station.", "id": 24},
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "ちょうど手紙を書いている＿＿だ。", "options": ["ほど", "ところ", "より", "まで"], "answer": 1, "note": "〜ているところ: in the middle of.", "en": "I am in the middle of writing a letter.", "id": 25},
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "今、起きた＿＿です。まだ眠いです。", "options": ["ところ", "ほど", "より", "まで"], "answer": 0, "note": "Past + ところ: just did.", "en": "I just woke up. I am still sleepy.", "id": 26},
-    {"type": "choice", "instruction": "What does ところ mean here?", "prompt": "この町のいいところは、静かなことです。", "options": ["A time", "A street", "An address", "A point or aspect"], "answer": 3, "note": "A place in a thing: an aspect.", "en": "The good point of this town is that it is quiet.", "id": 27},
-    {"type": "choice", "instruction": "What does ところ mean here?", "prompt": "分からないところは、先生に聞いてください。", "options": ["The places", "The times", "The parts (points)", "The people"], "answer": 2, "note": "A part or point of something.", "en": "Please ask the teacher about the parts you do not understand.", "id": 28},
-    {"type": "choice", "instruction": "Which sentence says \"I have just finished my homework\"?", "prompt": "", "options": ["宿題をするところだ。", "宿題が終わったところだ。", "宿題をしているところだ。", "宿題が終わるところだ。"], "answer": 1, "note": "Past + ところだ: just did.", "id": 29},
-    {"type": "choice", "instruction": "True or false?", "prompt": "With 〜ところ, a dictionary form means the action is already finished.", "options": ["True", "False"], "answer": 1, "note": "It means about to do it.", "id": 30},
-    {"type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["今、ご飯を作るところだ。", "今、ご飯を作っているところだ。", "ご飯を作ったところだ。", "ご飯をところ作る。"], "answer": 3, "note": "The clause comes before ところ.", "id": 31},
-    {"type": "choice", "instruction": "Which clause form means \"in the middle of\" before ところ?", "prompt": "", "options": ["Dictionary form", "Past た", "〜ている", "〜ない"], "answer": 2, "note": "〜ているところ.", "id": 32},
-    {"type": "choice", "instruction": "What does ところ mean here?", "prompt": "私の家は、駅から近いところにある。", "options": ["A point in time", "A physical place", "An aspect of a person", "An amount"], "answer": 1, "note": "ところ begins as a place.", "en": "My house is in a place close to the station.", "id": 33},
-    {"type": "choice", "instruction": "What does ところ mean in あなたのところ?", "prompt": "あなたのところに行ってもいいですか。", "options": ["Your place (where you are)", "Your good point", "Your time", "Your plan"], "answer": 0, "note": "私のところ: my place.", "en": "May I come to your place?", "id": 34},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "I am in the middle of cooking dinner.", "options": ["晩ご飯を", "作っている", "ところです"], "note": "〜ているところです.", "en": "I am in the middle of cooking dinner.", "id": 35},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "I have just come back from the station.", "options": ["駅から", "帰った", "ところです"], "note": "Past + ところです.", "en": "I have just come back from the station.", "id": 36},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "I am just about to go to bed.", "options": ["今から", "寝る", "ところです"], "note": "Dictionary form + ところです.", "en": "I am just about to go to bed.", "id": 37},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "The good point of this phone is the camera.", "options": ["この電話の", "いいところは", "カメラです"], "note": "ところ as a point of something.", "en": "The good point of this phone is the camera.", "id": 38},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "I was just about to call you.", "options": ["ちょうど", "電話する", "ところだった"], "note": "Dictionary form + ところだった.", "en": "I was just about to call you.", "id": 39},
-    {"type": "tap", "instruction": "Tap the verb form that goes before ところ to say \"just did\"", "options": ["メールを", "読んだ", "ところです"], "answer": 1, "note": "The past form + ところ.", "en": "I have just read the email.", "id": 40},
-    {"type": "tap", "instruction": "Tap the verb form that goes before ところだ to say \"in the middle of\"", "options": ["みんなで", "ご飯を", "食べている", "ところだ"], "answer": 2, "note": "〜ているところ.", "en": "We are in the middle of eating together.", "id": 41},
-    {"type": "tap", "instruction": "Tap the word where ところ means a \"point\" of something", "options": ["この車の", "大きいところが", "好きだ"], "answer": 1, "note": "A place in a thing: an aspect.", "en": "I like how big this car is.", "id": 42}
+    {"id": 43, "type": "train", "instruction": "Build the train: just about to eat lunch", "sentence": "s1", "distractors": [{"role": "whiteEngine", "text": "食べた"}, {"role": "white", "text": "昼ご飯", "particle": "が"}], "note": "Dictionary form + ところだ: about to."},
+    {"id": 44, "type": "train", "instruction": "Build the train: eating lunch right now", "sentence": "s2", "distractors": [{"role": "whiteEngine", "text": "食べる"}, {"role": "b", "text": "ところ", "engine": "copula"}], "note": "ている + ところだ: right now."},
+    {"id": 45, "type": "train", "instruction": "Build the train: just ate lunch", "sentence": "s3", "distractors": [{"role": "whiteEngine", "text": "食べている"}, {"role": "white", "text": "昼ご飯", "particle": "に"}], "note": "Past + ところだ: just did."},
+    {"id": 46, "type": "train", "instruction": "Build the train: just ate lunch, with ばかり", "sentence": "s4", "distractors": [{"role": "whiteEngine", "text": "食べる"}, {"role": "b", "text": "ばかり", "engine": "copula"}], "note": "食べたばかりだ."},
+    {"id": 47, "type": "train", "instruction": "Build the train: there were places (I) didn't understand", "sentence": "s5", "distractors": [{"role": "a", "text": "分からないところ", "particle": "を"}, {"role": "b", "text": "いました", "engine": "verb"}], "note": "ところ as an aspect."},
+    {"id": 48, "type": "train", "instruction": "Build the train: just landed, said casually", "sentence": "s6", "distractors": [{"role": "whiteEngine", "text": "着陸する"}, {"role": "white", "text": "名古屋", "particle": "を"}], "note": "ところだ shrinks to とこ."},
+    {"id": 49, "type": "gap", "instruction": "Just about to eat:", "sentence": "s1", "blank": {"segment": 2, "part": "text"}, "options": ["食べる", "食べている", "食べた"], "answer": 0, "why": {"食べている": "食べているところだ is eating right now, not about to.", "食べた": "食べたところだ is just ate: it's already done."}, "note": "Dictionary form: about to."},
+    {"id": 50, "type": "gap", "instruction": "Eating right this moment:", "sentence": "s2", "blank": {"segment": 2, "part": "text"}, "options": ["食べている", "食べる", "食べた"], "answer": 0, "why": {"食べる": "The dictionary form is future by default: about to eat.", "食べた": "The past form: just ate."}, "note": "ている: right now."},
+    {"id": 51, "type": "gap", "instruction": "Lunch is just over:", "sentence": "s3", "blank": {"segment": 2, "part": "text"}, "options": ["食べた", "食べる", "食べている"], "answer": 0, "why": {"食べる": "食べるところだ: just about to eat. Lunch hasn't started.", "食べている": "食べているところだ: still eating."}, "note": "Past: just did."},
+    {"id": 52, "type": "gap", "instruction": "Places in the lecture (I) didn't follow:", "sentence": "s5", "blank": {"segment": 1, "part": "text"}, "options": ["ありました", "いました"], "answer": 0, "why": {"いました": "いる is for living things. A place in a lecture, an aspect, takes ある."}, "note": "ところがある."},
+    {"id": 53, "type": "unmask", "instruction": "At noon, someone opening a lunch box says:", "sentence": "s1", "options": ["It, the present time", "Lunch", "The lunch box"], "answer": 0, "why": {"Lunch": "Lunch has を: it's what gets eaten.", "The lunch box": "The box isn't in the sentence. As in It's time to eat, the main carriage is it, the present time."}, "note": "(It, now) is the about-to-eat place."},
+    {"id": 54, "type": "unmask", "instruction": "Putting down the chopsticks, someone says:", "sentence": "s3", "options": ["It, the present time", "Lunch", "The chopsticks"], "answer": 0, "why": {"Lunch": "Lunch has を: it's what was eaten.", "The chopsticks": "The chopsticks aren't in the sentence. ところだ says it, the present time, is the just-ate place."}, "note": "(It, now) is the just-ate place."},
+    {"id": 55, "type": "unmask", "instruction": "A friend walks in just as the cake is served:", "sentence": "s7", "options": ["You, the friend", "The cake", "I, the speaker"], "answer": 0, "why": {"The cake": "The cake isn't in the sentence; the one who came is the friend.", "I, the speaker": "The speaker was already here. The one who came at a good time is you."}, "note": "(You) came at a good time."},
+    {"id": 56, "type": "unmask", "instruction": "On the phone, just off the plane:", "sentence": "s6", "options": ["It, the present time", "Nagoya", "The plane's engine"], "answer": 0, "why": {"Nagoya": "Nagoya has に: it's where we landed.", "The plane's engine": "No engine is mentioned. Like ところだ, とこ says it, the present time, is the just-landed place."}, "note": "(It, now) is the just-landed place."},
+    {"id": 21, "type": "choice", "instruction": "What does this mean?", "prompt": "今、出かけるところです。", "en": "(I)'m just about to go out.", "options": ["I'm out right now", "I'm just about to go out", "I just came back", "I never go out"], "answer": 1, "why": {"I'm out right now": "That would be 出かけているところ. The dictionary form is about to.", "I just came back": "That would be a past form: 帰ったところ.", "I never go out": "There's no negative here."}, "note": "Dictionary form + ところ: about to."},
+    {"id": 22, "type": "choice", "instruction": "What does this mean?", "prompt": "今、お風呂に入っているところです。", "en": "(I)'m in the bath right now.", "options": ["I'm in the bath right now", "I'm about to take a bath", "I just had a bath", "I'll have a bath tomorrow"], "answer": 0, "why": {"I'm about to take a bath": "About to would be the dictionary form: 入るところ.", "I just had a bath": "Just did would be the past: 入ったところ.", "I'll have a bath tomorrow": "ところだ is right now; and there's no tomorrow here."}, "note": "ている + ところ: right now."},
+    {"id": 23, "type": "choice", "instruction": "What does this mean?", "prompt": "さっき、家に着いたところです。", "en": "(I) just got home.", "options": ["I'm about to get home", "I'm on my way home", "I never go home", "I just got home"], "answer": 3, "why": {"I'm about to get home": "着いた is past: it's done.", "I'm on my way home": "着いた is past: (I)'ve arrived.", "I never go home": "There's no negative here."}, "note": "Past + ところ: just did."},
+    {"id": 24, "type": "choice", "instruction": "Fill the gap", "prompt": "今、駅に着く＿＿です。", "en": "(I)'m just about to arrive at the station.", "options": ["ほど", "より", "ところ", "まで"], "answer": 2, "why": {"ほど": "ほど is an extent, not a place in time.", "より": "より compares: from something.", "まで": "まで is up to: it doesn't make the about-to place."}, "note": "Dictionary form + ところ: about to."},
+    {"id": 25, "type": "choice", "instruction": "Fill the gap", "prompt": "ちょうど手紙を書いている＿＿だ。", "en": "(I)'m writing a letter right now.", "options": ["ほど", "ところ", "より", "まで"], "answer": 1, "why": {"ほど": "ほど is an extent, not a place in time.", "より": "より compares: from something.", "まで": "まで is up to, not the right-now place."}, "note": "ている + ところ: right now."},
+    {"id": 26, "type": "choice", "instruction": "Fill the gap", "prompt": "今、起きた＿＿です。まだ眠いです。", "en": "(I) just woke up. (I)'m still sleepy.", "options": ["ところ", "ほど", "より", "まで"], "answer": 0, "why": {"ほど": "ほど is an extent, not a place in time.", "より": "より compares: from something.", "まで": "まで is up to, not the just-did place."}, "note": "Past + ところ: just did."},
+    {"id": 27, "type": "choice", "instruction": "What does ところ mean here?", "prompt": "この町のいいところは、静かなことです。", "en": "The good thing about this town is that it's quiet.", "options": ["A time", "A street", "An address", "An aspect"], "answer": 3, "why": {"A time": "Nothing here is about a moment: it's what is good about the town.", "A street": "Being quiet isn't a street: it's an aspect of the town.", "An address": "Being quiet isn't an address: it's an aspect of the town."}, "note": "A place in a thing: an aspect."},
+    {"id": 28, "type": "choice", "instruction": "What does ところ mean here?", "prompt": "分からないところは、先生に聞いてください。", "en": "Please ask the teacher about anything you don't understand.", "options": ["Physical places", "Moments", "Parts, points", "People"], "answer": 2, "why": {"Physical places": "You don't understand points, not spots on a map.", "Moments": "It's what you don't understand, not when.", "People": "ところ is a place, not a person: here, points you don't understand."}, "note": "An aspect, a point."},
+    {"id": 29, "type": "choice", "instruction": "Which sentence says (I) just finished my homework?", "prompt": "", "options": ["宿題をするところだ。", "宿題が終わったところだ。", "宿題をしているところだ。", "宿題が終わるところだ。"], "answer": 1, "why": {"宿題をするところだ。": "The dictionary form: about to do it.", "宿題をしているところだ。": "ている: doing it right now.", "宿題が終わるところだ。": "The dictionary form: about to finish."}, "note": "Past + ところだ: just did."},
+    {"id": 30, "type": "choice", "instruction": "True or false?", "prompt": "Before ところ, the dictionary form means the action is already finished.", "options": ["True", "False"], "answer": 1, "why": {"True": "The dictionary form is future by default: about to. Finished is the past form."}, "note": "Dictionary form: about to."},
+    {"id": 31, "type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["今、ご飯を作るところだ。", "今、ご飯を作っているところだ。", "ご飯を作ったところだ。", "ご飯をところ作る。"], "answer": 3, "why": {"今、ご飯を作るところだ。": "That's right: about to cook.", "今、ご飯を作っているところだ。": "That's right: cooking right now.", "ご飯を作ったところだ。": "That's right: just cooked."}, "note": "A clause describes ところ; cooks a place makes no sense."},
+    {"id": 32, "type": "choice", "instruction": "Before ところ, which form means right now?", "prompt": "", "options": ["The dictionary form", "The past form", "The ている form", "The ない form"], "answer": 2, "why": {"The dictionary form": "The dictionary form is about to.", "The past form": "The past form is just did.", "The ない form": "ない isn't one of the three: it doesn't say right now."}, "note": "ているところだ."},
+    {"id": 33, "type": "choice", "instruction": "What does ところ mean here?", "prompt": "私の家は、駅から近いところにある。", "en": "My house is in a spot close to the station.", "options": ["A place in time", "A physical place", "An aspect of a person", "An amount"], "answer": 1, "why": {"A place in time": "Close to the station is a location, not a moment.", "An aspect of a person": "It's about where a house is: a real place.", "An amount": "ところ is a place, not an amount."}, "note": "ところ: a literal place."},
+    {"id": 34, "type": "choice", "instruction": "What does あなたのところ mean?", "prompt": "あなたのところに行ってもいいですか。", "en": "May I come over to your place?", "options": ["Your place, where you live", "Your good point", "Your time", "Your plan"], "answer": 0, "why": {"Your good point": "Going to an aspect makes no sense: this is a literal place.", "Your time": "Going to a time makes no sense here: it's where you live.", "Your plan": "ところ is a place: your place."}, "note": "私のところ: my place."},
+    {"id": 35, "type": "order", "instruction": "Build the sentence", "prompt": "(I)'m cooking dinner right now.", "en": "(I)'m cooking dinner right now.", "options": ["晩ご飯を", "作っている", "ところです"], "note": "ているところです."},
+    {"id": 36, "type": "order", "instruction": "Build the sentence", "prompt": "(I)'ve just come back from the station.", "en": "(I)'ve just come back from the station.", "options": ["駅から", "帰った", "ところです"], "note": "Past + ところです."},
+    {"id": 37, "type": "order", "instruction": "Build the sentence", "prompt": "(I)'m just about to go to bed.", "en": "(I)'m just about to go to bed.", "options": ["今から", "寝る", "ところです"], "note": "Dictionary form + ところです."},
+    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "The good thing about this phone is the camera.", "en": "The good thing about this phone is the camera.", "options": ["この電話の", "いいところは", "カメラです"], "note": "ところ as an aspect."},
+    {"id": 39, "type": "order", "instruction": "Build the sentence", "prompt": "(I) was just about to call you.", "en": "(I) was just about to call you.", "options": ["ちょうど", "電話する", "ところだった"], "note": "Dictionary form + ところだった."},
+    {"id": 40, "type": "tap", "instruction": "Tap the verb form that makes just did", "options": ["メールを", "読んだ", "ところです"], "answer": 1, "en": "(I)'ve just read the email.", "note": "Past + ところ."},
+    {"id": 41, "type": "tap", "instruction": "Tap the verb form that makes right now", "options": ["みんなで", "ご飯を", "食べている", "ところだ"], "answer": 2, "en": "We're eating together right now.", "note": "ているところ."},
+    {"id": 42, "type": "tap", "instruction": "Tap the word where ところ is an aspect of something", "options": ["この車の", "大きいところが", "好きだ"], "answer": 1, "en": "I like how big this car is.", "note": "ところ: an aspect."}
   ]
 }
