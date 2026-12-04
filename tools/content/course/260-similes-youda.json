@@ -1,73 +1,100 @@
 {
   "id": 260,
-  "format": 1,
+  "format": 2,
   "number": "26",
   "kind": "lesson",
-  "jlpt": 3,
+  "jlpt": 4,
   "title": "Similes: ようだ, のように, のような and みたい",
-  "summary": "ようだ is the far end of the scale: it makes metaphors and similes, with まるで for emphasis; みたい is its casual partner.",
+  "summary": "そうだ, らしい and ようだ are a sliding scale. After a complete sentence, all three say it's what we heard or conjecture. On a single word, そう guesses a quality, らしい compares, and ようだ goes as far as a real simile: 山のようだ, 風のように走った. まるで (roundly, completely) announces a simile and goes with ようだ, never with そうだ. よう is an adjectival noun after any noun with の (ように, ような). Only ようだ can make a whole sentence into a simile, with か: まるでゆうれいを見たかのような顔. みたい is its casual cousin: no の, no かの, and its だ is often dropped.",
   "video": "https://www.youtube.com/watch?v=Ft_zw0mdeyI",
+  "source": "26-similes-ようだ-のように-のような-みたい.md",
   "related": [442, 352, 278],
   "sentences": {
-    "s1": {"segments": [{"role": "whiteEngine", "text": "ゆうれいを見た", "label": "the pretend clause"}, {"role": "particle", "text": "か", "label": "as if"}, {"role": "whiteEngine", "text": "のような"}, {"role": "white", "text": "顔", "particle": "を"}, {"role": "b", "text": "した", "engine": "verb"}], "jp": "まるでゆうれいを見たかのような顔をした。", "caption": "She made a face as if she had seen a ghost."}
+    "s1": {"segments": [{"role": "flag", "text": "すもうとり", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "he, the wrestler"}, {"role": "white", "text": "山", "particle": "の"}, {"role": "b", "text": "ようだ", "engine": "copula"}], "gloss": "As for the sumo wrestler, (∅が) mountain-の likeness =.", "en": "The sumo wrestler is like a mountain."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "stands": "she"}, {"role": "white", "text": "まるで"}, {"role": "white", "text": "風", "particle": "の"}, {"role": "whiteEngine", "text": "ように"}, {"role": "b", "text": "走った", "engine": "verb"}], "gloss": "(∅が) roundly wind-の likeness-に ran.", "en": "(She) ran just like the wind."},
+    "s3": {"segments": [{"role": "zero", "particle": "が", "stands": "she"}, {"role": "white", "text": "まるで"}, {"role": "white", "text": "ゆうれいを見たか", "particle": "の", "label": "if (she) saw a ghost"}, {"role": "whiteEngine", "text": "ような"}, {"role": "white", "text": "顔", "particle": "を"}, {"role": "b", "text": "した", "engine": "verb"}], "gloss": "(∅が) roundly [ghost-を saw か]-の likeness-な face-を did.", "en": "(She) made a face just as if she had seen a ghost."},
+    "s4": {"segments": [{"role": "zero", "particle": "が", "stands": "she"}, {"role": "white", "text": "ゆうれい", "particle": "を"}, {"role": "b", "text": "見た", "engine": "verb"}], "gloss": "(∅が) ghost-を saw.", "en": "(She) saw a ghost."},
+    "s5": {"segments": [{"role": "zero", "particle": "が", "stands": "it"}, {"role": "white", "text": "まるで"}, {"role": "b", "text": "ヒツジみたいだ", "engine": "copula"}], "gloss": "(∅が) roundly = sheep-like.", "en": "(It)'s just like a sheep."},
+    "s6": {"segments": [{"role": "a", "text": "雨が降った", "label": "the whole sentence"}, {"role": "b", "text": "ようだ", "engine": "copula", "label": "it appears"}], "gloss": "[Rain-が fell] = likeness.", "en": "It seems it rained."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "Think of a sliding scale. **そうだ** says how something looks. **らしい** compares it to a quality. **ようだ** goes furthest: it says \"it is like this\", and can build a full metaphor. All three can also end a whole sentence to mean \"it seems\"."}
+    {"title": "A sliding scale", "blocks": [
+      {"type": "text", "text": "This lesson is about **ようだ**, with a word about its cousin **みたい**. ようだ is the far end of a sliding scale with the conjecture and likeness words of the last two lessons: **そうだ at one end, ようだ at the other, らしい in the middle.**"},
+      {"type": "text", "text": "**All of them can go at the end of a complete sentence to say it's what we heard, or what we conjecture from what we know or see.** But on a single word, they slide."},
+      {"type": "table", "rows": [["Word", "On a single word", "Example"], ["そうだ", "guesses a quality we could check", "おいしそうだ (looks delicious)"], ["らしい", "compares, even to what it isn't", "ウサギらしい (rabbit-like)"], ["ようだ", "goes as far as a real simile", "山のようだ (like a mountain)"]]},
+      {"type": "text", "text": "**おいしそうだ: I haven't tried it, but I think I'd find it delicious. らしい is far more subjective:** an animal can be ウサギらしい, rabbit-like, though we know it isn't a rabbit, and a person 子どもらしい, child-like, child or not. We aren't guessing; we're comparing."}
     ]},
-    {"title": "The shapes of ようだ", "blocks": [
-      {"type": "text", "text": "**よう** is a noun meaning \"form, likeness\", and ようだ behaves like any adjectival noun: **ようだ** at the end, **ように** as an adverb, **ような** before a noun. A noun before it takes **の**."},
-      {"type": "table", "rows": [["Use", "Form", "Example"], ["End of sentence", "ようだ", "夢のようだ"], ["Adverb", "ように", "風のように走る"], ["Before a noun", "ような", "夢のような話"]]},
-      {"type": "example", "jp": "彼女は風のように走った。", "en": "She ran like the wind."},
-      {"type": "example", "jp": "それは夢のような話だ。", "en": "That is a story like a dream."}
+    {"title": "ようだ, ように, ような", "train": "s1", "blocks": [
+      {"type": "text", "text": "**ようだ goes further: it can make a real simile or metaphor.** A sumo wrestler is like a mountain. Someone runs like the wind. These are literary, poetic similes."},
+      {"type": "text", "text": "We aren't saying the wrestler is anything like a mountain, except big and solid; or that she's like the wind, except fast."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "text", "text": "**One way to know ように is working like this: we can use まるで with it. まるで風のように走った: ran just like the wind.**"},
+      {"type": "text", "text": "**Literally まるで is roundly: 丸 (まる) is a circle, so まるで is roundly, wholly, completely.** It's a hyperbole, as in many languages. In English we might say that wrestler is exactly like a mountain, or I literally froze to death."},
+      {"type": "text", "text": "**We don't mean it.** We didn't literally freeze, and there's no snow on top of the wrestler. **Exactly and literally just add emphasis to a poetic simile, and in Japanese the usual word for that is まるで.**"},
+      {"type": "text", "text": "**This also shows the difference between ようだ and the other likeness words. You can't use まるで with そうだ or そうです, and you shouldn't with らしい: it's out of place.** まるで signals a poetic flight of fancy: a simile is coming. ウサギらしい or 子どもらしい only stretch reality a little, comparing a thing to something it could be but isn't."},
+      {"type": "heading", "text": "The connections make sense"},
+      {"type": "text", "text": "Textbooks give lists of connections, but they all make sense. **We don't need a list to know ようだ can be the adverb ように, or the before-a-noun ような: those are the connections any adjectival noun makes.**"},
+      {"type": "table", "rows": [["Form", "Job", "Example"], ["のようだ", "at the end: is like", "山のようだ"], ["のように", "adverb: like (does)", "風のように走った"], ["のような", "before a noun: like", "山のような人"]]},
+      {"type": "text", "text": "**The one thing to know: like らしい and unlike そうだ, it goes with any kind of noun, not just adjectival nouns.** That makes sense: らしい and ようだ compare a thing to another thing; そうだ only guesses a quality, something an adjective or adjectival noun can say. And on a verb, as we've seen, it means something a bit different."},
+      {"type": "heading", "text": "A whole sentence as a simile"},
+      {"type": "text", "text": "**ようだ has a special connection the others don't.** Like them, it can go on a whole sentence to mean that's what appears to be the case."},
+      {"type": "train", "sentence": "s6"},
+      {"type": "text", "text": "**But it can also go on a complete sentence to turn the whole sentence into our simile.**"},
+      {"type": "train", "sentence": "s3"},
+      {"type": "text", "text": "**She had seen a ghost is a whole logical clause: (∅が) ゆうれいを見た.** The zero is she. Then we put **か** on the end of it. What is that か?"}
     ]},
-    {"title": "ようだ after a whole sentence", "blocks": [
-      {"type": "text", "text": "After a whole plain sentence, ようだ means \"it seems that\": you judge from what you can see or hear."},
-      {"type": "example", "jp": "誰かが来たようだ。", "en": "It seems someone has come."}
+    {"title": "The か particle", "train": "s4", "blocks": [
+      {"type": "text", "text": "**In です / ます Japanese, か marks a question.** It can in casual Japanese too, but mostly we leave it off there: oddly, か at the end of a casual question can sound blunt or curt."},
+      {"type": "text", "text": "**But か has another important job: it can bundle a statement up into a kind of question.** That's what happens here."},
+      {"type": "text", "text": "**まるで signals a simile. Then the complete statement, ゆうれいを見た, she saw a ghost. Then か makes it a question, and that gives us our if: as if she had seen a ghost.**"},
+      {"type": "text", "text": "She hadn't seen a ghost, so it isn't really a statement: it's a possibility, an if. **Maybe what she really saw was the fee PayPal charged her for an international transfer.** We're saying the face she made, 顔をした, was like the face she'd have made if (か) she'd seen a ghost."},
+      {"type": "text", "text": "**The other thing about this か: it turns the clause it marks into a noun.** The whole clause becomes a question, a hypothesis, an if, that works as a noun. **So it can take の, which only a noun can, and be joined by の to another noun.**"},
+      {"type": "text", "text": "**よう is a form, a likeness. 山のよう: the form of a mountain. 風のよう: the likeness of the wind. ゆうれいを見たかのよう: the likeness of this object we made from the if of having seen a ghost.**"},
+      {"type": "text", "text": "**None of the others can do this, not even みたい,** which in most ways works just like のよう."}
     ]},
-    {"title": "Why ようだ is the furthest", "blocks": [
-      {"type": "text", "text": "Think of a wrestler. We know he is not really a mountain, so we only borrow one quality of a mountain: it is big and heavy. That is a simile: ようだ borrows one quality, and it never claims the two are the same."},
-      {"type": "example", "jp": "あの力士は山のようだ。", "en": "That wrestler is like a mountain."}
-    ]},
-    {"title": "まるで: here comes a simile", "blocks": [
-      {"type": "text", "text": "**まるで** (from 丸, \"round, whole\") announces an exaggerated comparison: \"completely as if\". It goes with ようだ and みたい, not with そうだ or らしい."},
-      {"type": "example", "jp": "彼女はまるで人形のようだ。", "en": "She is just like a doll."}
-    ]},
-    {"title": "A whole clause: かのようだ", "blocks": [
-      {"type": "text", "text": "To compare something with a whole situation, attach **か** to the clause first. The か turns the clause into an \"if\": she did not really see a ghost, it is only pretend. That whole pretend clause then acts like a noun, so it can take の and ような."},
-      {"type": "train", "sentence": "s1"},
-      {"type": "example", "jp": "まるでゆうれいを見たかのような顔をした。", "en": "She made a face as if she had seen a ghost."}
-    ]},
-    {"title": "みたい: the casual partner", "blocks": [
-      {"type": "text", "text": "**みたい** is casual and an adjectival noun: みたいに, みたいな, みたいだ. It follows a noun directly, without の, and in speech the だ is often dropped: 羊みたい. It cannot do the かのよう trick, and it is not for essays. Do not mix it up with 見たい (\"want to see\")."},
-      {"type": "example", "jp": "まるで夢みたいだ。", "en": "It is just like a dream."},
-      {"type": "example", "jp": "まるで羊みたい。", "en": "She is just like a sheep."},
-      {"type": "keypoints", "items": ["**Noun + の + ようだ / ように / ような**; casual: **noun + みたい**.", "**Sentence + ようだ**: it seems that.", "**まるで** marks a vivid comparison.", "**Clause + かのように / かのような** compares with a pretend situation.", "ようだ is the strongest of そうだ, らしい, ようだ for similes."]}
+    {"title": "みたい", "train": "s5", "blocks": [
+      {"type": "text", "text": "**みたい is the less formal cousin of よう: broadly the same meaning, used in broadly the same ways.**"},
+      {"type": "text", "text": "**It's an adjectival noun like よう: with に it's an adverb, with な it goes before a noun,** as any adjectival noun can. **There's no の before it: ヒツジみたい, not ヒツジのみたい.**"},
+      {"type": "text", "text": "**It's less formal, so don't use it in an essay.** With a friend you may well prefer it to ようだ, because it sounds a bit friendlier."},
+      {"type": "text", "text": "**It can go on a complete sentence to conjecture that it's so, but not with か, to make a sentence into a simile. For that you need かのようだ or かのように.**"},
+      {"type": "text", "text": "**Also, maybe because it's so casual, the だ or です after みたい often gets dropped: まるでヒツジみたい, just like a sheep.** Strictly it should be みたいだ, but leaving it off is very common. It isn't common with ようだ."},
+      {"type": "keypoints", "title": "Remember", "items": ["そうだ, らしい, ようだ: a sliding scale. After a complete sentence, all three say it's heard or conjectured.", "On a single word: そう guesses a quality, らしい compares, ようだ makes a real simile: 山のようだ.", "まるで (roundly, completely) announces a simile. It goes with ようだ, never with そうだ, and shouldn't with らしい.", "よう is an adjectival noun after any noun with の: のようだ, のように (adverb), のような (before a noun).", "Only ようだ can make a whole sentence into a simile: か turns the clause into an if, a noun, then の: ゆうれいを見たかのような顔.", "みたい is the casual cousin: no の before it, no かの, and its だ is often dropped: まるでヒツジみたい."]}
     ]}
   ],
   "questions": [
-    {"id": 20, "type": "choice", "instruction": "Fill the gap", "prompt": "彼女の声は鳥＿＿ようだ。", "options": ["が", "に", "の", "は"], "answer": 2, "note": "A noun before the formal simile word takes the particle の.", "en": "Her voice is like a bird's."},
-    {"id": 21, "type": "choice", "instruction": "Fill the gap", "prompt": "このクッキーは雪の＿＿白い。", "options": ["ように", "ような", "ようだ", "みたい"], "answer": 0, "note": "ように is the adverb form, describing 白い.", "en": "This cookie is white like snow."},
-    {"id": 22, "type": "choice", "instruction": "Fill the gap", "prompt": "今日は夏の＿＿暑い日だ。", "options": ["ように", "ようだ", "みたい", "ような"], "answer": 3, "note": "ような comes before a noun.", "en": "Today is a hot day like summer."},
-    {"id": 23, "type": "choice", "instruction": "Fill the gap", "prompt": "あの人の歌は、まるでプロの＿＿。", "options": ["ように", "ようだ", "ような", "みたい"], "answer": 1, "note": "ようだ ends the sentence; a noun takes の.", "en": "That person's singing is just like a pro's."},
-    {"id": 24, "type": "choice", "instruction": "Fill the gap (casual)", "prompt": "彼の部屋はまるでごみ箱＿＿だ。", "options": ["のみたい", "みたい", "らしい", "っぽい"], "answer": 1, "note": "みたい follows a noun directly, without の.", "en": "His room is just like a trash can."},
-    {"id": 25, "type": "choice", "instruction": "Which does まるで NOT go with?", "prompt": "", "options": ["ようだ", "みたい", "かのように", "そうだ"], "answer": 3, "note": "まるで goes with ようだ and みたい, not そうだ or らしい."},
-    {"id": 26, "type": "choice", "instruction": "Fill the gap", "prompt": "まるで何も見なかった＿＿帰った。", "options": ["かのように", "かのような", "かのようだ", "かのよう"], "answer": 0, "note": "か + ように: a pretend clause as an adverb.", "en": "He went home as if he had seen nothing."},
-    {"id": 27, "type": "choice", "instruction": "What does this say?", "prompt": "彼は魚のように泳ぐ。", "options": ["He is a fish", "He eats fish", "He swims like a fish", "He wants to see a fish"], "answer": 2, "note": "Noun + のように: like it.", "en": "He swims like a fish."},
-    {"id": 28, "type": "choice", "instruction": "What does 見たい mean here?", "prompt": "私は海が見たい。", "options": ["It is like the sea", "I saw the sea", "I want to see the sea", "I see the sea"], "answer": 2, "note": "見たい is want to see; みたい is a simile.", "en": "I want to see the sea."},
-    {"id": 29, "type": "choice", "instruction": "Fill the gap", "prompt": "雪＿＿ようだ。", "options": ["の", "が", "な", "で"], "answer": 0, "note": "Noun + の + ようだ.", "en": "It is like snow."},
-    {"id": 30, "type": "choice", "instruction": "Which is correct?", "prompt": "", "options": ["猫のみたいだ", "猫みたいのだ", "猫なみたいだ", "猫みたいだ"], "answer": 3, "note": "みたい follows a noun directly."},
-    {"id": 31, "type": "choice", "instruction": "Which word class does みたい behave like?", "prompt": "", "options": ["い-adjective", "Adjectival noun (みたいだ / みたいに / みたいな)", "Verb", "Particle"], "answer": 1, "note": "Like よう, it takes だ / に / な."},
-    {"id": 32, "type": "tap", "instruction": "Tap the word that announces a simile", "options": ["彼女は", "まるで", "鳥のように", "歌った"], "answer": 1, "note": "まるで marks a vivid comparison.", "en": "She sang just like a bird."},
-    {"id": 33, "type": "tap", "instruction": "Tap the simile that describes the noun", "options": ["彼は", "子供のような", "顔を", "している"], "answer": 1, "note": "ような comes before a noun.", "en": "He has a face like a child."},
-    {"id": 34, "type": "tap", "instruction": "Tap the casual simile", "options": ["あの雲は", "魚みたいだ"], "answer": 1, "note": "Noun + みたい.", "en": "That cloud looks like a fish."},
-    {"id": 35, "type": "order", "instruction": "Build the sentence", "prompt": "She talks like a teacher.", "options": ["彼女は", "先生のように", "話す"], "note": "Noun + のように: adverb.", "en": "She talks like a teacher."},
-    {"id": 36, "type": "order", "instruction": "Build the sentence", "prompt": "I heard a story like a movie.", "options": ["映画のような", "話を", "聞いた"], "note": "ような comes before the noun 話.", "en": "I heard a story like a movie."},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "That person is like a teacher.", "options": ["あの人は", "先生の", "ようだ"], "note": "Noun + の + ようだ.", "en": "That person is like a teacher.", "id": 42},
-    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "This room is as cold as winter.", "options": ["この部屋は", "冬みたいに", "寒い"], "note": "みたいに is the casual adverb.", "en": "This room is as cold as winter."},
-    {"id": 39, "type": "choice", "instruction": "True or false?", "prompt": "A noun before よう takes の.", "options": ["True", "False"], "answer": 0, "note": "夢のようだ style: noun + の + よう."},
-    {"id": 40, "type": "choice", "instruction": "True or false?", "prompt": "Before みたい, a noun needs the linking particle as well.", "options": ["True", "False"], "answer": 1, "note": "It follows the noun directly."},
-    {"id": 41, "type": "choice", "instruction": "Which says \"as if he were sleeping\"?", "prompt": "", "options": ["寝ているのようだ", "寝ているかのようだ", "寝ているかようだ", "寝ているみたいのだ"], "answer": 1, "note": "Clause + か + のようだ."},
-    {"id": 43, "type": "choice", "instruction": "What does this say?", "prompt": "部屋の電気が消えたようだ。", "options": ["The light is like a star", "It seems the light went out", "I want to turn off the light", "The light must not be turned off"], "answer": 1, "note": "Sentence + ようだ: it seems that.", "en": "It seems the light in the room went out."}
+    {"id": 45, "type": "train", "instruction": "Build the train", "sentence": "s1", "distractors": [{"role": "white", "text": "山", "particle": "が"}, {"role": "b", "text": "ような", "engine": "copula"}], "note": "Noun + の + ようだ."},
+    {"id": 46, "type": "train", "instruction": "Build the train", "sentence": "s2", "distractors": [{"role": "whiteEngine", "text": "ような"}, {"role": "white", "text": "風", "particle": "が"}], "note": "ように: like, as an adverb."},
+    {"id": 47, "type": "train", "instruction": "Build the train", "sentence": "s3", "distractors": [{"role": "whiteEngine", "text": "ように"}, {"role": "white", "text": "ゆうれいを見た", "particle": "の"}], "note": "か + の + ような before a noun."},
+    {"id": 48, "type": "train", "instruction": "Build the train (casual)", "sentence": "s5", "distractors": [{"role": "b", "text": "ヒツジのみたいだ", "engine": "copula"}, {"role": "b", "text": "ヒツジそうだ", "engine": "copula"}], "note": "Noun + みたい, with no の."},
+    {"id": 49, "type": "train", "instruction": "Build the train: it appears", "sentence": "s6", "distractors": [{"role": "b", "text": "ような", "engine": "copula"}, {"role": "a", "text": "雨が降ったの", "label": "the whole sentence"}], "note": "A complete sentence + ようだ."},
+    {"id": 50, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s1", "blank": {"segment": 2, "part": "particle"}, "options": ["の", "が", "に"], "answer": 0, "why": {"が": "よう is a noun, a likeness: a noun is joined to it with の. 山のよう, the form of a mountain.", "に": "に would target the mountain. A noun joins よう with の."}, "note": "Noun + の + よう."},
+    {"id": 51, "type": "gap", "instruction": "Complete the simile: how did she run?", "sentence": "s2", "blank": {"segment": 3, "part": "text"}, "options": ["ように", "ような", "ようだ"], "answer": 0, "why": {"ような": "ような goes before a noun. It describes 走った, a verb: the adverb form, ように.", "ようだ": "ようだ ends a sentence. Before 走った we need the adverb, ように."}, "note": "Before a verb: ように."},
+    {"id": 52, "type": "gap", "instruction": "Complete the simile: what kind of face?", "sentence": "s3", "blank": {"segment": 3, "part": "text"}, "options": ["ような", "ように", "ようだ"], "answer": 0, "why": {"ように": "ように is the adverb form, for an engine. Before the noun 顔 we need ような.", "ようだ": "ようだ ends a sentence. Before a noun it's ような."}, "note": "Before a noun: ような."},
+    {"id": 53, "type": "gap", "instruction": "Which particle makes it \"as if\"?", "sentence": "s3", "blank": {"segment": 2, "part": "end", "chars": 1}, "options": ["か", "と"], "answer": 0, "why": {"と": "と bundles up a quotation, something said. The if comes from the question particle, か."}, "note": "か: as if."},
+    {"id": 54, "type": "gap", "instruction": "Complete it (casual)", "sentence": "s5", "blank": {"segment": 2, "part": "end", "chars": 4}, "options": ["みたいだ", "のみたいだ", "そうだ"], "answer": 0, "why": {"のみたいだ": "みたい goes straight after the noun: no の.", "そうだ": "そう can't go on a regular noun like ヒツジ, and まるで never goes with そうだ."}, "note": "Noun + みたい."},
+    {"id": 55, "type": "unmask", "instruction": "Talking about a runner, someone says:", "sentence": "s2", "options": ["She, the runner", "The wind", "I, the speaker"], "answer": 0, "why": {"The wind": "The wind is only the likeness: 風のように. It isn't running.", "I, the speaker": "The speaker is describing her running."}, "note": "(She) ran like the wind."},
+    {"id": 56, "type": "unmask", "instruction": "Telling a story about a friend, someone says:", "sentence": "s3", "options": ["She, the friend", "A ghost", "I, the speaker"], "answer": 0, "why": {"A ghost": "The ghost is inside the if: (she) saw a ghost. It didn't make a face.", "I, the speaker": "The speaker is describing the friend's face."}, "note": "(She) made a face."},
+    {"id": 20, "type": "choice", "instruction": "Fill the gap", "prompt": "彼女の声は鳥＿＿ようだ。", "en": "Her voice is like a bird's.", "options": ["が", "に", "の", "は"], "answer": 2, "why": {"が": "よう is a noun: another noun is joined to it with の.", "に": "に targets. A noun joins よう with の.", "は": "は is a flag; a noun joins よう with の."}, "note": "Noun + の + ようだ."},
+    {"id": 21, "type": "choice", "instruction": "Fill the gap", "prompt": "このクッキーは雪の＿＿白い。", "en": "This cookie is white like snow.", "options": ["ように", "ような", "ようだ"], "answer": 0, "why": {"ような": "ような goes before a noun. 白い is an engine: the adverb ように.", "ようだ": "ようだ ends a sentence; here 白い comes after it."}, "note": "Before an engine: ように."},
+    {"id": 22, "type": "choice", "instruction": "Fill the gap", "prompt": "今日は夏の＿＿暑い日だ。", "en": "Today is a hot day, like summer.", "options": ["ように", "ようだ", "ような"], "answer": 0, "why": {"ようだ": "ようだ ends a sentence; here more follows.", "ような": "ような would describe a noun. Like summer describes how hot: 暑い, so ように."}, "note": "ように describes 暑い."},
+    {"id": 23, "type": "choice", "instruction": "Fill the gap", "prompt": "あの人の歌は、まるでプロの＿＿。", "en": "That person's singing is just like a pro's.", "options": ["ように", "ようだ", "ような"], "answer": 1, "why": {"ように": "ように is the adverb form: it needs an engine after it.", "ような": "ような needs a noun after it."}, "note": "At the end: ようだ."},
+    {"id": 24, "type": "choice", "instruction": "Fill the gap (casual)", "prompt": "彼の部屋はまるでごみ箱＿＿だ。", "en": "His room is just like a trash can.", "options": ["のみたい", "みたい", "らしい"], "answer": 1, "why": {"のみたい": "みたい goes straight after the noun: no の.", "らしい": "まるで is out of place with らしい, and らしい takes no だ."}, "note": "Noun + みたいだ."},
+    {"id": 25, "type": "choice", "instruction": "Which does まるで NOT go with?", "prompt": "", "options": ["ようだ", "みたい", "かのように", "そうだ"], "answer": 3, "why": {"ようだ": "まるで announces a simile: ようだ is the simile word.", "みたい": "みたい works like ようだ: まるでヒツジみたい.", "かのように": "かのように is the sentence simile: まるで fits it well."}, "note": "まるで never goes with そうだ."},
+    {"id": 26, "type": "choice", "instruction": "Fill the gap", "prompt": "まるで何も見なかった＿＿帰った。", "en": "(He) went home just as if he had seen nothing.", "options": ["かのように", "かのような", "みたいかの"], "answer": 0, "why": {"かのような": "ような goes before a noun. 帰った is a verb: ように.", "みたいかの": "みたい can't make a sentence into a simile with か: that needs かのように."}, "note": "A whole sentence + かのように."},
+    {"id": 27, "type": "choice", "instruction": "What does this say?", "prompt": "彼は魚のように泳ぐ。", "en": "He swims like a fish.", "options": ["He is a fish", "He eats fish", "He swims like a fish"], "answer": 2, "why": {"He is a fish": "のように is like: a simile, not that he is one.", "He eats fish": "The engine is 泳ぐ, swim."}, "note": "Noun + のように."},
+    {"id": 29, "type": "choice", "instruction": "Fill the gap", "prompt": "空がまるで海＿＿ようだ。", "en": "The sky is just like the sea.", "options": ["の", "が", "な"], "answer": 0, "why": {"が": "よう is a noun: a noun joins it with の.", "な": "な joins an adjectival noun to a noun. 海 is a regular noun: の."}, "note": "Noun + の + よう."},
+    {"id": 30, "type": "choice", "instruction": "Which is correct?", "prompt": "", "options": ["猫のみたいだ", "猫みたいのだ", "猫なみたいだ", "猫みたいだ"], "answer": 3, "why": {"猫のみたいだ": "みたい goes straight after a noun: no の.", "猫みたいのだ": "みたい is an adjectival noun: it takes だ straight.", "猫なみたいだ": "No な between a noun and みたい."}, "note": "Noun + みたいだ."},
+    {"id": 31, "type": "choice", "instruction": "Which kind of word does みたい act like?", "prompt": "", "options": ["An い-adjective", "An adjectival noun (みたいだ / みたいに / みたいな)", "A verb"], "answer": 1, "why": {"An い-adjective": "It doesn't end in an い that changes. It takes だ, に and な, like よう.", "A verb": "It doesn't conjugate like a verb. It takes だ, に and な."}, "note": "Like よう: an adjectival noun."},
+    {"id": 32, "type": "tap", "instruction": "Tap the word that announces a simile", "options": ["彼女は", "まるで", "鳥のように", "歌った"], "answer": 1, "en": "She sang just like a bird.", "note": "まるで: roundly, completely."},
+    {"id": 33, "type": "tap", "instruction": "Tap the simile that describes the noun", "options": ["彼は", "子どものような", "顔を", "している"], "answer": 1, "en": "He has a face like a child's.", "note": "ような before a noun."},
+    {"id": 34, "type": "tap", "instruction": "Tap the casual simile", "options": ["あの雲は", "魚みたいだ"], "answer": 1, "en": "That cloud is like a fish.", "note": "Noun + みたい."},
+    {"id": 35, "type": "order", "instruction": "Build the sentence", "prompt": "She talks like a teacher.", "en": "She talks like a teacher.", "options": ["彼女は", "先生のように", "話す"], "note": "のように + a verb."},
+    {"id": 36, "type": "order", "instruction": "Build the sentence", "prompt": "(I) heard a story like a movie.", "en": "(I) heard a story like a movie.", "options": ["映画のような", "話を", "聞いた"], "note": "のような + a noun."},
+    {"id": 42, "type": "order", "instruction": "Build the sentence", "prompt": "That person is like a teacher.", "en": "That person is like a teacher.", "options": ["あの人は", "先生の", "ようだ"], "note": "Noun + の + ようだ."},
+    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "This room is as cold as winter.", "en": "This room is as cold as winter.", "options": ["この部屋は", "冬みたいに", "寒い"], "note": "みたいに before an engine."},
+    {"id": 39, "type": "choice", "instruction": "True or false?", "prompt": "A noun before よう takes の.", "options": ["True", "False"], "answer": 0, "why": {"False": "よう is a noun, a likeness: a noun joins it with の, 山のよう."}, "note": "Noun + の + よう."},
+    {"id": 40, "type": "choice", "instruction": "True or false?", "prompt": "Before みたい, a noun takes の too.", "en": "(ヒツジのみたい or ヒツジみたい?)", "options": ["True", "False"], "answer": 1, "why": {"True": "みたい goes straight after the noun: ヒツジみたい."}, "note": "Noun + みたい, no の."},
+    {"id": 41, "type": "choice", "instruction": "Which says \"just as if he were sleeping\"?", "prompt": "", "options": ["寝ているのようだ", "寝ているかのようだ", "寝ているかようだ", "寝ているみたいのだ"], "answer": 1, "why": {"寝ているのようだ": "The if comes from か: the clause needs か before の.", "寝ているかようだ": "か makes the clause a noun; a noun joins よう with の: かのよう.", "寝ているみたいのだ": "みたい can't make a sentence simile, and takes no の."}, "note": "A whole sentence + かのようだ."},
+    {"id": 43, "type": "choice", "instruction": "What does this say?", "prompt": "部屋の電気が消えたようだ。", "en": "It seems the light in the room went out.", "options": ["The light is like a star", "It seems the light went out", "I want to turn off the light"], "answer": 1, "why": {"The light is like a star": "There's no 星 (star) here. ようだ is after a whole sentence: it appears.", "I want to turn off the light": "Wanting would be たい. ようだ after a complete sentence is it appears."}, "note": "A complete sentence + ようだ: it appears."}
   ]
 }

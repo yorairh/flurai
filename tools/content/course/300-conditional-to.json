@@ -1,67 +1,97 @@
 {
   "id": 300,
-  "format": 1,
+  "format": 2,
   "number": "30",
   "kind": "lesson",
   "jlpt": 4,
   "title": "Japanese conditionals: と",
-  "summary": "と after a clause means \"when this happens, that and only that follows\". It is the same exclusive と as in \"A and B\", and it grows into \"I must\".",
+  "summary": "The conditional と is the same と as the exclusive and (ペンと本: a pen and a book and nothing else), not the quotation と. It isn't a logical particle, so it can attach to a whole clause. Clause + と says only one result can follow: 冬になると寒くなる. Used as a hyperbole it puts a result forward as inevitable: それを食べると病気になる. With ない it says something is necessary: 行かないとダメ, 勉強しないといけない, or just 逃げないと! It's stronger and a little more colloquial than ば / れば.",
   "video": "https://www.youtube.com/watch?v=IkolA524WC0",
+  "source": "30-japanese-conditionals-と.md",
   "related": [417, 472],
   "sentences": {
-    "s1": {"segments": [{"role": "whiteEngine", "text": "冬になる", "label": "condition"}, {"role": "particle", "text": "と", "label": "only this follows"}, {"role": "b", "text": "寒くなる", "engine": "verb"}], "jp": "冬になると寒くなる。", "caption": "When winter comes, it gets cold."}
+    "s1": {"segments": [{"role": "white", "text": "冬", "particle": "に"}, {"role": "linked", "text": "なると"}, {"role": "zero", "particle": "が", "stands": "it, the weather"}, {"role": "whiteEngine", "text": "寒く"}, {"role": "b", "text": "なる", "engine": "verb"}], "gloss": "Winter-に becoming-と, (∅が) cold becomes.", "en": "When winter comes, it gets cold."},
+    "s2": {"segments": [{"role": "white", "text": "雨", "particle": "が"}, {"role": "linked", "text": "降ると"}, {"role": "a", "text": "じめん", "particle": "が"}, {"role": "b", "text": "ぬれる", "engine": "verb"}], "gloss": "Rain-が falling-と, ground-が gets-wet.", "en": "If rain falls, the ground gets wet."},
+    "s3": {"segments": [{"role": "zero", "particle": "が", "stands": "you"}, {"role": "white", "text": "それ", "particle": "を"}, {"role": "linked", "text": "食べると"}, {"role": "white", "text": "病気", "particle": "に"}, {"role": "b", "text": "なる", "engine": "verb"}], "gloss": "(∅が) that-を eating-と, sickness-に become.", "en": "If (you) eat that, (you)'ll get sick."},
+    "s4": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "linked", "text": "行かないと"}, {"role": "b", "text": "ダメだ", "engine": "copula"}], "gloss": "(∅が) not-going-と, = no good.", "en": "If (I) don't go, it'll be bad. (I) have to go."},
+    "s5": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "linked", "text": "勉強しないと"}, {"role": "b", "text": "いけない", "engine": "adjective"}], "gloss": "(∅が) not-studying-と, can't go.", "en": "If (I) don't study, it won't do. (I)'ve got to study."},
+    "s6": {"segments": [{"role": "zero", "particle": "が", "stands": "we"}, {"role": "linked", "text": "逃げないと"}, {"role": "b", "text": "ダメだ", "engine": "copula", "unseen": true}], "gloss": "(∅が) not-running-と, (= no good).", "en": "(We) have to run!"}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "Japanese has several \"if / when\" tools. This lesson starts with the oldest and simplest: **と**."}
+    {"title": "Conditionals", "blocks": [
+      {"type": "text", "text": "**Conditionals are when we say if... or when...** Japanese has several, and that can confuse learners: which one, when, and why?"},
+      {"type": "text", "text": "Textbooks tend to give a list with complicated instructions. **As usual, understanding the logic underneath helps a great deal.** We'll start with the conditional **と**, which we've already met."}
     ]},
-    {"title": "The same と you already know", "blocks": [
-      {"type": "text", "text": "Japanese has two \"and\" particles for nouns. **や** is open: it lists examples and maybe more. **と** is **exclusive**: exactly those two. The conditional と is this same particle, now sitting after a whole clause. (The quoting と, as in 「行くと言った」, is a different word.)"},
-      {"type": "table", "rows": [["", "Meaning", "Example"], ["や", "open list (and more)", "ペンや本"], ["と", "closed list (exactly these)", "ペンと本"]]},
-      {"type": "text", "text": "Why can と follow a clause at all? Logical particles such as や normally attach only to nouns, but と is not a logical particle: it can also sit after a whole clause, and that is how it works as \"if / when\"."}
+    {"title": "と: the exclusive and", "blocks": [
+      {"type": "text", "text": "**と is the exclusive and.** Japanese has two words for and between two nouns."},
+      {"type": "text", "text": "**や is like English and: one thing and another, and maybe other things too.** Hat and coat: we may well have on shoes and a skirt and more, but we just say hat and coat."},
+      {"type": "table", "rows": [["Said", "Means"], ["ペンや本", "a pen and a book, and maybe other things"], ["ペンと本", "a pen and a book, and nothing else"]]},
+      {"type": "text", "text": "**This matters, because it's exactly the same と that we use as a conditional.** Textbooks often bring it in as something different from the and と. It isn't."},
+      {"type": "text", "text": "**There's another と, the quotation particle (lesson 18), and that one is separate.** But the conditional と is the and と, and once we see that, it's much easier to understand what it does."}
     ]},
-    {"title": "One result, nothing else", "blocks": [
-      {"type": "text", "text": "Because と is exclusive, \"A と B\" says that when A is the case, **only B** follows. It suits natural laws, habits, and things that always go together."},
-      {"type": "train", "sentence": "s1"},
-      {"type": "example", "jp": "冬になると寒くなる。", "en": "When winter comes, it gets cold."},
-      {"type": "example", "jp": "このボタンを押すとドアが開く。", "en": "When you press this button, the door opens."}
+    {"title": "Not a logical particle", "blocks": [
+      {"type": "text", "text": "**One more thing: と is a particle, but not a logical particle. And not a non-logical one either.**"},
+      {"type": "text", "text": "**A logical particle tells us what a noun is doing in the sentence,** in relation to other nouns and to the verb. が: the noun is being or doing something. を: something is done to it. に: it's a target. **Who does what to whom, where and when.**"},
+      {"type": "text", "text": "**The non-logical particles, は and も, mark the topic:** what noun we're talking about, but not the part it plays."},
+      {"type": "text", "text": "**Logical particles must attach to nouns:** that's their whole job, to say what role a noun plays. **と isn't a logical particle, so it can attach to nouns, but it can also attach to a logical clause. That's what lets it be a conditional.**"}
     ]},
-    {"title": "Exaggerated certainty", "blocks": [
-      {"type": "text", "text": "Speakers use the absolute feel for warnings: they present a likely result as if it were certain."},
-      {"type": "example", "jp": "食べ過ぎると病気になるよ。", "en": "If you overeat, you will get sick."},
-      {"type": "example", "jp": "ゲームばかりしていると、試験に落ちるよ。", "en": "If you keep playing games, you will fail the exam."}
+    {"title": "Only one result", "train": "s1", "blocks": [
+      {"type": "text", "text": "**冬になると寒くなる: when winter comes (if winter comes), it gets cold.**"},
+      {"type": "text", "text": "**Why the exclusive and? Because we're saying only one result can follow. If winter comes, it will get cold: there's no other possibility.**"},
+      {"type": "train", "sentence": "s2"},
+      {"type": "text", "text": "If rain falls, the ground gets wet. **No other possibility.**"}
     ]},
-    {"title": "\"If I don't, it's bad\": must", "blocks": [
-      {"type": "text", "text": "A negative clause plus と, with a negative result left understood, becomes necessity. The result is often just ダメ (\"no good\") or いけない (\"it won't do\"), or nothing at all."},
-      {"type": "example", "jp": "もう行かないとダメだ。", "en": "I really have to go now."},
-      {"type": "example", "jp": "毎日勉強しないといけない。", "en": "I have to study every day."},
-      {"type": "example", "jp": "早く逃げないと！", "en": "We have to run, quickly!"},
-      {"type": "keypoints", "items": ["**Clause + と**: when / if this, then (only) that.", "Same と as in \"A と B\" (and nothing else).", "Warnings sound absolute on purpose.", "**Negative + と (+ ダメ / いけない)**: I must."]}
+    {"title": "A hyperbole: no other result", "train": "s3", "blocks": [
+      {"type": "text", "text": "**It can also be used as a hyperbole: saying more than the strict truth,** which human language does all the time. **それを食べると病気になる: if you eat that, you'll get sick.**"},
+      {"type": "text", "text": "That isn't like winter and cold. **You might eat it and not get sick.** But what you want to say is: eat that and you'll get sick."},
+      {"type": "text", "text": "**Keep playing those games and you'll fail the exam.** The person might keep playing and still pass. **But we put the result forward as inevitable, exclusive: a result with no alternative. Do A and B will happen.**"}
+    ]},
+    {"title": "ないと: it's necessary", "train": "s4", "blocks": [
+      {"type": "text", "text": "**This と can also say something is necessary. 行かないとダメ: if I don't go, it'll be bad.**"},
+      {"type": "train", "sentence": "s5"},
+      {"type": "text", "text": "**勉強しないといけない: literally if I don't study, it can't go: it won't do.** What it means is I must study, I've got to study."},
+      {"type": "train", "sentence": "s6"},
+      {"type": "text", "text": "**Very often you'll hear it on its own: 逃げないと! Literally, we don't run and... if we don't run... and something bad will happen.** So in an anime, 逃げないと! just means run! We have to run!"},
+      {"type": "text", "text": "**Because と is so absolute, so exclusive, this is stronger and a little more colloquial than similar uses with ば / れば,** the next lesson."},
+      {"type": "keypoints", "title": "Remember", "items": ["The conditional と is the exclusive and: ペンと本, a pen and a book and nothing else. (や is the open and.)", "It isn't the quotation と.", "と isn't a logical particle, so it can attach to a whole clause: that makes it a conditional.", "Clause + と: only one result can follow. 冬になると寒くなる.", "As a hyperbole, it puts a result forward as inevitable: それを食べると病気になる.", "ないと: it's necessary. 行かないとダメ, 勉強しないといけない, or just 逃げないと!", "と is stronger and more colloquial than ば / れば."]}
     ]}
   ],
   "questions": [
-    {"type": "choice", "instruction": "Why is と natural in this sentence?", "prompt": "春になると、花がさく。", "options": ["A guess about tomorrow", "A natural law: one inevitable result", "A past event", "A wish"], "answer": 1, "note": "と: when A, only B follows.", "en": "When spring comes, flowers bloom.", "id": 21},
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "このスイッチを押す＿＿、電気がつく。", "options": ["と", "を", "も", "で"], "answer": 0, "note": "Clause + と + the one result.", "en": "When you press this switch, the light comes on.", "id": 22},
-    {"type": "choice", "instruction": "Fill the gap", "prompt": "左に曲がる＿＿、駅が見えます。", "options": ["を", "も", "へ", "と"], "answer": 3, "note": "と: one thing follows the other.", "en": "If you turn left, you will see the station.", "id": 23},
-    {"type": "choice", "instruction": "Which sentence says \"I have to study now\"?", "prompt": "", "options": ["今、勉強すると。", "今、勉強しないで。", "今、勉強しないと。", "今、勉強したと。"], "answer": 2, "note": "Negative + と: must.", "id": 24},
-    {"type": "choice", "instruction": "What does this mean?", "prompt": "電車が来るから、急がないとダメだよ。", "options": ["You must not hurry", "You have to hurry", "You already hurried", "Hurry if you like"], "answer": 1, "note": "Negative + と + ダメ: necessity.", "en": "A train is coming, so you have to hurry.", "id": 25},
-    {"type": "choice", "instruction": "What is the speaker warning?", "prompt": "薬を飲まないと、治らないよ。", "options": ["Without medicine, you will not get better", "Medicine makes you sick", "You will take medicine tomorrow", "You got better"], "answer": 0, "note": "と states an almost certain result.", "en": "If you don't take medicine, you won't get better.", "id": 26},
-    {"type": "choice", "instruction": "What does と do here?", "prompt": "ビールとワイン", "options": ["Means \"or\"", "Means \"if\"", "Means \"and more\"", "Means \"and\" with nothing else"], "answer": 3, "note": "The exclusive と.", "en": "Beer and wine.", "id": 27},
-    {"type": "choice", "instruction": "In which sentence is と the quotation と?", "prompt": "", "options": ["夏になると暑くなる。", "りんごとみかん。", "先生は明日休むと言った。", "ボタンを押すと音が出る。"], "answer": 2, "note": "と + 言う quotes words.", "id": 28},
-    {"type": "choice", "instruction": "True or false?", "prompt": "や lists things openly, while と lists exactly those things.", "options": ["True", "False"], "answer": 0, "note": "や is open; と is exclusive.", "id": 29},
-    {"type": "choice", "instruction": "What is left unsaid after 〜ないと at the end of a sentence?", "prompt": "", "options": ["A bad result, like ダメ", "A good result", "A question", "The past tense"], "answer": 0, "note": "If I don't, it is bad.", "id": 30},
-    {"type": "choice", "instruction": "What does this sentence express?", "prompt": "早く行かないと、遅れるよ！", "options": ["A wish", "A past event", "A polite request", "A warning that sounds certain"], "answer": 3, "note": "Negative と: if not, then the bad result.", "en": "If you don't go soon, you'll be late!", "id": 31},
-    {"type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["秋になると、涼しくなる。", "窓を開けると、風が入る。", "秋になるを、涼しくなる。", "毎日歩くと、元気になる。"], "answer": 2, "note": "A condition needs と, not を.", "id": 32},
-    {"type": "choice", "instruction": "Which sentence gives a warning with と?", "prompt": "", "options": ["夜ふかしをしたい。", "夜ふかしすると、あした眠くなるよ。", "夜ふかしをしてください。", "夜ふかしをした。"], "answer": 1, "note": "と presents a likely result as certain.", "id": 33},
-    {"type": "choice", "instruction": "Which sentence says \"I have to study\"?", "prompt": "", "options": ["勉強しないといけない。", "勉強するといけない。", "勉強したといけない。", "勉強しないとき。"], "answer": 0, "note": "Negative + と + いけない: must.", "en": "Apples, bananas, and so on.", "id": 34},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "If you push the door, it opens.", "options": ["ドアを", "押すと", "開きます"], "note": "Condition, then result.", "en": "If you push the door, it opens.", "id": 35},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "If you don't leave soon, you will be late.", "options": ["早く", "出ないと", "遅れるよ"], "note": "Negative + と + result.", "en": "If you don't leave soon, you will be late.", "id": 36},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "When I drink coffee, I cannot sleep.", "options": ["コーヒーを", "飲むと", "ねられない"], "note": "Condition と result.", "en": "When I drink coffee, I cannot sleep.", "id": 37},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "If you add sugar, it gets sweet.", "options": ["さとうを", "入れると", "あまくなる"], "note": "Clause + と + result.", "en": "If you add sugar, it gets sweet.", "id": 38},
-    {"type": "order", "instruction": "Build the sentence", "prompt": "I have to go home now.", "options": ["もう", "帰らないと", "ダメだ"], "note": "Negative + と + ダメ.", "en": "I have to go home now.", "id": 39},
-    {"type": "tap", "instruction": "Tap the part that means \"if I don't\"", "options": ["明日は", "早く", "起きないと", "いけない"], "answer": 2, "note": "Negative + と: necessity.", "en": "I have to get up early tomorrow.", "id": 40},
-    {"type": "tap", "instruction": "Tap the part that says \"when this happens\"", "options": ["ボタンを", "押すと", "ライトが", "つく"], "answer": 1, "note": "Condition と.", "en": "When you press the button, the light comes on.", "id": 41},
-    {"type": "tap", "instruction": "Tap the word that is the quotation と", "options": ["父は", "すぐ", "帰ると", "言った"], "answer": 2, "note": "と + 言う quotes someone.", "en": "Dad said he will be back soon.", "id": 42},
-    {"id": 43, "type": "choice", "instruction": "What does this sentence express?", "prompt": "夜ふかしばかりしていると、病気になるよ。", "options": ["A wish", "A past event", "A polite request", "A warning that sounds certain"], "answer": 3, "note": "と presents a likely result as if it were certain.", "en": "If you keep staying up late, you will get sick."}
+    {"id": 44, "type": "train", "instruction": "Build the train: only one result", "sentence": "s1", "distractors": [{"role": "linked", "text": "なるを"}, {"role": "white", "text": "冬", "particle": "が"}], "note": "Clause + と."},
+    {"id": 45, "type": "train", "instruction": "Build the train", "sentence": "s2", "distractors": [{"role": "linked", "text": "降るや"}, {"role": "a", "text": "じめん", "particle": "を"}], "note": "Rain falls と the ground gets wet."},
+    {"id": 46, "type": "train", "instruction": "Build the train: a warning", "sentence": "s3", "distractors": [{"role": "linked", "text": "食べて"}, {"role": "white", "text": "病気", "particle": "が"}], "note": "Eat that, and only one result."},
+    {"id": 47, "type": "train", "instruction": "Build the train: (I) have to go", "sentence": "s4", "distractors": [{"role": "linked", "text": "行くと"}, {"role": "b", "text": "いい", "engine": "adjective"}], "note": "ないとダメ: necessary."},
+    {"id": 48, "type": "train", "instruction": "Build the train: (I)'ve got to study", "sentence": "s5", "distractors": [{"role": "linked", "text": "勉強すると"}, {"role": "linked", "text": "勉強しないで"}], "note": "ないといけない."},
+    {"id": 49, "type": "train", "instruction": "Build the train: run!", "sentence": "s6", "distractors": [{"role": "linked", "text": "逃げると"}, {"role": "linked", "text": "逃げないや"}], "note": "逃げないと!"},
+    {"id": 50, "type": "gap", "instruction": "Which particle joins the clauses?", "sentence": "s1", "blank": {"segment": 1, "part": "end", "chars": 1}, "options": ["と", "が", "を"], "answer": 0, "why": {"が": "が is a logical particle: it can only attach to a noun, not to a clause like 冬になる.", "を": "を is a logical particle: it must attach to a noun."}, "note": "と can attach to a clause."},
+    {"id": 51, "type": "gap", "instruction": "Which particle joins the clauses?", "sentence": "s2", "blank": {"segment": 1, "part": "end", "chars": 1}, "options": ["と", "や"], "answer": 0, "why": {"や": "や is the open and, between nouns only. The exclusive と can join a clause: only one result."}, "note": "The exclusive と."},
+    {"id": 52, "type": "gap", "instruction": "Warn your friend about the food", "sentence": "s3", "blank": {"segment": 2, "part": "end", "chars": 1}, "options": ["と", "も", "を"], "answer": 0, "why": {"も": "も is a topic particle: 食べても would be even if you eat it.", "を": "を is a logical particle: it can't attach to a clause."}, "note": "Do A と B: no alternative."},
+    {"id": 53, "type": "gap", "instruction": "(I) have to go. Complete it:", "sentence": "s4", "blank": {"segment": 1, "part": "end", "chars": 3}, "options": ["ないと", "ないで"], "answer": 0, "why": {"ないで": "行かないで is without going. The must comes from と: if (I) don't go, it's no good."}, "note": "ないと: if (I) don't."},
+    {"id": 54, "type": "gap", "instruction": "(I)'ve got to study. Which engine?", "sentence": "s5", "blank": {"segment": 2, "part": "text"}, "options": ["いけない", "いい"], "answer": 0, "why": {"いい": "If (I) don't study, it's fine says the opposite: no need to study."}, "note": "ないといけない: must."},
+    {"id": 55, "type": "unmask", "instruction": "A mother sees her child pick up old food and says:", "sentence": "s3", "options": ["You, the child", "That food", "I, the mother"], "answer": 0, "why": {"That food": "それ takes を: it's what would be eaten.", "I, the mother": "The mother is warning: the one who'd eat it and get sick is the child."}, "note": "(You)'ll get sick."},
+    {"id": 56, "type": "unmask", "instruction": "The night before an exam, a student says:", "sentence": "s5", "options": ["I, the student", "The exam", "The teacher"], "answer": 0, "why": {"The exam": "The exam isn't mentioned; it's the student who must study.", "The teacher": "The student is talking about themself."}, "note": "(I)'ve got to study."},
+    {"id": 21, "type": "choice", "instruction": "Why is と natural here?", "prompt": "春になると、花がさく。", "en": "When spring comes, flowers bloom.", "options": ["It's a guess about tomorrow", "Only one result can follow", "It's a past event"], "answer": 1, "why": {"It's a guess about tomorrow": "と isn't a guess: it says the result always follows.", "It's a past event": "さく is non-past: it's how things always go."}, "note": "The exclusive と: one result."},
+    {"id": 22, "type": "choice", "instruction": "Fill the gap", "prompt": "このスイッチを押す＿＿、電気がつく。", "en": "When (you) press this switch, the light comes on.", "options": ["と", "を", "も", "で"], "answer": 0, "why": {"を": "を is a logical particle: it can't attach to a clause.", "も": "押しても would be even if you press it.", "で": "で doesn't follow a verb's plain form to join clauses."}, "note": "Clause + と."},
+    {"id": 23, "type": "choice", "instruction": "Fill the gap", "prompt": "左に曲がる＿＿、駅が見えます。", "en": "If (you) turn left, the station comes into view.", "options": ["を", "も", "へ", "と"], "answer": 3, "why": {"を": "を must attach to a noun, not a clause.", "も": "も after a plain verb doesn't join clauses like this.", "へ": "へ is a logical particle: a direction, for a noun."}, "note": "Clause + と."},
+    {"id": 24, "type": "choice", "instruction": "Which says \"(I) have to study now\"?", "prompt": "", "options": ["今、勉強すると。", "今、勉強しないで。", "今、勉強しないと。"], "answer": 2, "why": {"今、勉強すると。": "If (I) study... with nothing bad left unsaid. Necessity needs ないと.", "今、勉強しないで。": "しないで is without studying, or don't study."}, "note": "ないと!: (I) must."},
+    {"id": 25, "type": "choice", "instruction": "What does this say?", "prompt": "電車が来るから、急がないとダメだよ。", "en": "The train is coming, so if (you) don't hurry, it'll be bad.", "options": ["You must not hurry", "You have to hurry", "You already hurried"], "answer": 1, "why": {"You must not hurry": "急がないとダメ: if you don't hurry, it's bad. So hurry.", "You already hurried": "It's non-past: a warning about now."}, "note": "ないとダメ: must."},
+    {"id": 26, "type": "choice", "instruction": "What is the speaker warning?", "prompt": "薬を飲まないと、治らないよ。", "en": "If (you) don't take the medicine, (you) won't get better.", "options": ["Without medicine, you won't get better", "Medicine makes you sick", "You got better"], "answer": 0, "why": {"Medicine makes you sick": "飲まないと is if you don't take it.", "You got better": "治らない is won't get better: non-past and negative."}, "note": "ないと: if not, only one result."},
+    {"id": 27, "type": "choice", "instruction": "What does と do here?", "prompt": "ビールとワイン", "en": "Beer and wine.", "options": ["Means or", "Means if", "Means and, and maybe more", "Means and, and nothing else"], "answer": 3, "why": {"Means or": "Or isn't と: と joins things exclusively.", "Means if": "Between two nouns, と is and. As if, it follows a clause.", "Means and, and maybe more": "That's や, the open and."}, "note": "The exclusive and."},
+    {"id": 28, "type": "choice", "instruction": "In which sentence is と the quotation と?", "prompt": "", "options": ["夏になると暑くなる。", "りんごとみかん。", "先生は明日休むと言った。", "ボタンを押すと音が出る。"], "answer": 2, "why": {"夏になると暑くなる。": "That's the conditional と: when summer comes.", "りんごとみかん。": "That's the and と, between two nouns.", "ボタンを押すと音が出る。": "That's the conditional と: when you press the button."}, "note": "と + 言う: a quotation."},
+    {"id": 29, "type": "choice", "instruction": "True or false?", "prompt": "や lists things openly, while と lists exactly those things.", "en": "(ペンや本 / ペンと本)", "options": ["True", "False"], "answer": 0, "why": {"False": "It's true: ペンや本, a pen and a book and maybe more; ペンと本, those and nothing else."}, "note": "と is exclusive."},
+    {"id": 30, "type": "choice", "instruction": "What is left unsaid after a sentence ending 〜ないと?", "prompt": "", "options": ["Something bad, like ダメ", "Something good", "A question"], "answer": 0, "why": {"Something good": "逃げないと!: if we don't run, something bad will happen.", "A question": "It isn't a question: it's a must."}, "note": "ないと!: or else."},
+    {"id": 31, "type": "choice", "instruction": "What does this sentence express?", "prompt": "早く行かないと、遅れるよ！", "en": "If (you) don't go soon, (you)'ll be late!", "options": ["A wish", "A past event", "A polite request", "A warning put as certain"], "answer": 3, "why": {"A wish": "A wish would be ように. と puts one result forward.", "A past event": "遅れる is non-past.", "A polite request": "A request would be てください."}, "note": "と: an inevitable result."},
+    {"id": 32, "type": "choice", "instruction": "Which sentence is wrong?", "prompt": "", "options": ["秋になると、涼しくなる。", "窓を開けると、風が入る。", "秋になるを、涼しくなる。", "毎日歩くと、元気になる。"], "answer": 2, "why": {"秋になると、涼しくなる。": "That's right: when autumn comes, it gets cool.", "窓を開けると、風が入る。": "That's right: open the window and the wind comes in.", "毎日歩くと、元気になる。": "That's right: walk every day and you'll be healthy."}, "note": "を can't attach to a clause."},
+    {"id": 33, "type": "choice", "instruction": "Which sentence is a warning with と?", "prompt": "", "options": ["夜ふかしをしたい。", "夜ふかしすると、あした眠くなるよ。", "夜ふかしをしてください。", "夜ふかしをした。"], "answer": 1, "why": {"夜ふかしをしたい。": "That's a wish: (I) want to stay up late.", "夜ふかしをしてください。": "That's a request.", "夜ふかしをした。": "That just says (I) stayed up late."}, "note": "Do A と B will happen."},
+    {"id": 34, "type": "choice", "instruction": "Which says \"(I) have to practice\"?", "prompt": "", "options": ["練習しないといけない。", "練習するといけない。", "練習したといけない。"], "answer": 0, "why": {"練習するといけない。": "That says if (I) practice, it won't do: don't practice.", "練習したといけない。": "Necessity needs the negative: if (I) don't practice."}, "note": "ないといけない: must."},
+    {"id": 43, "type": "choice", "instruction": "What does this sentence express?", "prompt": "夜ふかしばかりしていると、病気になるよ。", "en": "If (you) do nothing but stay up late, (you)'ll get sick.", "options": ["A wish", "A past event", "A polite request", "A warning put as certain"], "answer": 3, "why": {"A wish": "と puts one result forward, not a wish.", "A past event": "なる is non-past: it's a warning.", "A polite request": "There's no てください: it's a warning."}, "note": "A hyperbole: no other result."},
+    {"id": 35, "type": "order", "instruction": "Build the sentence", "prompt": "If (you) push the door, it opens.", "en": "If (you) push the door, it opens.", "options": ["ドアを", "押すと", "開きます"], "note": "Clause + と."},
+    {"id": 36, "type": "order", "instruction": "Build the sentence", "prompt": "If (you) don't leave soon, (you)'ll be late.", "en": "If (you) don't leave soon, (you)'ll be late.", "options": ["早く", "出ないと", "遅れるよ"], "note": "ないと: a warning."},
+    {"id": 37, "type": "order", "instruction": "Build the sentence", "prompt": "When (I) drink coffee, (I) can't sleep.", "en": "When (I) drink coffee, (I) can't sleep.", "options": ["コーヒーを", "飲むと", "ねられない"], "note": "Clause + と: one result."},
+    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "If (you) put in sugar, it gets sweet.", "en": "If (you) put in sugar, it gets sweet.", "options": ["さとうを", "入れると", "あまくなる"], "note": "Clause + と."},
+    {"id": 39, "type": "order", "instruction": "Build the sentence", "prompt": "(I) have to go home now.", "en": "(I) have to go home now.", "options": ["もう", "帰らないと", "ダメだ"], "note": "ないとダメ."},
+    {"id": 40, "type": "tap", "instruction": "Tap the part that means \"if (I) don't\"", "options": ["明日は", "早く", "起きないと", "いけない"], "answer": 2, "en": "(I) have to get up early tomorrow.", "note": "ないと."},
+    {"id": 41, "type": "tap", "instruction": "Tap the part that says \"when this happens\"", "options": ["ボタンを", "押すと", "ライトが", "つく"], "answer": 1, "en": "When (you) press the button, the light comes on.", "note": "Clause + と."},
+    {"id": 42, "type": "tap", "instruction": "Tap the word with the quotation と", "options": ["父は", "すぐ", "帰ると", "言った"], "answer": 2, "en": "Dad said (he)'d be back soon.", "note": "と + 言う: a quotation."}
   ]
 }

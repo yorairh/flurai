@@ -1,65 +1,104 @@
 {
   "id": 270,
-  "format": 1,
+  "format": 2,
   "number": "27",
   "kind": "lesson",
   "jlpt": 3,
   "title": "ばかり",
-  "summary": "ばかり is a noun meaning \"just that\". Every use is a kind of exaggeration: just happened, nothing but, a great deal of, and the links ばかりか and ばかりに.",
+  "summary": "ばかり is a noun (it takes だ) meaning just, nothing but, and every use follows from that. After a completed action it says it just happened: 来たばかりだ, a hyperbole, as in English. After a noun it says there's a great deal of it: 東京は外人ばかりだ. After a て-form, someone does nothing but that, or a lot of it: ないてばかりいる. ばかりか joins two clauses: not only (か throws it into the negative). ばかりに joins them as just because: 耳が大きいばかりに、誰も遊んでくれない.",
   "video": "https://www.youtube.com/watch?v=jqC60f-c1ng",
+  "source": "27-ばかり.md",
   "related": [437, 490, 265, 705, 323],
-  "sentences": {},
+  "sentences": {
+    "s1": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "b", "text": "来たばかりだ", "engine": "copula"}], "gloss": "(∅が) = came-nothing-but.", "en": "(I) just came."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "b", "text": "食べたばかりだ", "engine": "copula"}], "gloss": "(∅が) = ate-nothing-but.", "en": "(I) just ate."},
+    "s3": {"segments": [{"role": "flag", "text": "東京", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, Tokyo"}, {"role": "b", "text": "外人ばかりだ", "engine": "copula"}], "gloss": "As for Tokyo, (∅が) = foreigners-nothing-but.", "en": "Tokyo is nothing but foreigners."},
+    "s4": {"segments": [{"role": "zero", "particle": "が", "stands": "she, the kitten"}, {"role": "whiteEngine", "text": "ないてばかり"}, {"role": "b", "text": "いる", "engine": "verb"}], "gloss": "(∅が) crying-nothing-but is.", "en": "(She) does nothing but cry."},
+    "s5": {"segments": [{"role": "zero", "particle": "が", "stands": "she"}, {"role": "white", "text": "ゴルフ", "particle": "を"}, {"role": "whiteEngine", "text": "してばかり"}, {"role": "b", "text": "いる", "engine": "verb"}], "gloss": "(∅が) golf-を doing-nothing-but is.", "en": "(She) does nothing but play golf."},
+    "s6": {"segments": [{"role": "zero", "particle": "が", "stands": "she"}, {"role": "linked", "text": "うたったばかりか"}, {"role": "b", "text": "おどった", "engine": "verb"}], "gloss": "(∅が) sang-not-just, danced.", "en": "(She) didn't just sing, (she) danced too."},
+    "s7": {"segments": [{"role": "white", "text": "耳", "particle": "が"}, {"role": "linked", "text": "大きいばかりに"}, {"role": "flag", "text": "誰", "particle": "も"}, {"role": "whiteEngine", "text": "遊んで"}, {"role": "b", "text": "くれない", "engine": "adjective"}], "gloss": "Ears-が big-just-because, nobody-も playing give-not.", "en": "Just because my ears are big, no one will play with me."}
+  },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "**ばかり** is in essence a **noun**, so it can take だ after it. Its core is \"just this and nothing else\", used the way English uses \"nothing but\": as a **hyperbole**. Seen that way, its uses stop looking like a list."}
+    {"title": "ばかり is a noun: just", "blocks": [
+      {"type": "text", "text": "Textbooks can make **ばかり** confusing: a set of seemingly random meanings, each with its own structure to memorize. Another laundry list."},
+      {"type": "text", "text": "**We can cut through it by looking at what the word really means and how it works logically.** That gives us the key to both the meanings and the structures."},
+      {"type": "text", "text": "**ばかり is, in practice, a noun. We put だ after it, which only a noun can take.** In casual speech the だ or です is sometimes dropped, as with みたい in lesson 26. Maybe because ばかり ends in い, a little influence from adjectives; **but it isn't an adjective. It's a noun.**"},
+      {"type": "text", "text": "**Its meaning is very simple: just, or nothing but.**"}
     ]},
-    {"title": "1. Just happened", "blocks": [
-      {"type": "text", "text": "After a **past** verb it says that nothing has happened since: the action is very recent. The past tense is needed because the idea is about something completed. This is an exaggeration too: you have had a walk and a talk since lunch, but \"nothing else has happened\"."},
-      {"type": "example", "jp": "昼ご飯を食べたばかりだ。", "en": "I have just eaten lunch."},
-      {"type": "example", "jp": "日本に来たばかりです。", "en": "I have just come to Japan."}
+    {"title": "Just happened: 来たばかり", "train": "s1", "blocks": [
+      {"type": "text", "text": "**One of its commonest uses: after a past statement, to say it has just happened.** It works exactly as in English. **来たばかり: I just came, I only just came.** It happened a very short time ago."},
+      {"type": "text", "text": "**Why use a word meaning nothing but, in both languages? It's a hyperbole,** like まるで in the last lesson. I came such a short time ago that nothing else has happened since: there hasn't been time."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "text", "text": "A friend in the street says let's go for coffee and cakes, and we say **食べたばかり: I just ate.** Literally: I ate milliseconds ago, and nothing else has happened in between."},
+      {"type": "text", "text": "**Of course that isn't literally true:** we must at least have left the place where we ate and walked down the street. Hyperbolically, though, nothing else has happened."}
     ]},
-    {"title": "2. A great deal of one thing", "blocks": [
-      {"type": "text", "text": "After a noun it exaggerates: there is so much of it that it feels like nothing else exists."},
-      {"type": "example", "jp": "この町は観光客ばかりだ。", "en": "This town is nothing but tourists."}
+    {"title": "Not the plain past: a completed action", "blocks": [
+      {"type": "text", "text": "Textbooks say this ばかり attaches to the plain past of a verb. That's true, but confusing, for two reasons."},
+      {"type": "text", "text": "**First, plain past suggests the real verb forms are the ます forms,** to be taken apart every time we use them. **Everything we do with a verb inside a sentence, we do to its plain form,** even in formal Japanese. **です and ます are only decorations at the very end of a sentence.**"},
+      {"type": "text", "text": "**Second, we aren't really attaching ばかり to the past form. We're attaching it to a completed action,** and saying how long ago it happened: a very, very short time ago."},
+      {"type": "text", "text": "**So it has to be a completed action, and of course in the past, because that's what we're saying about it. In the non-past it would make no sense.** It attaches exactly where it logically has to: not a random rule."}
     ]},
-    {"title": "3. Doing only one thing", "blocks": [
-      {"type": "text", "text": "After a verb in the **て-form**, plus いる: you keep doing that and nothing else."},
-      {"type": "example", "jp": "弟はゲームをしてばかりいる。", "en": "My little brother does nothing but play games."}
+    {"title": "A great deal: 外人ばかり", "train": "s3", "blocks": [
+      {"type": "text", "text": "**The next use says there's a great deal of something.** That seems odd for a limiting word, but it's natural, and English does it too."},
+      {"type": "text", "text": "**There's nothing but cakes in that shop! We may mean it literally, but often we mean there are other things too, just an awful lot of cakes.**"},
+      {"type": "text", "text": "When Cure Dolly was moving from the Japanese countryside to Tokyo, someone who thought it a bad idea said **東京は外人ばかりだ: in Tokyo there's nothing but foreigners.** He didn't mean it literally. **He meant there are a lot of foreigners in Tokyo,** who'd start talking English at her."}
     ]},
-    {"title": "Two links", "blocks": [
-      {"type": "text", "text": "**ばかりか** adds か, a question used to deny: \"do you think that is all?\" So ばかり is \"only that\", and ばかりか is \"not only that\". **ばかりに** adds に and means **\"just because\"**, with a stronger and usually unlucky cause than から or ので."},
-      {"type": "example", "jp": "彼女は歌ったばかりか、踊った。", "en": "She did not only sing, she danced too."},
-      {"type": "example", "jp": "傘を忘れたばかりに、濡れてしまった。", "en": "Just because I forgot my umbrella, I got wet."},
-      {"type": "example", "jp": "耳が大きいばかりに、誰も遊んでくれない。", "en": "Just because my ears are big, nobody plays with me."}
+    {"title": "Doing nothing but: てばかり", "train": "s4", "blocks": [
+      {"type": "text", "text": "**We can extend this: someone does something a lot, or keeps doing it.** Textbooks give these as two meanings, but context makes it easy. **We put ばかり after the て-form of the verb.**"},
+      {"type": "text", "text": "In the children's song 犬のおまわりさん, the dog policeman asks a lost kitten her name and where she lives, and the song says **ないてばかりいるこねこちゃん.**"},
+      {"type": "text", "text": "**ないてばかり is doing nothing but cry, and here it means it quite literally.** She just went on crying, and never said her name or where she lived. **That's where the idea of continuing comes from: you don't stop, you don't do anything else, you keep on: してばかり.**"},
+      {"type": "train", "sentence": "s5"},
+      {"type": "text", "text": "**It can be figurative too. She does nothing but play golf is a hyperbole:** everyone sometimes eats, sleeps, and plays Captain Toad. **We mean she does it an awful lot,** the same hyperbole as English: she does nothing but play Nintendo."}
     ]},
-    {"title": "Side by side", "blocks": [
-      {"type": "text", "text": "The uses of ばかり differ in what comes before it, so here they are next to each other."},
-      {"type": "table", "rows": [["After", "Meaning", "Example"], ["Past verb", "just did it", "食べたばかり"], ["Noun", "nothing but", "子供ばかり"], ["て-form + いる", "only does that", "寝てばかりいる"], ["ばかりか", "not only, but", "歌ったばかりか"], ["ばかりに", "just because (unlucky)", "忘れたばかりに"]]},
-      {"type": "keypoints", "items": ["**Past verb + ばかり**: just did it.", "**Noun + ばかり**: nothing but / loads of.", "**Verb て-form + ばかり + いる**: keeps doing only that.", "**ばかりか**: not only, but also; **ばかりに**: just because."]}
+    {"title": "ばかりか: not only", "train": "s6", "blocks": [
+      {"type": "text", "text": "**ばかり can also make two conjunctions: words that join two complete logical clauses into a compound sentence.** うたったばかりか、おどった: she didn't just sing, she danced too."},
+      {"type": "text", "text": "**The only thing to understand here is か.** It's the question particle, and as we saw last time, it can turn a statement into a hypothesis. **But especially in casual speech it can also throw something into the negative.**"},
+      {"type": "text", "text": "English does that too: **do you think I'm going to do that? means I'm not going to do that.**"},
+      {"type": "text", "text": "**So ばかり says only that is so, and ばかりか says not only that is so.**"}
+    ]},
+    {"title": "ばかりに: just because", "train": "s7", "blocks": [
+      {"type": "text", "text": "The other common conjunction is **ばかりに. に is sometimes added to something to make a conjunction,** as in のに."},
+      {"type": "text", "text": "**ばかりに explains: something happened because of something else.** The usual ones are から and ので, **but ばかりに says it happened JUST because of something. Again, ばかり is like English just.**"},
+      {"type": "text", "text": "Textbooks may warn that ばかりに isn't always this conjunction. True, but context makes it simple: **a conjunction can only sit at the end of a complete logical clause followed by another one.** If ばかりに isn't at the end of a logical clause, it isn't the conjunction."},
+      {"type": "text", "text": "**And since it usually comes in the middle of a sentence, it must make sense to put a comma after it. Any conjunction must be able to take a comma.**"},
+      {"type": "keypoints", "title": "Remember", "items": ["ばかり is a noun (it takes だ) meaning just, nothing but.", "After a completed action: it just happened. 来たばかりだ, 食べたばかりだ: a hyperbole, as in English.", "It goes on a completed action, so the verb is in the past: anything else would make no sense.", "After a noun: a great deal of it. 東京は外人ばかりだ.", "After a て-form: doing nothing but, or doing it a lot. ないてばかりいる.", "ばかりか joins two clauses: not only (か throws it into the negative). うたったばかりか、おどった.", "ばかりに joins two clauses: just because. It sits at the end of a complete clause and can take a comma."]}
     ]}
   ],
   "questions": [
-    {"id": 20, "type": "choice", "instruction": "Fill the gap", "prompt": "さっき起きた＿＿です。", "options": ["だけ", "しか", "ばかり", "まで"], "answer": 2, "note": "Past verb + ばかり: it just happened.", "en": "I have just woken up."},
-    {"id": 21, "type": "choice", "instruction": "Fill the gap", "prompt": "この本は買った＿＿だ。でも、もうなくした。", "options": ["ばかり", "だけ", "しか", "ほど"], "answer": 0, "note": "Past verb + ばかり: just did.", "en": "I have just bought this book. But I already lost it."},
-    {"id": 22, "type": "choice", "instruction": "Which says \"I have just arrived\"?", "prompt": "", "options": ["着くばかりです", "着いているばかりです", "着かばかりです", "着いたばかりです"], "answer": 3, "note": "The past form is needed: 着いた + ばかり."},
-    {"id": 23, "type": "choice", "instruction": "Fill the gap", "prompt": "この店は女の人＿＿だ。", "options": ["まで", "ばかり", "より", "ほど"], "answer": 1, "note": "Noun + ばかり: nothing but, so many that nothing else seems to exist.", "en": "This shop is nothing but women."},
-    {"id": 24, "type": "choice", "instruction": "What does this say?", "prompt": "彼は食べてばかりいる。", "options": ["He has just eaten", "He does nothing but eat", "He eats a great deal of rice", "He eats only after others"], "answer": 1, "note": "て-form + ばかり + いる: keeps doing only that.", "en": "He does nothing but eat."},
-    {"id": 25, "type": "choice", "instruction": "Fill the gap", "prompt": "妹は寝て＿＿いる。", "options": ["だけ", "しか", "ほど", "ばかり"], "answer": 3, "note": "て-form + ばかりいる.", "en": "My little sister does nothing but sleep."},
-    {"id": 26, "type": "choice", "instruction": "Fill the gap", "prompt": "彼は英語＿＿、中国語も話せる。", "options": ["ばかりか", "ばかりに", "ばかりで", "ばかり"], "answer": 0, "note": "ばかりか: not only that, but also.", "en": "He speaks not only English but also Chinese."},
-    {"id": 27, "type": "choice", "instruction": "Fill the gap", "prompt": "かぎを忘れた＿＿、家に入れなかった。", "options": ["ばかりか", "ばかりで", "ばかりに", "ばかり"], "answer": 2, "note": "ばかりに: just because (an unlucky cause).", "en": "Just because I forgot the key, I could not get in."},
-    {"id": 28, "type": "choice", "instruction": "Which one means \"just because\" (an unlucky cause)?", "prompt": "", "options": ["ばかりか", "ばかり", "ばかりに", "ばかりだ"], "answer": 2, "note": "に adds the cause: stronger than から or ので."},
-    {"id": 29, "type": "choice", "instruction": "True or false?", "prompt": "Past verb + ばかり says the action happened very recently.", "options": ["True", "False"], "answer": 0, "note": "The action was completed just now."},
-    {"id": 30, "type": "choice", "instruction": "True or false?", "prompt": "The ending that means \"just because\" usually gives a lucky cause.", "options": ["True", "False"], "answer": 1, "note": "It usually gives an unlucky cause."},
-    {"id": 31, "type": "choice", "instruction": "Which verb form does the \"just did\" ばかり need?", "prompt": "", "options": ["The past form", "The present form", "The negative form", "The volitional form"], "answer": 0, "note": "The idea is about something completed."},
-    {"id": 32, "type": "choice", "instruction": "What kind of word is ばかり?", "prompt": "", "options": ["A verb", "A particle only", "An adverb", "A noun"], "answer": 3, "note": "It can take だ after it."},
-    {"id": 33, "type": "choice", "instruction": "Which says \"My brother keeps watching TV and nothing else\"?", "prompt": "", "options": ["兄はテレビを見るばかりいる", "兄はテレビを見てばかりいる", "兄はテレビを見たばかりいる", "兄はテレビを見てばかりある"], "answer": 1, "note": "て-form + ばかり + いる."},
-    {"id": 34, "type": "tap", "instruction": "Tap the phrase that means \"have just done\"", "options": ["さっき", "ご飯を", "食べたばかりです"], "answer": 2, "note": "Past verb + ばかり.", "en": "I just ate a moment ago."},
-    {"id": 35, "type": "tap", "instruction": "Tap the part that means \"nothing but\"", "options": ["この町は", "今", "外国人ばかりだ"], "answer": 2, "note": "Noun + ばかり.", "en": "This town is nothing but foreigners now."},
-    {"id": 36, "type": "tap", "instruction": "Tap the part that gives the unlucky cause", "options": ["遅れたばかりに、", "電車に", "乗れなかった"], "answer": 0, "note": "Past verb + ばかりに.", "en": "Just because I was late, I could not get on the train."},
-    {"id": 37, "type": "order", "instruction": "Build the sentence", "prompt": "I have just got home.", "options": ["私は", "家に", "帰ったばかりだ"], "note": "Past verb + ばかり + だ.", "en": "I have just got home.", "alt": [["家に", "私は", "帰ったばかりだ"]]},
-    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "My brother does nothing but read comics.", "options": ["弟は", "まんがを", "読んでばかりいる"], "note": "て-form + ばかり + いる.", "en": "My brother does nothing but read comics.", "alt": [["まんがを", "弟は", "読んでばかりいる"]]},
-    {"id": 39, "type": "order", "instruction": "Build the sentence", "prompt": "He not only studied, but also worked.", "options": ["彼は", "勉強した", "ばかりか、", "仕事も", "した"], "note": "ばかりか: not only, but also.", "en": "He not only studied, but also worked."},
-    {"id": 40, "type": "order", "instruction": "Build the sentence", "prompt": "Just because I did not study, I failed the test.", "options": ["勉強しなかった", "ばかりに、", "試験に落ちた"], "note": "ばかりに: just because.", "en": "Just because I did not study, I failed the test."},
-    {"id": 41, "type": "choice", "instruction": "Which says \"The park is full of children\"?", "prompt": "", "options": ["公園は子供ばかりか", "公園は子供ばかりだ", "公園は子供ばかりに", "公園は子供ばかりて"], "answer": 1, "note": "Noun + ばかり + だ."}
+    {"id": 42, "type": "train", "instruction": "Build the train: you just came", "sentence": "s1", "distractors": [{"role": "b", "text": "来るばかりだ", "engine": "copula"}, {"role": "b", "text": "来てばかりだ", "engine": "copula"}], "note": "A completed action + ばかり."},
+    {"id": 43, "type": "train", "instruction": "Build the train", "sentence": "s3", "distractors": [{"role": "b", "text": "外人ばかりか", "engine": "copula"}, {"role": "a", "text": "東京", "particle": "が"}], "note": "Noun + ばかりだ: a great deal."},
+    {"id": 44, "type": "train", "instruction": "Build the train: nothing but crying", "sentence": "s4", "distractors": [{"role": "whiteEngine", "text": "ないたばかり"}, {"role": "b", "text": "ある", "engine": "verb"}], "note": "て-form + ばかり + いる."},
+    {"id": 45, "type": "train", "instruction": "Build the train", "sentence": "s5", "distractors": [{"role": "whiteEngine", "text": "したばかり"}, {"role": "white", "text": "ゴルフ", "particle": "に"}], "note": "Doing nothing but: してばかりいる."},
+    {"id": 46, "type": "train", "instruction": "Build the train: not only", "sentence": "s6", "distractors": [{"role": "linked", "text": "うたったばかりに"}, {"role": "linked", "text": "うたうばかりか"}], "note": "ばかりか: not only."},
+    {"id": 47, "type": "train", "instruction": "Build the train: just because", "sentence": "s7", "distractors": [{"role": "linked", "text": "大きいばかりか"}, {"role": "flag", "text": "誰", "particle": "は"}], "note": "ばかりに: just because."},
+    {"id": 48, "type": "gap", "instruction": "A friend suggests cake. You say you just ate:", "sentence": "s2", "blank": {"segment": 1, "part": "end", "chars": 5}, "options": ["たばかりだ", "るばかりだ", "てばかりだ"], "answer": 0, "why": {"るばかりだ": "Just happened goes on a completed action: 食べた. In the non-past it makes no sense.", "てばかりだ": "て-form + ばかり is doing nothing but: always eating."}, "note": "A completed action + ばかり."},
+    {"id": 49, "type": "gap", "instruction": "Complete the sentence: there are a lot of them", "sentence": "s3", "blank": {"segment": 2, "part": "end", "chars": 4}, "options": ["ばかりだ", "ばかりか", "ばかりに"], "answer": 0, "why": {"ばかりか": "ばかりか is not only: it joins two clauses.", "ばかりに": "ばかりに is just because: it joins two clauses."}, "note": "Noun + ばかりだ."},
+    {"id": 50, "type": "gap", "instruction": "She keeps on crying. Complete it:", "sentence": "s4", "blank": {"segment": 1, "part": "end", "chars": 4}, "options": ["てばかり", "たばかり"], "answer": 0, "why": {"たばかり": "た + ばかり is just did: she just cried. Doing nothing but takes the て-form."}, "note": "て-form + ばかり: nothing but."},
+    {"id": 51, "type": "gap", "instruction": "Which kana makes it \"not only\"?", "sentence": "s6", "blank": {"segment": 1, "part": "end", "chars": 1}, "options": ["か", "に"], "answer": 0, "why": {"に": "ばかりに is just because. Not only is ばかりか: か throws only into the negative."}, "note": "ばかりか: not only."},
+    {"id": 52, "type": "gap", "instruction": "Which kana makes it \"just because\"?", "sentence": "s7", "blank": {"segment": 1, "part": "end", "chars": 1}, "options": ["に", "か"], "answer": 0, "why": {"か": "ばかりか is not only: my ears aren't only big. Just because is ばかりに."}, "note": "ばかりに: just because."},
+    {"id": 53, "type": "unmask", "instruction": "In the children's song, a lost kitten won't answer:", "sentence": "s4", "options": ["The kitten", "The dog policeman", "I, the singer"], "answer": 0, "why": {"The dog policeman": "He asks the questions. The one who does nothing but cry is the kitten.", "I, the singer": "The song is describing the kitten."}, "note": "(The kitten) does nothing but cry."},
+    {"id": 54, "type": "unmask", "instruction": "A friend suggests coffee and cakes. You reply:", "sentence": "s2", "options": ["I, the speaker", "The friend", "The cakes"], "answer": 0, "why": {"The friend": "The friend is asking. The one who just ate is you.", "The cakes": "The cakes haven't eaten anything."}, "note": "(I) just ate."},
+    {"id": 20, "type": "choice", "instruction": "Fill the gap", "prompt": "さっき起きた＿＿です。", "en": "(I) just got up a moment ago.", "options": ["ばかり", "ばかりか", "ばかりに"], "answer": 0, "why": {"ばかりか": "ばかりか is not only: it joins two clauses.", "ばかりに": "ばかりに is just because: it needs a second clause."}, "note": "A completed action + ばかり."},
+    {"id": 21, "type": "choice", "instruction": "Fill the gap", "prompt": "この本は買った＿＿だ。でも、もうなくした。", "en": "(I) just bought this book. But (I)'ve already lost it.", "options": ["ばかり", "ばかりか", "ばかりに"], "answer": 0, "why": {"ばかりか": "ばかりか joins two clauses; here the sentence ends with だ.", "ばかりに": "ばかりに joins two clauses; here the sentence ends with だ."}, "note": "Just bought: 買ったばかりだ."},
+    {"id": 22, "type": "choice", "instruction": "Which says \"(I) just arrived\"?", "prompt": "", "options": ["着くばかりです", "着いているばかりです", "着いたばかりです"], "answer": 2, "why": {"着くばかりです": "Just happened goes on a completed action: 着いた.", "着いているばかりです": "ばかり goes on the completed action itself: 着いた."}, "note": "A completed action + ばかり."},
+    {"id": 23, "type": "choice", "instruction": "Fill the gap", "prompt": "この店は女の人＿＿だ。", "en": "This shop is nothing but women.", "options": ["ばかりか", "ばかり", "ばかりに"], "answer": 1, "why": {"ばかりか": "ばかりか joins two clauses: not only.", "ばかりに": "ばかりに joins two clauses: just because."}, "note": "Noun + ばかりだ."},
+    {"id": 24, "type": "choice", "instruction": "What does this say?", "prompt": "彼は食べてばかりいる。", "en": "He does nothing but eat.", "options": ["He has just eaten", "He does nothing but eat", "He ate just because"], "answer": 1, "why": {"He has just eaten": "Just ate would be 食べたばかり. て-form + ばかり is doing nothing but.", "He ate just because": "Just because is ばかりに, joining two clauses."}, "note": "て-form + ばかりいる."},
+    {"id": 25, "type": "choice", "instruction": "Fill the gap", "prompt": "妹は寝て＿＿いる。", "en": "My little sister does nothing but sleep.", "options": ["ばかりか", "ばかり", "ばかりに"], "answer": 1, "why": {"ばかりか": "ばかりか joins two clauses: not only.", "ばかりに": "ばかりに joins two clauses: just because."}, "note": "て-form + ばかり + いる."},
+    {"id": 26, "type": "choice", "instruction": "Fill the gap", "prompt": "彼は英語を話す＿＿、中国語も話せる。", "en": "He not only speaks English, (he) can speak Chinese too.", "options": ["ばかりか", "ばかりに", "ばかり"], "answer": 0, "why": {"ばかりに": "ばかりに is just because: speaking English isn't why he can speak Chinese.", "ばかり": "Joining two clauses needs a conjunction: ばかりか, not only."}, "note": "ばかりか: not only."},
+    {"id": 27, "type": "choice", "instruction": "Fill the gap", "prompt": "かぎを忘れた＿＿、家に入れなかった。", "en": "Just because (I) forgot the key, (I) couldn't get into the house.", "options": ["ばかりか", "ばかりに", "ばかり"], "answer": 1, "why": {"ばかりか": "ばかりか is not only: it adds, it doesn't explain.", "ばかり": "Joining two clauses needs a conjunction: ばかりに, just because."}, "note": "ばかりに: just because."},
+    {"id": 28, "type": "choice", "instruction": "Which one means \"just because\"?", "prompt": "", "options": ["ばかりか", "ばかり", "ばかりに"], "answer": 2, "why": {"ばかりか": "ばかりか is not only.", "ばかり": "ばかり alone is just, nothing but."}, "note": "ばかりに: just because."},
+    {"id": 29, "type": "choice", "instruction": "True or false?", "prompt": "A completed action + ばかり says it happened very recently.", "options": ["True", "False"], "answer": 0, "why": {"False": "It does: 来たばかり, (I) just came. Nothing else has happened since."}, "note": "Just happened."},
+    {"id": 30, "type": "choice", "instruction": "True or false?", "prompt": "The \"just because\" conjunction must make sense with a comma after it.", "options": ["True", "False"], "answer": 0, "why": {"False": "It's a conjunction, and any conjunction must be able to take a comma after it."}, "note": "A conjunction can take a comma."},
+    {"id": 31, "type": "choice", "instruction": "What does the \"just did\" ばかり attach to?", "prompt": "", "options": ["A completed action", "An action still to come", "A negative"], "answer": 0, "why": {"An action still to come": "We're saying how long ago it happened: it must be completed. In the non-past it makes no sense.", "A negative": "It says something happened very recently: it needs a completed action."}, "note": "A completed action: the past."},
+    {"id": 32, "type": "choice", "instruction": "What kind of word is ばかり?", "prompt": "", "options": ["A verb", "An adjective", "A noun"], "answer": 2, "why": {"A verb": "It doesn't conjugate: it takes だ.", "An adjective": "It ends in い, but it isn't an adjective: it takes だ, which only a noun can."}, "note": "A noun: it takes だ."},
+    {"id": 33, "type": "choice", "instruction": "Which says \"My brother does nothing but watch TV\"?", "prompt": "", "options": ["兄はテレビを見るばかりいる", "兄はテレビを見てばかりいる", "兄はテレビを見たばかりいる"], "answer": 1, "why": {"兄はテレビを見るばかりいる": "Doing nothing but takes the て-form: 見てばかり.", "兄はテレビを見たばかりいる": "見たばかり is just watched. Doing nothing but takes the て-form."}, "note": "て-form + ばかりいる."},
+    {"id": 41, "type": "choice", "instruction": "Which says \"The park is full of children\"?", "prompt": "", "options": ["公園は子どもばかりか", "公園は子どもばかりだ", "公園は子どもばかりに"], "answer": 1, "why": {"公園は子どもばかりか": "ばかりか is not only: it needs another clause.", "公園は子どもばかりに": "ばかりに is just because: it needs another clause."}, "note": "Noun + ばかりだ."},
+    {"id": 34, "type": "tap", "instruction": "Tap the part that means \"just did\"", "options": ["さっき", "ご飯を", "食べたばかりです"], "answer": 2, "en": "(I) just ate a moment ago.", "note": "A completed action + ばかり."},
+    {"id": 35, "type": "tap", "instruction": "Tap the part that means \"nothing but\"", "options": ["この町は", "今", "外国人ばかりだ"], "answer": 2, "en": "This town is nothing but foreigners now.", "note": "Noun + ばかりだ."},
+    {"id": 36, "type": "tap", "instruction": "Tap the part that means \"just because\"", "options": ["遅れたばかりに、", "電車に", "乗れなかった"], "answer": 0, "en": "Just because (I) was late, (I) couldn't get on the train.", "note": "ばかりに: just because."},
+    {"id": 37, "type": "order", "instruction": "Build the sentence", "prompt": "I just got home.", "en": "I just got home.", "options": ["私は", "家に", "帰ったばかりだ"], "note": "A completed action + ばかりだ."},
+    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "My brother does nothing but read comics.", "en": "My brother does nothing but read comics.", "options": ["弟は", "まんがを", "読んでばかりいる"], "note": "て-form + ばかりいる."},
+    {"id": 39, "type": "order", "instruction": "Build the sentence", "prompt": "He not only studied, (he) also worked.", "en": "He not only studied, (he) also worked.", "options": ["彼は", "勉強した", "ばかりか、", "仕事も", "した"], "note": "ばかりか: not only."},
+    {"id": 40, "type": "order", "instruction": "Build the sentence", "prompt": "Just because (I) didn't study, (I) failed the test.", "en": "Just because (I) didn't study, (I) failed the test.", "options": ["勉強しなかった", "ばかりに、", "試験に落ちた"], "note": "ばかりに: just because."}
   ]
 }
