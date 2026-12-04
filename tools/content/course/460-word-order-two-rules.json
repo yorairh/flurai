@@ -31,7 +31,7 @@
     {"title": "Rule 1: the engine goes at the end", "train": "s3", "blocks": [
       {"type": "text", "text": "**Japanese word order follows two simple rules.** You probably already use the first one."},
       {"type": "text", "text": "**Rule 1: the engine always goes at the end of the sentence.** In verb-centered English we'd say the verb goes last, and that's true. But not every sentence is an A does B sentence: there are A is B sentences too."},
-      {"type": "table", "title": "Three kinds of engine", "rows": [["Engine", "Sentence", "Example"], ["Verb", "A does B", "歩く"], ["Adjective (ends in い)", "A is B", "寒い"], ["Noun + copula", "A is B", "学生だ"]]},
+      {"type": "table", "title": "Three kinds of engine", "rows": [["Engine", "Example"], ["Verb (A does B)", "歩く"], ["Adjective, ends in い (A is B)", "寒い"], ["Noun + copula (A is B)", "学生だ"]]},
       {"type": "text", "text": "**Every sentence ends in one of these three.** A sentence-ender particle or two may come after it, but **the end of the logical sentence is its engine.**"},
       {"type": "example", "jp": "今日は寒いね。", "en": "It's cold today, isn't it?"},
       {"type": "text", "text": "寒い is the engine; ね only follows it."}
