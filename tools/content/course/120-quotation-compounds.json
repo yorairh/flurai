@@ -1,78 +1,106 @@
 {
   "id": 120,
-  "format": 1,
+  "format": 2,
   "number": "12",
   "kind": "lesson",
   "jlpt": 4,
-  "title": "The quotation と, compound verbs and nouns",
-  "summary": "と closes whatever came before it into a single quoted unit. Verbs and nouns can also be glued together to make new words.",
+  "title": "The と Quotation Particle, Compound Verbs and Compound Nouns",
+  "summary": "Alice meets the white rabbit. The quotation と turns whatever it marks, a word or a whole speech, into one noun-like car that modifies the verb after it. Verbs join through the い-stem (とおりすぎる, はしり出す, はしりつづける), and nouns are simply pushed together (かいちゅうどけい).",
   "video": "https://www.youtube.com/watch?v=7dYT6Xf1BkA",
+  "source": "12-quotation-particle-と-compound-verbs-nouns.md",
   "related": [570, 451, 450, 483],
   "sentences": {
-    "s1": {"segments": [{"role": "white", "text": "「遅い！」", "particle": "と", "label": "the whole quote"}, {"role": "b", "text": "言った", "engine": "verb", "label": "engine"}], "jp": "「遅い！", "caption": "」と言った。 The quote is one white car."},
-    "s2": {"segments": [{"role": "whiteEngine", "text": "走り", "label": "い-stem"}, {"role": "b", "text": "出した", "engine": "verb", "label": "burst into"}], "caption": "走り出す = run + begin suddenly."}
+    "s1": {"segments": [{"role": "white", "text": "「おもしろいことがない」", "particle": "と"}, {"role": "flag", "text": "アリス", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "Alice"}, {"role": "b", "text": "言った", "engine": "verb"}], "gloss": "\"Interesting thing doesn't-exist\"-と, as for Alice, (∅が) said.", "en": "\"Nothing interesting is happening,\" Alice said."},
+    "s2": {"segments": [{"role": "white", "text": "そのとき"}, {"role": "whiteEngine", "text": "白い"}, {"role": "a", "text": "ウサギ", "particle": "が"}, {"role": "b", "text": "とおりすぎた", "engine": "verb"}], "gloss": "That-time, is-white rabbit-が passed-beyond.", "en": "Just then, a white rabbit passed by."},
+    "s3": {"segments": [{"role": "zero", "particle": "が", "stands": "it, the rabbit"}, {"role": "white", "text": "ふつう", "particle": "の"}, {"role": "whiteEngine", "text": "ウサギではなくて"}, {"role": "white", "text": "チョッキ", "particle": "を"}, {"role": "whiteEngine", "text": "きている"}, {"role": "b", "text": "ウサギだった", "engine": "copula"}], "gloss": "(∅が) ordinary-の not-being-a-rabbit-and, vest-を is-wearing = rabbit was.", "en": "It wasn't an ordinary rabbit: it was a rabbit wearing a vest."},
+    "s4": {"segments": [{"role": "flag", "text": "ウサギ", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, the rabbit"}, {"role": "white", "text": "かいちゅうどけい", "particle": "を"}, {"role": "whiteEngine", "text": "見て"}, {"role": "white", "text": "「おそい！おそい！」", "particle": "と"}, {"role": "whiteEngine", "text": "言って"}, {"role": "b", "text": "はしり出した", "engine": "verb"}], "gloss": "As for the rabbit, (∅が) pocket-watch-を looked-and, \"Late! Late!\"-と said-and, run-erupted.", "en": "As for the rabbit, it looked at its pocket watch, said \"I'm late! I'm late!\" and broke into a run."},
+    "s5": {"segments": [{"role": "white", "text": "「ちょっとまってください」", "particle": "と"}, {"role": "flag", "text": "アリス", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "Alice"}, {"role": "b", "text": "よんだ", "engine": "verb"}], "gloss": "\"Please wait a little\"-と, as for Alice, (∅が) called.", "en": "\"Please wait a moment!\" Alice called."},
+    "s6": {"segments": [{"role": "plain", "text": "でも"}, {"role": "flag", "text": "ウサギ", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, the rabbit"}, {"role": "white", "text": "ピョンピョン", "particle": "と"}, {"role": "b", "text": "はしりつづけた", "engine": "verb"}], "gloss": "But as for the rabbit, (∅が) hop-hop-と run-continued.", "en": "But as for the rabbit, it kept running, hop, hop."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "This lesson continues the cat's story from lesson 11. It covers two words for \"thing\", the quotation と that wraps up speech and thought, and two ways of gluing words together: compound verbs and compound nouns."}
+    {"title": "Nothing interesting", "train": "s1", "blocks": [
+      {"type": "text", "text": "The story so far: one day Alice was by the river, and big sister was reading a boring book and didn't play with her. Now Alice speaks."},
+      {"type": "text", "text": "**おもしろい** means interesting or amusing, and **こと** means a thing. Japanese has two common words for thing: **もの** and **こと**."},
+      {"type": "table", "rows": [["Word", "What kind of thing", "Like"], ["もの", "a physical thing", "a hat, a book, Mount Fuji"], ["こと", "an abstract thing", "an affair, a matter, a circumstance"]]},
+      {"type": "text", "text": "Is there anything in that box? That is もの. \"The thing is...\" is usually こと. So おもしろいことがない: no interesting circumstance exists, nothing interesting is going on. **言う** means say."},
+      {"type": "text", "text": "Now notice the little **と**. There are two と particles: one means \"and\", and **the other is the quotation particle**. When we quote what someone says, or even thinks, we use と. **It's a quotation mark you can hear**: Japanese writes the 「 」 marks and says と as well."}
     ]},
-    {"title": "もの and こと", "blocks": [
-      {"type": "text", "text": "Two words for \"thing\". **もの** is a concrete object (a hat, a book, a mountain). **こと** is an abstract matter or circumstance: something that happens or is the case."},
-      {"type": "example", "jp": "箱に何かものがある？", "en": "Is there something (a thing) in the box?"},
-      {"type": "example", "jp": "面白いことがない。", "en": "Nothing interesting is happening. (no interesting matter exists)"}
+    {"title": "Just then: そのとき", "train": "s2", "blocks": [
+      {"type": "text", "text": "**その** is that and **とき** is time: \"that time\", meaning just then, at that moment. We use it like other relative time words: **no に or anything else with it**; we state the time and go on with what happened."},
+      {"type": "text", "text": "Just as Alice said nothing interesting was happening, this happened. **白い** means white (an い-adjective) and **ウサギ** is rabbit."},
+      {"type": "text", "text": "**とおりすぎた** is two verbs, and it shows something we'll see over and over: **the い-stem of one verb attaches another verb to give it extra meaning.** とおる is pass through, すぎる is exceed, go beyond: とおり + すぎる, passing by."}
     ]},
-    {"title": "The quotation と", "blocks": [
-      {"type": "text", "text": "This と is a different particle from the \"and\" と. It works like a spoken quotation mark. It follows speech or thought, usually with **言う** (say) or **思う** (think). Whatever comes before it, a single word or an entire clause with its own grammar, is wrapped up into one unit, and that unit describes the verb after it."},
-      {"type": "train", "sentence": "s1"},
-      {"type": "example", "jp": "猫は「面白いことがない」と言った。", "en": "The cat said, \"Nothing interesting is happening.\""},
-      {"type": "text", "text": "The one who speaks can be shared with the first clause: the same cat who sees, says and then runs."},
-      {"type": "example", "jp": "兄は「遅い！」と言って、走り出した。", "en": "My brother said \"I'm late!\" and burst into a run."},
-      {"type": "text", "text": "The same idea carries to sounds and manner: ぴょんぴょんと is a hopping \"quote\" that describes how someone moves. にこにこと (smiling) works the same way."},
-      {"type": "example", "jp": "うさぎはぴょんぴょんと走り続けた。", "en": "The rabbit kept running, hopping along."},
-      {"type": "text", "text": "Another small tip: そのとき (\"at that time\") works like a relative time word, so it takes no に."}
+    {"title": "Not an ordinary rabbit", "train": "s3", "blocks": [
+      {"type": "text", "text": "**ふつう** means ordinary. **ではない** means it isn't, and here it is in the て-form, **ではなくて**, because this is a sentence of more than one clause, like the ones in the last lesson."},
+      {"type": "text", "text": "**チョッキ** is a vest and **きる** means wear, so **きている** is being in the act of wearing. **だった** is the past of the copula: it was not an ordinary rabbit, it was a wearing-a-vest rabbit."}
     ]},
-    {"title": "Compound verbs", "blocks": [
-      {"type": "text", "text": "Stick the **い-stem** of one verb onto another verb and you get a new meaning. 出す adds \"suddenly begin\", 続ける adds \"keep doing\", 過ぎる adds \"pass\", and 込む adds \"into, with force\"."},
-      {"type": "train", "sentence": "s2"},
-      {"type": "table", "title": "Compound verbs", "rows": [["Compound", "Meaning"], ["走り出す", "burst into running"], ["泣き出す", "burst into tears"], ["走り続ける", "keep running"], ["通り過ぎる", "pass by"], ["飛び込む", "jump into"]]},
-      {"type": "example", "jp": "子供が笑い出した。", "en": "The child burst out laughing."},
-      {"type": "example", "jp": "バスが家の前を通り過ぎた。", "en": "The bus passed by the house."},
-      {"type": "example", "jp": "猫が穴に飛び込んだ。", "en": "The cat jumped into the hole."}
+    {"title": "Pushing nouns together", "blocks": [
+      {"type": "text", "text": "The rabbit looks at its **かいちゅうどけい**, its pocket watch. We can modify one noun with another by marking the first with の. **But to form a new noun, we can simply push two nouns together**, like seaweed or bookshelf in English."},
+      {"type": "text", "text": "Verbs change to join (they take the い-stem). **Nouns have no stems and don't change**: they are just pushed into each other. かいちゅう means in one's pocket, and **時計** (とけい) is a clock or a watch, big or small."},
+      {"type": "text", "text": "Why **ど**けい and not とけい? When two nouns are pushed together and the second starts with a sharp sound like t or k, **it turns into its dull partner, like d or g**: the two little marks ゛ are added. Alice in \"Alice in Kanji Land\" calls this **ten-ten hooking**: the two marks hook the words into one."},
+      {"type": "example", "jp": "あお + そら → あおぞら", "en": "blue + sky → blue sky"},
+      {"type": "text", "text": "Not every pair of nouns can be pushed together, just as in English. But many nouns are built this way, and when the parts are common words they are easy to understand."}
     ]},
-    {"title": "Compound nouns", "blocks": [
-      {"type": "text", "text": "Two nouns can simply be placed side by side, with no の. The first sound of the second noun often turns voiced (a **か** becomes **が**, a **そ** becomes **ぞ**, a **と** becomes **ど**). This is called 連濁. As a rough rule it happens often with native (kun) readings: 青 + 空 = 青空, 懐中 + 時計 = 懐中時計."},
-      {"type": "text", "text": "Watch out for look-alike words: 読んだ (read) and 呼んだ (called) both look the same in kana, よんだ. Context tells you which one it is."}
+    {"title": "The と quotation particle", "train": "s4", "blocks": [
+      {"type": "text", "text": "**と takes whatever it marks, two words or a whole paragraph with all its grammar, and turns it into a single noun.** A と car is a white noun car marked with と."},
+      {"type": "text", "text": "It marks what people say and think, and many other things too. **The と car is a quasi-noun that modifies the verb after it.** For a quote that verb is 言う (say), 考える (think) or 思う (think, feel), but it can be many others."},
+      {"type": "text", "text": "**おそい** means late. To be a sentence it needs a zero: the rabbit says it's late, or I'm late. In the Disney version it is \"I'm late!\""},
+      {"type": "text", "text": "**We don't need to repeat ウサギは before 言って**: ウサギは opens the sentence, and the second and third clauses have the same main carriage. 言って is a て-form too, so this sentence is three clauses deep."}
     ]},
-    {"title": "Asking politely: 〜てください", "blocks": [
-      {"type": "text", "text": "A て-form plus **ください** is a polite request, and ください can be dropped: ちょっと待って(ください). The word comes from くれる in lesson 11: ください means \"please give down to me\", so 待ってください is \"give me the waiting\"."},
-      {"type": "example", "jp": "ちょっと待ってください。", "en": "Please wait a moment."},
-      {"type": "keypoints", "title": "Remember", "items": ["**もの** = concrete thing; **こと** = abstract matter.", "**…と言う / 思う**: と wraps what comes before it into a quote.", "Compound verb: **い-stem + another verb** (走り出す, 飛び込む).", "Compound noun: two nouns side by side, the second often voiced (**青空**).", "**て-form + ください** = polite request."]}
+    {"title": "出す: bursting out", "blocks": [
+      {"type": "text", "text": "**はしる** means run and **出す** means take out. Joined through the い-stem, **出す after a verb says the action erupted**: the rabbit broke into a run."},
+      {"type": "example", "jp": "泣き出す", "en": "burst out crying (泣く: cry)"},
+      {"type": "example", "jp": "笑い出す", "en": "burst out laughing (笑う: laugh)"}
+    ]},
+    {"title": "Please wait a little", "train": "s5", "blocks": [
+      {"type": "text", "text": "**ちょっと** means a little, **まって** is the て-form of 待つ (wait), and **ください** means please. ください is related to くれる: it asks someone to give down to me. Joined to a て-form, it asks for the action. Please wait a little: Alice wants the rabbit to stop."},
+      {"type": "text", "text": "This is so common that a verb in the て-form said to someone is often short for てください."},
+      {"type": "text", "text": "The quotation と again, then **よんだ**. We've seen よんだ as read, the past of 読む. **Here it is the past of 呼ぶ, call**: む, ぶ and ぬ verbs all form their past with んだ. 呼ぶ means call in all the English senses, including call out."}
+    ]},
+    {"title": "ピョンピョンと: how it ran", "train": "s6", "blocks": [
+      {"type": "text", "text": "**でも** means but. **つづける** means continue, and again it joins the い-stem: はしり + つづける, kept running."},
+      {"type": "text", "text": "**ピョンピョン** is a doubled word that is a sound effect, and Japanese has lots of them, like シクシク for crying. Some are sounds, some describe states. ピョンピョン is the feeling of a small animal jumping along in little hops."},
+      {"type": "text", "text": "And it takes **と**: **the quotation particle again**. We \"quote\" the sound-like feeling to tell the manner in which the rabbit ran: in a little-jumps way."},
+      {"type": "keypoints", "title": "Remember", "items": ["もの is a physical thing; こと is an abstract thing, a matter or circumstance.", "The quotation と turns whatever it marks into one noun-like car that modifies the verb after it: 言う, 思う, 考える and more.", "そのとき (just then) is a time word: no particle needed.", "い-stem + verb adds meaning: とおりすぎる (pass by), はしり出す (break into a run), はしりつづける (keep running).", "Nouns are pushed together to make a new noun; a sharp sound at the start of the second turns dull: とけい → かいちゅうどけい.", "て-form + ください: please do it.", "A sound effect with と tells the manner: ピョンピョンと."]}
     ]}
   ],
   "questions": [
-    {"id": 37, "type": "choice", "instruction": "Fill the gap", "prompt": "兄は「おなかがすいた」＿＿言った。", "options": ["と", "を", "に", "で"], "answer": 0, "note": "The quotation と wraps what was said.", "en": "My older brother said, 'I'm hungry.'"},
-    {"id": 38, "type": "choice", "instruction": "Fill the gap", "prompt": "母は雨が降る＿＿思った。", "options": ["を", "と", "に", "が"], "answer": 1, "note": "と wraps a thought too.", "en": "Mother thought it would rain."},
-    {"id": 39, "type": "choice", "instruction": "Fill the gap", "prompt": "赤ちゃんが急に泣き＿＿。", "options": ["続けた", "過ぎた", "出した", "込んだ"], "answer": 2, "note": "出す adds 'suddenly begin'.", "en": "The baby suddenly burst into tears."},
-    {"id": 40, "type": "choice", "instruction": "Fill the gap", "prompt": "弟は一時間ずっと走り＿＿。", "options": ["出した", "過ぎた", "込んだ", "続けた"], "answer": 3, "note": "続ける adds 'keep doing'.", "en": "My younger brother kept running for an hour."},
-    {"id": 41, "type": "choice", "instruction": "Fill the gap", "prompt": "電車が駅を通り＿＿。", "options": ["過ぎた", "出した", "続けた", "込んだ"], "answer": 0, "note": "過ぎる adds 'pass'.", "en": "The train passed by the station."},
-    {"id": 42, "type": "choice", "instruction": "Fill the gap", "prompt": "子供がプールに飛び＿＿。", "options": ["過ぎた", "込んだ", "出した", "続けた"], "answer": 1, "note": "込む adds 'into'.", "en": "The child jumped into the pool."},
-    {"id": 43, "type": "choice", "instruction": "Fill the gap", "prompt": "毎日の＿＿をノートに書く。", "options": ["もの", "ところ", "こと", "ため"], "answer": 2, "note": "Events and matters are こと.", "en": "(I) write about each day's events in a notebook."},
-    {"id": 44, "type": "choice", "instruction": "Fill the gap", "prompt": "ここに名前を書い＿＿ください。", "options": ["た", "ない", "く", "て"], "answer": 3, "note": "て-form + ください is a polite request.", "en": "Please write your name here."},
-    {"id": 45, "type": "choice", "instruction": "Which noun is a concrete object (もの)?", "prompt": "", "options": ["かばん", "事件", "約束", "話"], "answer": 0, "note": "もの is a concrete thing."},
-    {"id": 46, "type": "choice", "instruction": "Which is the polite request 'Please come'?", "prompt": "", "options": ["来てください", "来るください", "来たください"], "answer": 0, "note": "て-form + ください."},
-    {"id": 47, "type": "choice", "instruction": "What does 連濁 do?", "prompt": "", "options": ["Drops the second noun", "Adds の between nouns", "Voices the first sound of the second noun", "Makes the noun past"], "answer": 2, "note": "青 + 空 becomes あおぞら."},
-    {"id": 48, "type": "choice", "instruction": "What does the quotation と do?", "prompt": "", "options": ["Joins two nouns like 'and'", "Marks the topic", "Marks the place", "Wraps what comes before it into one unit"], "answer": 3, "note": "It works like a spoken quotation mark."},
-    {"id": 49, "type": "choice", "instruction": "Which compound means 'keep running'?", "prompt": "", "options": ["走り続ける", "走り出す", "走り込む", "走り過ぎる"], "answer": 0, "note": "い-stem + 続ける."},
-    {"id": 50, "type": "choice", "instruction": "True or false?", "prompt": "もの is for abstract matters.", "options": ["True", "False"], "answer": 1, "note": "もの is concrete; こと is abstract."},
-    {"id": 51, "type": "choice", "instruction": "True or false?", "prompt": "The quotation と is the same as the と meaning 'and'.", "options": ["True", "False"], "answer": 1, "note": "It is a different particle that works like a quotation mark.", "en": "The quotation と is the same as the と meaning 'and'."},
-    {"id": 52, "type": "tap", "instruction": "Tap the quotation", "options": ["弟は", "「行く」と", "言った"], "answer": 1, "note": "と wraps the quote together with its words.", "en": "My younger brother said, 'I'll go.'"},
-    {"id": 53, "type": "tap", "instruction": "Tap the compound verb", "options": ["さっき", "雨が", "降り出した"], "answer": 2, "note": "降り + 出す: suddenly begin.", "en": "A while ago it started to rain."},
-    {"id": 54, "type": "tap", "instruction": "Tap the verb that takes the quote", "options": ["母は", "「いい」と", "思った"], "answer": 2, "note": "The quote modifies 思った.", "en": "Mother thought, 'That's good.'"},
-    {"id": 55, "type": "tap", "instruction": "Tap the word that gives the manner", "options": ["猫は", "ぴょんぴょんと", "歩いた"], "answer": 1, "note": "ぴょんぴょんと is a manner \"quote\".", "en": "The cat walked hopping along."},
-    {"id": 56, "type": "order", "instruction": "Build the sentence", "prompt": "My older sister said, 'I'm hungry.'", "options": ["姉は", "「おなかがすいた」と", "言った"], "note": "Quote + と + 言う.", "en": "My older sister said, 'I'm hungry.'", "alt": [["「おなかがすいた」と", "姉は", "言った"]]},
-    {"id": 57, "type": "order", "instruction": "Build the sentence", "prompt": "The rabbit started to run.", "options": ["うさぎが", "走り", "出した"], "note": "い-stem + 出す.", "en": "The rabbit started to run."},
-    {"id": 58, "type": "order", "instruction": "Build the sentence", "prompt": "Please wait here.", "options": ["ここで", "待って", "ください"], "note": "て-form + ください.", "en": "Please wait here."},
-    {"id": 59, "type": "order", "instruction": "Build the sentence", "prompt": "(I) think it will be rainy tomorrow.", "options": ["明日は", "雨だと", "思う"], "note": "The quote と goes before 思う.", "en": "(I) think it will be rainy tomorrow."},
-    {"id": 60, "type": "order", "instruction": "Build the sentence", "prompt": "The child jumped into the river.", "options": ["子供が", "川に", "飛び込んだ"], "note": "飛び + 込む.", "en": "The child jumped into the river.", "alt": [["川に", "子供が", "飛び込んだ"]]}
+    {"id": 61, "type": "train", "instruction": "Build the train", "sentence": "s1", "distractors": [{"role": "white", "text": "「おもしろいことがない」", "particle": "を"}, {"role": "a", "text": "アリス", "particle": "が"}], "note": "What Alice said is quoted with と; アリス carries the flag."},
+    {"id": 62, "type": "train", "instruction": "Build the train", "sentence": "s2", "distractors": [{"role": "white", "text": "そのとき", "particle": "に"}, {"role": "b", "text": "とおりだした", "engine": "verb"}], "note": "そのとき needs no particle. とおり + すぎる: passed by."},
+    {"id": 63, "type": "train", "instruction": "Build the train", "sentence": "s3", "distractors": [{"role": "whiteEngine", "text": "ウサギではない"}, {"role": "b", "text": "ウサギ", "engine": "copula"}], "note": "ではなくて joins the next clause; the engine needs its copula: ウサギだった."},
+    {"id": 64, "type": "train", "instruction": "Build the train", "sentence": "s4", "distractors": [{"role": "white", "text": "「おそい！おそい！」", "particle": "を"}, {"role": "b", "text": "はしりすぎた", "engine": "verb"}], "note": "The quote takes と; 出す says the running erupted."},
+    {"id": 65, "type": "train", "instruction": "Build the train", "sentence": "s5", "distractors": [{"role": "white", "text": "「ちょっとまってください」", "particle": "が"}, {"role": "b", "text": "よむ", "engine": "verb"}], "note": "The quote takes と; よんだ here is the past of 呼ぶ, call."},
+    {"id": 66, "type": "train", "instruction": "Build the train", "sentence": "s6", "distractors": [{"role": "white", "text": "ピョンピョン", "particle": "を"}, {"role": "b", "text": "はしりだした", "engine": "verb"}], "note": "ピョンピョンと tells how it ran; つづける: kept running."},
+    {"id": 67, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s1", "blank": {"segment": 0, "part": "particle"}, "options": ["と", "を", "が"], "answer": 0, "why": {"を": "を marks what is acted upon. A quote is marked with the quotation と.", "が": "が marks the main carriage. The words Alice said are a quote: と."}, "note": "What someone says is marked with the quotation と."},
+    {"id": 68, "type": "gap", "instruction": "Which verb completes the sentence?", "sentence": "s2", "blank": {"segment": 3, "part": "end", "chars": 3}, "options": ["すぎた", "だした", "つづけた"], "answer": 0, "why": {"だした": "とおりだした would say the passing erupted. The rabbit passed by: とおり + すぎる.", "つづけた": "とおりつづけた would say it kept passing through. It went beyond: すぎる."}, "note": "とおる (pass through) + すぎる (go beyond): pass by."},
+    {"id": 69, "type": "gap", "instruction": "Which form completes the sentence?", "sentence": "s3", "blank": {"segment": 2, "part": "end", "chars": 3}, "options": ["なくて", "なかった", "ない"], "answer": 0, "why": {"なかった": "This would end the clause with a tense. A second clause follows, so it takes the て-form.", "ない": "This ends the clause. The て-form joins it to the next one."}, "note": "ではない in the て-form: ではなくて, and another clause follows."},
+    {"id": 70, "type": "gap", "instruction": "Which verb completes the sentence?", "sentence": "s4", "blank": {"segment": 6, "part": "end", "chars": 3}, "options": ["出した", "すぎた", "つづけた"], "answer": 0, "why": {"すぎた": "はしりすぎた would be running past. The rabbit broke into a run: 出す.", "つづけた": "It wasn't running yet: it suddenly started. That is 出す."}, "note": "い-stem + 出す: the action erupted."},
+    {"id": 71, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s6", "blank": {"segment": 3, "part": "particle"}, "options": ["と", "を", "に"], "answer": 0, "why": {"を": "を marks what is acted upon. ピョンピョン tells how it ran: the quotation と.", "に": "に marks a target or a place. A sound effect for the manner takes と."}, "note": "We quote the sound-like feeling with と to tell the manner."},
+    {"id": 72, "type": "gap", "instruction": "Which verb completes the sentence?", "sentence": "s6", "blank": {"segment": 4, "part": "end", "chars": 4}, "options": ["つづけた", "出した", "すぎた"], "answer": 0, "why": {"出した": "The rabbit was already running. It went on running: つづける.", "すぎた": "すぎる says it went beyond. The rabbit kept running: つづける."}, "note": "い-stem + つづける: kept on doing it."},
+    {"id": 73, "type": "unmask", "instruction": "In the story, the rabbit looks at its watch:", "sentence": "s4", "options": ["The rabbit", "Alice", "The pocket watch"], "answer": 0, "why": {"Alice": "The flag is on ウサギ, and every clause of the sentence keeps the same main carriage.", "The pocket watch": "The watch is looked at, marked with を. It does nothing."}, "note": "ウサギは opens the sentence; the zero of all three clauses is the rabbit."},
+    {"id": 74, "type": "unmask", "instruction": "Just after a white rabbit passes by, we read:", "sentence": "s3", "options": ["The rabbit", "Alice", "Big sister"], "answer": 0, "why": {"Alice": "The sentence says it was a rabbit wearing a vest: that is not Alice.", "Big sister": "Big sister isn't a rabbit. The zero is what was just mentioned: the rabbit."}, "note": "It wasn't an ordinary rabbit: the zero is the white rabbit."},
+    {"id": 75, "type": "unmask", "instruction": "The rabbit is running off. We read:", "sentence": "s5", "options": ["Alice", "The rabbit"], "answer": 0, "why": {"The rabbit": "The flag is on アリス: Alice is the one who called out."}, "note": "アリスは: Alice called."},
+    {"id": 37, "type": "choice", "instruction": "Which particle completes the sentence?", "prompt": "兄は「おなかがすいた」＿＿言った。", "en": "As for my big brother, (he) said, \"I'm hungry.\"", "options": ["と", "を", "に"], "answer": 0, "why": {"を": "を marks what is acted upon. Words someone says are quoted with と.", "に": "に marks a target. A quote is marked with と."}, "note": "The quotation と marks what someone said."},
+    {"id": 38, "type": "choice", "instruction": "Which particle completes the sentence?", "prompt": "母は雨が降る＿＿思った。", "en": "As for my mother, (she) thought it would rain.", "options": ["と", "を", "が"], "answer": 0, "why": {"を": "を marks what is acted upon. What someone thinks is quoted with と too.", "が": "が marks a main carriage. A thought is quoted with と."}, "note": "と quotes what someone thinks, too."},
+    {"id": 39, "type": "choice", "instruction": "Which verb completes the sentence?", "prompt": "赤ちゃんが急に泣き＿＿。", "en": "The baby suddenly burst out crying.", "options": ["出した", "続けた", "過ぎた"], "answer": 0, "why": {"続けた": "続ける says it kept crying. 急に, suddenly: the crying erupted.", "過ぎた": "過ぎる says it went beyond. Bursting out is 出す."}, "note": "泣き出す: burst out crying."},
+    {"id": 40, "type": "choice", "instruction": "Which verb completes the sentence?", "prompt": "弟は一時間ずっと走り＿＿。", "en": "As for my little brother, (he) kept running for an hour.", "options": ["続けた", "出した", "過ぎた"], "answer": 0, "why": {"出した": "出す is a sudden start. For an hour, all the time: he went on running.", "過ぎた": "過ぎる says he went beyond something. Running for an hour is 続ける."}, "note": "走り続ける: keep running."},
+    {"id": 41, "type": "choice", "instruction": "Which verb completes the sentence?", "prompt": "電車が駅を通り＿＿。", "en": "The train passed by the station.", "options": ["過ぎた", "出した", "続けた"], "answer": 0, "why": {"出した": "通り出す would be bursting into passing. The train went past: 過ぎる.", "続けた": "続ける would be going on passing through. It went beyond the station: 過ぎる."}, "note": "通り過ぎる: pass by."},
+    {"id": 43, "type": "choice", "instruction": "Which word completes the sentence?", "prompt": "毎日の＿＿をノートに書く。", "en": "(I) write the things of each day in a notebook.", "options": ["こと", "もの"], "answer": 0, "why": {"もの": "もの is a physical thing. The things of each day are events and matters: こと."}, "note": "こと: an abstract thing, a matter."},
+    {"id": 44, "type": "choice", "instruction": "Which ending completes the sentence?", "prompt": "ここに名前を書い＿＿ください。", "en": "Please write (your) name here.", "options": ["て", "た", "ない"], "answer": 0, "why": {"た": "ください is joined to the action by the て-form, not the past.", "ない": "ない is the negative. Please do it: て-form + ください."}, "note": "て-form + ください: please do it."},
+    {"id": 45, "type": "choice", "instruction": "Which noun is a もの, a physical thing?", "prompt": "", "options": ["かばん", "約束", "話"], "answer": 0, "why": {"約束": "A promise is a matter, an abstract thing: こと.", "話": "A story or talk is abstract: こと."}, "note": "A bag is a physical thing: もの."},
+    {"id": 46, "type": "choice", "instruction": "Which is the request \"Please come\"?", "prompt": "", "options": ["来てください", "来るください", "来たください"], "answer": 0, "why": {"来るください": "ください joins the action through the て-form: 来て.", "来たください": "た is the past. ください needs the て-form: 来て."}, "note": "て-form + ください."},
+    {"id": 47, "type": "choice", "instruction": "In かいちゅうどけい, why does とけい become どけい?", "prompt": "", "options": ["Pushed into another noun, its sharp first sound turns dull", "Because it is past", "Because の was dropped"], "answer": 0, "why": {"Because it is past": "Nouns have no tense. The change comes from pushing two nouns together.", "Because の was dropped": "There was never an の: a new noun is two nouns pushed together, and t turns into d."}, "note": "Ten-ten hooking: the ゛ marks hook the two nouns into one."},
+    {"id": 48, "type": "choice", "instruction": "What does the quotation と do?", "prompt": "", "options": ["Turns what it marks into one noun that modifies the verb", "Joins two nouns like \"and\"", "Marks the topic"], "answer": 0, "why": {"Joins two nouns like \"and\"": "That is the other と. The quotation と marks a quote, a thought or a manner.", "Marks the topic": "The topic is flagged with は."}, "note": "The と car is a quasi-noun modifying the verb after it."},
+    {"id": 49, "type": "choice", "instruction": "Which compound means \"keep running\"?", "prompt": "", "options": ["走り続ける", "走り出す", "走り過ぎる"], "answer": 0, "why": {"走り出す": "出す says the running erupted: break into a run.", "走り過ぎる": "過ぎる says go beyond: run past."}, "note": "い-stem + 続ける: keep doing it."},
+    {"id": 50, "type": "choice", "instruction": "True or false?", "prompt": "もの is for abstract matters.", "options": ["True", "False"], "answer": 1, "why": {"True": "もの is a physical thing, like a hat or a book. Abstract matters are こと."}, "note": "Abstract matters: こと."},
+    {"id": 51, "type": "choice", "instruction": "True or false?", "prompt": "The quotation と is the same as the と meaning \"and\".", "options": ["True", "False"], "answer": 1, "why": {"True": "There are two と particles: \"and\", and the quotation と."}, "note": "Two different と particles."},
+    {"id": 52, "type": "tap", "instruction": "Tap the quotation", "options": ["弟は", "「行く」と", "言った"], "answer": 1, "en": "As for my little brother, (he) said, \"I'll go.\"", "note": "「行く」と: the quote, marked with と."},
+    {"id": 53, "type": "tap", "instruction": "Tap the compound verb", "options": ["さっき", "雨が", "降り出した"], "answer": 2, "en": "A while ago, it started to rain.", "note": "降り + 出す: the rain broke out."},
+    {"id": 54, "type": "tap", "instruction": "Tap the verb that the quote modifies", "options": ["母は", "「いい」と", "思った"], "answer": 2, "en": "As for my mother, (she) thought, \"That's good.\"", "note": "思った: the と car modifies the verb after it."},
+    {"id": 55, "type": "tap", "instruction": "Tap the word that gives the manner", "options": ["猫は", "ぴょんぴょんと", "歩いた"], "answer": 1, "en": "As for the cat, (it) walked with little hops.", "note": "A sound effect with と tells how."},
+    {"id": 56, "type": "order", "instruction": "Build the sentence", "prompt": "As for my big sister, (she) said, \"I'm hungry.\"", "en": "As for my big sister, (she) said, \"I'm hungry.\"", "options": ["姉は", "「おなかがすいた」と", "言った"], "note": "The quote with と, then the verb."},
+    {"id": 57, "type": "order", "instruction": "Build the sentence", "prompt": "The dog broke into a run.", "en": "The dog broke into a run.", "options": ["犬が", "走り", "出した"], "note": "い-stem + 出す."},
+    {"id": 58, "type": "order", "instruction": "Build the sentence", "prompt": "Please wait here.", "en": "Please wait here.", "options": ["ここで", "待って", "ください"], "note": "て-form + ください."},
+    {"id": 59, "type": "order", "instruction": "Build the sentence", "prompt": "As for tomorrow, (I) think (it) will be rain.", "en": "As for tomorrow, (I) think (it) will be rain.", "options": ["明日は", "雨だと", "思う"], "note": "The thought is quoted with と."}
   ]
 }

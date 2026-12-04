@@ -1,78 +1,104 @@
 {
   "id": 180,
-  "format": 1,
+  "format": 2,
   "number": "18",
   "kind": "lesson",
-  "jlpt": 3,
-  "title": "What と can do: ようとする, とする, として, という",
-  "summary": "と wraps a clause into one unit, which explains ようとする (try to), とする / にする (regard as / turn into), として (as) and という (called). って is a casual と, and sometimes a casual は.",
+  "jlpt": 4,
+  "title": "って = は? Mysteries Explained: おうとする, とする, として, という, っていう",
+  "summary": "と bundles up an idea and puts it into action. Volitional + とする is try to (we don't know if we can); てみる is do it and see. とする regards something as something, にする turns it into something, として is in the role of, as, for. という (っていう, って) says what something is called, and casual って can even stand in for は.",
   "video": "https://www.youtube.com/watch?v=40avkmkQR8M",
+  "source": "18-って-は-mysteries-explained-おうとする-とする-として-という-っていう.md",
   "related": [723, 603, 492, 451, 483],
   "sentences": {
-    "s1": {"segments": [{"role": "white", "text": "山", "particle": "に", "label": "target"}, {"role": "white", "text": "登ろう", "particle": "と", "label": "the will, wrapped by と"}, {"role": "b", "text": "する", "engine": "verb", "label": "act it out"}], "jp": "山に登ろうとする。"},
-    "s2": {"segments": [{"role": "white", "text": "さくら", "particle": "を"}, {"role": "white", "text": "日本人", "particle": "と", "label": "regard as"}, {"role": "b", "text": "する", "engine": "verb"}], "jp": "さくらを日本人とする。", "caption": "Regard Sakura as Japanese."},
-    "s3": {"segments": [{"role": "white", "text": "さくら", "particle": "を"}, {"role": "white", "text": "日本人", "particle": "に", "label": "turn into"}, {"role": "b", "text": "する", "engine": "verb"}], "jp": "さくらを日本人にする。", "caption": "Turn Sakura into a Japanese person."}
+    "s1": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "山にのぼろう", "particle": "と"}, {"role": "b", "text": "する", "engine": "verb"}], "gloss": "(∅が) \"let's climb the mountain\"-と do.", "en": "I try to climb the mountain."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "山", "particle": "に"}, {"role": "whiteEngine", "text": "のぼって"}, {"role": "b", "text": "みる", "engine": "verb"}], "gloss": "(∅が) mountain-に climbing see.", "en": "I climb the mountain and see (what it's like)."},
+    "s3": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "ケーキを食べよう", "particle": "と"}, {"role": "b", "text": "する", "engine": "verb"}], "gloss": "(∅が) \"let's eat the cake\"-と do.", "en": "I try to eat the cake."},
+    "s4": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "ホッ", "particle": "と"}, {"role": "b", "text": "した", "engine": "verb"}], "gloss": "(∅が) phew-と did.", "en": "I felt relieved."},
+    "s5": {"segments": [{"role": "zero", "particle": "が", "stands": "we"}, {"role": "white", "text": "さくら", "particle": "を"}, {"role": "white", "text": "日本人", "particle": "と"}, {"role": "b", "text": "する", "engine": "verb"}], "gloss": "(∅が) Sakura-を Japanese-person-と do.", "en": "We regard Sakura as a Japanese person."},
+    "s6": {"segments": [{"role": "a", "text": "まじょ", "particle": "が"}, {"role": "white", "text": "さくら", "particle": "を"}, {"role": "white", "text": "カエル", "particle": "に"}, {"role": "b", "text": "した", "engine": "verb"}], "gloss": "Witch-が Sakura-を frog-に did.", "en": "The witch turned Sakura into a frog."},
+    "s7": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "かばん", "particle": "を"}, {"role": "white", "text": "まくら", "particle": "と"}, {"role": "b", "text": "する", "engine": "verb"}], "gloss": "(∅が) bag-を pillow-と do.", "en": "I use my bag as a pillow."},
+    "s8": {"segments": [{"role": "zero", "particle": "が", "stands": "she"}, {"role": "white", "text": "アメリカ人", "particle": "として"}, {"role": "b", "text": "小さい", "engine": "adjective"}], "gloss": "(∅が) American-として is-small.", "en": "She is small for an American."},
+    "s9": {"segments": [{"role": "white", "text": "さくら", "particle": "って"}, {"role": "zero", "particle": "が", "stands": "she, Sakura"}, {"role": "b", "text": "日本人だ", "engine": "copula"}], "gloss": "Sakura-って, (∅が) = Japanese person.", "en": "Speaking of Sakura, she's Japanese."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "The particle と wraps up a whole idea into one unit. This lesson shows what else can follow it: ようとする, とする, として, という, and the casual って that sometimes stands in for は."}
+    {"title": "Trying: おうとする", "train": "s1", "blocks": [
+      {"type": "text", "text": "Today: trying to do something, and from there the wider meanings of the **と quotation particle**, a central part of Japanese used all the time. Last lesson we learned the volitional, ending in おう or よう: **it expresses will.**"},
+      {"type": "text", "text": "**To try to do something, we use the volitional.** 山にのぼろう: let's climb the mountain, literally set our will toward climbing it."},
+      {"type": "text", "text": "**のぼろうとする means doing what setting our will to climb implies: enacting our will to climb, whether or not we actually make it.** Just climbing would be 山にのぼる. This is **try to climb** the mountain."}
     ]},
-    {"title": "〜ようとする: try to", "blocks": [
-      {"type": "text", "text": "The **volitional** expresses will: 登ろう is \"let's climb / I will climb\". Add **と** and the whole will is wrapped up into one unit. **する** then **acts out** that will. So **ようとする** means \"to act on the will to do X\", whether or not it succeeds."},
-      {"type": "train", "sentence": "s1"},
-      {"type": "example", "jp": "山に登ろうとする。", "en": "(I) try to climb the mountain."},
-      {"type": "text", "text": "The same と + する works for everyday sounds. ホッとする is \"feel relieved\": you act out the sigh ホッ."},
-      {"type": "example", "jp": "やっとホッとした。", "en": "At last (I) felt relieved."},
-      {"type": "text", "text": "Compare with **〜てみる**. \"Try to climb\" (ようとする) doubts the **ability** or whether it will happen. \"Try climbing\" (てみる) takes the ability for granted and wonders about the **result**. Eating a whole huge cake: ケーキを食べようとする (I may not manage it) versus ケーキを食べてみる (I can eat it; will I like it?)."},
-      {"type": "example", "jp": "山に登ってみる。", "en": "(I) climb the mountain and see."}
-    ]},
-    {"title": "とする and にする", "blocks": [
-      {"type": "text", "text": "The same logic works with nouns. **XをYとする** means to **regard / use X as Y** without changing it. **XをYにする** means to **turn X into Y**, because に marks the result of a change. Compare one pair with the same X and Y."},
-      {"type": "train", "sentence": "s2"},
+    {"title": "Try to, or try and see?", "train": "s2", "blocks": [
+      {"type": "text", "text": "Try climbing and try to climb confuse some people, but only because of English. As we saw, **try climbing is てみる: 山にのぼってみる.**"},
+      {"type": "text", "text": "**てみる doesn't doubt that we can do it. It doubts what the result will be.** 食べてみる: we know we can eat, but will we like it? Eat and see. 山にのぼってみる: climb and see: was it hard, what's the view like from the top?"},
       {"type": "train", "sentence": "s3"},
-      {"type": "example", "jp": "さくらを日本人とする。", "en": "(We) regard Sakura as Japanese."},
-      {"type": "example", "jp": "さくらを日本人にする。", "en": "(We) turn Sakura into a Japanese person."},
-      {"type": "example", "jp": "かばんを枕とする。", "en": "(I) use the bag as a pillow."},
-      {"type": "text", "text": "Their partners are なる (\"become\") and ある. **にする** (make into) pairs with **になる** (become), the way する pairs with ある."},
-      {"type": "example", "jp": "魔女がさくらをカエルにした。", "en": "The witch turned Sakura into a frog."}
+      {"type": "text", "text": "**しようとする says we don't know whether we can do it, but we'll try.** Maybe it's a huge cake and very hard to eat it all."},
+      {"type": "table", "rows": [["Form", "Can we do it?", "The result?"], ["てみる (try and see)", "yes, no doubt", "we'll see"], ["おうとする (try to)", "we don't know", ""]]}
     ]},
-    {"title": "として: in the role of", "blocks": [
-      {"type": "text", "text": "**として** means \"as\": seen in a role."},
-      {"type": "example", "jp": "個人としての意見を言います。", "en": "I will give my opinion as a private person."},
-      {"type": "example", "jp": "アメリカ人として小さい。", "en": "(She) is small for an American."}
+    {"title": "と puts the idea into action", "train": "s4", "blocks": [
+      {"type": "text", "text": "Look at what と is doing. **It encapsulates the sentence before it, 山にのぼろう, but it isn't quoting it**: nobody said or exactly thought it. **It takes the essence, the import, of 山にのぼろう and puts it into action.** We find this elsewhere too."},
+      {"type": "text", "text": "**ホッ** is a sound effect: breathing a sigh of relief. **But ホッとする doesn't mean breathe a sigh: it means feel relief, be relieved.** We enact the feeling of the sigh, just as のぼろうとする enacts the will to climb."}
+    ]},
+    {"title": "とする and にする", "train": "s5", "blocks": [
+      {"type": "text", "text": "Similarly, さくらを日本人とする means **regarding Sakura as a Japanese person.**"},
+      {"type": "text", "text": "We could also say さくらを日本人にする, but that means something quite different: **turn Sakura into a Japanese person. に is the target of an action.**"},
+      {"type": "text", "text": "In lesson 8 we had さくらがかえるになる, Sakura becomes a frog. And in lesson 15, ある and する are the Eve and Adam of verbs. **なる is close to ある: ある is be, なる is become.** So になる is become something, and **にする is its other-move version: turn something into something.**"},
+      {"type": "train", "sentence": "s6"},
+      {"type": "train", "sentence": "s7"},
+      {"type": "text", "text": "かばん is bag and まくら is pillow. **You aren't turning your bag into a pillow: you regard it as one and use it as one.** Generally, **とする is about how we regard something.**"}
+    ]},
+    {"title": "として", "train": "s8", "blocks": [
+      {"type": "text", "text": "**として isn't so much the act of regarding as seeing something in the light of being something.** In English it is usually **as**, **for**, or in the role of."},
+      {"type": "example", "jp": "こじんとしてのいけん", "en": "my opinion as a private person"},
+      {"type": "text", "text": "So the quotation と doesn't only quote ideas and thoughts: **it takes the feeling of something, bundles it up, and then says something about it.**"}
     ]},
     {"title": "という and って", "blocks": [
-      {"type": "text", "text": "と + いう is a literal quote and also **names** things: 〜という本 is \"a book called …\". In casual speech と becomes **って**: 〜っていう本, and even 〜って本."},
-      {"type": "example", "jp": "「不思議の国のアリス」という本を読んだ。", "en": "(I) read a book called \"Alice in Wonderland\"."},
-      {"type": "example", "jp": "「不思議の国のアリス」って本を読んだ。", "en": "(I) read a book called \"Alice in Wonderland\". (casual)"},
-      {"type": "text", "text": "In casual speech **って** can also stand in for **は** as a topic marker. と and という cannot replace は."},
-      {"type": "example", "jp": "さくらって日本人だ。", "en": "Sakura, you know, is Japanese. (casual topic)"},
-      {"type": "table", "title": "What follows と", "rows": [["Pattern", "Meaning", "Example"], ["〜ようとする", "try to / act on the will", "登ろうとする"], ["XをYとする", "regard X as Y", "日本人とする"], ["XをYにする", "turn X into Y", "日本人にする"], ["として", "as", "個人として"], ["という", "called", "〜という本"], ["って", "casual と / は", "さくらって"]]},
-      {"type": "keypoints", "title": "Remember", "items": ["**volitional + とする**: try to, act on the will to.", "**XをYとする**: regard / use X as Y. **XをYにする**: turn X into Y.", "**として**: as, in the role of.", "**という**: called / named. Casual: **っていう**, **って**.", "Casual **って** can replace the topic は."]}
+      {"type": "text", "text": "**The most basic thing after と is いう: a literal quotation, と言う** (usually said more like とゆ). It can also say how something is said, **or what it's called**."},
+      {"type": "example", "jp": "ふしぎの国のアリスという本", "en": "a book called Alice in Wonderland"},
+      {"type": "text", "text": "**The と of という can shrink to って: っていう.** Or **down to just って**, which still means という:"},
+      {"type": "example", "jp": "ふしぎの国のアリスって本", "en": "a book called Alice in Wonderland"}
+    ]},
+    {"title": "って in place of は", "train": "s9", "blocks": [
+      {"type": "text", "text": "What really confuses people is that **って can also stand in for は.** That seems strange until you see what it does. **は marks the topic: さくらは日本人だ is, in English, speaking of Sakura, she's Japanese.** Clearer now?"},
+      {"type": "text", "text": "さくらって日本人だ: Sakura, say, she's Japanese. **It sets Sakura up as what we're talking about, just as は does.** We can't use と or という this way: **only って, and it is very casual.** Colloquial, but not random."},
+      {"type": "keypoints", "title": "Remember", "items": ["Volitional + とする: try to, without knowing if we can. てみる: do it and see what happens.", "と takes the import of what it marks and puts it into action: ホッとする, feel relieved.", "とする regards something as something: かばんをまくらとする.", "にする turns something into something: さくらをカエルにした. It is the other-move partner of になる.", "として: as, for, in the role of. アメリカ人として小さい.", "という says what something is called; っていう and って are shorter forms.", "In casual speech, って can mark the topic like は: さくらって日本人だ."]}
     ]}
   ],
   "questions": [
-    {"id": 20, "type": "choice", "instruction": "Which says \"I tried to stand up (but may not have managed)\"?", "prompt": "", "options": ["立ってみた", "立つとした", "立とうとした", "立ちとした"], "answer": 2, "note": "Volitional + とする: act on the will to do it."},
-    {"id": 21, "type": "choice", "instruction": "Fill the gap", "prompt": "ご飯を食べ＿＿としたとき、電話がなった。", "options": ["よう", "る", "た", "て"], "answer": 0, "note": "Ichidan volitional 食べよう + とする.", "en": "When I was about to eat, the phone rang."},
-    {"id": 22, "type": "choice", "instruction": "Which sentence suggests you may not manage to finish?", "prompt": "", "options": ["大きいケーキを全部食べてみた", "大きいケーキを全部食べようとした"], "answer": 1, "note": "ようとする doubts the ability; てみる takes it for granted."},
-    {"id": 42, "type": "choice", "instruction": "Which sentence says \"use this room as a study room\"?", "prompt": "", "options": ["この部屋を勉強部屋とする", "この部屋が勉強部屋とする", "この部屋に勉強部屋とする", "この部屋を勉強部屋でする"], "answer": 0, "note": "XをYとする: regard or use X as Y."},
-    {"id": 24, "type": "choice", "instruction": "Fill the gap: \"turn into\"", "prompt": "弟が紙を飛行機＿＿した。", "options": ["と", "に", "を", "で"], "answer": 1, "note": "XをYにする: turn X into Y; に marks the result.", "en": "My little brother turned the paper into a plane."},
-    {"id": 25, "type": "choice", "instruction": "Fill the gap", "prompt": "子供が大人＿＿なった。", "options": ["と", "を", "で", "に"], "answer": 3, "note": "なる takes に for what it becomes.", "en": "The child became an adult."},
-    {"id": 26, "type": "choice", "instruction": "Fill the gap", "prompt": "私は先生＿＿この学校で働いている。", "options": ["として", "という", "とする", "になる"], "answer": 0, "note": "として means \"in the role of\".", "en": "I work at this school as a teacher."},
-    {"id": 27, "type": "choice", "instruction": "Fill the gap", "prompt": "「ドラえもん」＿＿アニメを見た。", "options": ["として", "とする", "という", "ようと"], "answer": 2, "note": "という names the thing: \"called\".", "en": "I watched an anime called Doraemon."},
-    {"id": 28, "type": "choice", "instruction": "Pick the casual way to say the same thing", "prompt": "「ハリーポッター」という映画を見た。", "options": ["「ハリーポッター」ので映画を見た", "「ハリーポッター」から映画を見た", "「ハリーポッター」って映画を見た", "「ハリーポッター」まで映画を見た"], "answer": 2, "note": "って is a casual と / という.", "en": "I saw a movie called Harry Potter."},
-    {"id": 29, "type": "choice", "instruction": "What does って do here?", "prompt": "山田さんって、やさしいよね。", "options": ["Marks the topic, like は", "Quotes a clause", "Means \"because\"", "Makes a question"], "answer": 0, "note": "Casual って can replace the topic は.", "en": "Yamada is kind, isn't she?"},
-    {"id": 30, "type": "choice", "instruction": "What does this say?", "prompt": "走ろうとしたが、足が痛かった。", "options": ["I ran and saw how it felt", "I made someone run", "I did not want to run", "I tried to run (but my leg hurt)"], "answer": 3, "note": "Volitional + とする: acted on the will to run.", "en": "I tried to run, but my leg hurt."},
-    {"id": 31, "type": "order", "instruction": "Build the sentence", "prompt": "I tried to call my friend.", "options": ["私は", "友達に", "電話しようと", "した"], "note": "Volitional + と + した.", "en": "I tried to call my friend.", "alt": [["友達に", "私は", "電話しようと", "した"]]},
-    {"id": 32, "type": "order", "instruction": "Build the sentence", "prompt": "We use this room as the bedroom.", "options": ["この部屋を", "寝室", "とする"], "note": "XをYとする: use X as Y.", "en": "We use this room as the bedroom."},
-    {"id": 33, "type": "order", "instruction": "Build the sentence", "prompt": "I saw a movie called Totoro.", "options": ["「トトロ」という", "映画を", "見た"], "note": "という names the movie.", "en": "I saw a movie called Totoro."},
-    {"id": 34, "type": "choice", "instruction": "Which says \"treat this chair as a table\" (it is not changed)?", "prompt": "", "options": ["このいすをテーブルにする", "このいすをテーブルとする", "このいすがテーブルとする", "このいすをテーブルでする"], "note": "XをYとする: use X as Y. XをYにする would turn it into one.", "answer": 1},
-    {"id": 35, "type": "tap", "instruction": "Tap the phrase that gives the role", "options": ["私は", "学生として", "日本に", "来ました"], "answer": 1, "note": "として: in the role of a student.", "en": "I came to Japan as a student."},
-    {"id": 36, "type": "tap", "instruction": "Tap the result (what it was turned into)", "options": ["兄は", "紙を", "鳥に", "した"], "answer": 2, "note": "XをYにする: Y is the result.", "en": "My older brother turned the paper into a bird."},
-    {"id": 37, "type": "tap", "instruction": "Tap the word that means \"called\"", "options": ["「雪」", "という", "歌を", "知っていますか"], "answer": 1, "note": "という introduces the name.", "en": "Do you know a song called Snow?"},
-    {"id": 38, "type": "choice", "instruction": "True or false?", "prompt": "The pattern volitional + とする always means the attempt succeeded.", "options": ["True", "False"], "answer": 1, "note": "It only says you acted on the will, whether or not it worked."},
-    {"id": 39, "type": "choice", "instruction": "True or false?", "prompt": "To say X is turned into Y, the result Y takes に.", "options": ["True", "False"], "answer": 0, "note": "に marks the result of a change."},
-    {"id": 40, "type": "choice", "instruction": "Which is the \"became\" partner of 医者にする (make into a doctor)?", "prompt": "", "options": ["医者とする", "医者になる", "医者がなる", "医者をなる"], "answer": 1, "note": "にする (make into) pairs with になる (become), the way する pairs with ある."},
-    {"id": 41, "type": "choice", "instruction": "Which says \"I want to go along as a friend\"?", "prompt": "", "options": ["友達という一緒に行きたい", "友達として一緒に行きたい", "友達ようとして一緒に行きたい", "友達に一緒に行きたい"], "answer": 1, "note": "として: in the role of a friend."}
+    {"id": 43, "type": "train", "instruction": "Build the train", "sentence": "s1", "distractors": [{"role": "white", "text": "山にのぼろう", "particle": "に"}, {"role": "b", "text": "みる", "engine": "verb"}], "note": "The will to climb, bundled by と and put into action: とする."},
+    {"id": 44, "type": "train", "instruction": "Build the train", "sentence": "s3", "distractors": [{"role": "whiteEngine", "text": "食べて"}, {"role": "b", "text": "なる", "engine": "verb"}], "note": "Try to eat: 食べよう + とする."},
+    {"id": 45, "type": "train", "instruction": "Build the train", "sentence": "s5", "distractors": [{"role": "white", "text": "日本人", "particle": "に"}, {"role": "white", "text": "さくら", "particle": "が"}], "note": "Regarding, not turning into: 日本人とする."},
+    {"id": 46, "type": "train", "instruction": "Build the train", "sentence": "s6", "distractors": [{"role": "white", "text": "カエル", "particle": "と"}, {"role": "b", "text": "なった", "engine": "verb"}], "note": "The witch really changed her: カエルにした."},
+    {"id": 47, "type": "train", "instruction": "Build the train", "sentence": "s7", "distractors": [{"role": "white", "text": "まくら", "particle": "に"}, {"role": "white", "text": "かばん", "particle": "が"}], "note": "Used as a pillow, not turned into one: まくらとする."},
+    {"id": 48, "type": "train", "instruction": "Build the train", "sentence": "s8", "distractors": [{"role": "white", "text": "アメリカ人", "particle": "という"}, {"role": "b", "text": "小さいだ", "engine": "copula"}], "note": "In the light of being an American: として. An adjective needs no だ."},
+    {"id": 49, "type": "train", "instruction": "Build the train", "sentence": "s9", "distractors": [{"role": "white", "text": "さくら", "particle": "と"}, {"role": "b", "text": "日本人", "engine": "copula"}], "note": "Casual って sets up the topic, like は. The noun engine needs だ."},
+    {"id": 50, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s1", "blank": {"segment": 1, "part": "particle"}, "options": ["と", "に", "を"], "answer": 0, "why": {"に": "に would make it a target. と bundles up the will to climb and puts it into action.", "を": "を marks what is acted upon. The will is bundled by と."}, "note": "Volitional + とする: try to."},
+    {"id": 51, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s5", "blank": {"segment": 2, "part": "particle"}, "options": ["と", "に"], "answer": 0, "why": {"に": "にする would turn Sakura into a Japanese person. Regarding her as one is とする."}, "note": "とする: regard as."},
+    {"id": 52, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s6", "blank": {"segment": 2, "part": "particle"}, "options": ["に", "と"], "answer": 0, "why": {"と": "とする would only regard Sakura as a frog. The witch really changed her: に, the target of the action."}, "note": "にする: turn into."},
+    {"id": 53, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s7", "blank": {"segment": 2, "part": "particle"}, "options": ["と", "に"], "answer": 0, "why": {"に": "にする would turn the bag into a pillow. It stays a bag: you just use it as one."}, "note": "とする: use as, regard as."},
+    {"id": 54, "type": "gap", "instruction": "Which word completes the sentence?", "sentence": "s8", "blank": {"segment": 1, "part": "particle"}, "options": ["として", "という"], "answer": 0, "why": {"という": "という says what something is called. Seen in the light of being an American is として."}, "note": "として: for, as."},
+    {"id": 55, "type": "gap", "instruction": "Which word completes the sentence?", "sentence": "s9", "blank": {"segment": 0, "part": "particle"}, "options": ["って", "と"], "answer": 0, "why": {"と": "と and という can't stand in for は. Only casual って can."}, "note": "Casual って marks the topic, like は."},
+    {"id": 56, "type": "gap", "instruction": "Which helper completes the sentence?", "sentence": "s2", "blank": {"segment": 3, "part": "text"}, "options": ["みる", "あげる"], "answer": 0, "why": {"あげる": "あげる does it for someone else. Climbing to find out what it's like is みる."}, "note": "てみる: do it and see."},
+    {"id": 57, "type": "unmask", "instruction": "At the foot of a mountain, someone says:", "sentence": "s1", "options": ["I, the speaker", "The mountain"], "answer": 0, "why": {"The mountain": "The mountain is inside the bundled will, marked with に: it is climbed, not climbing."}, "note": "Nobody else is named: the zero is I."},
+    {"id": 20, "type": "choice", "instruction": "Which says \"(I) tried to stand up\" (maybe without managing)?", "prompt": "", "options": ["立とうとした。", "立ってみた。", "立つとした。"], "answer": 0, "why": {"立ってみた。": "てみる is stand up and see: no doubt you can.", "立つとした。": "Trying to takes the volitional before とする: 立とう."}, "note": "Volitional + とする: try to."},
+    {"id": 21, "type": "choice", "instruction": "Which ending completes the sentence?", "prompt": "ご飯を食べ＿＿としたとき、電話が鳴った。", "en": "When (I) tried to eat, the phone rang.", "options": ["よう", "る", "て"], "answer": 0, "why": {"る": "Trying to takes the volitional: 食べよう.", "て": "The て-form goes with みる. とする takes the volitional."}, "note": "食べようとする: try to eat."},
+    {"id": 22, "type": "choice", "instruction": "Which sentence suggests you may not manage to finish?", "prompt": "", "options": ["大きいケーキを全部食べようとした。", "大きいケーキを全部食べてみた。"], "answer": 0, "why": {"大きいケーキを全部食べてみた。": "てみる doesn't doubt you can do it: it doubts the result."}, "note": "ようとする: we don't know if we can."},
+    {"id": 30, "type": "choice", "instruction": "What does this say?", "prompt": "走ろうとしたが、足が痛かった。", "en": "(I) tried to run, but (my) leg hurt.", "options": ["I tried to run, but my leg hurt", "I ran to see how it felt", "I didn't want to run"], "answer": 0, "why": {"I ran to see how it felt": "That would be 走ってみた. ようとする is try to.", "I didn't want to run": "The volitional with とする is trying, not wanting."}, "note": "走ろうとした: tried to run."},
+    {"id": 38, "type": "choice", "instruction": "True or false?", "prompt": "Volitional + とする always means the attempt worked.", "options": ["True", "False"], "answer": 1, "why": {"True": "It enacts the will to do it, whether we succeed or not."}, "note": "Try to: success not promised."},
+    {"id": 42, "type": "choice", "instruction": "Which sentence says \"use this room as a study\"?", "prompt": "", "options": ["この部屋を勉強部屋とする。", "この部屋に勉強部屋とする。", "この部屋が勉強部屋とする。"], "answer": 0, "why": {"この部屋に勉強部屋とする。": "The room is what we regard: を.", "この部屋が勉強部屋とする。": "The room doesn't do the regarding: we do. It takes を."}, "note": "XをYとする: regard X as Y."},
+    {"id": 34, "type": "choice", "instruction": "Which says \"treat this chair as a table\" (it doesn't change)?", "prompt": "", "options": ["このいすをテーブルとする。", "このいすをテーブルにする。", "このいすがテーブルとする。"], "answer": 0, "why": {"このいすをテーブルにする。": "にする would turn the chair into a table.", "このいすがテーブルとする。": "The chair is what we regard: を."}, "note": "とする: regard as."},
+    {"id": 24, "type": "choice", "instruction": "Which particle says \"turned into\"?", "prompt": "弟が紙を飛行機＿＿した。", "en": "My little brother turned the paper into a plane.", "options": ["に", "と", "を"], "answer": 0, "why": {"と": "とする would only regard the paper as a plane. He made it into one: に.", "を": "を is already on the paper. The result is the target: に."}, "note": "にする: turn into."},
+    {"id": 25, "type": "choice", "instruction": "Which particle completes the sentence?", "prompt": "子供が大人＿＿なった。", "en": "The child became an adult.", "options": ["に", "を", "と"], "answer": 0, "why": {"を": "Nothing is done to the adult: it is what the child became.", "と": "なる takes に: become something."}, "note": "になる: become."},
+    {"id": 40, "type": "choice", "instruction": "Which is the self-move partner of 医者にする (make into a doctor)?", "prompt": "", "options": ["医者になる", "医者とする", "医者をなる"], "answer": 0, "why": {"医者とする": "とする regards someone as a doctor. Becoming one is になる.", "医者をなる": "なる takes に: become a doctor."}, "note": "にする / になる: make into / become."},
+    {"id": 39, "type": "choice", "instruction": "True or false?", "prompt": "To turn X into Y, Y takes に.", "options": ["True", "False"], "answer": 0, "why": {"False": "に is the target of the action: the result. XをYにする."}, "note": "にする: Y is the target."},
+    {"id": 26, "type": "choice", "instruction": "Which word completes the sentence?", "prompt": "私は先生＿＿この学校で働いている。", "en": "As for me, (I) work at this school as a teacher.", "options": ["として", "という", "になる"], "answer": 0, "why": {"という": "という says what something is called. In the role of a teacher is として.", "になる": "になる is become. Working in the role of is として."}, "note": "として: in the role of."},
+    {"id": 41, "type": "choice", "instruction": "Which says \"(I) want to go along as a friend\"?", "prompt": "", "options": ["友達として一緒に行きたい。", "友達という一緒に行きたい。", "友達に一緒に行きたい。"], "answer": 0, "why": {"友達という一緒に行きたい。": "という names what something is called.", "友達に一緒に行きたい。": "に would make the friend a target."}, "note": "として: as."},
+    {"id": 27, "type": "choice", "instruction": "Which word completes the sentence?", "prompt": "「ドラえもん」＿＿アニメを見た。", "en": "(I) watched an anime called Doraemon.", "options": ["という", "として", "とする"], "answer": 0, "why": {"として": "として is as, in the role of. What something is called is という.", "とする": "とする regards something as something. Called is という."}, "note": "という: called."},
+    {"id": 28, "type": "choice", "instruction": "Pick the casual way to say the same thing", "prompt": "「ハリーポッター」という映画を見た。", "en": "(I) saw a movie called Harry Potter.", "options": ["「ハリーポッター」って映画を見た。", "「ハリーポッター」から映画を見た。", "「ハリーポッター」ので映画を見た。"], "answer": 0, "why": {"「ハリーポッター」から映画を見た。": "から is from.", "「ハリーポッター」ので映画を見た。": "This isn't a form of という. って is."}, "note": "という → って."},
+    {"id": 29, "type": "choice", "instruction": "What does って do here?", "prompt": "山田さんって、やさしいよね。", "en": "Speaking of Yamada, (she)'s kind, isn't she?", "options": ["Marks the topic, like は", "Quotes something Yamada said", "Means because"], "answer": 0, "why": {"Quotes something Yamada said": "Nothing is quoted: Yamada is set up as what we're talking about.", "Means because": "って here sets up the topic, as は would."}, "note": "Casual って in place of は."},
+    {"id": 35, "type": "tap", "instruction": "Tap the phrase that gives the role", "options": ["私は", "学生として", "日本に", "来ました"], "answer": 1, "en": "As for me, (I) came to Japan as a student.", "note": "として: in the role of."},
+    {"id": 36, "type": "tap", "instruction": "Tap what it was turned into", "options": ["兄は", "紙を", "鳥に", "した"], "answer": 2, "en": "As for my big brother, (he) turned the paper into a bird.", "note": "鳥に: the target of にする."},
+    {"id": 37, "type": "tap", "instruction": "Tap the word that means \"called\"", "options": ["「雪」", "という", "歌を", "知っていますか"], "answer": 1, "en": "Do you know a song called \"Snow\"?", "note": "という: called."},
+    {"id": 31, "type": "order", "instruction": "Build the sentence", "prompt": "As for me, (I) tried to call (my) friend.", "en": "As for me, (I) tried to call (my) friend.", "options": ["私は", "友達に", "電話しようと", "した"], "note": "Volitional + とする."},
+    {"id": 32, "type": "order", "instruction": "Build the sentence", "prompt": "(We) use this room as the bedroom.", "en": "(We) use this room as the bedroom.", "options": ["この部屋を", "寝室", "とする"], "note": "XをYとする."},
+    {"id": 33, "type": "order", "instruction": "Build the sentence", "prompt": "(I) saw a movie called Totoro.", "en": "(I) saw a movie called Totoro.", "options": ["「トトロ」という", "映画を", "見た"], "note": "という: called."}
   ]
 }

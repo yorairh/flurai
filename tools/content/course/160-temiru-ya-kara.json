@@ -1,78 +1,109 @@
 {
   "id": 160,
-  "format": 1,
+  "format": 2,
   "number": "16",
   "kind": "lesson",
   "jlpt": 4,
-  "title": "てみる, the や particle, から and the exclusive \"and\"",
-  "summary": "Try something and see with 〜てみる, list things with と (complete) versus や (and more), and mark a starting point with から.",
+  "title": "てみる, the や Particle, the から Particle and the Exclusive \"And\"",
+  "summary": "Alice looks around as she falls. て-form + みる is do it and see: try. と joins things exclusively (these and nothing else); や joins them leaving room for more. から means from. Also: 間に (while), すぎる (too much), and の as \"the one\".",
   "video": "https://www.youtube.com/watch?v=H_jePzcPFAQ",
+  "source": "16-てみる-や-particle-から-particle-exclusive-and.md",
   "related": [462, 558, 509, 508, 475],
   "sentences": {
-    "s1": {"segments": [{"role": "zero", "particle": "が", "label": "main carriage (zero)"}, {"role": "white", "text": "この料理", "particle": "を"}, {"role": "whiteEngine", "text": "食べて", "label": "white engine: do it"}, {"role": "b", "text": "みる", "engine": "verb", "label": "engine: see"}], "jp": "この料理を食べてみる。", "caption": "食べて is white; みる is the engine."},
-    "s2": {"segments": [{"role": "zero", "particle": "が", "label": "main carriage (zero)"}, {"role": "white", "text": "棚", "particle": "から", "label": "from where"}, {"role": "white", "text": "瓶", "particle": "を"}, {"role": "b", "text": "取った", "engine": "verb"}], "jp": "棚から瓶を取った。"}
+    "s1": {"segments": [{"role": "whiteEngine", "text": "落ちる"}, {"role": "white", "text": "間", "particle": "に"}, {"role": "white", "text": "ひま", "particle": "が"}, {"role": "white", "text": "たっぷり"}, {"role": "whiteEngine", "text": "あって"}, {"role": "zero", "particle": "が", "stands": "she, Alice"}, {"role": "white", "text": "まわり", "particle": "を"}, {"role": "white", "text": "ゆっくり"}, {"role": "b", "text": "見まわせた", "engine": "verb"}], "gloss": "Fall space-に free-time-が plentifully existed-and, (∅が) surroundings-を leisurely could-send-looking-around.", "en": "While she fell there was plenty of time, and she could look around at her leisure."},
+    "s2": {"segments": [{"role": "plain", "text": "まずは"}, {"role": "zero", "particle": "が", "stands": "she, Alice"}, {"role": "white", "text": "下", "particle": "を"}, {"role": "whiteEngine", "text": "見て"}, {"role": "b", "text": "みた", "engine": "verb"}], "gloss": "First of all, (∅が) the down-を looking saw.", "en": "First of all, she tried looking down."},
+    "s3": {"segments": [{"role": "whiteEngine", "text": "暗すぎて"}, {"role": "flag", "text": "何", "particle": "も"}, {"role": "zero", "particle": "が", "stands": "anything"}, {"role": "b", "text": "見えなかった", "engine": "adjective"}], "gloss": "Too-dark-and, anything even, (∅が) was-not-seeable.", "en": "It was too dark, and nothing could be seen."},
+    "s4": {"segments": [{"role": "white", "text": "その後"}, {"role": "zero", "particle": "が", "stands": "she, Alice"}, {"role": "white", "text": "穴", "particle": "の"}, {"role": "white", "text": "まわり", "particle": "を"}, {"role": "b", "text": "見た", "engine": "verb"}], "gloss": "After that, (∅が) hole-の surroundings-を looked.", "en": "After that, she looked at the surroundings of the hole."},
+    "s5": {"segments": [{"role": "white", "text": "目", "particle": "に"}, {"role": "whiteEngine", "text": "止まる"}, {"role": "flag", "text": "の", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, what caught her eye"}, {"role": "white", "text": "ぎっしり"}, {"role": "whiteEngine", "text": "ならんだ"}, {"role": "white", "text": "とだな", "particle": "や"}, {"role": "b", "text": "本だなだった", "engine": "copula"}], "gloss": "Eye-に stops one, as for that, (∅が) tightly lined-up cupboards-や = bookshelves was.", "en": "As for what caught her eye, it was cupboards and bookshelves packed tightly in rows."},
+    "s6": {"segments": [{"role": "zero", "particle": "が", "stands": "she, Alice"}, {"role": "white", "text": "たな", "particle": "の"}, {"role": "white", "text": "一つ", "particle": "から"}, {"role": "white", "text": "びん", "particle": "を"}, {"role": "b", "text": "取り下ろした", "engine": "verb"}], "gloss": "(∅が) shelves-の one-から jar-を took-down.", "en": "She took a jar down from one of the shelves."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "In this lesson you will learn how to try something and see what happens (〜てみる), how to talk about time frames with 間, two ways of listing nouns (と and や), and the particle から (\"from\")."}
+    {"title": "While she was falling", "train": "s1", "blocks": [
+      {"type": "text", "text": "Alice has entered the rabbit hole and, surprisingly, is falling very slowly down a vertical hole. This lesson uses lots of trains, to really grasp the structure."},
+      {"type": "text", "text": "**間** (あいだ) is a period of time, and also **the space between two things**. We can only talk about time in spatial metaphors, and a period of time is a space between two points. **落ちる間に: while she was falling**, during the time she fell."},
+      {"type": "text", "text": "**ひま** is free time, open time. It can be positive, time to do what you like, or negative, empty time on your hands. Here: plenty of time to look around, since she can do nothing else."},
+      {"type": "text", "text": "**たっぷり** means in large quantities, like pouring from a tap. It is **another り-ending adverb that needs no に**, here describing how the free time exists."},
+      {"type": "text", "text": "That's the first clause. 落ちる間に sets the scene: **a particular time, an absolute time, so it takes に.** ひまがたっぷりあって: there was a lot of free time, and..."}
     ]},
-    {"title": "〜てみる: do it and see", "blocks": [
-      {"type": "text", "text": "Attach **みる** to a て-form and the verb means \"do it to find out what happens\". You are confident you can do the action; you are unsure of the result (how it tastes, what it is like). It is a gentle, curious try."},
-      {"type": "train", "sentence": "s1"},
-      {"type": "example", "jp": "この料理を食べてみる。", "en": "(I) will try eating this dish."},
-      {"type": "dialogue", "lines": [{"who": "A", "jp": "これ、おいしいよ。食べてみてください。", "en": "This is delicious. Try it and see."}, {"who": "B", "jp": "うん、やってみる。", "en": "Okay, I'll give it a go."}]},
-      {"type": "example", "jp": "もう一度やってみてください。", "en": "Please try doing it once more."},
-      {"type": "text", "text": "Here is a sentence with 見える (\"is visible\"). Remember 本が読める from lesson 10: with a word like this, the main carriage is the thing seen, here 何も (\"nothing\"), not the person looking."},
-      {"type": "example", "jp": "下を見てみた。でも、暗すぎて何も見えなかった。", "en": "I tried looking down. But it was too dark to see anything."},
-      {"type": "text", "text": "**すぎる** after a stem means \"too much\": 暗い → 暗**すぎる** (too dark)."}
+    {"title": "まわり and 見まわす", "blocks": [
+      {"type": "text", "text": "Next, a self-move / other-move pair from the last lesson. **回る** (まわる) is go around: a policeman is childishly called おまわりさん, someone who does the rounds. **回す** (まわす) is make something go around, send it around. **The other-move one ends in -す.**"},
+      {"type": "text", "text": "Here we have **まわり**. **The い-stem of a verb used on its own usually becomes a noun.** まわり can be the act of going around, as in おまわりさん, **or the surroundings**, still the noun of around, but a slightly different meaning."},
+      {"type": "text", "text": "**見まわす attaches まわす to the い-stem of 見る.** With an ichidan verb we can't see that it is the い-stem, but it's the one that joins verbs to verbs. 見まわす: send your looking around, send your eye-beams around the place."},
+      {"type": "text", "text": "**見まわせる** is its potential. So: because a lot of time existed, she could, in a leisurely way (ゆっくり), send her looking around the surroundings."}
     ]},
-    {"title": "Time words, again", "blocks": [
-      {"type": "text", "text": "**間** means a stretch of time, \"while\". A clause + 間に marks the time frame; this is an absolute time frame, so it takes に."},
-      {"type": "example", "jp": "落ちる間に、周りを見た。", "en": "While falling, (she) looked around."},
-      {"type": "text", "text": "Words ending in **り** (ゆっくり, たっぷり, ぎっしり) are adverbs and take no に."},
-      {"type": "example", "jp": "さくらはゆっくり周りを見た。", "en": "Sakura looked around slowly."},
-      {"type": "text", "text": "**その後** (\"after that\") is a relative time word, so it takes no に either."},
-      {"type": "example", "jp": "その後、さくらは寝た。", "en": "After that, Sakura went to sleep."}
+    {"title": "てみる: do it and see", "train": "s2", "blocks": [
+      {"type": "text", "text": "**まずは** means first of all: まず is from the start. **下を見る** is look at the down: **down is always a noun in Japanese.**"},
+      {"type": "text", "text": "But it doesn't say 見る: it says **見てみた**. **Adding みる to the て-form of a verb says try doing it, literally do it and see.** 食べてみる: eat it and see, have a taste."},
+      {"type": "dialogue", "lines": [{"who": "A", "jp": "これ、好き？", "en": "Do you like this?"}, {"who": "B", "jp": "わからない。", "en": "I don't know."}, {"who": "A", "jp": "食べてみてください。", "en": "Try it: eat it and see."}]},
+      {"type": "text", "text": "We often say **やってみる**, give it a try. **やる is a more casual する**; してみる is fine too, especially when formal, but やってみる is more usual. Here みる is used with 見る itself: **見てみる**, have a look and see."}
     ]},
-    {"title": "と or や?", "blocks": [
-      {"type": "text", "text": "Both join nouns, but **と** is **exclusive**: the list is complete. **や** is **non-exhaustive**: these things, among others."},
-      {"type": "table", "title": "と and や", "rows": [["Particle", "Meaning", "Example"], ["と", "only these", "ペンと鉛筆"], ["や", "these and others", "ペンや鉛筆"]]},
-      {"type": "example", "jp": "ペンと鉛筆がある。", "en": "There are pens and pencils (and nothing else)."},
-      {"type": "example", "jp": "ペンや鉛筆がある。", "en": "There are pens, pencils and so on."},
-      {"type": "dialogue", "lines": [{"who": "A", "jp": "箱の中は？", "en": "What is in the box?"}, {"who": "B", "jp": "ペンと鉛筆。", "en": "Only a pen and a pencil."}]}
+    {"title": "Too dark: すぎる", "train": "s3", "blocks": [
+      {"type": "text", "text": "**暗い** is dark. **すぎる** is go beyond, and here it means **too much, in excess**: 暗すぎて, it was too dark."},
+      {"type": "text", "text": "**見る** is see; **見える** is be seeable, be visible: the self-move partner of 見る."},
+      {"type": "text", "text": "This clause needs a が-marked main carriage. English thinks it's Alice: Alice couldn't see anything. **In Japanese it is usually 何, something: nothing could be seen.** With 見える / 見えない and 聞こえる / 聞こえない, **the main carriage is the thing that can be seen, not the person who sees**, as in the lesson on the potential."}
     ]},
-    {"title": "から: from", "blocks": [
-      {"type": "text", "text": "**から** marks the point something starts from: where, or when."},
-      {"type": "train", "sentence": "s2"},
-      {"type": "example", "jp": "棚から瓶を取った。", "en": "(I) took a jar from the shelf."},
-      {"type": "example", "jp": "九時から仕事です。", "en": "Work starts at nine."},
-      {"type": "table", "title": "Summary", "rows": [["Part", "Job", "Example"], ["て + みる", "try and see", "食べてみる"], ["と / や", "complete list / and others", "ペンと鉛筆 / ペンや鉛筆"], ["から", "from a place or time", "棚から"], ["間に", "while", "落ちる間に"]]},
-      {"type": "keypoints", "title": "Remember", "items": ["**て-form + みる**: try doing it and see what happens.", "**と**: a complete list. **や**: some examples, and others.", "**から**: from a place or a time.", "**〜間に**: during, while."]}
+    {"title": "After that", "train": "s4", "blocks": [
+      {"type": "text", "text": "We've had **後** as after in following after someone. **It also means after in time.** その is that: **その後 is after that.**"},
+      {"type": "text", "text": "It is just a time word setting the scene, and **a relative time, after a particular thing, so it needs no に.** And this まわり is the surroundings again: now she looks around the hole, not down."}
+    ]},
+    {"title": "The one that caught her eye", "train": "s5", "blocks": [
+      {"type": "text", "text": "**目に止まるのは**: literally, the thing that stopped in her eye. Like English \"caught her eye\": many things passed through her vision, and one stopped there."},
+      {"type": "text", "text": "**の is like 's in English: さくらのドレス, Sakura's dress.** And as in English, if Sakura and Mary both wear dresses and you're asked which you like best, you can just say **さくらの**: Sakura's, the one that belongs to Sakura."},
+      {"type": "text", "text": "Japanese takes this further: **目に止まるの is the one, the thing, that stopped in her eye.**"},
+      {"type": "text", "text": "**ぎっしり** is another り-adverb with no に: tightly packed. **ならんだ** is the past of ならぶ, line up: packed together in rows."},
+      {"type": "text", "text": "The word for shelf is **たな**. With a word before it to say what kind, it gets **ten-ten hooking**: た becomes だ. **と** is door, so **とだな** is a door-shelf: a cupboard, shelves with a door. **本だな** is a bookshelf."}
+    ]},
+    {"title": "The exclusive \"and\": と and や", "blocks": [
+      {"type": "text", "text": "How do we say and? English uses and everywhere: bread and butter, but also I went to the baker's and bought bread. **Japanese doesn't use the same and in both cases.** Clauses are joined by the て-form or words like でも; **things are joined in two ways.**"},
+      {"type": "text", "text": "One is the **と particle**: the quotation particle, **but also the and particle**: ペンと本, a pen and a book. **The other is や.** What's the difference? A very useful one."},
+      {"type": "text", "text": "**と is an exclusive and.** Ask what's in a box and hear ペンとえんぴつ: **pens and pencils, and nothing else.**"},
+      {"type": "text", "text": "**ペンやえんぴつ says there are pens and pencils, and there might be other things too**, and often it implies there are, since it avoids the exclusive and. So what caught Alice's eye were cupboards and bookshelves, among other things."},
+      {"type": "table", "rows": [["Particle", "Says", "Example"], ["と", "these, and nothing else", "ペンとえんぴつ"], ["や", "these, and maybe more", "ペンやえんぴつ"]]}
+    ]},
+    {"title": "から: from", "train": "s6", "blocks": [
+      {"type": "text", "text": "**一つ** means one, and **から is a particle meaning from.** たなの一つ is just like English \"one of the shelves\". Standing alone, it's たな, not だな."},
+      {"type": "text", "text": "**取る** is take, and 下ろす is another move pair: **下りる** (おりる) is come down, step down (the stairs, off a bus), and **下ろす** (おろす) is bring something down. **The other-move one ends in -す.** 取り下ろす: take and bring down."},
+      {"type": "text", "text": "**びん** is usually a bottle; here it is more of a jar. What was in it? We'll find out next time."},
+      {"type": "keypoints", "title": "Remember", "items": ["間に: while, during. A particular time takes に; a relative time like その後 (after that) doesn't.", "たっぷり and ぎっしり: り-ending adverbs that need no に.", "て-form + みる: do it and see, try. やってみる: give it a try.", "すぎる after a stem: too much. 暗すぎて, too dark.", "With 見える / 聞こえる, the main carriage is what can be seen or heard: 何も見えなかった.", "の can stand for \"the one\": さくらの, Sakura's; 目に止まるの, the one that caught her eye.", "と is an exclusive and (these, nothing else); や leaves room for more.", "から means from: たなの一つから, from one of the shelves."]}
     ]}
   ],
   "questions": [
-    {"id": 20, "type": "choice", "instruction": "Pick the correct form: \"try reading\"", "prompt": "", "options": ["読むみる", "読んだみる", "読んでみる", "読みみる"], "answer": 2, "note": "て-form + みる."},
-    {"id": 21, "type": "choice", "instruction": "Fill the gap", "prompt": "先生の話を聞いて＿＿ください。", "options": ["みて", "みる", "みた", "みよう"], "answer": 0, "note": "て-form + みて + ください.", "en": "Please try listening to the teacher's talk."},
-    {"id": 22, "type": "choice", "instruction": "Fill the gap", "prompt": "かごにりんご＿＿バナナがあります。", "options": ["を", "に", "で", "や"], "answer": 3, "note": "や lists examples and implies more.", "en": "There are apples, bananas and so on in the basket."},
-    {"id": 23, "type": "choice", "instruction": "Fill the gap", "prompt": "家族は父＿＿母です。", "options": ["や", "と", "を", "に"], "answer": 1, "note": "と is exclusive: the list is complete.", "en": "My family is my father and my mother."},
-    {"id": 24, "type": "choice", "instruction": "Fill the gap", "prompt": "駅＿＿学校まで歩いた。", "options": ["を", "から", "で", "に"], "answer": 1, "note": "から marks the starting point.", "en": "I walked from the station to school."},
-    {"id": 25, "type": "choice", "instruction": "Fill the gap", "prompt": "朝＿＿晩まで働いた。", "options": ["に", "で", "を", "から"], "answer": 3, "note": "から ... まで: from ... until.", "en": "I worked from morning until night."},
-    {"id": 26, "type": "choice", "instruction": "Fill the gap", "prompt": "子供が寝ている＿＿、料理を作った。", "options": ["間に", "ために", "後で", "ので"], "answer": 0, "note": "間に marks the time frame: while.", "en": "While the child was sleeping, I cooked."},
-    {"id": 27, "type": "choice", "instruction": "What is the main carriage here?", "prompt": "何も聞こえなかった。", "options": ["The speaker", "The listener", "何 (the thing that could not be heard)", "Nobody"], "answer": 2, "note": "聞こえる says something is audible, so the heard thing is the main carriage.", "en": "I could not hear anything."},
-    {"id": 28, "type": "choice", "instruction": "True or false?", "prompt": "〜てみる means you are unsure how it will turn out.", "options": ["True", "False"], "answer": 0, "note": "You can do the action; the result is what you wonder about."},
-    {"id": 29, "type": "choice", "instruction": "Which says \"I tried a new ramen\"?", "prompt": "", "options": ["新しいラーメンを食べてあげた", "新しいラーメンを食べてくれた", "新しいラーメンを食べてみた", "新しいラーメンを食べてもらった"], "answer": 2, "note": "て-form + みた: tried and saw."},
-    {"id": 30, "type": "order", "instruction": "Build the sentence", "prompt": "I will try on these clothes.", "options": ["私は", "この服を", "着て", "みる"], "note": "て-form + みる.", "en": "I will try on these clothes.", "alt": [["この服を", "私は", "着て", "みる"]]},
-    {"id": 31, "type": "order", "instruction": "Build the sentence", "prompt": "I took the key from my bag.", "options": ["かばんから", "かぎを", "取った"], "note": "から marks where it was taken from.", "en": "I took the key from my bag.", "alt": [["かぎを", "かばんから", "取った"]]},
-    {"id": 32, "type": "order", "instruction": "Build the sentence", "prompt": "I bought a pen and a notebook (nothing else).", "options": ["ペンと", "ノートを", "買った"], "note": "と joins a complete list.", "en": "I bought a pen and a notebook (nothing else)."},
-    {"id": 33, "type": "tap", "instruction": "Tap the word that means \"and others\"", "options": ["机の上に", "ペンや", "ノートが", "あります"], "answer": 1, "note": "や is the non-exhaustive \"and\".", "en": "There are pens, notebooks and so on on the desk."},
-    {"id": 34, "type": "tap", "instruction": "Tap the word that marks the starting point", "options": ["朝から", "雨が", "降っている"], "answer": 0, "note": "から: since the morning.", "en": "It has been raining since morning."},
-    {"id": 35, "type": "tap", "instruction": "Tap the word that means \"try and see\"", "options": ["友達に", "電話して", "みた"], "answer": 2, "note": "みる after a て-form: try doing it.", "en": "I tried calling my friend."},
-    {"id": 36, "type": "choice", "instruction": "True or false?", "prompt": "や means the list is complete and nothing else exists.", "options": ["True", "False"], "answer": 1, "note": "That is と; や means \"among others\"."},
-    {"id": 37, "type": "choice", "instruction": "Which time word takes に?", "prompt": "", "options": ["十二時", "その後", "明日", "今"], "answer": 0, "note": "Absolute times take に; relative ones and words ending in り do not."},
-    {"id": 38, "type": "choice", "instruction": "What does 間に add?", "prompt": "友達を待つ間に、本を読んだ。", "options": ["Because of waiting …", "If waiting …", "Although waiting …", "While waiting …"], "answer": 3, "note": "間 is a stretch of time.", "en": "While waiting for my friend, I read a book."},
-    {"id": 39, "type": "choice", "instruction": "Which means \"I tried reading it, but it was too hard\"?", "prompt": "", "options": ["読んでくれて、難しすぎた", "読んでみて、難しすぎた", "読んであげて、難しすぎた", "読んでもらって、難しすぎた"], "answer": 1, "note": "て-form + みて: tried it, then the result."},
-    {"id": 40, "type": "choice", "instruction": "Fill the gap", "prompt": "昨日、新しい店に行って＿＿。", "options": ["みる", "みた", "みて", "みよう"], "answer": 1, "note": "昨日 needs the past: みた.", "en": "Yesterday I tried going to a new shop."},
-    {"id": 41, "type": "choice", "instruction": "Which says \"The wind came in from the window\"?", "prompt": "", "options": ["窓を風が入った", "窓が風から入った", "窓で風が入った", "窓から風が入った"], "answer": 3, "note": "から marks where it came from."},
-    {"id": 42, "type": "choice", "instruction": "Fill the gap", "prompt": "この道は暗＿＿て、歩けない。", "options": ["すぎ", "すぎる", "すぎた", "すぎよ"], "answer": 0, "note": "Stem + すぎ + て: too much.", "en": "This road is too dark; (I) cannot walk."}
+    {"id": 43, "type": "train", "instruction": "Build the train", "sentence": "s2", "distractors": [{"role": "white", "text": "下", "particle": "に"}, {"role": "b", "text": "見た", "engine": "verb"}], "note": "The down is what she looks at: 下を. て-form + みる: try."},
+    {"id": 44, "type": "train", "instruction": "Build the train", "sentence": "s3", "distractors": [{"role": "whiteEngine", "text": "暗い"}, {"role": "b", "text": "見なかった", "engine": "adjective"}], "note": "暗すぎて: too dark, and... Nothing was seeable: 見えなかった."},
+    {"id": 45, "type": "train", "instruction": "Build the train", "sentence": "s4", "distractors": [{"role": "white", "text": "その後", "particle": "に"}, {"role": "white", "text": "まわり", "particle": "に"}], "note": "その後 is a relative time: no に. The surroundings are what she looks at: まわりを."},
+    {"id": 46, "type": "train", "instruction": "Build the train", "sentence": "s5", "distractors": [{"role": "white", "text": "とだな", "particle": "と"}, {"role": "white", "text": "目", "particle": "を"}], "note": "とだなや本だな: cupboards and bookshelves, among other things."},
+    {"id": 47, "type": "train", "instruction": "Build the train", "sentence": "s6", "distractors": [{"role": "white", "text": "一つ", "particle": "に"}, {"role": "b", "text": "取り下りた", "engine": "verb"}], "note": "From one of the shelves: 一つから. Other-move: 下ろす."},
+    {"id": 48, "type": "train", "instruction": "Build the train", "sentence": "s1", "distractors": [{"role": "white", "text": "間", "particle": "で"}, {"role": "white", "text": "まわり", "particle": "が"}], "note": "落ちる間に sets a particular time; the surroundings are looked at: まわりを."},
+    {"id": 49, "type": "gap", "instruction": "Which helper completes the sentence?", "sentence": "s2", "blank": {"segment": 4, "part": "text"}, "options": ["みた", "あげた", "くれた"], "answer": 0, "why": {"あげた": "あげる gives the action to someone else. Alice is trying it to see: みる.", "くれた": "くれる gives an action down to me. Here she tries it and sees: みる."}, "note": "て-form + みる: try it and see."},
+    {"id": 50, "type": "gap", "instruction": "Which ending completes the sentence?", "sentence": "s3", "blank": {"segment": 0, "part": "end", "chars": 3}, "options": ["すぎて", "すぎた", "すぎる"], "answer": 0, "why": {"すぎた": "This would end the clause with a tense. Another clause follows: the て-form.", "すぎる": "This ends the clause. The て-form joins it to the next."}, "note": "暗すぎて: too dark, and..."},
+    {"id": 51, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s5", "blank": {"segment": 6, "part": "particle"}, "options": ["や", "と"], "answer": 0, "why": {"と": "と is the exclusive and: cupboards and bookshelves and nothing else. The story leaves room for other things."}, "note": "や: these, among other things."},
+    {"id": 52, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s6", "blank": {"segment": 2, "part": "particle"}, "options": ["から", "に", "を"], "answer": 0, "why": {"に": "に marks a target or a place things are at. The jar comes from the shelf.", "を": "を is already on the jar, what she took down."}, "note": "から: from."},
+    {"id": 53, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s1", "blank": {"segment": 1, "part": "particle"}, "options": ["に", "を"], "answer": 0, "why": {"を": "Nothing is done to the time. 落ちる間 is a particular time, which takes に."}, "note": "A particular time takes に: 落ちる間に, while she fell."},
+    {"id": 54, "type": "gap", "instruction": "Which verb completes the sentence?", "sentence": "s3", "blank": {"segment": 3, "part": "text"}, "options": ["見えなかった", "見なかった"], "answer": 0, "why": {"見なかった": "見る needs someone looking at something. The main carriage is 何, and a thing can't look: it is seeable, 見える."}, "note": "見える: be seeable. Nothing was seeable."},
+    {"id": 55, "type": "unmask", "instruction": "Alice looks down the dark hole:", "sentence": "s3", "options": ["Anything (何)", "Alice"], "answer": 0, "why": {"Alice": "With 見える the main carriage is the thing that can be seen, not the person who sees."}, "note": "Nothing could be seen: the zero is 何."},
+    {"id": 56, "type": "unmask", "instruction": "Alice is looking at the shelves:", "sentence": "s6", "options": ["Alice", "The jar", "The shelf"], "answer": 0, "why": {"The jar": "The jar takes を: it is what was taken down.", "The shelf": "The shelf takes から: it is where the jar came from."}, "note": "Alice took the jar down."},
+    {"id": 20, "type": "choice", "instruction": "Pick the right form for \"try reading\"", "prompt": "", "options": ["読んでみる", "読むみる", "読んだみる"], "answer": 0, "why": {"読むみる": "みる joins the action through its て-form: 読んで.", "読んだみる": "読んだ is the past. みる needs the て-form."}, "note": "て-form + みる."},
+    {"id": 21, "type": "choice", "instruction": "Which form completes the sentence?", "prompt": "先生の話を聞いて＿＿ください。", "en": "Please try listening to what the teacher says.", "options": ["みて", "みる", "みた"], "answer": 0, "why": {"みる": "ください joins through the て-form: みて.", "みた": "みた is the past. ください needs the て-form."}, "note": "聞いてみてください: please try listening."},
+    {"id": 40, "type": "choice", "instruction": "Which form completes the sentence?", "prompt": "昨日、新しい店に行って＿＿。", "en": "Yesterday, (I) tried going to a new shop.", "options": ["みた", "みる", "みて"], "answer": 0, "why": {"みる": "昨日 says it happened: the past, みた.", "みて": "The sentence ends here, so the last engine carries the tense: みた."}, "note": "行ってみた: tried going."},
+    {"id": 29, "type": "choice", "instruction": "Which says \"(I) tried the new ramen\"?", "prompt": "", "options": ["新しいラーメンを食べてみた。", "新しいラーメンを食べてあげた。", "新しいラーメンを食べてくれた。"], "answer": 0, "why": {"新しいラーメンを食べてあげた。": "あげる says I ate it for someone else's benefit.", "新しいラーメンを食べてくれた。": "くれる says someone ate it for my benefit."}, "note": "食べてみた: ate it to see."},
+    {"id": 39, "type": "choice", "instruction": "Which means \"(I) tried reading it, but it was too hard\"?", "prompt": "", "options": ["読んでみたけど、難しすぎた。", "読んでくれたけど、難しすぎた。", "読んであげたけど、難しすぎた。"], "answer": 0, "why": {"読んでくれたけど、難しすぎた。": "くれる is someone reading for me, not trying it.", "読んであげたけど、難しすぎた。": "あげる is reading for someone else, not trying it."}, "note": "てみる: try."},
+    {"id": 28, "type": "choice", "instruction": "True or false?", "prompt": "〜てみる says you do it to see how it turns out.", "options": ["True", "False"], "answer": 0, "why": {"False": "That is just what みる adds: do it and see."}, "note": "Do it and see: try."},
+    {"id": 42, "type": "choice", "instruction": "Which ending completes the sentence?", "prompt": "この道は暗＿＿て、歩けない。", "en": "As for this road, (it) is too dark and (I) can't walk.", "options": ["すぎ", "すぎる", "すぎた"], "answer": 0, "why": {"すぎる": "て attaches to the stem: 暗すぎて.", "すぎた": "た is a past ending; the て-form is すぎて."}, "note": "暗すぎて: too dark, and..."},
+    {"id": 27, "type": "choice", "instruction": "What is the main carriage here?", "prompt": "何も聞こえなかった。", "en": "Nothing could be heard.", "options": ["何, the thing that could not be heard", "The listener"], "answer": 0, "why": {"The listener": "With 聞こえる, the main carriage is what can be heard, not the person hearing."}, "note": "Nothing was hearable."},
+    {"id": 22, "type": "choice", "instruction": "Which particle completes the sentence?", "prompt": "かごにりんご＿＿バナナがある。", "en": "In the basket there are apples and bananas, among other things.", "options": ["や", "を", "に"], "answer": 0, "why": {"を": "Nothing is done to the apples. The particle joins two things: や.", "に": "に marks where things are. The apples and bananas are joined with や."}, "note": "や: these, and maybe more."},
+    {"id": 23, "type": "choice", "instruction": "Which particle completes the sentence?", "prompt": "家族は父＿＿母だ。", "en": "As for (my) family, (it) is my father and my mother.", "options": ["と", "や"], "answer": 0, "why": {"や": "や leaves room for others. The family is these two and nobody else: と."}, "note": "と: the exclusive and."},
+    {"id": 36, "type": "choice", "instruction": "True or false?", "prompt": "や says the list is complete and nothing else is there.", "options": ["True", "False"], "answer": 1, "why": {"True": "That is と, the exclusive and. や leaves room for more."}, "note": "や: among other things."},
+    {"id": 24, "type": "choice", "instruction": "Which particle completes the sentence?", "prompt": "駅＿＿学校まで歩いた。", "en": "(I) walked from the station to school.", "options": ["から", "を", "に"], "answer": 0, "why": {"を": "The station isn't acted upon: it is where the walk starts.", "に": "に would make the station the target. The walk goes from it: から."}, "note": "から: from."},
+    {"id": 25, "type": "choice", "instruction": "Which particle completes the sentence?", "prompt": "朝＿＿晩まで働いた。", "en": "(I) worked from morning till night.", "options": ["から", "に", "を"], "answer": 0, "why": {"に": "に marks a point of time. The work runs from the morning: から.", "を": "Nothing is done to the morning: it is where the work starts."}, "note": "から ... まで: from ... until."},
+    {"id": 41, "type": "choice", "instruction": "Which says \"The wind came in from the window\"?", "prompt": "", "options": ["窓から風が入った。", "窓を風が入った。", "窓が風から入った。"], "answer": 0, "why": {"窓を風が入った。": "The window isn't acted upon: the wind comes from it.", "窓が風から入った。": "This says the window came in from the wind."}, "note": "窓から: from the window."},
+    {"id": 26, "type": "choice", "instruction": "Which word completes the sentence?", "prompt": "子供が寝ている＿＿、料理を作った。", "en": "While the child was sleeping, (I) cooked.", "options": ["間に", "から", "後"], "answer": 0, "why": {"から": "から is from. The cooking happened during the sleeping: 間に.", "後": "後 is after. The cooking was while the child slept."}, "note": "間に: while, during."},
+    {"id": 38, "type": "choice", "instruction": "What does 間に add?", "prompt": "友達を待つ間に、本を読んだ。", "en": "While waiting for (my) friend, (I) read a book.", "options": ["While waiting", "Because of waiting", "After waiting"], "answer": 0, "why": {"Because of waiting": "間 is a space of time, not a reason.", "After waiting": "After is 後. 間 is the time between, during."}, "note": "間に: during that time."},
+    {"id": 37, "type": "choice", "instruction": "Which time word takes に?", "prompt": "", "options": ["十二時", "その後", "明日"], "answer": 0, "why": {"その後": "After that is a relative time: no に.", "明日": "Tomorrow is relative to today: no に."}, "note": "A particular time, like twelve o'clock, takes に."},
+    {"id": 33, "type": "tap", "instruction": "Tap the word that means \"and others\"", "options": ["机の上に", "ペンや", "ノートが", "ある"], "answer": 1, "en": "On the desk there are pens and notebooks, among other things.", "note": "や leaves room for more."},
+    {"id": 34, "type": "tap", "instruction": "Tap the starting point", "options": ["朝から", "雨が", "降っている"], "answer": 0, "en": "It has been raining since the morning.", "note": "から: from."},
+    {"id": 35, "type": "tap", "instruction": "Tap the word that means \"try and see\"", "options": ["友達に", "電話して", "みた"], "answer": 2, "en": "(I) tried calling (my) friend.", "note": "て-form + みる."},
+    {"id": 30, "type": "order", "instruction": "Build the sentence", "prompt": "As for me, (I) will try on these clothes.", "en": "As for me, (I) will try on these clothes.", "options": ["私は", "この服を", "着て", "みる"], "note": "着てみる: put them on and see."},
+    {"id": 31, "type": "order", "instruction": "Build the sentence", "prompt": "(I) took the key from (my) bag.", "en": "(I) took the key from (my) bag.", "options": ["かばんから", "かぎを", "取った"], "note": "から: from."},
+    {"id": 32, "type": "order", "instruction": "Build the sentence", "prompt": "(I) bought a pen and a notebook (and nothing else).", "en": "(I) bought a pen and a notebook (and nothing else).", "options": ["ペンと", "ノートを", "買った"], "note": "と: the exclusive and."}
   ]
 }

@@ -1,74 +1,90 @@
 {
   "id": 110,
-  "format": 1,
+  "format": 2,
   "number": "11",
   "kind": "lesson",
   "jlpt": 4,
-  "title": "Compound sentences, くれる, あげる and the て-form",
-  "summary": "The て-form links clauses into one long sentence with a single tense at the end, and くれる / あげる describe giving and doing something for someone.",
+  "title": "Compound Sentences, くれる, あげる and More Uses of the て-Form",
+  "summary": "A first story: ある日 means \"a certain day\", a clause ending in the て-form says another clause follows, and くれる (give down to me) and あげる (give up to others) can give an action, not just a thing. One tense at the end covers the whole sentence.",
   "video": "https://www.youtube.com/watch?v=3X2ZCWazrDw",
+  "source": "11-compound-sentences-くれる-あげる-and-more-uses-of-the-て-form.md",
   "related": [414, 423, 578, 542],
   "sentences": {
-    "s1": {"segments": [{"role": "whiteEngine", "text": "ある", "label": "white engine"}, {"role": "a", "text": "本", "particle": "が", "label": "main carriage"}, {"role": "b", "text": "面白い", "engine": "adjective", "label": "engine"}], "caption": "本がある → ある本: the engine becomes a white engine."},
-    "s2": {"segments": [{"role": "whiteEngine", "text": "姉は本を読んでいて", "label": "clause 1 (て)"}, {"role": "b", "text": "猫と話さなかった", "engine": "verb", "label": "clause 2 + tense"}], "caption": "Two clauses, one tense at the end."},
-    "s3": {"segments": [{"role": "a", "text": "友達", "particle": "が", "label": "giver"}, {"role": "white", "text": "私", "particle": "に", "label": "to me (down)"}, {"role": "white", "text": "本", "particle": "を", "label": "the gift"}, {"role": "b", "text": "くれた", "engine": "verb", "label": "engine"}], "jp": "友達が私に本をくれた。", "caption": "The gift travels down to me."}
+    "s1": {"segments": [{"role": "whiteEngine", "text": "ある"}, {"role": "white", "text": "日"}, {"role": "flag", "text": "アリス", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "Alice"}, {"role": "white", "text": "川", "particle": "の"}, {"role": "white", "text": "そば", "particle": "に"}, {"role": "b", "text": "いた", "engine": "verb"}], "gloss": "Existing day, as for Alice, (∅が) river-の beside-に was.", "en": "One day, Alice was beside the river."},
+    "s2": {"segments": [{"role": "a", "text": "本", "particle": "が"}, {"role": "b", "text": "ある", "engine": "verb"}], "gloss": "Book-が exists.", "en": "There is a book."},
+    "s3": {"segments": [{"role": "flag", "text": "おねえちゃん", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "she, big sister"}, {"role": "whiteEngine", "text": "つまらない"}, {"role": "white", "text": "本", "particle": "を"}, {"role": "whiteEngine", "text": "よんでいて"}, {"role": "whiteEngine", "text": "あそんで"}, {"role": "b", "text": "くれなかった", "engine": "adjective"}], "gloss": "As for big sister, (∅が) boring book-を being-reading-and, playing did-not-give.", "en": "As for big sister, she was reading a boring book and didn't play (with Alice)."},
+    "s4": {"segments": [{"role": "flag", "text": "おねえちゃん", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "she, big sister"}, {"role": "whiteEngine", "text": "つまらない"}, {"role": "white", "text": "本", "particle": "を"}, {"role": "b", "text": "よんだ", "engine": "verb"}], "gloss": "As for big sister, (∅が) boring book-を read.", "en": "As for big sister, she read a boring book."},
+    "s5": {"segments": [{"role": "flag", "text": "おねえちゃん", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "she, big sister"}, {"role": "whiteEngine", "text": "あそんで"}, {"role": "b", "text": "くれなかった", "engine": "adjective"}], "gloss": "As for big sister, (∅が) playing did-not-give.", "en": "As for big sister, she didn't play for Alice's benefit."},
+    "s6": {"segments": [{"role": "a", "text": "友達", "particle": "が"}, {"role": "white", "text": "私", "particle": "に"}, {"role": "white", "text": "本", "particle": "を"}, {"role": "b", "text": "くれた", "engine": "verb"}], "gloss": "Friend-が me-に book-を gave-down.", "en": "A friend gave me a book."},
+    "s7": {"segments": [{"role": "flag", "text": "私", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "妹", "particle": "に"}, {"role": "white", "text": "本", "particle": "を"}, {"role": "whiteEngine", "text": "読んで"}, {"role": "b", "text": "あげた", "engine": "verb"}], "gloss": "As for me, (∅が) little-sister-に book-を reading gave-up.", "en": "As for me, I read a book to my little sister (for her benefit)."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "Until now each sentence has been a single train. Real Japanese chains them. This lesson shows how, with a little story: a cat sits by a river while her big sister reads and ignores her. The cat is the heroine of lessons 11 to 14."}
+    {"title": "A story we all know", "train": "s1", "blocks": [
+      {"type": "text", "text": "After ten lessons it's time for a change of pace: **real narrative**. It is simplified at first, but it brings together what we've learned, and even the simplest story shows us new structures."},
+      {"type": "text", "text": "**川** means river, and **そば** means beside. **そば is a noun**: 川のそば is \"the beside of the river\"."},
+      {"type": "text", "text": "It works just like the on of the table or the under of the table: the place where something is gets **に**. The beside of the river is where Alice was."}
     ]},
-    {"title": "Positions and ある", "blocks": [
-      {"type": "text", "text": "A **position noun** like そば (beside) or 上 (top) works like any noun, so the place takes **に**: 川のそばにいる."},
-      {"type": "example", "jp": "ある日、猫は川のそばにいた。", "en": "One day the cat was beside the river."},
-      {"type": "text", "text": "**ある** (\"to exist\") also shows lesson 6 at work. The engine ある is turned into a white engine in front of a noun, so ある日 is \"a certain day\" (\"one day\") and ある本 is \"a certain book\"."},
-      {"type": "train", "sentence": "s1"},
-      {"type": "example", "jp": "ある本が面白い。", "en": "A certain book is interesting."}
+    {"title": "ある: a certain day", "train": "s2", "blocks": [
+      {"type": "text", "text": "**ある** is the verb that means exist, or be. It is an \"A does B\" engine, an う-engine: **本がある** says there is a book, a book exists."},
+      {"type": "text", "text": "In the lesson on adjectives we saw that **any engine can become a describer**. Move ある to the other side of the book and it turns white:"},
+      {"type": "example", "jp": "ある本", "en": "an existing book: a certain book"},
+      {"type": "text", "text": "It's the same with **ある日**: a certain day, one day."}
     ]},
-    {"title": "The て-form joins clauses", "blocks": [
-      {"type": "text", "text": "A verb in **て-form** that is not the last word says: this clause is finished, and **more is coming**. Tense is marked **only once, at the very end**, and it covers the whole sentence. So 読んでいて on its own could be \"is reading\" or \"was reading\" until the final past marker settles it."},
-      {"type": "train", "sentence": "s2"},
-      {"type": "table", "title": "Where the tense shows", "rows": [["Clause", "Tense shown?"], ["姉は本を読んでいて", "No: more is coming"], ["猫と話さなかった", "Yes: past, for the whole sentence"]]},
-      {"type": "example", "jp": "姉は本を読んでいて、猫と話さなかった。", "en": "My sister was reading a book and did not talk with the cat."}
+    {"title": "The て-form completes a clause", "train": "s3", "blocks": [
+      {"type": "text", "text": "The next sentence is longer, so let's break it down. **おねえちゃん** is big sister: ねえ is sister, and お- and -ちゃん are friendly honorifics. **つまらない** means dull or boring."},
+      {"type": "text", "text": "**よむ** means read. Put it in the て-form and add いる: **よんでいる**, is reading. Then the いる itself goes into the て-form: **よんでいて**."},
+      {"type": "text", "text": "Why? The て-form has many uses. **Here it completes a clause.** おねえちゃんはつまらない本をよんでいて: big sister is reading a boring book. That is a complete clause."},
+      {"type": "text", "text": "**Turning the final engine of a clause into the て-form says something else follows.** We are making a sentence of more than one clause: \"Big sister was reading a boring book **and...**\""}
     ]},
-    {"title": "くれる and あげる: giving", "blocks": [
-      {"type": "text", "text": "Both mean \"give\", and the difference is direction. In Japanese you always place yourself **below** other people. **くれる** is giving **down to me or my group**; **あげる** is giving **up and out to someone else**."},
-      {"type": "train", "sentence": "s3"},
-      {"type": "example", "jp": "友達が私に本をくれた。", "en": "A friend gave me a book."},
-      {"type": "example", "jp": "私は友達にプレゼントをあげた。", "en": "I gave my friend a present."},
-      {"type": "text", "text": "Put either after a **て-form verb** and it means doing the action **for someone's benefit**: 〜てくれる (someone does it for me), 〜てあげる (I do it for someone)."},
-      {"type": "example", "jp": "友達が宿題を手伝ってくれた。", "en": "A friend helped me with my homework."},
-      {"type": "example", "jp": "弟に宿題を手伝ってあげた。", "en": "I helped my little brother with his homework."}
+    {"title": "くれる and あげる: giving an action", "train": "s5", "blocks": [
+      {"type": "text", "text": "What follows is **あそんでくれなかった**. あそぶ means play, and it is in the て-form too: あそぶ → あそんで. This is another use of the て-form."},
+      {"type": "text", "text": "**くれる** means give, and it specifically means **give down**. Japanese is always polite to others, so we place ourselves below other people. **くれる always means someone gives to me, or to someone close to me.**"},
+      {"type": "train", "sentence": "s6"},
+      {"type": "text", "text": "So what is big sister not giving Alice? Not the book, and not any object. **She is not giving the action that くれる is joined to by the て-form**: the act of playing."},
+      {"type": "text", "text": "We say くれる not only for things, a book, a present, a candy, but **for actions done for our benefit**: put the action in the て-form and add くれる. This is used all the time."},
+      {"type": "text", "text": "When **we** do something for someone else's benefit, we put the action in the て-form and add **あげる**, give up: to you, or to another person."},
+      {"type": "train", "sentence": "s7"},
+      {"type": "table", "rows": [["Helper", "Gives", "Example"], ["くれる", "down: to me or my group", "あそんでくれた"], ["あげる", "up: to you or others", "読んであげた"]]}
     ]},
-    {"title": "Putting it together", "blocks": [
-      {"type": "text", "text": "Now the story sentence has every piece: a て-form clause, くれる after a て-form, and the tense only at the end."},
-      {"type": "example", "jp": "姉は本を読んでいて、遊んでくれなかった。", "en": "My sister was reading a book and did not play with me."},
-      {"type": "keypoints", "title": "Remember", "items": ["**て-form** = \"this clause is done, more follows\". The **tense is marked once**, at the end.", "**くれる**: giving **to me / my group**. **あげる**: giving **to someone else**.", "**〜てくれる / 〜てあげる**: doing something **for** someone.", "**ある日** = \"one day\"; position nouns take **に** (**川のそばに**)."]}
+    {"title": "Two clauses, one tense", "train": "s4", "blocks": [
+      {"type": "text", "text": "The whole sentence: big sister was reading a boring book and didn't play with Alice. It holds **two complete clauses**, joined by the て-form: おねえちゃんはつまらない本をよんだ, and おねえちゃんはあそんでくれなかった."},
+      {"type": "text", "text": "**よんでいて doesn't tell us the tense.** She could be reading now, later or before: we don't know until the end of the sentence."},
+      {"type": "text", "text": "English puts a tense on both halves: big sister **was** reading. **Japanese puts the tense marker, -た or -かった, at the end, and needs only one per sentence.** Because あそんでくれなかった is past, the whole sentence is past."},
+      {"type": "keypoints", "title": "Remember", "items": ["そば (beside) is a noun: 川のそばに, at the beside of the river.", "ある (exist) before a noun turns white: ある日, a certain day.", "A clause ending in the て-form says another clause follows: \"... and ...\".", "くれる gives down, to me or my group; あげる gives up, to you or others.", "て-form + くれる: someone does it for me. て-form + あげる: I do it for someone.", "One tense marker, at the end, covers the whole sentence."]}
     ]}
   ],
   "questions": [
-    {"id": 38, "type": "choice", "instruction": "Fill the gap", "prompt": "母が私＿＿お金をくれた。", "options": ["に", "を", "で", "と"], "answer": 0, "note": "に marks who receives.", "en": "My mother gave me money."},
-    {"id": 39, "type": "choice", "instruction": "Fill the gap", "prompt": "私は先生＿＿花をあげた。", "options": ["を", "に", "が", "で"], "answer": 1, "note": "に marks the receiver.", "en": "I gave flowers to my teacher."},
-    {"id": 40, "type": "choice", "instruction": "Fill the gap", "prompt": "姉は私に服を＿＿。", "options": ["あげた", "もらった", "くれた", "見た"], "answer": 2, "note": "Giving down to me is くれる.", "en": "My older sister gave me clothes."},
-    {"id": 41, "type": "choice", "instruction": "Fill the gap", "prompt": "私は弟におもちゃを＿＿。", "options": ["くれた", "もらった", "見た", "あげた"], "answer": 3, "note": "Giving out to someone else is あげる.", "en": "I gave my younger brother a toy."},
-    {"id": 42, "type": "choice", "instruction": "Fill the gap", "prompt": "友達が駅まで送って＿＿。", "options": ["くれた", "あげた", "きた", "いた"], "answer": 0, "note": "A friend does it for me: てくれる.", "en": "A friend took me to the station."},
-    {"id": 43, "type": "choice", "instruction": "Fill the gap", "prompt": "私は妹に料理を作って＿＿。", "options": ["くれた", "あげた", "きた", "いた"], "answer": 1, "note": "I do it for someone else: てあげる.", "en": "I cooked for my younger sister."},
-    {"id": 44, "type": "choice", "instruction": "Which sentence says someone cooked dinner for me?", "prompt": "", "options": ["父が晩ご飯を作ってくれた。", "父が晩ご飯を作ってあげた。", "私が晩ご飯を作ってくれた。"], "answer": 0, "note": "Someone does it for me: てくれる."},
-    {"id": 45, "type": "choice", "instruction": "Which sentence says I helped my friend?", "prompt": "", "options": ["私は友達を手伝ってくれた。", "私は友達を手伝ってあげた。", "私は友達が手伝ってあげた。"], "answer": 1, "note": "I do it for someone else: てあげる."},
-    {"id": 46, "type": "choice", "instruction": "What does 〜てくれる express?", "prompt": "", "options": ["Someone does it for me", "I do it for someone", "It is finished", "I want to do it"], "answer": 0, "note": "くれる gives down to me or my group."},
-    {"id": 47, "type": "choice", "instruction": "How many times is tense marked in a chain of て-form clauses?", "prompt": "", "options": ["Once per clause", "Once, at the very end", "Twice", "Never"], "answer": 1, "note": "The final marker covers the whole sentence."},
-    {"id": 48, "type": "choice", "instruction": "What does ある朝 mean?", "prompt": "", "options": ["Every morning", "There is a morning", "One morning", "This morning"], "answer": 2, "note": "ある before a noun means 'a certain'."},
-    {"id": 49, "type": "choice", "instruction": "Which particle marks the place after a position noun like そば?", "prompt": "", "options": ["を", "と", "が", "に"], "answer": 3, "note": "Position nouns work like any place noun."},
-    {"id": 50, "type": "choice", "instruction": "True or false?", "prompt": "くれる is used when I give to someone else.", "options": ["True", "False"], "answer": 1, "note": "That is あげる; くれる gives to me or my group."},
-    {"id": 51, "type": "choice", "instruction": "True or false?", "prompt": "A て-form clause in the middle says more is coming.", "options": ["True", "False"], "answer": 0, "note": "The clause is done, and the sentence goes on."},
-    {"id": 52, "type": "tap", "instruction": "Tap the clause in て-form", "options": ["雨が降っていて", "私は", "出かけなかった"], "answer": 0, "note": "The て-form says more is coming.", "en": "It was raining, so I did not go out."},
-    {"id": 53, "type": "tap", "instruction": "Tap the giver", "options": ["先生が", "私に", "本を", "くれた"], "answer": 0, "note": "The giver is the main carriage.", "en": "The teacher gave me a book."},
-    {"id": 54, "type": "tap", "instruction": "Tap the receiver", "options": ["私は", "弟に", "ケーキを", "あげた"], "answer": 1, "note": "に marks who receives.", "en": "I gave my younger brother cake."},
-    {"id": 55, "type": "tap", "instruction": "Tap the helper word that shows it was done for me", "options": ["父が", "車で", "送って", "くれた"], "answer": 3, "note": "くれた after a て-form means someone did it for me.", "en": "Father drove me."},
-    {"id": 56, "type": "tap", "instruction": "Tap the position noun", "options": ["猫は", "木の", "そばに", "いた"], "answer": 2, "note": "そば (beside) is the position noun.", "en": "The cat was beside the tree."},
-    {"id": 57, "type": "order", "instruction": "Build the sentence", "prompt": "A friend gave me a pen.", "options": ["友達が", "私に", "ペンを", "くれた"], "note": "Giver, receiver, thing, くれた.", "en": "A friend gave me a pen.", "alt": [["友達が", "ペンを", "私に", "くれた"], ["私に", "友達が", "ペンを", "くれた"]]},
-    {"id": 58, "type": "order", "instruction": "Build the sentence", "prompt": "I gave my mother flowers.", "options": ["私は", "母に", "花を", "あげた"], "note": "Giving out to someone else: あげた.", "en": "I gave my mother flowers.", "alt": [["私は", "花を", "母に", "あげた"]]},
-    {"id": 59, "type": "order", "instruction": "Build the sentence", "prompt": "A friend cooked for me.", "options": ["友達が", "料理を", "作って", "くれた"], "note": "て-form + くれた.", "en": "A friend cooked for me.", "alt": [["料理を", "友達が", "作って", "くれた"]]},
-    {"id": 60, "type": "order", "instruction": "Build the sentence", "prompt": "I read a book to my little sister.", "options": ["妹に", "本を", "読んで", "あげた"], "note": "て-form + あげた.", "en": "I read a book to my little sister.", "alt": [["本を", "妹に", "読んで", "あげた"]]},
-    {"id": 61, "type": "order", "instruction": "Build the sentence", "prompt": "One day, (I) went to the park.", "options": ["ある日", "公園に", "行った"], "note": "ある日 opens the sentence.", "en": "One day, (I) went to the park."}
+    {"id": 62, "type": "train", "instruction": "Build the train", "sentence": "s1", "distractors": [{"role": "white", "text": "そば", "particle": "を"}, {"role": "b", "text": "いる", "engine": "verb"}], "note": "The beside of the river is where Alice was: そばに. いた is past."},
+    {"id": 63, "type": "train", "instruction": "Build the train", "sentence": "s2", "distractors": [{"role": "white", "text": "本", "particle": "を"}, {"role": "b", "text": "いる", "engine": "verb"}], "note": "The book is the main carriage: 本が. A thing exists with ある."},
+    {"id": 64, "type": "train", "instruction": "Build the train", "sentence": "s4", "distractors": [{"role": "a", "text": "本", "particle": "が"}, {"role": "b", "text": "よんで", "engine": "verb"}], "note": "The book is read: 本を. The engine ends the sentence with its tense: よんだ."},
+    {"id": 65, "type": "train", "instruction": "Build the train", "sentence": "s5", "distractors": [{"role": "whiteEngine", "text": "あそぶ"}, {"role": "b", "text": "あげなかった", "engine": "adjective"}], "note": "The playing would have come down to Alice: て-form + くれる."},
+    {"id": 66, "type": "train", "instruction": "Build the train", "sentence": "s6", "distractors": [{"role": "white", "text": "私", "particle": "を"}, {"role": "b", "text": "あげた", "engine": "verb"}], "note": "The book comes down to me: 私に ... くれた."},
+    {"id": 67, "type": "train", "instruction": "Build the train", "sentence": "s7", "distractors": [{"role": "whiteEngine", "text": "読む"}, {"role": "b", "text": "くれた", "engine": "verb"}], "note": "I do the reading for my sister: 読んで + あげた."},
+    {"id": 68, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s1", "blank": {"segment": 5, "part": "particle"}, "options": ["に", "を", "で"], "answer": 0, "why": {"を": "を marks what is acted upon. The beside of the river is where Alice was.", "で": "で marks where an action is done. いた says where Alice was: に."}, "note": "The place where something is takes に: 川のそばに."},
+    {"id": 69, "type": "gap", "instruction": "Which form completes the sentence?", "sentence": "s3", "blank": {"segment": 4, "part": "text"}, "options": ["よんでいて", "よんでいた", "よんでいる"], "answer": 0, "why": {"よんでいた": "This ends the clause with a tense, so nothing could follow it. The て-form says more is coming.", "よんでいる": "This ends the clause too. The て-form joins it to the next clause."}, "note": "The て-form completes the clause and says another clause follows."},
+    {"id": 70, "type": "gap", "instruction": "Which helper completes the sentence?", "sentence": "s3", "blank": {"segment": 6, "part": "text"}, "options": ["くれなかった", "あげなかった", "くれない"], "answer": 0, "why": {"あげなかった": "あげる gives up, to someone else. The playing would have come down to Alice.", "くれない": "The story is in the past, and the one tense marker comes at the end: -かった."}, "note": "くれる gives down, to me or my group: here to Alice."},
+    {"id": 71, "type": "gap", "instruction": "Which form completes the sentence?", "sentence": "s5", "blank": {"segment": 2, "part": "text"}, "options": ["あそんで", "あそぶ", "あそんだ"], "answer": 0, "why": {"あそぶ": "くれる is joined to the action by the て-form: あそんで.", "あそんだ": "This is past, not the て-form. The action joins くれる in the て-form."}, "note": "The action given goes in the て-form: あそんでくれる."},
+    {"id": 72, "type": "gap", "instruction": "Which helper completes the sentence?", "sentence": "s6", "blank": {"segment": 3, "part": "text"}, "options": ["くれた", "あげた"], "answer": 0, "why": {"あげた": "あげる gives up, to you or others. The book came down to me."}, "note": "Giving to me: くれる."},
+    {"id": 73, "type": "gap", "instruction": "Which helper completes the sentence?", "sentence": "s7", "blank": {"segment": 5, "part": "text"}, "options": ["あげた", "くれた"], "answer": 0, "why": {"くれた": "くれる gives down, to me or my group. Here I am the one giving the reading."}, "note": "I do it for someone else: て-form + あげる."},
+    {"id": 74, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s6", "blank": {"segment": 1, "part": "particle"}, "options": ["に", "を", "が"], "answer": 0, "why": {"を": "を is on the book, the thing given. I am where it goes.", "が": "が is on the friend, the giver."}, "note": "The one who receives takes に."},
+    {"id": 75, "type": "unmask", "instruction": "The story is Alice's. It begins:", "sentence": "s1", "options": ["Alice", "The river", "Big sister"], "answer": 0, "why": {"The river": "The river is where she was, marked by に and の. It is not the one who was there.", "Big sister": "Big sister hasn't come into the story yet."}, "note": "アリス carries the flag, and the zero is Alice: she was beside the river."},
+    {"id": 76, "type": "unmask", "instruction": "Alice is bored by the river. We read:", "sentence": "s5", "options": ["Big sister", "Alice", "The book"], "answer": 0, "why": {"Alice": "くれる says the playing would have come down to Alice. She is the receiver, not the one who didn't play.", "The book": "A book can't play. The flag is on big sister."}, "note": "The zero is big sister: she didn't give Alice the playing."},
+    {"id": 46, "type": "choice", "instruction": "What does 〜てくれる express?", "prompt": "", "options": ["Someone does it for me", "I do it for someone", "It is finished"], "answer": 0, "why": {"I do it for someone": "That is て-form + あげる, giving up to others.", "It is finished": "くれる gives the action to me; it says nothing about finishing."}, "note": "くれる gives down: an action done for my benefit."},
+    {"id": 47, "type": "choice", "instruction": "How many tense markers does a sentence of て-form clauses need?", "prompt": "", "options": ["One, at the very end", "One per clause", "None"], "answer": 0, "why": {"One per clause": "That is English. In Japanese a て-form clause has no tense of its own.", "None": "The last engine carries the tense, -た or -かった, for the whole sentence."}, "note": "One tense marker per sentence, at the end."},
+    {"id": 48, "type": "choice", "instruction": "What does ある朝 mean?", "prompt": "", "options": ["One morning", "Every morning", "There is a morning"], "answer": 0, "why": {"Every morning": "ある before a noun means a certain one, not every one.", "There is a morning": "That would be 朝がある, with ある as the engine. Before the noun it is a white describer."}, "note": "ある turned white before 朝: a certain morning."},
+    {"id": 49, "type": "choice", "instruction": "Which particle goes after a place noun like そば, where something is?", "prompt": "", "options": ["に", "を", "が"], "answer": 0, "why": {"を": "を marks what is acted upon, not where something is.", "が": "が marks the main carriage, the one that is there."}, "note": "The beside of something is a place: に."},
+    {"id": 50, "type": "choice", "instruction": "True or false?", "prompt": "くれる is used when I give to someone else.", "options": ["True", "False"], "answer": 1, "why": {"True": "くれる gives down, to me or my group. Giving to someone else is あげる."}, "note": "Giving to others: あげる."},
+    {"id": 51, "type": "choice", "instruction": "True or false?", "prompt": "A clause ending in the て-form says more is coming.", "options": ["True", "False"], "answer": 0, "why": {"False": "That is exactly what the て-form at the end of a clause does: it says another clause follows."}, "note": "The て-form joins clauses: \"... and ...\"."},
+    {"id": 44, "type": "choice", "instruction": "Which sentence says someone cooked dinner for me?", "prompt": "", "options": ["父が晩ご飯を作ってくれた。", "父が晩ご飯を作ってあげた。", "私が晩ご飯を作ってあげた。"], "answer": 0, "why": {"父が晩ご飯を作ってあげた。": "あげる gives up, to someone else, so this dinner wasn't for me.", "私が晩ご飯を作ってあげた。": "Here I did the cooking, for someone else."}, "note": "Done for me: て-form + くれる."},
+    {"id": 45, "type": "choice", "instruction": "Which sentence says I helped my friend?", "prompt": "", "options": ["私は友達を手伝ってあげた。", "私は友達を手伝ってくれた。", "友達が私を手伝ってくれた。"], "answer": 0, "why": {"私は友達を手伝ってくれた。": "くれる gives down to me, so it can't be what I give my friend.", "友達が私を手伝ってくれた。": "Here my friend helped me."}, "note": "I do it for someone: て-form + あげる."},
+    {"id": 52, "type": "tap", "instruction": "Tap the clause in the て-form", "options": ["雨が降っていて", "私は", "出かけなかった"], "answer": 0, "en": "It was raining, and I didn't go out.", "note": "降っていて: the clause ends in the て-form, so more follows."},
+    {"id": 53, "type": "tap", "instruction": "Tap the giver", "options": ["先生が", "私に", "本を", "くれた"], "answer": 0, "en": "The teacher gave me a book.", "note": "先生が: the main carriage gives."},
+    {"id": 54, "type": "tap", "instruction": "Tap the receiver", "options": ["私は", "弟に", "ケーキを", "あげた"], "answer": 1, "en": "As for me, (I) gave my little brother cake.", "note": "弟に: the one who receives takes に."},
+    {"id": 55, "type": "tap", "instruction": "Tap the helper that shows it was done for me", "options": ["父が", "車で", "送って", "くれた"], "answer": 3, "en": "Father drove me (for my benefit).", "note": "くれた: the action came down to me."},
+    {"id": 56, "type": "tap", "instruction": "Tap the place noun", "options": ["猫は", "木の", "そばに", "いた"], "answer": 2, "en": "As for the cat, (it) was beside the tree.", "note": "そば is a noun: the beside of the tree."},
+    {"id": 57, "type": "order", "instruction": "Build the sentence", "prompt": "A friend gave me a pen.", "en": "A friend gave me a pen.", "options": ["友達が", "私に", "ペンを", "くれた"], "note": "Down to me: くれた."},
+    {"id": 58, "type": "order", "instruction": "Build the sentence", "prompt": "As for me, (I) gave my mother flowers.", "en": "As for me, (I) gave my mother flowers.", "options": ["私は", "母に", "花を", "あげた"], "note": "Up to someone else: あげた."},
+    {"id": 59, "type": "order", "instruction": "Build the sentence", "prompt": "A friend cooked for me.", "en": "A friend cooked for me.", "options": ["友達が", "料理を", "作って", "くれた"], "note": "て-form + くれる: done for me."},
+    {"id": 61, "type": "order", "instruction": "Build the sentence", "prompt": "One day, (I) went to the park.", "en": "One day, (I) went to the park.", "options": ["ある日", "公園に", "行った"], "note": "ある日: a certain day."}
   ]
 }

@@ -1,64 +1,111 @@
 {
   "id": 220,
-  "format": 1,
+  "format": 2,
   "number": "22",
   "kind": "lesson",
   "jlpt": 4,
   "title": "ては and ても",
-  "summary": "ても means \"even if\" and joins two clauses without taking sides; ては points at an unwelcome result and shrinks to ちゃ in casual speech.",
+  "summary": "も is the additive twin and は the subtractive one, so ても means as much as and ては means as little as. ても asks permission (食べてもいい?) and links a contrasting result (雨が降っても公園に行く). ては forbids (食べてはだめ, casually ちゃ) and links an unwanted result (雨が降っては公園に行けない). でも is the て-form of だ plus も: even though it is.",
   "video": "https://www.youtube.com/watch?v=qV-TZbsH1kI",
+  "source": "22-ては-ても.md",
   "related": [416, 519, 520],
-  "sentences": {},
+  "sentences": {
+    "s1": {"segments": [{"role": "flag", "text": "びん", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, the jar"}, {"role": "b", "text": "空っぽだった", "engine": "copula"}], "gloss": "As for the jar, (∅が) empty was.", "en": "As for the jar, (it) was empty."},
+    "s2": {"segments": [{"role": "white", "text": "下", "particle": "へ"}, {"role": "flag", "text": "おとして", "particle": "は"}, {"role": "b", "text": "悪い", "engine": "adjective"}], "gloss": "Down-へ dropping-は bad.", "en": "As for dropping (it) downward, even as little as that is bad."},
+    "s3": {"segments": [{"role": "white", "text": "ケーキ", "particle": "を"}, {"role": "flag", "text": "食べて", "particle": "も"}, {"role": "b", "text": "いい", "engine": "adjective"}], "gloss": "Cake-を eating-も good?", "en": "Going as far as eating the cake, is (it) all right? May I eat the cake?"},
+    "s4": {"segments": [{"role": "flag", "text": "食べて", "particle": "は"}, {"role": "b", "text": "だめ", "engine": "copula"}], "gloss": "Eating-は no good.", "en": "As for eating (it), even as little as that is no good. Don't eat (it)!"},
+    "s5": {"segments": [{"role": "white", "text": "雨", "particle": "が"}, {"role": "flag", "text": "降って", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "we"}, {"role": "white", "text": "公園", "particle": "に"}, {"role": "b", "text": "行けない", "engine": "adjective"}], "gloss": "Rain-が falling-は (∅が) park-に can't go.", "en": "With it raining, (we) unfortunately can't go to the park."},
+    "s6": {"segments": [{"role": "white", "text": "雨", "particle": "が"}, {"role": "flag", "text": "降って", "particle": "も"}, {"role": "zero", "particle": "が", "stands": "we"}, {"role": "white", "text": "公園", "particle": "に"}, {"role": "b", "text": "行く", "engine": "verb"}], "gloss": "Rain-が falling-も (∅が) park-に go.", "en": "Even though it's raining, (we) are going to the park."},
+    "s7": {"segments": [{"role": "white", "text": "妹", "particle": "と"}, {"role": "flag", "text": "けんかして", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "母", "particle": "に"}, {"role": "whiteEngine", "text": "しから"}, {"role": "b", "text": "れた", "engine": "verb"}], "gloss": "Sister-と quarreling-は (∅が) mother-に scold got.", "en": "(I) quarreled with my sister and, unfortunately, got scolded by my mother."},
+    "s8": {"segments": [{"role": "flag", "text": "パン", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "I"}, {"role": "b", "text": "食べた", "engine": "verb"}], "gloss": "As for bread, (∅が) ate.", "en": "As for bread, (I) ate (it). (Something else, I didn't.)"}
+  },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "Both endings sit after the **て-form** and add a particle. Notice which particle: **も** is the \"also / even\" particle, and **は** is the topic particle that draws a line around something. Their personalities come straight from that."}
+    {"title": "The jar was empty", "train": "s1", "blocks": [
+      {"type": "text", "text": "Back to the bit of Alice we skipped last time: she has just taken the marmalade jar off the shelf. **It gives us a chance to look at the て-form + は and the て-form + も.**"},
+      {"type": "example", "jp": "でも、びんは空っぽだった。", "en": "But as for the jar, (it) was empty."},
+      {"type": "text", "text": "**空 (から) means empty.** It's the kanji for sky (read そら), maybe the biggest empty space in the world, and the から of 空手, karate, fighting with an empty hand. **空っぽ is a stronger empty: completely empty, nothing in it.**"},
+      {"type": "text", "text": "**空っぽ is a noun.** If you don't know what kind of word a Japanese word is, guess noun. Words from Chinese, English and other languages all come in as nouns: **add する and they're verbs; add の or な and they're describers. But they're nouns at heart.**"}
     ]},
-    {"title": "Same clause, three feels", "blocks": [
-      {"type": "text", "text": "Start from one clause, 雨が降る (it rains), and add each ending. Plain て just gives a neutral cause. ても says \"even so\". ては says \"that is a problem\"."},
-      {"type": "table", "rows": [["Ending", "Sentence", "Feel"], ["て", "雨が降って、公園に行けない。", "Because it rains (a plain reason)"], ["ても", "雨が降っても、公園に行く。", "Even if it rains, still going"], ["ては", "雨が降っては、公園に行けない。", "If it rains, that is a problem"]]}
+    {"title": "でも: even though it was", "blocks": [
+      {"type": "example", "jp": "アリスは空っぽのびんでも下へおとしては悪いと思った。", "en": "As for Alice, (she) thought that, even though it was an empty jar, dropping it downward would be bad."},
+      {"type": "text", "text": "**First, 空っぽのびんでも. で here is the て-form of だ**, and も is the additive, inclusive twin of は. So で is (it) was (an empty jar), and **でも is even though it was an empty jar.**"},
+      {"type": "text", "text": "**も can mean as much as:** 一万円もかかった, (it) cost as much as ten thousand yen. **でも is something like as much as it was an empty jar: even though it was.**"},
+      {"type": "text", "text": "Next, おとす: **drop. It's other-move (the す ending of lesson 15); おちる, fall, is the self-move one.** We don't drop ourselves; we drop something else."},
+      {"type": "text", "text": "**下へ: へ is the other targeting particle. It's close to に, but へ points more to the direction than to a target.** We aren't dropping the jar onto anything, like テーブルの下. She looked and couldn't see much: **she'd only drop it downward, so 下に wouldn't be right here.**"}
     ]},
-    {"title": "ても: even if, even though", "blocks": [
-      {"type": "text", "text": "も says \"even as far as that\". 雨が降っても means \"even going as far as rain\". The result that follows is simply not stopped by it, and it can be good or bad. A handy picture: ても is \"as much as\" (even that far, it is still fine). This is the same も that appears in でも, where で is the て-form of だ."},
-      {"type": "example", "jp": "寒くても散歩に行く。", "en": "Even though it is cold, I go for a walk."},
-      {"type": "example", "jp": "空っぽの箱でも、重い。", "en": "Even an empty box is heavy."}
+    {"title": "ても: as much as", "train": "s3", "blocks": [
+      {"type": "text", "text": "**We also use ても to ask permission.** ケーキを食べてもいい? Is it all right if I eat the cake?"},
+      {"type": "text", "text": "**Literally: if I go as far as eating the cake, will that be all right?** That's the as much as of も."}
     ]},
-    {"title": "Asking permission", "blocks": [
-      {"type": "text", "text": "Turn ても into a question and you have permission: \"even if I did that, would it be fine?\""},
-      {"type": "example", "jp": "ここに座ってもいいですか。", "en": "May I sit here?"}
+    {"title": "ては: as little as", "train": "s2", "blocks": [
+      {"type": "text", "text": "In the Alice sentence, right after でも, we get **おとしては: the て-form + は.** We know も and は are opposite twins. **も is the adding, including particle; は is the subtracting, excluding one. So ても means as much as, and ては means as little as.**"},
+      {"type": "text", "text": "**We tend to use ても in positive settings**: if I do as much as this, will it be all right? **We use ては in negative, forbidding settings**: don't do even as little as that."},
+      {"type": "train", "sentence": "s4"},
+      {"type": "text", "text": "So we often say **ては + だめ: doing that is no good.** おとしては悪い is the same: even as little as dropping it would be bad."},
+      {"type": "text", "text": "**The point isn't that dropping is small or eating cake is big.** We can go as far as eating the cake, that's fine; **but don't even think about dropping the jar.** That's right out of the question."},
+      {"type": "example", "jp": "わらっちゃだめ!", "en": "Don't laugh! Even as little as laughing is no good."},
+      {"type": "text", "text": "**This forbidding ては is very often squeezed into ちゃ.**"}
     ]},
-    {"title": "ては: that would be a problem", "blocks": [
-      {"type": "text", "text": "は narrows things down: **\"as soon as you do just this\"**. A handy picture: ては is \"as little as\" (even just that much is bad). The result tends to be **unwelcome**: a ban, a complaint, a trouble."},
-      {"type": "example", "jp": "雨が降っては遠足に行けない。", "en": "If it rains, we cannot go on the trip (and that is a nuisance)."},
-      {"type": "example", "jp": "ここで泣いては恥ずかしい。", "en": "It would be embarrassing to cry here."},
-      {"type": "example", "jp": "ここで寝てはだめだよ。", "en": "You mustn't sleep here."},
-      {"type": "text", "text": "Because it is so often used to forbid, casual speech squeezes ては into **ちゃ** (and では into **じゃ**)."},
-      {"type": "example", "jp": "ここで寝ちゃだめだよ。", "en": "You mustn't sleep here. (casual)"},
-      {"type": "keypoints", "items": ["**て-form + も**: even if / even though, any kind of result.", "**て-form + もいい**: permission.", "**て-form + は**: when that happens, trouble; often forbids.", "**ては → ちゃ**, **では → じゃ** in casual speech."]}
+    {"title": "ては between two clauses", "train": "s5", "blocks": [
+      {"type": "text", "text": "**ては can also join two clauses, and then it says the second one is unwanted, a bad result.**"},
+      {"type": "text", "text": "We know て alone can join two sentences: 雨が降って公園に行けない, it's raining and we can't go to the park. **That says we can't go because of the rain, but not whether we're happy about it. With ては, the result is unpleasant, unwanted.**"},
+      {"type": "train", "sentence": "s8"},
+      {"type": "text", "text": "**This comes from the excluding nature of は.** パンを食べた is I ate bread. **パンは食べた often means I ate bread, but not something else.** And パンは食べなかった often means I didn't eat bread, but I did eat something else."},
+      {"type": "text", "text": "So 雨が降っては公園に行けない could once mean just because it's raining, we can't go. **Now it means more: unfortunately, because it's raining, we can't go.**"},
+      {"type": "train", "sentence": "s7"},
+      {"type": "text", "text": "**Again the は marks a bad result. ては links two complete clauses and says the second follows, unfortunately, from the first.**"}
+    ]},
+    {"title": "ても and でも between two clauses", "train": "s6", "blocks": [
+      {"type": "text", "text": "**ても joining two clauses doesn't say the result is bad or good. It says the result is unexpected, a contrast to the first.** Even though it's raining (as much as it's raining), we're going to the park."},
+      {"type": "text", "text": "**That's really the same job as でも at the start of a sentence, translated, quite rightly, as but.** でも folds up everything that went before into で, the て-form of だ: **that all happened. Then も adds the even though, the as much as.**"},
+      {"type": "example", "jp": "でも、びんは空っぽだった。", "en": "But (even though all that was so), as for the jar, (it) was empty."},
+      {"type": "text", "text": "**The difference in structure: in 降っても, ても belongs to 降る alone; でも wraps up a whole sentence.** In practice the meaning is nearly the same."}
+    ]},
+    {"title": "What Alice thought", "blocks": [
+      {"type": "example", "jp": "アリスは空っぽのびんでも下へおとしては悪いと思った。", "en": "As for Alice, (she) thought that, even though it was an empty jar, dropping it downward would be bad."},
+      {"type": "text", "text": "It's a bit more complex than it looks, but easy to understand, and it gives us a key to much longer sentences later. **The core is at the start and the end: the whole sentence tells us what Alice thought. アリスは (∅が) 思った.**"},
+      {"type": "text", "text": "**Inside are two topic-comment structures.** The first topic: (∅が) 空っぽのびんでも, even though it's an empty jar. **Its comment is itself a topic-comment: 下へおとしては悪い, as for dropping it, that would be bad.**"},
+      {"type": "text", "text": "**Then と bundles up the whole double structure into something like a noun, and we hand it to Alice as her thought, 思った.**"},
+      {"type": "text", "text": "When we read Japanese, we don't think \"as for\" at every は or も: the English is far heavier than the little particles. **We don't translate except when we need to, to explain or to understand. We take Japanese as it is: that's learning Japanese, not just learning about it.**"},
+      {"type": "keypoints", "title": "Remember", "items": ["も adds and includes, は subtracts and excludes: ても is as much as, ては is as little as.", "でも after a noun: で, the て-form of だ, + も. 空っぽのびんでも: even though it was an empty jar.", "Permission: 食べてもいい? If I go as far as eating, is it all right?", "Forbidding: 食べてはだめ, don't even do that. Casually, ては becomes ちゃ (では becomes じゃ).", "ては joining clauses: the second is an unwanted result. 雨が降っては公園に行けない.", "ても joining clauses: the second is unexpected, a contrast. 雨が降っても公園に行く. でも, but, does the same for a whole sentence.", "へ points a direction; に points a target. 下へおとす: drop it downward."]}
     ]}
   ],
   "questions": [
-    {"id": 20, "type": "choice", "instruction": "Fill the gap", "prompt": "雨が降っ＿＿、出かけます。", "options": ["ては", "ちゃ", "ても", "のに"], "answer": 2, "note": "ても: even if, and the result goes ahead.", "en": "Even if it rains, I will go out."},
-    {"id": 21, "type": "choice", "instruction": "Fill the gap", "prompt": "このペンを使っ＿＿いいですか。", "options": ["ても", "ては", "ちゃ", "たら"], "answer": 0, "note": "て-form + もいい asks permission.", "en": "May I use this pen?"},
-    {"id": 22, "type": "choice", "instruction": "Fill the gap", "prompt": "ここでたばこをすっ＿＿いけません。", "options": ["ても", "たり", "ながら", "ては"], "answer": 3, "note": "て-form + はいけません forbids.", "en": "You must not smoke here."},
-    {"id": 23, "type": "choice", "instruction": "Fill the gap (casual)", "prompt": "ここで走っ＿＿だめだよ。", "options": ["ても", "ちゃ", "じゃ", "たら"], "answer": 1, "note": "ては shortens to ちゃ.", "en": "You mustn't run here."},
-    {"id": 24, "type": "choice", "instruction": "Fill the gap (casual)", "prompt": "ここで遊ん＿＿だめだよ。", "options": ["ちゃ", "じゃ", "ても", "ては"], "answer": 1, "note": "では shortens to じゃ after ん.", "en": "You mustn't play here."},
-    {"id": 25, "type": "choice", "instruction": "Fill the gap", "prompt": "寒く＿＿、窓を開けた。", "options": ["ては", "ちゃ", "たら", "ても"], "answer": 3, "note": "ても: even though; the result is not stopped.", "en": "Even though it was cold, I opened the window."},
-    {"id": 26, "type": "choice", "instruction": "Fill the gap", "prompt": "日曜日＿＿、仕事があります。", "options": ["でも", "ても", "では", "には"], "answer": 0, "note": "Noun + でも: even on.", "en": "Even on Sunday I have work."},
-    {"id": 27, "type": "choice", "instruction": "What does this say?", "prompt": "ここで食べてはいけません。", "options": ["You may eat here", "You should eat here", "Eating here is not allowed", "Please eat here"], "answer": 2, "note": "て-form + はいけない forbids.", "en": "You must not eat here."},
-    {"id": 28, "type": "choice", "instruction": "What does this say?", "prompt": "あしたは休んでもいいです。", "options": ["You must take tomorrow off", "You must not rest", "It is fine to take tomorrow off", "I never rest"], "answer": 2, "note": "て-form + もいい gives permission.", "en": "You may take tomorrow off."},
-    {"id": 29, "type": "choice", "instruction": "Which part gives the \"that would be bad\" feel?", "prompt": "〜ては", "options": ["The は after the て-form", "The て-form itself", "The verb stem", "The も"], "answer": 0, "note": "は draws a line: \"as soon as you do just this\"."},
-    {"id": 30, "type": "choice", "instruction": "Which means \"even if it is big\"?", "prompt": "", "options": ["大きくては", "大きくなら", "大きくで", "大きくても"], "answer": 3, "note": "い-adjective く + ても."},
-    {"id": 31, "type": "choice", "instruction": "True or false?", "prompt": "ても can be followed by a good or a bad result.", "options": ["True", "False"], "answer": 0, "note": "も says \"even as far as that\"; the result is not stopped."},
-    {"id": 32, "type": "choice", "instruction": "True or false?", "prompt": "Casual speech squeezes the ending that points at unwelcome results into ちゃ.", "options": ["True", "False"], "answer": 0, "note": "ては → ちゃ, では → じゃ."},
-    {"id": 33, "type": "tap", "instruction": "Tap the part that makes it a permission question", "options": ["この部屋で", "食べても", "いいですか"], "answer": 1, "note": "て-form + も + いいですか.", "en": "May I eat in this room?"},
-    {"id": 34, "type": "tap", "instruction": "Tap the casual contraction", "options": ["教室で", "食べちゃ", "だめですよ"], "answer": 1, "note": "食べては → 食べちゃ.", "en": "You mustn't eat in the classroom."},
-    {"id": 35, "type": "tap", "instruction": "Tap the word that means \"even when it rains\"", "options": ["雨でも", "友達は", "来た"], "answer": 0, "note": "雨でも: even when it is rainy.", "en": "Even though it rained, my friend came."},
-    {"id": 36, "type": "order", "instruction": "Build the sentence", "prompt": "May I open the window?", "options": ["窓を", "開けても", "いいですか"], "note": "て-form + もいいですか.", "en": "May I open the window?"},
-    {"id": 37, "type": "order", "instruction": "Build the sentence", "prompt": "Even if it rains, I will go on foot.", "options": ["雨が降っても", "歩いて", "行きます"], "note": "ても: the result goes ahead anyway.", "en": "Even if it rains, I will go on foot."},
-    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "You mustn't cry here.", "options": ["ここで", "泣いちゃ", "だめだよ"], "note": "ては → ちゃ in casual speech.", "en": "You mustn't cry here."},
-    {"id": 39, "type": "choice", "instruction": "Which is the casual form of 食べては?", "prompt": "", "options": ["食べじゃ", "食べちゃ", "食べても", "食べって"], "answer": 1, "note": "After a て ending, ては becomes ちゃ."},
-    {"id": 40, "type": "choice", "instruction": "Which is the casual form of 読んでは?", "prompt": "", "options": ["読んちゃ", "読んじゃ", "読んでちゃ", "読みちゃ"], "answer": 1, "note": "After a で ending, では becomes じゃ."},
-    {"id": 41, "type": "choice", "instruction": "Which says \"Even if I study, I do not understand\"?", "prompt": "", "options": ["勉強しては分からない", "勉強しにも分からない", "勉強してが分からない", "勉強しても分からない"], "answer": 3, "note": "ても: even if; the result is not stopped."},
-    {"id": 42, "type": "choice", "instruction": "Which sentence sounds like a complaint?", "prompt": "", "options": ["雨が降っては、困る。", "雨が降っても、行く。", "雨が降って、うちにいた。"], "answer": 0, "note": "ては points at an unwelcome result."}
+    {"id": 43, "type": "train", "instruction": "Build the train", "sentence": "s3", "distractors": [{"role": "flag", "text": "食べて", "particle": "は"}, {"role": "b", "text": "だめ", "engine": "copula"}], "note": "Asking permission: ても + いい."},
+    {"id": 44, "type": "train", "instruction": "Build the train", "sentence": "s4", "distractors": [{"role": "flag", "text": "食べて", "particle": "も"}, {"role": "b", "text": "いい", "engine": "adjective"}], "note": "Forbidding: ては + だめ."},
+    {"id": 45, "type": "train", "instruction": "Build the train", "sentence": "s5", "distractors": [{"role": "flag", "text": "降って", "particle": "も"}, {"role": "b", "text": "行く", "engine": "verb"}], "note": "An unwanted result: 降っては ... 行けない."},
+    {"id": 46, "type": "train", "instruction": "Build the train", "sentence": "s6", "distractors": [{"role": "flag", "text": "降って", "particle": "は"}, {"role": "b", "text": "行けない", "engine": "adjective"}], "note": "A contrasting result: 降っても ... 行く."},
+    {"id": 47, "type": "train", "instruction": "Build the train", "sentence": "s7", "distractors": [{"role": "white", "text": "母", "particle": "が"}, {"role": "flag", "text": "けんかして", "particle": "も"}], "note": "The quarrel, then the unwanted result: got scolded."},
+    {"id": 48, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s3", "blank": {"segment": 1, "part": "particle"}, "options": ["も", "は"], "answer": 0, "why": {"は": "ては forbids: even as little as that. Asking permission, if I go as far as eating, uses ても."}, "note": "May I?: てもいい."},
+    {"id": 49, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s4", "blank": {"segment": 0, "part": "particle"}, "options": ["は", "も"], "answer": 0, "why": {"も": "ても is as much as, for positive settings. Forbidding, don't even do that, uses ては."}, "note": "Don't: てはだめ."},
+    {"id": 50, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s5", "blank": {"segment": 1, "part": "particle"}, "options": ["は", "も"], "answer": 0, "why": {"も": "ても marks an unexpected result. Not going because of rain is expected, and unwanted: ては."}, "note": "An unwanted result: ては."},
+    {"id": 51, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s6", "blank": {"segment": 1, "part": "particle"}, "options": ["も", "は"], "answer": 0, "why": {"は": "ては marks an unwanted result. Going to the park anyway is a contrast: ても."}, "note": "Even though: ても."},
+    {"id": 52, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s7", "blank": {"segment": 1, "part": "particle"}, "options": ["は", "も"], "answer": 0, "why": {"も": "ても would say I got scolded even though I quarreled: a contrast. Getting scolded is the unfortunate result: ては."}, "note": "The second clause is a bad result."},
+    {"id": 53, "type": "gap", "instruction": "Which particle completes the sentence?", "sentence": "s2", "blank": {"segment": 0, "part": "particle"}, "options": ["へ", "に"], "answer": 0, "why": {"に": "に points to a target, like テーブルの下に. She'd only drop it downward, in a direction: へ."}, "note": "へ: the direction."},
+    {"id": 54, "type": "unmask", "instruction": "Looking out at the rain, someone says:", "sentence": "s5", "options": ["We, the speaker and friends", "The rain", "The park"], "answer": 0, "why": {"The rain": "The rain has its own が inside the first clause. The one who can't go is the zero.", "The park": "The park takes に: it's where we'd go."}, "note": "(We) can't go."},
+    {"id": 55, "type": "unmask", "instruction": "Telling a friend about yesterday, someone says:", "sentence": "s7", "options": ["I, the speaker", "My mother", "My sister"], "answer": 0, "why": {"My mother": "母に is the source: she did the scolding.", "My sister": "妹と: the sister is the one I quarreled with."}, "note": "I got scolded."},
+    {"id": 20, "type": "choice", "instruction": "Fill the gap", "prompt": "雨が降っ＿＿、出かけます。", "en": "Even though it rains, (I) will go out.", "options": ["ては", "ちゃ", "ても", "のに"], "answer": 2, "why": {"ては": "ては marks an unwanted result. Going out anyway is a contrast.", "ちゃ": "ちゃ is the short ては: forbidding or unwanted.", "のに": "のに isn't a て-form ending; it would need 降るのに."}, "note": "Even though: ても."},
+    {"id": 21, "type": "choice", "instruction": "Fill the gap", "prompt": "このペンを使っ＿＿いいですか。", "en": "Going as far as using this pen, is (it) all right? May I use this pen?", "options": ["ても", "ては", "ちゃ", "たら"], "answer": 0, "why": {"ては": "ては forbids. Asking permission uses ても.", "ちゃ": "ちゃ is the short ては: forbidding.", "たら": "たら is a conditional we haven't met; permission is てもいい."}, "note": "May I?: てもいい."},
+    {"id": 22, "type": "choice", "instruction": "Fill the gap", "prompt": "ここでたばこをすっ＿＿いけません。", "en": "Smoking here, even as little as that, won't do.", "options": ["ても", "たり", "ながら", "ては"], "answer": 3, "why": {"ても": "ても is for positive settings: てもいい. Forbidding uses ては.", "たり": "たり lists actions, it doesn't forbid.", "ながら": "ながら is while doing."}, "note": "Forbidding: てはいけない."},
+    {"id": 23, "type": "choice", "instruction": "Fill the gap (casual)", "prompt": "ここで走っ＿＿だめだよ。", "en": "Don't run here!", "options": ["ても", "ちゃ", "じゃ", "たら"], "answer": 1, "why": {"ても": "ても is as much as. Forbidding is ては, casually ちゃ.", "じゃ": "じゃ is the short では, after a て-form that ends in で (遊んで). 走って ends in て.", "たら": "たら is a conditional, not forbidding."}, "note": "ては → ちゃ."},
+    {"id": 24, "type": "choice", "instruction": "Fill the gap (casual)", "prompt": "ここで遊ん＿＿だめだよ。", "en": "Don't play here!", "options": ["ちゃ", "じゃ", "ても", "ては"], "answer": 1, "why": {"ちゃ": "遊ぶ has a て-form ending in で: 遊んで. では squeezes into じゃ.", "ても": "ても is as much as; and it would need で: 遊んでも.", "ては": "遊ぶ's て-form is 遊んで, so it would be では, casually じゃ."}, "note": "では → じゃ."},
+    {"id": 25, "type": "choice", "instruction": "Fill the gap", "prompt": "寒く＿＿、窓を開けた。", "en": "Even though it was cold, (I) opened the window.", "options": ["ては", "ちゃ", "たら", "ても"], "answer": 3, "why": {"ては": "ては marks an unwanted result. Opening the window is a contrast.", "ちゃ": "ちゃ is the short ては.", "たら": "たら is a conditional we haven't met."}, "note": "A contrast: ても."},
+    {"id": 26, "type": "choice", "instruction": "Fill the gap", "prompt": "日曜日＿＿、仕事があります。", "en": "Even though it's Sunday, there is work.", "options": ["でも", "ても", "では", "には"], "answer": 0, "why": {"ても": "After a noun, the て-form of だ is で: でも.", "では": "では would exclude: on Sunday (as opposed to other days).", "には": "には is a target topic: as for Sunday."}, "note": "Noun + で + も: even though it is."},
+    {"id": 27, "type": "choice", "instruction": "What does this say?", "prompt": "ここで食べてはいけません。", "en": "Eating here, even as little as that, won't do.", "options": ["You may eat here", "You should eat here", "Eating here is not allowed", "Please eat here"], "answer": 2, "why": {"You may eat here": "That would be 食べてもいいです.", "You should eat here": "ては forbids.", "Please eat here": "That would be 食べてください."}, "note": "Forbidding: てはいけない."},
+    {"id": 28, "type": "choice", "instruction": "What does this say?", "prompt": "あしたは休んでもいいです。", "en": "As for tomorrow, even taking (it) off is all right.", "options": ["You must take tomorrow off", "You must not rest", "It is fine to take tomorrow off", "I never rest"], "answer": 2, "why": {"You must take tomorrow off": "てもいい gives permission; it doesn't order.", "You must not rest": "That would be 休んではいけない.", "I never rest": "てもいい is permission."}, "note": "Permission: てもいい."},
+    {"id": 29, "type": "choice", "instruction": "Which part gives the \"that would be bad\" feel?", "prompt": "", "options": ["The は after the て-form", "The て-form itself", "The verb stem", "The も"], "answer": 0, "why": {"The て-form itself": "て alone just joins; it doesn't say good or bad.", "The verb stem": "The stem carries the action, not the feeling.", "The も": "も is as much as: permission or contrast."}, "note": "は excludes: as little as."},
+    {"id": 30, "type": "choice", "instruction": "Which means \"even if it is big\"?", "prompt": "", "options": ["大きくては", "大きくなら", "大きくで", "大きくても"], "answer": 3, "why": {"大きくては": "ては would say being big is bad.", "大きくなら": "なら doesn't follow the く form.", "大きくで": "An い-adjective's て-form is 大きくて, not 大きくで."}, "note": "い-adjective て-form + も."},
+    {"id": 31, "type": "choice", "instruction": "True or false?", "prompt": "Joining two clauses, ても can lead to a good or a bad result.", "options": ["True", "False"], "answer": 0, "why": {"False": "ても says the result is unexpected, a contrast. It doesn't say good or bad."}, "note": "ても: unexpected, not good or bad."},
+    {"id": 32, "type": "choice", "instruction": "True or false?", "prompt": "Casual speech often shortens the forbidding ては.", "options": ["True", "False"], "answer": 0, "why": {"False": "It does: ては becomes ちゃ, and では becomes じゃ."}, "note": "ては → ちゃ, では → じゃ."},
+    {"id": 39, "type": "choice", "instruction": "Which is the casual form of 食べては?", "prompt": "", "options": ["食べじゃ", "食べちゃ", "食べても", "食べって"], "answer": 1, "why": {"食べじゃ": "じゃ is for では. 食べて ends in て: ちゃ.", "食べても": "That's ても, a different ending.", "食べって": "That isn't a form of 食べる."}, "note": "ては → ちゃ."},
+    {"id": 40, "type": "choice", "instruction": "Which is the casual form of 読んでは?", "prompt": "", "options": ["読んちゃ", "読んじゃ", "読んでちゃ", "読みちゃ"], "answer": 1, "why": {"読んちゃ": "読んで ends in で, so では becomes じゃ.", "読んでちゃ": "で and は together become じゃ.", "読みちゃ": "The て-form of 読む is 読んで."}, "note": "では → じゃ."},
+    {"id": 41, "type": "choice", "instruction": "Which says \"Even if I study, I do not understand\"?", "prompt": "", "options": ["勉強しては分からない", "勉強しにも分からない", "勉強してが分からない", "勉強しても分からない"], "answer": 3, "why": {"勉強しては分からない": "ては makes it an unwanted result, not even though.", "勉強しにも分からない": "Even though takes the て-form: しても.", "勉強してが分からない": "が doesn't follow the て-form here."}, "note": "Even though: ても."},
+    {"id": 42, "type": "choice", "instruction": "Which sentence sounds like a complaint?", "prompt": "", "options": ["雨が降っては、困る。", "雨が降っても、行く。", "雨が降って、うちにいた。"], "answer": 0, "why": {"雨が降っても、行く。": "ても is a contrast: going anyway.", "雨が降って、うちにいた。": "て alone doesn't say whether we're happy about it."}, "note": "ては: an unwanted result."},
+    {"id": 33, "type": "tap", "instruction": "Tap the part that makes it a permission question", "options": ["この部屋で", "食べても", "いいですか"], "answer": 1, "en": "Going as far as eating in this room, is (it) all right?", "note": "ても: as much as."},
+    {"id": 34, "type": "tap", "instruction": "Tap the casual contraction", "options": ["教室で", "食べちゃ", "だめですよ"], "answer": 1, "en": "Don't eat in the classroom!", "note": "食べちゃ = 食べては."},
+    {"id": 35, "type": "tap", "instruction": "Tap the word that means \"even though it was rain\"", "options": ["雨でも", "友達は", "来た"], "answer": 0, "en": "Even though it was raining, as for my friend, (she) came.", "note": "Noun + でも."},
+    {"id": 36, "type": "order", "instruction": "Build the sentence", "prompt": "May I open the window?", "en": "May I open the window?", "options": ["窓を", "開けても", "いいですか"], "note": "てもいい: permission."},
+    {"id": 37, "type": "order", "instruction": "Build the sentence", "prompt": "Even if it rains, (I) will go on foot.", "en": "Even if it rains, (I) will go on foot.", "options": ["雨が降っても", "歩いて", "行きます"], "note": "ても: a contrast."},
+    {"id": 38, "type": "order", "instruction": "Build the sentence", "prompt": "Don't cry here!", "en": "Don't cry here!", "options": ["ここで", "ないちゃ", "だめだよ"], "note": "ないて + は → ないちゃ."}
   ]
 }
