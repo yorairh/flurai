@@ -1,35 +1,45 @@
 {
   "id": 510,
-  "format": 1,
+  "format": 2,
   "number": "51",
   "kind": "note",
-  "title": "Note: reading a ghost story, part 1",
-  "summary": "The first sentences of an original ghost story, read with the structure from the earlier lessons: a sentence that ends in a noun, and one very long describer.",
+  "title": "How to Read a Japanese 怪談 (Ghost Story)",
+  "summary": "A first plunge into a ghost story (怪談), one sentence at a time. Japanese has no word for it, so a story opens with それは. Look at the end first: a sentence can end on a bare noun with the copula dropped. Everything before that noun is one long describer: modification mania.",
   "video": "https://www.youtube.com/watch?v=uO1rHcwjADA",
+  "source": "51-how-to-read-a-japanese-怪談-かいだん-ghost-story.md",
   "sentences": {
-    "s1": {"segments": [{"role": "flag", "text": "それ", "particle": "は", "label": "it"}, {"role": "whiteEngine", "text": "美咲が友達の家の鍋パーティーに参加した", "label": "one long describer"}, {"role": "b", "text": "雪の夜", "engine": "verb", "label": "noun + (だ)"}], "jp": "それは、美咲が友達の家の鍋パーティーに参加した、雪の夜。", "caption": "The describer hangs on 夜."}
+    "s1": {"segments": [{"role": "flag", "text": "それ", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, that night"}, {"role": "white", "text": "美咲", "particle": "が"}, {"role": "white", "text": "友達のアパート", "particle": "で"}, {"role": "whiteEngine", "text": "開かれた"}, {"role": "white", "text": "飲み会", "particle": "に"}, {"role": "whiteEngine", "text": "参加した"}, {"role": "b", "text": "雪の夜", "engine": "copula", "label": "(だ) dropped"}], "gloss": "As for that, (∅が) Misaki-が at-friend's-apartment held drinking-party-に took-part snowy night (=).", "en": "It was a snowy night, when Misaki took part in a drinking party held at a friend's apartment."},
+    "s2": {"segments": [{"role": "a", "text": "美咲", "particle": "が"}, {"role": "white", "text": "友達のアパート", "particle": "で"}, {"role": "whiteEngine", "text": "開かれた"}, {"role": "white", "text": "飲み会", "particle": "に"}, {"role": "b", "text": "参加した", "engine": "verb"}], "gloss": "Misaki-が at-friend's-apartment held drinking-party-に took part.", "en": "Misaki took part in a drinking party held at a friend's apartment."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "This is a guided reading of a short ghost story (怪談) written for FluRai. Instead of teaching a new rule, it shows how to approach real material: stop at every sentence and ask what it is made of. The story continues over three notes. Here are its first sentences."}
+    {"title": "Real Japanese, one sentence at a time", "blocks": [
+      {"type": "text", "text": "**Time to flex our muscles on some real Japanese: a 怪談 (かいだん), a scary story.** It takes a few notes, because we'll break down every sentence and look at each problem as we meet it. **The aim is to be able to do this yourself with real Japanese material.**"},
+      {"type": "text", "text": "**The original lesson reads a story by a Japanese partner channel. That story isn't ours to copy, so here we read our own:** a short ghost story about Misaki on a snowy night, built with the same structures, met in the same order."},
+      {"type": "example", "jp": "それは、美咲が友達のアパートで開かれた飲み会に参加した、雪の夜。", "en": "It was a snowy night, when Misaki took part in a drinking party held at a friend's apartment."},
+      {"type": "text", "text": "**One sentence. It has a lot in it.**"}
     ]},
-    {"title": "The story so far", "blocks": [
-      {"type": "text", "text": "Here is what has happened in the story so far, in a few short lines."},
-      {"type": "example", "jp": "それは、美咲が友達の家の鍋パーティーに参加した、雪の夜。", "en": "It was the snowy night when Misaki took part in the hot-pot party at her friend's house."},
-      {"type": "example", "jp": "パーティーが終わると、美咲は一人で駅へ向かった。", "en": "When the party ended, Misaki set out for the station alone."},
-      {"type": "example", "jp": "雪が静かに降っていた。", "en": "The snow was falling quietly."},
-      {"type": "example", "jp": "道の先に、古くて小さな家があった。", "en": "Ahead on the road there was an old, small house."},
-      {"type": "example", "jp": "窓の中に、白い顔があった。", "en": "In the window there was a white face."}
+    {"title": "それは: there is no it", "blocks": [
+      {"type": "text", "text": "**それは is rather like English it was.** Stories, ghost stories most of all, often begin this way: it was a dark and stormy night..."},
+      {"type": "text", "text": "**So why それは, which means that is, or that was, rather than it was? Because Japanese has no visible word for it.** The job English gives to it is always done in Japanese by the zero pronoun."},
+      {"type": "text", "text": "**This is one of the fundamental keys to Japanese.** There are pronouns for me, you, they, she and he, though the zero is used in their place more often than not. **But for the plain neutral it, there's no word at all.** So when we want to make a topic of what English calls it, we use the slightly more definite that: **それは.**"}
     ]},
-    {"title": "A sentence that ends in a noun", "blocks": [
-      {"type": "text", "text": "The first sentence ends on a bare noun, 雪の夜. A noun at the end is an A-is-B sentence with the copula だ dropped, which is common in casual narration. So それは … 雪の夜 is \"It was the snowy night ...\". (それ is \"that\": it points at something the listener is about to learn.)"}
+    {"title": "Glance at the end", "blocks": [
+      {"type": "text", "text": "**Listening, we'd work through piece by piece,** and that's not hard. **With the text in front of us, there's a shortcut: glance at the end,** because it tells us where this complicated-looking sentence is going. (Don't read whole sentences backward, though.)"},
+      {"type": "text", "text": "**The engine always comes at the end,** perhaps followed by a sentence ender or two. **And this sentence ends in 夜: night. A noun.**"},
+      {"type": "text", "text": "**A noun at the end means an A is B sentence whose copula, だ or です, has been dropped.** That happens fairly often in casual speech, the kind we'd use at a sleepover telling 怪談 to each other. We'll see other things dropped in this story too."},
+      {"type": "text", "text": "**それは sets the topic, and it's also the subject: それは (∅が) ... 夜. It was... night.** Strictly, we don't even know it was: the copula carries the tense (だった, でした), and it's gone. **But this is setting the scene of a story, so it's an it was statement.**"}
     ]},
-    {"title": "Modification mania", "blocks": [
-      {"type": "text", "text": "Everything between それは and 夜 is one long describer. It has its own carriage, 美咲が, and its own engine, 参加した. But the engine is inside a describer, and it stands in front of a noun. So the whole stretch only tells you which night."},
-      {"type": "train", "sentence": "s1"},
-      {"type": "text", "text": "When you meet a long sentence, look at its end first. Here it ends in a noun, so everything before it describes that noun. Read the rest backwards from there."},
-      {"type": "keypoints", "items": ["Work through the story one sentence at a time.", "A sentence can end in a bare noun: the copula だ is dropped.", "A long stretch in front of a noun is one describer, even when it holds its own carriage and engine.", "Listen first, then analyze, then listen again."]},
-      {"type": "text", "text": "Part 2 continues the same story."}
+    {"title": "Modification mania", "train": "s2", "blocks": [
+      {"type": "text", "text": "**Between それは and 夜 sits a complete logical sentence.** And it's built, as we saw in the word order lessons (46 and 47), by modifying each element in turn. **Modification mania!**"},
+      {"type": "text", "text": "**Its A-car is 美咲が; its engine is した, did. 参加した, participation-did: took part.** Everything else modifies 参加した."},
+      {"type": "text", "text": "**飲み会 is a drinking party. 飲み is the い-stem, the noun form, of 飲む, drink,** put together with 会, a meeting or party."},
+      {"type": "text", "text": "**Everything before 飲み会 modifies it: 友達のアパートで開かれた飲み会, a drinking party held at a friend's apartment.** 開かれた is the receptive of 開く, open or hold (lesson 13): the party received the holding. With に, it's where Misaki went to take part."}
+    ]},
+    {"title": "Which night?", "train": "s1", "blocks": [
+      {"type": "text", "text": "**And that whole logical clause, Misaki took part in a drinking party held at a friend's apartment, is a modifier for 夜.** It tells us which night."},
+      {"type": "text", "text": "**It was the snowy night when Misaki took part in a drinking party held at a friend's apartment.** Not how English builds a sentence, but with what we know of Japanese, it all makes good sense."},
+      {"type": "text", "text": "**It sets the scene: the night it happened, filled in with the details that will matter as the story moves on.** That took a while for one sentence, but it's worth going into in detail. The next sentences go faster."},
+      {"type": "keypoints", "title": "Remember", "items": ["Japanese has no word for it: the zero does its job, and as a topic we say それは.", "Glance at the end: the engine is there.", "A sentence can end in a bare noun: an A is B sentence with だ dropped, common in casual telling.", "Without the copula there's no tense; a story's opening tells us it was.", "Everything before that noun can be one long describer, with its own A-car and engine.", "飲み会: 飲み (the い-stem of 飲む, a noun) + 会."]}
     ]}
   ]
 }

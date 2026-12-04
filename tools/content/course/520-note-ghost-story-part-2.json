@@ -1,41 +1,57 @@
 {
   "id": 520,
-  "format": 1,
+  "format": 2,
   "number": "52",
   "kind": "note",
-  "title": "Note: reading a ghost story, part 2",
-  "summary": "The story continues: noticing something, a verb that joins two clauses, and a sudden but.",
+  "title": "In-Depth Japanese Sentence Analysis in Real Native Context",
+  "summary": "The ghost story goes on. A time statement with 後; 忘れてきた, left behind; ことに気づいた, and why it's に: 気づく is spirit-stick, and what the spirit sticks to is a target. Then the い-stem joining two clauses, a present-tense moment, ところが, 鍵は掛かっていなかった, and そのまま.",
   "video": "https://www.youtube.com/watch?v=I38yhYh4Lfg",
+  "source": "52-in-depth-japanese-sentence-analysis-in-real-native-context.md",
   "sentences": {
-    "s1": {"segments": [{"role": "flag", "text": "美咲", "particle": "は", "unseen": true, "label": "unseen"}, {"role": "white", "text": "道を間違えたこと", "particle": "に", "label": "what she noticed"}, {"role": "b", "text": "気づいた", "engine": "verb", "label": "noticed"}], "jp": "道を間違えたことに気づいた。", "caption": "(She) noticed that she had gone the wrong way."}
+    "s1": {"segments": [{"role": "white", "text": "飲み会が終わった後"}, {"role": "flag", "text": "美咲", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "she, Misaki"}, {"role": "white", "text": "駅", "particle": "に"}, {"role": "linked", "text": "向かって"}, {"role": "white", "text": "しばらく"}, {"role": "white", "text": "雪の中", "particle": "を"}, {"role": "b", "text": "歩いていた", "engine": "verb"}], "gloss": "Drinking-party-ended after, as for Misaki, (∅が) station-に heading, for a while snow-inside-を was walking.", "en": "After the drinking party ended, Misaki headed for the station and walked through the snow for a while."},
+    "s2": {"segments": [{"role": "white", "text": "ふと"}, {"role": "zero", "particle": "が", "stands": "she, Misaki"}, {"role": "white", "text": "友達の部屋", "particle": "に"}, {"role": "white", "text": "マフラー", "particle": "を"}, {"role": "whiteEngine", "text": "忘れてきた"}, {"role": "white", "text": "こと", "particle": "に"}, {"role": "b", "text": "気づいた", "engine": "verb"}], "gloss": "Suddenly, (∅が) friend's-room-に scarf-を forgot-came thing-に spirit-stuck.", "en": "Suddenly she realized she had left her scarf in her friend's room."},
+    "s3": {"segments": [{"role": "flag", "text": "美咲", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "she, Misaki"}, {"role": "linked", "text": "引き返し"}, {"role": "white", "text": "友達の部屋", "particle": "に"}, {"role": "linked", "text": "戻って"}, {"role": "white", "text": "呼び鈴", "particle": "を"}, {"role": "b", "text": "押す", "engine": "verb"}], "gloss": "As for Misaki, (∅が) turning back, friend's-room-に returning, call-bell-を presses.", "en": "Misaki turns back, returns to her friend's room and presses the bell."},
+    "s4": {"segments": [{"role": "plain", "text": "ところが"}, {"role": "a", "text": "返事", "particle": "が"}, {"role": "b", "text": "ない", "engine": "adjective"}], "gloss": "At that point, but: reply-が is-not.", "en": "But there's no answer."},
+    "s5": {"segments": [{"role": "linked", "text": "ドアノブを回すと"}, {"role": "flag", "text": "鍵", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, the lock"}, {"role": "b", "text": "掛かっていなかった", "engine": "adjective"}], "gloss": "When (she) turns the doorknob, as for the key, (∅が) was not in a hooked state.", "en": "When she turned the doorknob, it wasn't locked."},
+    "s6": {"segments": [{"role": "flag", "text": "美咲", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "she, Misaki"}, {"role": "white", "text": "そのまま"}, {"role": "white", "text": "中", "particle": "に"}, {"role": "b", "text": "入った", "engine": "verb"}], "gloss": "As for Misaki, (∅が) in-that-unchanged-state inside-に entered.", "en": "Misaki went straight in, just like that."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "Part 2 of the ghost story. Misaki walks on, and something is wrong. Read each sentence first, then see what it teaches."}
+    {"title": "After the party", "train": "s1", "blocks": [
+      {"type": "text", "text": "**Back to the story, which the last note left after its first sentence.** Now we can go a little further, a little faster."},
+      {"type": "text", "text": "**飲み会が終わった後 is a time statement:** it sets the time of what we're about to hear. **Strictly it should be 後に, but in relaxed telling the に can drop.**"},
+      {"type": "text", "text": "**Then what happened: 美咲は駅に向かって、しばらく雪の中を歩いていた.** She headed for the station and walked through the snow for a while."}
     ]},
-    {"title": "The story so far", "blocks": [
-      {"type": "text", "text": "Here is what has happened in the story so far, in a few short lines."},
-      {"type": "example", "jp": "美咲は、駅への道を間違えたことに気づいた。", "en": "Misaki noticed that she had taken the wrong road to the station."},
-      {"type": "example", "jp": "美咲は立ち止まり、あたりを見回した。", "en": "Misaki stopped and looked around."},
-      {"type": "example", "jp": "ところが、さっきの古い家が、また目の前にあった。", "en": "But there was the old house from before, right in front of her again."},
-      {"type": "example", "jp": "戸が開いている。美咲は寒さのあまり、そのまま中に入った。", "en": "The door is open. From sheer cold, Misaki went straight inside."},
-      {"type": "example", "jp": "奥の部屋の戸を、ゆっくり押す。", "en": "She pushes the door of the back room, slowly."}
+    {"title": "Left behind: ことに気づいた", "train": "s2", "blocks": [
+      {"type": "text", "text": "**ふと: suddenly. 友達の部屋に: in her friend's room. マフラーを: her scarf.**"},
+      {"type": "text", "text": "**忘れてきた is 忘れる, forget, joined to 来る. 忘れてくる is literally forget-come:** coming away having forgotten it. **That is, leaving it behind.**"},
+      {"type": "text", "text": "**ことに気づいた: she realized that's what she'd done.** こと bundles everything before it into one noun: **leaving her scarf in her friend's room was the こと she now realized.**"},
+      {"type": "text", "text": "**So why ことに気づく, and not ことを気づく?** Textbooks say 気づく means realize. **In practice it means much the same, but its structure is different.** It's two words we know well: **気, spirit, mind, feelings, and 付く, stick, adhere. Spirit-stick:** our attention, our mind, sticks to something."}
     ]},
-    {"title": "気づく: what you notice is a target", "blocks": [
-      {"type": "text", "text": "気づく is 気 (spirit, attention) + 付く (to stick). Your attention sticks to something, so what you notice is a **target**, and it takes **に**, not を. The same idea is behind 気をつけて, \"be careful\". Here the thing noticed is a whole clause turned into a noun with こと."},
-      {"type": "train", "sentence": "s1"}
+    {"title": "What the spirit sticks to", "blocks": [
+      {"type": "text", "text": "**English realizes, makes real, a fact. In Japanese, our spirit sticks to a fact.**"},
+      {"type": "example", "jp": "気を付けてください。", "en": "Take care. (Literally: stick your spirit.)"},
+      {"type": "text", "text": "**A very common expression: 気を付けてください, translated take care. Literally, stick your spirit:** to your surroundings, to what you're doing. In other words, pay attention. **But take care is the better translation culturally:** pay attention sounds like an order, and that's not the feel of 気を付けて. Right in practice; not the same structure."},
+      {"type": "text", "text": "**Stick a poster to a wall: the poster is the direct object; the wall is the final target.** And final targets in Japanese are always marked with に. **Even the poster sticks to the wall, with no one doing it, is still to the wall.** The wall is the target of the sticking."},
+      {"type": "text", "text": "**So when our spirit sticks to something, that something is the target: に.** Textbooks say 気づく is a verb meaning realize that takes に, one of those random quirks you must learn case by case. **It isn't random at all.** Japanese doesn't go in for random irrationalities."},
+      {"type": "text", "text": "**And no verb takes a particle: only a noun can ever carry a logical particle.** Talk of verbs taking particles rests on the fallacy that particles change their job with the verb. **They never do.** The mistake comes from assuming a verb works like its nearest English one (as with the potential and adjectives of feeling, lesson 9). **That's why they're called logical particles.**"}
     ]},
-    {"title": "The い-stem joins clauses", "blocks": [
-      {"type": "text", "text": "In 立ち止まり、見回した, the first verb is in its い-stem (立ち止まる → 立ち止まり). The い-stem can join clauses in narration, a bit like the て-form but more written and brisk. Both verbs share the zero carriage."}
+    {"title": "Back to the room", "train": "s3", "blocks": [
+      {"type": "text", "text": "**引き返し is from 引き返す, turn back. It's the い-stem, and in narrative especially, the い-stem can work like the て-form to make the first clause of a compound sentence** (lesson 45)."},
+      {"type": "text", "text": "**友達の部屋に戻って呼び鈴を押す: she returns to her friend's room and presses the bell.** 呼び鈴 (よびりん): 呼ぶ is call, and 鈴 (りん) is the on-reading of 鈴 (すず), a small bell. **A call-bell: a doorbell.**"},
+      {"type": "text", "text": "**押す is present tense, inside a past-tense story.** As we've seen, Japanese narrative may do that for immediacy: **it's like a landing on the stairs, where we stop a moment and make this point our present.**"}
     ]},
-    {"title": "ところが: but at that point", "blocks": [
-      {"type": "text", "text": "ところが joins ところ (point) and が (but). It means \"but at that point\": the story turns, and something unexpected is met."}
+    {"title": "ところが: but, at that point", "train": "s4", "blocks": [
+      {"type": "text", "text": "**ところが turns up often in narrative. This が isn't the particle が: it's the other が, the contrastive connector, but.**"},
+      {"type": "text", "text": "**Why add ところ? ところ, place, can also be a place in time** (lesson 36): a resting place in time, a temporary now. **So ところが is at that point, but:** a narrative connector saying something went against our hopes or expectations."},
+      {"type": "text", "text": "**She pressed the bell, but, against her hopes, there was no answer.**"}
     ]},
-    {"title": "そのまま, and the present tense again", "blocks": [
-      {"type": "text", "text": "そのまま is the unchanged condition from lesson 42: she went in without changing anything, as she was. And once more the last sentence slips into the present tense (押す) to make the scene feel as if it is happening now."},
-      {"type": "table", "rows": [["Phrase in the story", "What it shows", "Lesson"], ["道を間違えたことに気づいた", "気づく + に", "29"], ["立ち止まり、見回した", "い-stem joining clauses", "72"], ["ところが", "but at that point", "—"], ["寒さのあまり", "あまり as excess", "41"], ["そのまま", "unchanged condition", "42"]], "title": "Phrase → lesson it comes from"},
-      {"type": "keypoints", "items": ["気づく takes に: the thing noticed is a target.", "The い-stem can join clauses in narration.", "ところが marks a turn in the story.", "Narration may slip into the present tense for effect."]},
-      {"type": "text", "text": "Part 3 finishes this stretch of the story."}
+    {"title": "Not locked, and straight in", "train": "s5", "blocks": [
+      {"type": "text", "text": "**回る is go around; 回す is its other-move version, cause to go around.** ドアノブを回すと: when she turned the doorknob..."},
+      {"type": "text", "text": "**鍵は掛かっていなかった: the key existed in a state of not being hooked, hung, fixed.** It seems odd because Japanese often lumps key and lock together. **Strictly, it's the lock (錠前) that is hooked, but saying the key is hooked is normal,** and saying it strictly would sound a little unnatural."},
+      {"type": "train", "sentence": "s6"},
+      {"type": "text", "text": "**And since it wasn't locked, she went in: そのまま中に入った.** まま is an unchanged condition (lesson 42), so **そのまま is in that unchanged condition, just as it is.**"},
+      {"type": "text", "text": "**The idea stretches a little, as it often does.** Of edamame, そのまま食べる is eat them just as they are, without doing anything more to them. **Here: she went in just as she was. She didn't ring again or wait to be asked: そのまま, in the unchanged state of that moment, she went in.**"},
+      {"type": "keypoints", "title": "Remember", "items": ["飲み会が終わった後: a time statement; strictly 後に, but に can drop.", "忘れてきた: forget-come, left behind. こと bundles a clause into a noun.", "気づく is 気 + 付く, spirit-stick: what the spirit sticks to is a target, so ことに気づく.", "Only nouns carry logical particles, and particles never change their job.", "The い-stem can join clauses like the て-form: 引き返し、...", "ところが: at that point, but. 回す: cause to go around.", "鍵は掛かっていなかった: it wasn't locked. そのまま: just as it was."]}
     ]}
   ]
 }

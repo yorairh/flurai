@@ -1,39 +1,54 @@
 {
   "id": 530,
-  "format": 1,
+  "format": 2,
   "number": "53",
   "kind": "note",
-  "title": "Note: reading a ghost story, part 3",
-  "summary": "The scariest scene so far, with several earlier structures in real use.",
+  "title": "Enjoy Japanese Horror in Japanese",
+  "summary": "The ghost story's dark room, with many earlier structures at work: おらず (literary おる + ず, not there), 真っ暗で, どうやら...らしい around 寝てしまった, 無用心だな, a three-part compound sentence joined by が and an い-stem, そっとしておくことにした, and 後にする, leave.",
   "video": "https://www.youtube.com/watch?v=8DHRS4B5SQA",
+  "source": "53-enjoy-japanese-horror-in-japanese.md",
   "sentences": {
-    "s1": {"segments": [{"role": "a", "text": "電気", "particle": "が", "label": "the light"}, {"role": "b", "text": "ついていた", "engine": "verb", "label": "was on"}], "jp": "電気がついていた。", "caption": "The light was on."},
-    "s2": {"segments": [{"role": "zero", "particle": "が", "label": "someone"}, {"role": "white", "text": "電気", "particle": "を", "label": "what"}, {"role": "b", "text": "つけた", "engine": "verb", "label": "switched on"}], "jp": "（誰かが）電気をつけた。", "caption": "(Someone) switched the light on."}
+    "s1": {"segments": [{"role": "flag", "text": "部屋の中", "particle": "は"}, {"role": "white", "text": "電気", "particle": "が"}, {"role": "linked", "text": "ついておらず"}, {"role": "zero", "particle": "が", "stands": "it, the room"}, {"role": "b", "text": "真っ暗だった", "engine": "copula"}], "gloss": "As for the room's inside, lights-が not-in-a-switched-on-state, (∅が) = pitch dark.", "en": "Inside the room the lights were off, and it was pitch dark."},
+    "s2": {"segments": [{"role": "plain", "text": "どうやら"}, {"role": "flag", "text": "友達", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "she, the friend"}, {"role": "white", "text": "もう"}, {"role": "b", "text": "寝てしまったらしい", "engine": "adjective"}], "gloss": "It seems, as for the friend, (∅が) already done went to sleep, it appears.", "en": "It seemed her friend had already gone to sleep."},
+    "s3": {"segments": [{"role": "white", "text": "「無用心だな」", "particle": "と"}, {"role": "whiteEngine", "text": "思った"}, {"role": "flag", "text": "美咲", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "she, Misaki"}, {"role": "white", "text": "電気", "particle": "を"}, {"role": "linked", "text": "つけて"}, {"role": "white", "text": "友達", "particle": "を"}, {"role": "white", "text": "起こそうか", "particle": "と"}, {"role": "b", "text": "思った", "engine": "verb"}], "gloss": "\"Careless!\"-と thought Misaki, as for her, (∅が) lights-を switching-on, friend-を shall-I-wake?-と thought.", "en": "Thinking \"how careless,\" Misaki wondered about switching on the light and waking her friend."},
+    "s4": {"segments": [{"role": "zero", "particle": "が", "stands": "she, Misaki"}, {"role": "white", "text": "友達がかなり眠そうだったの", "particle": "を"}, {"role": "linked", "text": "思い出し"}, {"role": "white", "text": "そっと"}, {"role": "b", "text": "しておくことにした", "engine": "verb"}], "gloss": "(∅が) friend-was-pretty-sleepy-looking thing-を remembering, quietly decided to put the doing in place.", "en": "She remembered her friend had looked very sleepy, and decided to leave things quietly as they were."},
+    "s5": {"segments": [{"role": "zero", "particle": "が", "stands": "she, Misaki"}, {"role": "white", "text": "ひと声", "particle": "を"}, {"role": "linked", "text": "かけて"}, {"role": "white", "text": "部屋", "particle": "を"}, {"role": "b", "text": "後にした", "engine": "verb"}], "gloss": "(∅が) one-voice-を putting-out, room-を made-behind.", "en": "She said a quiet word and left the room."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "Part 3 of the ghost story. Inside the house, the scene gets tense, and a lot of what you have learned turns up in real use. Read first, then check each phrase in the table at the end."}
+    {"title": "Into the dark room", "train": "s1", "blocks": [
+      {"type": "text", "text": "**This part of the story puts a lot of earlier lessons to work in a real situation.** So far: Misaki went to a drinking party at a friend's apartment, left her scarf behind, came back, rang, got no answer, found the door unlocked, and went straight in."},
+      {"type": "text", "text": "**電気をつける is turn on the lights:** literally the electricity, but it means the lights. **The only puzzle in the first clause is おらず.**"},
+      {"type": "text", "text": "**おる means the same as いる, be.** It's an older form of いる and turns up in several places: as humble 敬語 (謙譲語) for our own actions, in dialects such as Kansai-ben, and **in literary telling, to give a narrative feel. That's its job here.**"},
+      {"type": "text", "text": "**ず is old Japanese too, giving a literary feel: a negative helper, like ない.** And いる is ichidan, but おる happens to be godan, so, as with every godan verb, **the negative goes on the あ-stem: おらず. It means いない.**"},
+      {"type": "text", "text": "**電気がついておらず: the lights existed in a state of not being switched on.** The lights were off."},
+      {"type": "text", "text": "**真っ暗 is pitch dark: true dark, complete dark.** We know 暗 from 暗い, dark. **An adjective without its い, if it makes a word at all, is a noun,** and a word that's all kanji is almost certainly a noun. So 真っ暗 is pitch darkness, and **真っ暗だった: it was pitch dark.** In the middle of a sentence it would be 真っ暗で, で being the て-form of だ."}
     ]},
-    {"title": "The story so far", "blocks": [
-      {"type": "text", "text": "Here is what has happened in the story so far, in a few short lines."},
-      {"type": "example", "jp": "部屋には誰もおらず、電気がついていた。", "en": "No one was in the room, and the light was on."},
-      {"type": "example", "jp": "どうやら、誰かが先に電気をつけたらしい。", "en": "Apparently someone had turned the light on first."},
-      {"type": "example", "jp": "部屋の奥で、白い着物の女の人が寝てしまっていた。", "en": "At the back of the room, a woman in a white kimono had fallen asleep."},
-      {"type": "example", "jp": "美咲は起こそうかと思ったが、そっとしておくことにした。", "en": "Misaki thought about waking her, but decided to leave her alone."},
-      {"type": "example", "jp": "その時、美咲は、窓の白い顔が女の人の顔ではなかったのを思い出した。", "en": "At that moment Misaki remembered that the white face in the window had not been this woman's face."}
+    {"title": "It seems she'd done gone to sleep", "train": "s2", "blocks": [
+      {"type": "text", "text": "**どうやら here means it seems, and it works in tandem with らしい at the end, which also means seems** (lesson 25). Inside that sandwich: 友達はもう寝てしまった."},
+      {"type": "text", "text": "**しまった gives the done feeling** (lesson 44): her friend had already done gone to sleep, it seemed. **Done sounds rustic in English, but nothing else in English catches しまう, しまった, ちゃった quite as well.**"},
+      {"type": "example", "jp": "無用心だな。", "en": "How careless."},
+      {"type": "text", "text": "**無用心 (ぶようじん): 用心 is care, caution; 無用心 is a lack of it,** usually about crime or other dangers: walking alone somewhere unsafe, leaving valuables on show in a car, **or a door left unlocked at night so anyone could walk in.** な is the particle for a comment to ourselves: she's thinking, that's careless."}
     ]},
-    {"title": "ついている vs つける", "blocks": [
-      {"type": "text", "text": "電気がついている means the light is on, as a state. 電気をつける means to switch it on, as an action. Which verb you see tells you whether someone acted or the light simply is on."},
-      {"type": "train", "sentence": "s1"},
-      {"type": "train", "sentence": "s2"}
+    {"title": "She who thought", "train": "s3", "blocks": [
+      {"type": "text", "text": "**This looks complicated and isn't finished yet, so take it bit by bit.** 「無用心だな」と思った美咲は: **Misaki, who thought that's careless,** then thought something else."},
+      {"type": "text", "text": "**電気をつけて: つける is the other-move version of つく.** She thought of switching on the light."},
+      {"type": "text", "text": "**友達を起こそう: そう is the volitional ending. 起きる is wake up yourself; 起こす, with its す ending, is the other-move verb: wake someone else.** So: let me wake her."},
+      {"type": "text", "text": "**And か marks a question, a proposition** (lesson 39): the proposition was waking her friend. That's what she thought..."}
     ]},
-    {"title": "おらず: old いる + old ない", "blocks": [
-      {"type": "text", "text": "おらず has two parts. おる is an older, written form of いる, and it acts like a godan verb. ず is the old negative ending, a little like ない. Together they mean \"was not (there), and ...\", joining two clauses."}
+    {"title": "A three-part sentence", "train": "s4", "blocks": [
+      {"type": "text", "text": "**...but: the original runs straight on with が, but.** 友達がかなり眠そうだったのを思い出し: she remembered her friend had looked very sleepy."},
+      {"type": "text", "text": "**かなり is one of those adverbial nouns that can modify a verb or adjective without the に or と a noun usually needs:** pretty, quite, very. **の bundles the whole statement into a noun box,** and を marks it as what she remembered."},
+      {"type": "text", "text": "**思い出し is the い-stem of 思い出す, remember, again working like the て-form** to join a clause into a compound sentence. **So the sentence has three parts: が joins the first to the second, and the い-stem joins the second to the third.**"},
+      {"type": "text", "text": "**そっと is another adverbial noun: softly, gently, quietly.** Not quite like 静かに: **静か is more keep quiet** (静かに! to a class: be quiet!). **そっと is doing something quietly so others won't notice,** and can even mean secretly, which 静か can't."},
+      {"type": "text", "text": "**しておく: 置く is place, and おく on the て-form puts an action in place.** Textbooks say it means doing something in advance, but really it's putting the action in place. **ことにする is decide to do** (lesson 29). **So: she decided to put her action quietly in place.**"}
     ]},
-    {"title": "Phrases from earlier lessons in the wild", "blocks": [
-      {"type": "text", "text": "どうやら … らしい is the guess of lesson 25. 寝てしまった is the helper しまう of lesson 44. 起こそうかと思った is the volitional (lesson 17) + か (lesson 39) + と (the quoted thought). And そっとしておくことにした chains two lessons: ておく (lesson 21) and ことにする (lesson 29)."},
-      {"type": "table", "rows": [["Phrase in the story", "What it shows", "Lesson"], ["電気がついている / つける", "state vs action", "21"], ["おらず", "おる + ず, written style", "—"], ["どうやら … らしい", "a guess from evidence", "25"], ["寝てしまっていた", "helper しまう", "44"], ["起こそうかと思った", "volitional + か + と", "17, 39"], ["そっとしておくことにした", "ておく + ことにした", "21, 29"], ["〜のを思い出した", "の turns a clause into a noun", "56"]], "title": "Phrase → lesson it comes from"},
-      {"type": "keypoints", "items": ["Look at which verb you see: ついている is a state, つける an action.", "おらず = おる + ず.", "A real sentence can stack several lessons at once.", "Break it apart from the engine backwards."]}
+    {"title": "Leaving the room", "train": "s5", "blocks": [
+      {"type": "example", "jp": "真っ暗の中でマフラーを探し出すと、「忘れ物をしたので、取りに戻りました」とひと声かけて、部屋を後にした。", "en": "Finding her scarf in the pitch dark, she said a quiet word, \"I left something behind, so I came back for it,\" and left the room."},
+      {"type": "text", "text": "**探す is search; 探し出す, search out: she found it.** Then she said something aloud, quietly, so as not to wake her friend."},
+      {"type": "text", "text": "**忘れ物 is a forgotten thing: 忘れ物をしたので, because I left something behind. 取りに戻りました: I came back to take it.**"},
+      {"type": "text", "text": "**声をかける is to speak to someone; ひと声, a single word.** She felt she ought to say something. **後にする is literally make it behind:** put it behind you. **部屋を後にした: she left the room.**"},
+      {"type": "text", "text": "**That was that for the night.** A little scary, but she got out all right. What happened the next day, the story doesn't tell us here."},
+      {"type": "keypoints", "title": "Remember", "items": ["おる is an older いる; ず is an older ない. おる is godan, so おらず: not there.", "真っ暗: an adjective stem without い is a noun. 真っ暗で: で is the て-form of だ.", "どうやら ... らしい: a sandwich of it seems. しまった: done.", "無用心だな: な for a comment to oneself.", "起こす (wake someone) is the other-move of 起きる; 起こそうか: shall I wake her?", "A sentence can join three clauses: が, then an い-stem like 思い出し.", "そっとしておくことにした: decided to quietly put the action in place. 部屋を後にした: left the room."]}
     ]}
   ]
 }
