@@ -1,77 +1,121 @@
 {
   "id": 730,
-  "format": 1,
+  "format": 2,
   "number": "73",
   "kind": "lesson",
   "jlpt": 3,
-  "title": "The secrets of 気: 気になる, 気にする, 気がする, 気に入る",
-  "summary": "気 is a flowing spirit. The particle shows who does what: 気になる (it occupies my spirit), 気にする (I make it so), 気がする (a feeling is active).",
+  "title": "Secrets of 気: 気になる, 気にする, 気がする, 気に入る",
+  "summary": "気 is the fluid spirit-energy in a person, once linked with breath: 元気, our original 気, at the fixed end; やる気, the will to do something, at the fluid end (海外で勉強する気がある). 気を付ける: attach your spirit, take care. With firm logical particles the rest falls into place: あの人が気になる, that person turns into my spirit, occupies my feelings; あの人を気にする, I turn them into my spirit, usually worry, and something I control, hence 気にしないで. 気がする: a spirit acts, like 匂いがする, a smell acts: I have a feeling. それを気に入る: I let it into my spirit, I like it; politer than 好き or 欲しい about other people.",
   "video": "https://www.youtube.com/watch?v=ZHHd3nHkFb0",
+  "source": "73-secrets-of-気-気になる-気にする-気がする-気に入る-etc.md",
   "related": [496],
+  "readings": {"入る": "{入|い}る", "点": "{点|てん}"},
   "sentences": {
-    "s1": {"segments": [{"role": "a", "text": "あの人", "particle": "が", "label": "it happens to me"}, {"role": "white", "text": "気", "particle": "に"}, {"role": "b", "text": "なる", "engine": "verb"}], "caption": "The thing is the carriage: it turns into my spirit."},
-    "s2": {"segments": [{"role": "zero", "particle": "が", "label": "I"}, {"role": "white", "text": "小さなこと", "particle": "を"}, {"role": "white", "text": "気", "particle": "に"}, {"role": "b", "text": "する", "engine": "verb"}], "caption": "I am the unseen carriage, and the thing takes を."}
+    "s1": {"segments": [{"role": "whiteEngine", "text": "海外で勉強する"}, {"role": "a", "text": "気", "particle": "が"}, {"role": "b", "text": "ある", "engine": "verb"}], "gloss": "Study-abroad spirit-が exists.", "en": "I'm inclined to study abroad."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "stands": "you"}, {"role": "white", "text": "階段", "particle": "に"}, {"role": "white", "text": "気", "particle": "を"}, {"role": "b", "text": "付ける", "engine": "verb"}], "gloss": "(∅が) staircase-に spirit-を attach.", "en": "Watch out for the stairs."},
+    "s3": {"segments": [{"role": "a", "text": "さくら", "particle": "が"}, {"role": "white", "text": "カエル", "particle": "に"}, {"role": "b", "text": "なる", "engine": "verb"}], "gloss": "Sakura-が frog-に becomes.", "en": "Sakura turns into a frog."},
+    "s4": {"segments": [{"role": "a", "text": "魔女", "particle": "が"}, {"role": "white", "text": "さくら", "particle": "を"}, {"role": "white", "text": "カエル", "particle": "に"}, {"role": "b", "text": "する", "engine": "verb"}], "gloss": "Witch-が Sakura-を frog-に makes.", "en": "A witch turns Sakura into a frog."},
+    "s5": {"segments": [{"role": "a", "text": "あの人", "particle": "が"}, {"role": "white", "text": "気", "particle": "に"}, {"role": "b", "text": "なる", "engine": "verb"}], "gloss": "That-person-が spirit-に becomes.", "en": "That person is on my mind."},
+    "s6": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "あの人", "particle": "を"}, {"role": "white", "text": "気", "particle": "に"}, {"role": "b", "text": "する", "engine": "verb"}], "gloss": "(∅が) that-person-を spirit-に make.", "en": "I worry about that person."},
+    "s7": {"segments": [{"role": "whiteEngine", "text": "いい"}, {"role": "a", "text": "匂い", "particle": "が"}, {"role": "b", "text": "する", "engine": "verb"}], "gloss": "Good smell-が does.", "en": "There's a nice smell."},
+    "s8": {"segments": [{"role": "whiteEngine", "text": "強くなった"}, {"role": "a", "text": "気", "particle": "が"}, {"role": "b", "text": "する", "engine": "verb"}], "gloss": "Became-strong spirit-が does.", "en": "I feel I've gotten stronger."},
+    "s9": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "それ", "particle": "を"}, {"role": "white", "text": "気", "particle": "に"}, {"role": "b", "text": "入る", "engine": "verb"}], "gloss": "(∅が) that-を spirit-に let in.", "en": "I like it."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "**気** is the flowing spirit in a person, close to breath, energy or mind. One end is the steady energy: **元気** (original vigor), **病気** (sick spirit). The other end is a particular will: **やる気** (a doing-spirit). 気を付ける literally attaches your spirit to something: pay attention."},
-      {"type": "text", "text": "Japanese lets a person \"become\" a feeling: こんな気持ちになる, or 悲しい顔になる. That is what makes \"X turns into my spirit\" make sense in the phrases below."},
-      {"type": "example", "jp": "彼は急に悲しい顔になった。", "en": "He suddenly got a sad face."}
+    {"title": "What is 気?", "blocks": [
+      {"type": "text", "text": "**Today: the word 気 and expressions built on it, like 気にする, 気がする, 気になる, 気に入る. People find them confusing, for two reasons.**"},
+      {"type": "text", "text": "**First, we need to understand what 気 really means. Second, we need a very firm grip on the logical particles** to tell 気にする, 気になる and 気がする apart. Taught that コーヒーが好きだ means I like coffee, you never see the unchanging nature of が (lesson 8.5)."},
+      {"type": "text", "text": "**気 comes from Chinese. It's a Daoist concept, probably older than Daoism, still used in Chinese medicine and in Chinese and Japanese martial arts.**"},
+      {"type": "text", "text": "**It's the fundamental spirit of fluid energy in a person, or in something else. Originally it was linked with breath: in many languages breath and spirit are one word.** Latin spiritus, Greek pneuma, Hebrew ruach, Sanskrit atma. **The breath meaning is gone, but it's still the flowing spirit within a person.**"},
+      {"type": "text", "text": "**In the kanji 気, the part 气 (also read き) means steam or vapor: a 汽車 is a steam engine. Inside it, a メ marks the spot.** A fixed cross and a fluid, vaporous part: **both sides of 気 matter, and they never fully separate, though we can move from the fixed end to the fluid end.**"}
     ]},
-    {"title": "Same word, different particles", "blocks": [
-      {"type": "text", "text": "The expressions are confusing until you notice that **the particles tell you who does what**."},
-      {"type": "table", "rows": [["Phrase", "What it really says"], ["Xが気になる", "X turns into my spirit: it occupies my mind"], ["Xを気にする", "I turn X into my spirit: I worry about it (on purpose)"], ["気がする", "a feeling is active, like a smell or a sound"], ["Xが気に入る", "X enters my spirit: I like it"]]}
+    {"title": "元気 and やる気", "train": "s1", "blocks": [
+      {"type": "text", "text": "**Two expressions you surely know show the two ends: 元気 and やる気.**"},
+      {"type": "text", "text": "**元気 is vigor, health. 元 means original, fundamental: our original 気 is healthy and vigorous. If something goes wrong we become 病気, sick or dispirited, and we aim to restore our 元気.**"},
+      {"type": "text", "text": "**やる気 is the will to do something: the do-spirit, get-up-and-go. Not our basic 気 that stays constant in us, but a particular 気, the 気 to do a particular thing.**"},
+      {"type": "example", "jp": "海外で勉強する気がある。", "en": "I'm inclined to study abroad."},
+      {"type": "text", "text": "**A particular 気 exists in us: the 気 to study abroad. Here 気 is the will or inclination to do a particular thing.**"}
     ]},
-    {"title": "気になる: it occupies my mind", "blocks": [
-      {"type": "text", "text": "Picture the thing walking into your spirit by itself. **気になる** is something happening to you, and it can range from intrigued to worried."},
-      {"type": "example", "jp": "あの人が気になる。", "en": "I can't stop thinking about that person."},
-      {"type": "train", "sentence": "s1"}
+    {"title": "気を付ける", "train": "s2", "blocks": [
+      {"type": "text", "text": "**気を付ける literally means attach, or stick, your spirit.**"},
+      {"type": "text", "text": "**階段に気を付ける: attach your spirit to the staircase. In English: watch out for the stairs, take care on the stairs. Attach your spirit, your consciousness, your thoughts to it: pay attention.**"},
+      {"type": "text", "text": "**Often people just say 気を付けて, attach your spirit: not to anything in particular, but to whatever is right. Have situational awareness: take care.**"}
     ]},
-    {"title": "気にする: I make it my concern", "blocks": [
-      {"type": "text", "text": "Now you do the turning. **気にする** is you doing it, so it tends to mean worried, and 気にしないで is a request to control it."},
-      {"type": "example", "jp": "小さなことを気にしないで。", "en": "Don't worry about small things."},
-      {"type": "train", "sentence": "s2"}
+    {"title": "気になる and 気にする", "train": "s5", "blocks": [
+      {"type": "text", "text": "**We've met になる and にする before** (lessons 8 and 18)."},
+      {"type": "train", "sentence": "s3"},
+      {"type": "train", "sentence": "s4"},
+      {"type": "text", "text": "**The logical particles tell us who's doing what. So what's 気になる? Something becomes our spirit. To see what that means, we need something else: in Japanese, we can become a feeling, or its expression.** English doesn't do that."},
+      {"type": "example", "jp": "こんな気持ちになったのは初めてだ。", "en": "It's the first time I've felt like this."},
+      {"type": "text", "text": "**Literally: it's the first time I've become this feeling.** (A well-known pop song has a line just like it.) **I think it's connected with 気, and with the Buddhist idea that there's no fixed self: we're a shifting mix of actions, feelings and sensations, so we can for a time become a feeling.**"},
+      {"type": "text", "text": "**Even its expression: 深刻な表情になる, someone becomes a grave face. For that moment the whole person turns into that look of concern.**"},
+      {"type": "text", "text": "**あの人は気になる: that person turns into my spirit. Part of my spirit is reshaped, for a while, into that person: they occupy my feelings.** Concern, worry, being intrigued, sensing a mystery: whatever it is, they're becoming my 気."},
+      {"type": "text", "text": "**Dictionaries say 気になる means this, 気にする means that. But 気になる alone means nothing: it's the tail end of a full logical clause. なる is the engine; 気に tells us more about it. The A-car is whatever is turning into our spirit: here, あの人.**"}
     ]},
-    {"title": "気がする: a feeling is active", "blocks": [
-      {"type": "text", "text": "Start with smells and sounds. In いい匂いがする, a good smell is active, and the smell is the carriage. 気がする works the same way: the feeling itself acts."},
-      {"type": "example", "jp": "いい匂いがする。", "en": "It smells good."},
-      {"type": "example", "jp": "外で変な音がする。", "en": "There is a strange sound outside."},
-      {"type": "example", "jp": "変な気がする。", "en": "I have a strange feeling."},
-      {"type": "example", "jp": "強くなった気がする。", "en": "I feel like I've gotten stronger."},
-      {"type": "text", "text": "It is a hunch about a whole clause (雨が降りそうな気がする), not a feeling about one noun. And when the 気 is a will to do something, 気がある means \"I am inclined to\"."},
-      {"type": "example", "jp": "留学する気がある。", "en": "I'm inclined to study abroad."}
+    {"title": "気にしないで", "train": "s6", "blocks": [
+      {"type": "text", "text": "**あの人を気にする: now the doer isn't that person. It's me: I'm turning them into my spirit. I'm concerned about them.**"},
+      {"type": "text", "text": "**Two things follow. First, we're doing a kind of violence to our spirit: we're making it so. That gives a more negative feel: 気になる runs from intrigued to worried, but 気にする usually means worried.**"},
+      {"type": "text", "text": "**Second, we're in control of it. That's why you hear 気にしないで: don't turn it into your spirit, don't worry about it.** 気にならないで would make no sense: you aren't making anything happen there, your spirit just turns into it."}
     ]},
-    {"title": "気に入る: it enters my spirit", "blocks": [
-      {"type": "text", "text": "The picture is that the thing enters your spirit, so you like it. Both が and を occur in real Japanese: この部屋が気に入った (the room enters me) and この部屋を気に入った (I let it in). Neither is the only right picture."},
-      {"type": "example", "jp": "この部屋が気に入った。", "en": "I like this room."},
-      {"type": "example", "jp": "この部屋を気に入った。", "en": "I liked this room. (I let it in)"},
-      {"type": "text", "text": "気に入る is also the polite way to talk about OTHER people's likes, because it avoids saying \"you like\" or \"I want\" directly."},
-      {"type": "example", "jp": "プレゼントを気に入ってくれてうれしい。", "en": "I'm glad you liked the present."},
-      {"type": "keypoints", "items": ["気: the spirit, energy or mind.", "**気になる**: it occupies my mind; **気にする**: I make it my concern.", "**気がする**: a feeling is active; I sense it.", "**気に入る**: it enters my spirit, I like it."]}
+    {"title": "気がする", "train": "s7", "blocks": [
+      {"type": "text", "text": "**The particle is again the clue. In 気がする, the 気 itself acts. Not something becoming our spirit, not us turning something into it: a part of our spirit doing something (する, do, act).**"},
+      {"type": "text", "text": "**Think of いい匂いがする, きれいな音がする: there's a nice smell, a pretty sound. する here is the only thing a smell or sound can do: a smell smells, a sound sounds. It's active: I can detect it.**"},
+      {"type": "text", "text": "**気がする: a certain spirit, a certain thought, is active. I can detect that feeling.**"},
+      {"type": "example", "jp": "だまされているような気がする。", "en": "I've got a feeling we're being tricked."},
+      {"type": "train", "sentence": "s8"},
+      {"type": "text", "text": "**I feel that I got stronger: that inclination of the feelings is active, just as a smell or a noise is.**"}
+    ]},
+    {"title": "気に入る", "train": "s9", "blocks": [
+      {"type": "text", "text": "**The last is more confusing, because it uses a word in an unusual way. それを気に入る: I like that. Really: I let that into my spirit.**"},
+      {"type": "text", "text": "**The same kanji usually means enter, come in, read はいる, and putting something in is 入れる. Here 入る, read いる, probably an older use fixed in this very common phrase, means allow into one's spirit.**"},
+      {"type": "text", "text": "**The one doing 気に入る is oneself, as the particles show. We can always trust the particles: if they say one thing and the word's form another, the particles are right, and the word may have changed its meaning over time.**"},
+      {"type": "text", "text": "**気に入る is much easier to use about other people than 欲しい or 好き.** We still can't baldly state what others like, but to ask about their feelings or suggest them, **気に入る is much politer than たい, 好き or 欲しい.** So you'll often see it about others as well as oneself."},
+      {"type": "keypoints", "title": "Remember", "items": ["気: the fluid spirit-energy in a person. 元気 is our original, healthy 気; やる気 the will to do a thing.", "気を付ける: attach your spirit. Take care.", "Xが気になる: X turns into my spirit, occupies my feelings (intrigue to worry).", "Xを気にする: I turn X into my spirit: usually worry, and in my control. 気にしないで.", "気がする: a feeling is active, like 匂いがする.", "Xを気に入る: I let X into my spirit, I like it. Politer than 好き about others.", "Trust the particles: they say who does what."]}
     ]}
   ],
   "questions": [
-    {"id": 55, "type": "choice", "instruction": "Fill the gap", "prompt": "テストの点＿＿気になる。", "options": ["が", "を", "に", "で"], "answer": 0, "note": "Something that happens to you: the thing is the main carriage, が.", "en": "I keep thinking about my test score."},
-    {"id": 56, "type": "choice", "instruction": "Fill the gap", "prompt": "弟は服の色＿＿気にしている。", "options": ["を", "が", "に", "も"], "answer": 0, "note": "気にする is you doing it on purpose, so the worry takes を.", "en": "My little brother worries about the color of his clothes."},
-    {"id": 57, "type": "choice", "instruction": "Which one happens TO you, without you choosing?", "prompt": "", "options": ["気にする", "気になる", "気を付ける", "気にしない"], "answer": 1, "note": "気になる: it occupies my mind by itself."},
-    {"id": 58, "type": "choice", "instruction": "Fill the gap", "prompt": "今日は雨が降る＿＿する。", "options": ["気を", "気が", "気に", "気で"], "answer": 1, "note": "A feeling is active, like a smell or a sound: 気がする.", "en": "I have a feeling it will rain today."},
-    {"id": 59, "type": "choice", "instruction": "Which sentence means \"I like this song\"?", "prompt": "", "options": ["この歌が気になった", "この歌を気にした", "この歌が気に入った", "この歌の気がした"], "answer": 2, "note": "気に入る: it enters my spirit, I like it."},
-    {"id": 60, "type": "choice", "instruction": "True or false?", "prompt": "気がする means that a feeling is active, like a smell or a sound.", "options": ["True", "False"], "answer": 0, "note": "The feeling itself acts, just as 匂いがする means a smell is active.", "en": "気がする: I have a feeling."},
-    {"id": 76, "type": "tap", "instruction": "Tap the thing that occupies the speaker's mind", "prompt": "", "options": ["あの", "料理", "が", "気になる"], "answer": 1, "note": "料理 is the thing that is 気になる.", "en": "I keep wondering about that dish."},
-    {"id": 62, "type": "order", "instruction": "Build the sentence", "prompt": "He doesn't mind the small noise.", "options": ["彼は", "小さい", "音を", "気にしない"], "note": "気にしない: he does not make the noise his concern.", "en": "He doesn't mind the small noise."},
-    {"id": 63, "type": "choice", "instruction": "What does 気を付ける mean?", "prompt": "", "options": ["To fall ill", "To feel happy", "To pay attention, be careful", "To dislike something"], "answer": 2, "note": "Your spirit is attached to something: you watch out."},
-    {"id": 64, "type": "choice", "instruction": "Fill the gap", "prompt": "お母さんは＿＿で、病院へ行った。", "options": ["元気", "病気", "やる気", "天気"], "answer": 1, "note": "病気 is a sick spirit, so going to the hospital fits.", "en": "Mother was sick, so she went to the hospital."},
-    {"id": 65, "type": "choice", "instruction": "Which sentence means \"I'm glad you liked this candy\"?", "prompt": "", "options": ["このお菓子を気に入ってくれてうれしい。", "このお菓子を気にしてくれてうれしい。", "このお菓子が気になってくれてうれしい。", "このお菓子に気がしてくれてうれしい。"], "answer": 0, "note": "気に入る is the polite way to talk about someone else's liking."},
-    {"id": 66, "type": "choice", "instruction": "Which sentence means \"I feel like I forgot something\"?", "prompt": "", "options": ["何か忘れた気がする", "何か忘れた気を付ける", "何か忘れた気に入る", "何か忘れた気にする"], "answer": 0, "note": "Say a hunch with 気がする."},
-    {"id": 67, "type": "choice", "instruction": "Which sentence is NOT correct?", "prompt": "", "options": ["犬のことが気になる", "犬のことを気にする", "犬のことが気がする", "犬が気に入った"], "answer": 2, "note": "気がする reports a hunch about a whole clause (犬が来る気がする); it does not take a noun as the thing you feel about."},
-    {"id": 68, "type": "choice", "instruction": "Fill the gap", "prompt": "私は日本で働く＿＿がある。", "options": ["気", "気に", "気を", "気で"], "answer": 0, "note": "X気がある: I am inclined to X.", "en": "I'm inclined to work in Japan."},
-    {"id": 69, "type": "choice", "instruction": "How do you say \"Don't worry about it\" to a friend?", "prompt": "", "options": ["気に入って", "気しないで", "気がして", "気にしないで"], "answer": 3, "note": "気にしないで asks the friend to stop making it a concern."},
-    {"id": 70, "type": "tap", "instruction": "Tap the particle that shows what she worried about", "prompt": "", "options": ["彼女は", "私の", "話", "を", "気にした"], "answer": 3, "note": "気にする is on purpose, so what she worried about takes を.", "en": "She worried about what I said."},
-    {"id": 71, "type": "order", "instruction": "Build the sentence", "prompt": "I like this new house.", "options": ["この", "新しい", "家が", "気に入った"], "note": "Xが気に入る: X enters my spirit.", "en": "I like this new house."},
-    {"id": 72, "type": "choice", "instruction": "What does the sentence express?", "prompt": "雨が降りそうな気がする。", "options": ["A fact", "A command", "A feeling or hunch", "A wish"], "answer": 2, "note": "気がする reports a feeling that is active in me.", "en": "I have a feeling it's going to rain."},
-    {"id": 73, "type": "choice", "instruction": "True or false?", "prompt": "気に入る means to worry about something.", "options": ["True", "False"], "answer": 1, "note": "気に入る means to like it; worrying is 気にする.", "en": "気に入る: to like."},
-    {"id": 74, "type": "choice", "instruction": "Who likes the town?", "prompt": "姉はこの町が気に入っている。", "options": ["The older sister", "The town", "The speaker", "Nobody"], "answer": 0, "note": "The topic 姉 is the one whose spirit the town entered.", "en": "My older sister likes this town."},
-    {"id": 75, "type": "choice", "instruction": "Fill the gap", "prompt": "道が悪いから、＿＿付けてください。", "options": ["気が", "気も", "気に", "気を"], "answer": 3, "note": "気を付ける: attach your spirit, be careful.", "en": "The road is bad, so please be careful."},
-    {"id": 77, "type": "choice", "instruction": "Fill the gap", "prompt": "妹は急に元気な顔＿＿なった。", "options": ["に", "を", "が", "で"], "answer": 0, "en": "My younger sister suddenly looked cheerful.", "note": "なる with に: become a face, a feeling."}
+    {"id": 55, "type": "choice", "instruction": "Fill the gap", "prompt": "テストの点＿＿気になる。", "options": ["が", "を", "に", "で"], "answer": 0, "en": "I keep thinking about my test score.", "note": "The score turns into my spirit: it's the A-car, が.", "why": {"を": "With なる nobody does anything to the score: it becomes my spirit. が.", "に": "気 already has に. The score is what becomes it: が.", "で": "で is a means or place. The score is what becomes my spirit: が."}},
+    {"id": 56, "type": "choice", "instruction": "Fill the gap", "prompt": "弟は服の色＿＿気にしている。", "options": ["を", "が", "に", "も"], "answer": 0, "en": "My little brother worries about the color of his clothes.", "note": "He turns it into his spirit: を.", "why": {"が": "With する, he's the doer: the color is what he turns into his spirit, を.", "に": "気 already has に. The color is the object: を.", "も": "も would mean the color too. What he worries about takes を."}},
+    {"id": 57, "type": "choice", "instruction": "Which one happens to you, without you choosing?", "prompt": "", "options": ["気にする", "気になる", "気を付ける", "気にしない"], "answer": 1, "note": "気になる: it becomes my spirit by itself.", "why": {"気にする": "With する I make it so: I'm in control.", "気を付ける": "That's me attaching my spirit: I do it.", "気にしない": "That's me choosing not to worry."}},
+    {"id": 58, "type": "choice", "instruction": "Fill the gap", "prompt": "今日は雨が降る＿＿する。", "options": ["気を", "気が", "気に", "気で"], "answer": 1, "en": "I have a feeling it will rain today.", "note": "A feeling is active, like a smell or a sound: 気がする.", "why": {"気を": "Nobody does something to the 気: the 気 itself acts. 気が.", "気に": "気にする is worry, about a noun with を. A hunch is 気がする.", "気で": "で is a means. The feeling itself acts: 気が."}},
+    {"id": 59, "type": "choice", "instruction": "Which sentence means \"I liked this song\"?", "prompt": "", "options": ["この歌が気になった", "この歌を気にした", "この歌を気に入った", "この歌の気がした"], "answer": 2, "note": "気に入る: I let it into my spirit.", "why": {"この歌が気になった": "That's the song stayed on my mind: not quite liking.", "この歌を気にした": "That's I worried about the song.", "この歌の気がした": "気がする is a feeling being active. Liking is 気に入る."}},
+    {"id": 60, "type": "choice", "instruction": "True or false? 気がする means a feeling is active, like a smell or a sound.", "prompt": "", "options": ["True", "False"], "answer": 0, "note": "Just as 匂いがする means a smell is active.", "why": {"False": "It's true: the 気 itself acts, as in 匂いがする, 音がする."}},
+    {"id": 62, "type": "order", "instruction": "Build the sentence", "prompt": "He doesn't mind the small noise.", "options": ["彼は", "小さい", "音を", "気にしない"], "en": "He doesn't mind the small noise.", "note": "気にしない: he doesn't turn the noise into his spirit."},
+    {"id": 63, "type": "choice", "instruction": "What does 気を付ける mean?", "prompt": "", "options": ["Fall ill", "Feel happy", "Pay attention, be careful", "Dislike something"], "answer": 2, "note": "Attach your spirit to something: watch out.", "why": {"Fall ill": "That's becoming 病気. 気を付ける is attach your spirit.", "Feel happy": "付ける is attach: attach your spirit, take care.", "Dislike something": "付ける is attach: attach your spirit, take care."}},
+    {"id": 64, "type": "choice", "instruction": "Fill the gap", "prompt": "お母さんは＿＿で、病院へ行った。", "options": ["元気", "病気", "やる気", "天気"], "answer": 1, "en": "Mother was sick, so she went to the hospital.", "note": "病気: a sick spirit.", "why": {"元気": "元気 is healthy: no reason to go to the hospital.", "やる気": "やる気 is the will to do something.", "天気": "天気 is the weather: it can't be why she went."}},
+    {"id": 65, "type": "choice", "instruction": "Which sentence means \"I'm glad you liked this candy\"?", "prompt": "", "options": ["このお菓子を気に入ってくれてうれしい。", "このお菓子を気にしてくれてうれしい。", "このお菓子が気になってくれてうれしい。", "このお菓子に気がしてくれてうれしい。"], "answer": 0, "note": "気に入る: the polite way to talk about someone else's liking.", "why": {"このお菓子を気にしてくれてうれしい。": "That's glad you worried about the candy.", "このお菓子が気になってくれてうれしい。": "With なる the candy is the A-car: it can't do something for you.", "このお菓子に気がしてくれてうれしい。": "気がする is a feeling being active. Liking is 気に入る."}},
+    {"id": 66, "type": "choice", "instruction": "Which sentence means \"I feel like I forgot something\"?", "prompt": "", "options": ["何か忘れた気がする", "何か忘れた気を付ける", "何か忘れた気に入る", "何か忘れた気にする"], "answer": 0, "note": "A hunch: 気がする.", "why": {"何か忘れた気を付ける": "気を付ける is take care. A feeling being active: 気がする.", "何か忘れた気に入る": "気に入る is like. A feeling being active: 気がする.", "何か忘れた気にする": "気にする is worry about. A feeling being active: 気がする."}},
+    {"id": 67, "type": "choice", "instruction": "Which sentence is not correct?", "prompt": "", "options": ["犬のことが気になる", "犬のことを気にする", "犬のことが気がする", "犬を気に入った"], "answer": 2, "note": "In 気がする the A-car is the 気 itself.", "why": {"犬のことが気になる": "Correct: the dog turns into my spirit.", "犬のことを気にする": "Correct: I worry about the dog.", "犬を気に入った": "Correct: I let the dog into my spirit."}},
+    {"id": 68, "type": "choice", "instruction": "Fill the gap", "prompt": "私は日本で働く＿＿がある。", "options": ["気", "気に", "気を", "気で"], "answer": 0, "en": "I'm inclined to work in Japan.", "note": "A particular 気, the 気 to work in Japan, exists.", "why": {"気に": "The 気 is what exists: the A-car, already followed by が.", "気を": "The 気 is what exists: the A-car, already followed by が.", "気で": "The 気 is what exists: the A-car, already followed by が."}},
+    {"id": 69, "type": "choice", "instruction": "How do you say \"Don't worry about it\" to a friend?", "prompt": "", "options": ["気に入って", "気しないで", "気がして", "気にしないで"], "answer": 3, "note": "Don't turn it into your spirit: something you control.", "why": {"気に入って": "That's please like it.", "気しないで": "It needs に: 気にしないで.", "気がして": "気がする is a feeling being active: you can't tell someone not to."}},
+    {"id": 70, "type": "tap", "instruction": "Tap the particle that shows what she worried about", "options": ["彼女は", "私の", "話", "を", "気にした"], "answer": 3, "en": "She worried about what I said.", "note": "With 気にする, what she worried about takes を."},
+    {"id": 71, "type": "order", "instruction": "Build the sentence", "prompt": "I like this new house.", "options": ["この", "新しい", "家を", "気に入った"], "en": "I like this new house.", "note": "I let it into my spirit."},
+    {"id": 72, "type": "choice", "instruction": "What does the sentence express?", "prompt": "雨が降りそうな気がする。", "options": ["A fact", "A command", "A feeling or hunch", "A wish"], "answer": 2, "en": "I have a feeling it's going to rain.", "note": "気がする: a feeling is active in me.", "why": {"A fact": "気がする reports a feeling, not a fact.", "A command": "Nobody is told to do anything: a feeling is active.", "A wish": "A wish would be たい. 気がする is a feeling being active."}},
+    {"id": 73, "type": "choice", "instruction": "True or false? 気に入る means worry about something.", "prompt": "", "options": ["True", "False"], "answer": 1, "note": "Worrying is 気にする.", "why": {"True": "気に入る is letting it into my spirit: liking. Worry is 気にする."}},
+    {"id": 74, "type": "choice", "instruction": "Who likes the town?", "prompt": "姉はこの町を気に入っている。", "options": ["The older sister", "The town", "The speaker", "Nobody"], "answer": 0, "en": "My older sister likes this town.", "note": "The town has を: the sister let it in.", "why": {"The town": "The town has を: it's what was let in.", "The speaker": "The flag is 姉: she's the one.", "Nobody": "Someone let the town into her spirit: 姉."}},
+    {"id": 75, "type": "choice", "instruction": "Fill the gap", "prompt": "道が悪いから、＿＿付けてください。", "options": ["気が", "気も", "気に", "気を"], "answer": 3, "en": "The road is bad, so please be careful.", "note": "気を付ける: attach your spirit.", "why": {"気が": "You attach the spirit: it's the object, を.", "気も": "も is also. You attach your spirit: を.", "気に": "Then nothing would be attached. Attach the spirit: 気を."}},
+    {"id": 76, "type": "tap", "instruction": "Tap what turns into the speaker's spirit", "options": ["あの", "料理", "が", "気になる"], "answer": 1, "en": "I keep wondering about that dish.", "note": "料理 is the A-car of 気になる."},
+    {"id": 77, "type": "choice", "instruction": "Fill the gap", "prompt": "妹は急に元気な顔＿＿なった。", "options": ["に", "を", "が", "で"], "answer": 0, "en": "My younger sister suddenly looked cheerful.", "note": "She became a cheerful face: に.", "why": {"を": "なる takes no object. What you become takes に.", "が": "The flag 妹 is who becomes. What she becomes takes に.", "で": "で is a means. What you become takes に."}},
+    {"id": 78, "type": "choice", "instruction": "Why does nobody say 気にならないで?", "prompt": "", "options": ["With なる you don't make it happen", "なる has no negative", "It's too polite"], "answer": 0, "note": "気にしないで tells you to control what you control.", "why": {"なる has no negative": "ならない exists. But with なる your spirit just turns: you can't be told not to.", "It's too polite": "Politeness isn't the point: with なる it simply happens to you."}},
+    {"id": 79, "type": "choice", "instruction": "What does やる気 mean?", "prompt": "", "options": ["The will to do something", "Good health", "Sickness"], "answer": 0, "note": "The do-spirit.", "why": {"Good health": "That's 元気.", "Sickness": "That's 病気."}},
+    {"id": 80, "type": "choice", "instruction": "What does 元気 picture?", "prompt": "", "options": ["Our original, healthy 気", "A sick spirit", "Paying attention"], "answer": 0, "note": "元: original, fundamental.", "why": {"A sick spirit": "That's 病気.", "Paying attention": "That's 気を付ける."}},
+    {"id": 81, "type": "choice", "instruction": "Fill the gap", "prompt": "台所から、いい音＿＿する。", "options": ["が", "を", "に"], "answer": 0, "en": "There's a nice sound from the kitchen.", "note": "A sound acts: が.", "why": {"を": "Nobody does the sound: it acts by itself. が.", "に": "The sound isn't a target: it's what acts. が."}},
+    {"id": 82, "type": "choice", "instruction": "Which is usually worry, not just interest?", "prompt": "", "options": ["気にする", "気になる"], "answer": 0, "note": "Making it so does a kind of violence to our spirit.", "why": {"気になる": "気になる runs from intrigued to worried. 気にする usually means worried."}},
+    {"id": 83, "type": "choice", "instruction": "Asking a guest about a gift, which is most polite?", "prompt": "", "options": ["気に入りましたか。", "好きですか。", "欲しいですか。"], "answer": 0, "en": "Did you like it?", "note": "気に入る is politer about other people's feelings.", "why": {"好きですか。": "Not wrong, but 気に入る is much politer about someone else's feelings.", "欲しいですか。": "Asking what someone wants is blunt. 気に入る is politer."}},
+    {"id": 84, "type": "tap", "instruction": "Tap the A-car of する", "options": ["窓の", "外で", "変な", "音が", "した"], "answer": 3, "en": "There was a strange sound outside the window.", "note": "A sound acts: 音がする."},
+    {"id": 85, "type": "train", "instruction": "Build the train: I'm inclined to study abroad.", "sentence": "s1", "distractors": [{"role": "white", "text": "気", "particle": "に"}], "note": "The 気 exists: the A-car, が."},
+    {"id": 86, "type": "train", "instruction": "Build the train: Watch out for the stairs.", "sentence": "s2", "distractors": [{"role": "white", "text": "気", "particle": "が"}], "note": "You attach your spirit: を."},
+    {"id": 87, "type": "train", "instruction": "Build the train: That person is on my mind.", "sentence": "s5", "distractors": [{"role": "white", "text": "あの人", "particle": "を"}], "note": "With なる, the person is the A-car."},
+    {"id": 88, "type": "train", "instruction": "Build the train: I worry about that person.", "sentence": "s6", "distractors": [{"role": "a", "text": "あの人", "particle": "が"}], "note": "With する, I'm the doer: the person takes を."},
+    {"id": 89, "type": "train", "instruction": "Build the train: I feel I've gotten stronger.", "sentence": "s8", "distractors": [{"role": "white", "text": "気", "particle": "を"}], "note": "The feeling acts: 気が."},
+    {"id": 90, "type": "train", "instruction": "Build the train: A witch turns Sakura into a frog.", "sentence": "s4", "distractors": [{"role": "b", "text": "なる", "engine": "verb"}], "note": "The witch makes it so: する."},
+    {"id": 91, "type": "gap", "instruction": "What turns into my spirit:", "sentence": "s5", "blank": {"segment": 0, "part": "particle"}, "options": ["が", "を"], "answer": 0, "why": {"を": "With なる nobody does it: the person is the A-car, が."}, "note": "あの人が気になる."},
+    {"id": 92, "type": "gap", "instruction": "I make it so:", "sentence": "s6", "blank": {"segment": 3, "part": "text"}, "options": ["する", "なる"], "answer": 0, "why": {"なる": "With あの人を, I'm the doer: する."}, "note": "あの人を気にする."},
+    {"id": 93, "type": "gap", "instruction": "A smell acts:", "sentence": "s7", "blank": {"segment": 1, "part": "particle"}, "options": ["が", "を"], "answer": 0, "why": {"を": "Nobody does the smell: it acts. が."}, "note": "いい匂いがする."},
+    {"id": 94, "type": "gap", "instruction": "Let it into my spirit:", "sentence": "s9", "blank": {"segment": 3, "part": "text"}, "options": ["入る", "なる", "する"], "answer": 0, "why": {"なる": "That's 気になる: it turns into my spirit, not liking.", "する": "That's 気にする: worrying, not liking."}, "note": "それを気に入る."},
+    {"id": 95, "type": "gap", "instruction": "Attach your spirit:", "sentence": "s2", "blank": {"segment": 2, "part": "particle"}, "options": ["を", "に", "が"], "answer": 0, "why": {"に": "The stairs have に: they're where it's attached. The spirit is the object: を.", "が": "You attach the spirit: it's the object, を."}, "note": "階段に気を付ける."},
+    {"id": 96, "type": "unmask", "instruction": "A mother calls to her son running downstairs:", "sentence": "s2", "options": ["The son", "The stairs"], "answer": 0, "why": {"The stairs": "The stairs have に: the spirit is attached to them."}, "note": "(∅が)階段に気を付ける."},
+    {"id": 97, "type": "unmask", "instruction": "A girl looks at a new bag in a shop and says:", "sentence": "s9", "options": ["The girl", "The bag"], "answer": 0, "why": {"The bag": "それ, the bag, has を: it's what she lets in."}, "note": "(∅が)それを気に入る."},
+    {"id": 98, "type": "unmask", "instruction": "Your friend keeps glancing at a classmate and says:", "sentence": "s6", "options": ["Your friend", "The classmate"], "answer": 0, "why": {"The classmate": "あの人 has を: the one worried about."}, "note": "(∅が)あの人を気にする."}
   ]
 }

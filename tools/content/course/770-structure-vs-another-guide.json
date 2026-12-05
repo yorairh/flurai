@@ -1,31 +1,54 @@
 {
   "id": 770,
-  "format": 1,
+  "format": 2,
   "number": "77",
   "kind": "note",
-  "title": "A comparison with another popular grammar guide (part 1)",
-  "summary": "The course sets its structural model beside a well-known online grammar guide on three core points: が, the copula and conjugation.",
+  "title": "Real Japanese Structure vs Tae Kim: Structural Review of Tae Kim's Japanese Grammar",
+  "summary": "Why compare models at all: the old textbook model is so prestigious that learners try to reconcile it with others, and two models that disagree can't both hold. Tae Kim saw the flaws of the conventional model and bravely tried to fix them, but kept the wrong parts on three core points: が, the copula だ and the myth of conjugation. This part is が. Every language says something about something, so every language has a subject; クレープが食べたい only seems to lack one because English puts the ego at the center. Like Spanish me gusta, the crepes are the A-car: they are eat-want-inducing. Models aren't true or false but more or less useful, and calling が an identifier particle makes it too vague to predict anything.",
   "video": "https://www.youtube.com/watch?v=-JuHi-yKGFc",
+  "source": "77-real-japanese-structure-vs-tae-kim-structural-review-of-tae-kim-s-japanese-grammar.md",
   "sentences": {
-    "s1": {"segments": [{"role": "flag", "text": "私", "particle": "は", "unseen": true, "label": "unseen topic"}, {"role": "a", "text": "クレープ", "particle": "が", "label": "the crepe"}, {"role": "b", "text": "食べたい", "engine": "adjective", "label": "is wanted-to-eat"}], "caption": "Lessons 9 and 43 explain why 食べたい is an engine of its own."}
+    "s1": {"segments": [{"role": "flag", "text": "私", "particle": "は", "unseen": true}, {"role": "a", "text": "クレープ", "particle": "が"}, {"role": "b", "text": "食べたい", "engine": "adjective"}], "gloss": "(As for me,) crepes-が are eat-want-inducing.", "en": "I want to eat crepes."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "This is a commentary episode, not a lesson. The speaker compares the course's model of Japanese with another widely used online grammar guide and argues that the two cannot both be right where they disagree: if one says 2 + 2 = 4, the other cannot say 5. The aim is explained as clarifying the structure, not criticizing a person; the author of the other guide is credited with noticing real problems in the standard textbook model and trying to fix them."}
+    {"title": "Why compare models", "blocks": [
+      {"type": "text", "text": "**This is a video I hesitated over. But I think it throws more light on Japanese structure, by contrasting it with something other than what I usually contrast it with.**"},
+      {"type": "text", "text": "**Usually I contrast it with the conventional 英本語 grammar models. Some people say I criticize them too much, instead of just explaining. There's a reason.**"},
+      {"type": "text", "text": "**Conventional Western grammar of Japanese has hardly changed since Westerners first imposed classical European grammar on it, centuries ago, to explain it to other Westerners.** It's taught at universities by people with strings of letters after their names, in every standard textbook, and echoed by every learning website and channel."},
+      {"type": "text", "text": "**Because it's so prestigious and everywhere, people who meet another model try to reconcile the two: the old one must be true, the new one sounds true too. But they can't be reconciled. If 2 and 2 make 4, they can't also make 5.** Trying leads into all kinds of logical tangles, so it has to be pointed out."}
     ]},
-    {"title": "The three points of disagreement", "blocks": [
-      {"type": "text", "text": "According to the course, the disagreement touches the core of the language. Here it is as a table."},
-      {"type": "table", "rows": [["Point", "This course says", "The other guide says"], ["が", "always marks the subject (the main carriage), even when unseen", "marks a subject only sometimes, as a focus"], ["だ", "a real logical element: noun + だ is an engine", "a vague declarative marker"], ["Conjugation", "does not exist as such: stems plus helper verbs and adjectives", "verbs and adjectives conjugate"]]}
+    {"title": "Tae Kim", "blocks": [
+      {"type": "text", "text": "**Tae Kim was intelligent and brave enough to see the fundamental flaws of the conventional Western models: their contradictions, inconsistencies and illogic. He tried to build more consistent, logical models.**"},
+      {"type": "text", "text": "**The problem: in the most important areas he kept the wrong parts and tried to reconcile the right parts with them. In many ways the result was worse than the original models.**"},
+      {"type": "text", "text": "**This isn't a hit job. I respect him greatly: he was almost the only person (with Jay Rubin) who saw a problem with conventional Japanese grammar and had the courage to tackle it.** Those who try to solve problems move knowledge forward, and that path is littered with experiments that didn't work. That doesn't make them foolish: they're part of the path."},
+      {"type": "text", "text": "**Much of what he has online is useful. We dispute his models in three areas, but they're so near the core of the language that their logical consequences shadow everything else:**"},
+      {"type": "table", "title": "Three core points", "rows": [["Point", "What it is"], ["が", "the backbone of Japanese structure"], ["だ", "the copula, in every non-adjective A is B"], ["Conjugation", "a myth (lesson 10)"]]},
+      {"type": "text", "text": "**A formidable threesome. Still, aware of the problems, we could use some of his work, and his approach to immersion is closer to mine than anything else I've seen.**"}
     ]},
-    {"title": "An example: wanting a crepe", "blocks": [
-      {"type": "text", "text": "The course builds its が argument on a sentence like this one. In クレープが食べたい the crepe is the main carriage, and 食べたい is an adjective-like engine: \"crepes are eatable-wanted\". The person who wants it is only an unseen topic."},
-      {"type": "example", "jp": "クレープが食べたい。", "en": "I want to eat a crepe. (The crepe is the carriage.)"},
-      {"type": "train", "sentence": "s1"},
-      {"type": "text", "text": "Other languages work this way too. Spanish says Me gusta el tequila: \"the tequila is pleasing to me\". The thing liked is the subject, and the person is the one it pleases."}
+    {"title": "The が particle", "train": "s1", "blocks": [
+      {"type": "text", "text": "**が is the absolute core of Japanese** (lesson 1). **No sentence without it, even when we can't see it: sometimes it's there only as a logical entity. But it's always there.**"},
+      {"type": "text", "text": "**It marks the subject: the thing we say something about, A is B or A does B. The A-car, the be-er or do-er. It can never mark anything else.** Conventional grammar misreads some sentences so badly it has to say が sometimes marks the object. That's nonsense."},
+      {"type": "text", "text": "**Tae Kim reconciles this by saying が doesn't mark the subject, and even that Japanese has no subject: that saying so imposes European ideas.**"},
+      {"type": "text", "text": "**But every human language has a subject (our A-car) and a predicate (our B-engine). That only means every language can say something about something. Without that, all we could do is make noises that say we're happy, sad, angry or frightened, as animals do.** Languages handle them very differently, but the concepts must be there."},
+      {"type": "text", "text": "**Why declare Japanese has no subject? Ironically, because he can't shake the habit of imposing English structure: he can't conceive that Japanese might take the ego out of the center of a sentence about feelings.**"},
+      {"type": "example", "jp": "クレープが食べたい。", "en": "I want to eat crepes."},
+      {"type": "text", "text": "**His proof is クレープが食べたい, translated I want to eat crepes, with the ego, the one who feels, at the center. The crepes have が and aren't the subject, so が doesn't mark the subject. Here he and conventional grammar agree.**"},
+      {"type": "text", "text": "**We needn't even go to Japanese to see this. Spanish me gusta el tequila isn't I like tequila, whatever textbooks say: it's tequila does pleasing to me.**"},
+      {"type": "text", "text": "**クレープが食べたい: crepes are eat-want-inducing (to me). Not the English way, but the Japanese way. が is doing what it always does: marking the subject, the A-car. The crepes do the eat-want-inducing.** So が marks the subject all the time, and there's no need to say Japanese has no subject."}
     ]},
-    {"title": "What to take from it", "blocks": [
-      {"type": "text", "text": "You do not need to study this episode to pass the course tests. It is useful if you have met the other model elsewhere and want to see where the course's explanations differ. Where models conflict, test them against real Japanese you read and hear."},
-      {"type": "keypoints", "items": ["This note is a commentary, with no new grammar to memorize.", "Disputed points: the role of が, the role of the copula, and the idea of conjugation.", "Choose the model that makes real Japanese easier to understand."]}
+    {"title": "The metaphysical trap", "blocks": [
+      {"type": "text", "text": "**How can I say my model is the truth, and the others aren't? I'm not saying that at all.**"},
+      {"type": "text", "text": "**There's no truth in language structure, just as there's no truth in science. Human minds want narratives, truth and falsehood. Whatever those intuitions are worth, science and linguistics aren't where to look for them.**"},
+      {"type": "text", "text": "**Faced with an inconsistent model full of rules and exceptions, a vague model, and a precise one that works every time, we call the third true. That's the metaphysical trap.** It isn't truer: it's more useful. Science predicts: do A and B and you'll get C. Language models are the same."},
+      {"type": "text", "text": "**The conventional model is inconsistent enough to be often unfit for purpose. Tae Kim's answer is a model so vague it's unfalsifiable.**"},
+      {"type": "text", "text": "**Being falsifiable is a good thing. A theory defines things: it says when it applies and when it doesn't. One that applies under every condition means nothing.** Hand me an object: say it's a marble, a box, a twig, and you can check it. Say it's an object, and you can't, but I've told you nothing."}
+    ]},
+    {"title": "The identifier particle", "blocks": [
+      {"type": "text", "text": "**Tae Kim calls が the identifier particle. Taken further that might help: does it identify the subject? The object? Something else? We aren't told: only that the speaker wants to identify something unspecified.**"},
+      {"type": "text", "text": "**That vagueness is very destructive: it takes away our power to define anything. Without が we can't see how the core sentence works, and without the key logical particle we can't tell logical particles from non-logical ones like the は and も flags** (lesson 8.5)."},
+      {"type": "text", "text": "**A theory built round an undefined が is an undefined theory: it negates the core structure of Japanese from the start, and logically leads to other moves that take it further from being useful and predictive.** Next time: what happened to the copula だ."},
+      {"type": "text", "text": "**Once more, this isn't to put him down. He's singled out because he's the only one who challenged the conventional model deeply enough to give another angle on Japanese structure.**"},
+      {"type": "keypoints", "title": "Remember", "items": ["Two models that disagree can't both hold: 2 and 2 can't make 4 and 5.", "Tae Kim saw the flaws in conventional grammar, but kept them on three core points: が, だ, conjugation.", "Every language says something about something: it has a subject and a predicate.", "クレープが食べたい: the crepes are the A-car, eat-want-inducing. Like Spanish me gusta.", "が always marks the subject.", "Models aren't true or false: more or less useful, and a useful one can be falsified.", "が as an identifier particle is too vague to predict anything."]}
     ]}
   ]
 }

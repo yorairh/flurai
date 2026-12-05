@@ -1,31 +1,75 @@
 {
   "id": 780,
-  "format": 1,
+  "format": 2,
   "number": "78",
   "kind": "note",
-  "title": "A comparison with another grammar guide (part 2): the copula",
-  "summary": "The second commentary looks at how the copula だ and です are treated, and why the course keeps them as one logical element.",
+  "title": "Breaking the Core: Tae Kim vs the Copula",
+  "summary": "As with が, Tae Kim vagues the copula out of existence: a mere declarative, and not the same as です. That breaks the three engines: a logical sentence ends in a verb, an adjective or a noun + copula. Casual speech drops だ, as it drops half the particles and English drops words, but that doesn't make it unnecessary. Verbs, adjectives and the copula are the 用言, the elements that change; nouns, particles and conjunctions never do. The copula has a て-form, で (さくらがきれいで小さい), and a connective form, な (きれいな女の子): no declarative needs those. Its other forms: である, formal but not polite (吾輩は猫である), and the ultra-polite でございます. です's one eccentricity is joining adjectives as a formality marker; 食べたいです is no exception, since たい and ない are adjectives, not conjugations.",
   "video": "https://www.youtube.com/watch?v=u2RBlHxD7fk",
+  "source": "78-breaking-the-core-tae-kim-vs-the-copula-japanese-structure-based-critical-review.md",
+  "readings": {"吾輩": "{吾輩|わがはい}"},
   "sentences": {
-    "s1": {"segments": [{"role": "flag", "text": "さくら", "particle": "は"}, {"role": "b", "text": "日本人だ", "engine": "copula"}], "caption": "Complete: topic + one engine."},
-    "s2": {"segments": [{"role": "white", "text": "さくら", "label": "は dropped"}, {"role": "b", "text": "日本人", "engine": "verb", "label": "だ dropped"}], "caption": "Dropped but understood: the listener fills the gap."}
+    "s1": {"segments": [{"role": "a", "text": "さくら", "particle": "が"}, {"role": "b", "text": "日本人だ", "engine": "copula"}], "gloss": "Sakura-が = Japanese person.", "en": "Sakura is Japanese."},
+    "s2": {"segments": [{"role": "a", "text": "女の子", "particle": "が"}, {"role": "b", "text": "きれいだ", "engine": "copula"}], "gloss": "Girl-が = pretty.", "en": "The girl is pretty."},
+    "s3": {"segments": [{"role": "a", "text": "さくら", "particle": "が"}, {"role": "linked", "text": "小さくて"}, {"role": "b", "text": "きれいだ", "engine": "copula"}], "gloss": "Sakura-が small-and = pretty.", "en": "Sakura is small and pretty."},
+    "s4": {"segments": [{"role": "a", "text": "さくら", "particle": "が"}, {"role": "linked", "text": "きれいで"}, {"role": "b", "text": "小さい", "engine": "adjective"}], "gloss": "Sakura-が pretty-being, is-small.", "en": "Sakura is pretty and small."},
+    "s5": {"segments": [{"role": "a", "text": "さくら", "particle": "が"}, {"role": "linked", "text": "元気で"}, {"role": "b", "text": "きれいだ", "engine": "copula"}], "gloss": "Sakura-が lively-being = pretty.", "en": "Sakura is lively and pretty."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "This is the second commentary episode. Last time the subject was が; this time it is the copula. The course argues that a model which makes だ a vague declarative marker takes away one of the pillars of Japanese structure."},
-      {"type": "text", "text": "The teaching of the copula is in lesson 79. This note only looks at how it is treated in the other guide."}
+    {"title": "The copula", "blocks": [
+      {"type": "text", "text": "**Last time: what Tae Kim does with が, the core of every logical sentence. Today: what he does with だ. It's parallel.**"},
+      {"type": "text", "text": "**He vagues it out of existence: takes away its logical function and gives it a vague one. Why? Again, the conventional grammar is an illogical mess and he wants to tidy it. Again he keeps the wrong part and reconciles the right part with it.** The result is more damaging than the messy original, which at least kept some real structure."},
+      {"type": "text", "text": "**He also denies that だ and です are the same thing, for three reasons. Deny the copula function, and it hardly matters what they are. です is a little eccentric: it does one thing だ doesn't. And conventional grammar, wedded to the myth of conjugation, makes that one eccentricity look like many.**"}
     ]},
-    {"title": "Three engines", "blocks": [
-      {"type": "text", "text": "A logical Japanese sentence can end in only three ways: with a **verb**, with an **adjective**, or with a **noun plus the copula**. A bare noun is not an engine. The course's strongest evidence that だ is a real engine is that it changes form, just like verbs and adjectives."},
-      {"type": "table", "rows": [["Form", "Example", "Meaning", "Lesson"], ["だ", "学生だ", "is a student", "7"], ["だった", "学生だった", "was a student", "7"], ["で (て-form)", "学生で、まじめだ", "is a student and serious", "40"], ["な (before a noun)", "学生な人", "a person who is a student", "40"], ["だろう", "学生だろう", "probably a student", "17"]]}
+    {"title": "Three engines", "train": "s1", "blocks": [
+      {"type": "text", "text": "**Is misreading だ so bad? It isn't in every sentence like が. But it takes away another pillar: the three engines and the three core sentences.**"},
+      {"type": "text", "text": "**A logical Japanese sentence can end only three ways: a verb, an adjective, or a noun + copula. Never a noun alone.**"},
+      {"type": "text", "text": "**Part of why he calls だ a mere declarative, adding only emphasis, is that casual speech sometimes drops it. That doesn't make it unnecessary.**"},
+      {"type": "text", "text": "**English says got up early this morning, fancy a cup of coffee?, call that a rabbit? Looks more like a teddy bear in a rabbit suit. Everyone knows they aren't fully grammatical: I got up, do you fancy, do you call, it looks.**"},
+      {"type": "text", "text": "**All languages drop necessary elements in very casual speech when they're easily understood. Not in an essay, formal writing or a legal document. Japanese drops the copula, and half the particles too: nobody argues they aren't needed.**"},
+      {"type": "text", "text": "**In grammatical Japanese, then: a verb, an adjective, or the copula, always attached to a noun. It says A is B. さくらが日本人だ: Sakura is a Japanese person. One way only: a Japanese person isn't necessarily Sakura.**"}
     ]},
-    {"title": "Dropped だ in casual speech", "blocks": [
-      {"type": "text", "text": "In casual speech だ and particles are often dropped. That does not mean they are unnecessary."},
-      {"type": "text", "text": "English does the same: \"Got up early this morning\" drops the \"I\", yet everyone understands it. Dropping is a legal shortcut because the listener can fill the gap."},
-      {"type": "example", "jp": "さくら、日本人。", "en": "Sakura, Japanese. (casual, だ and は dropped)"},
-      {"type": "train", "sentence": "s1"},
+    {"title": "What changes and what doesn't", "blocks": [
+      {"type": "text", "text": "**Japanese has very few verbal elements, unlike European languages: verbs, adjectives and the copula. Nearly everything else is a noun, plus particles and a few conjunctions like なら and けれど.**"},
+      {"type": "table", "title": "Two sides", "rows": [["Change (用言)", "Never change"], ["verbs", "nouns"], ["adjectives", "particles"], ["the copula", "conjunctions"]]},
+      {"type": "text", "text": "**Why split them so? The three engines share another quality: they're 用言, transforming verbal elements. They can change grammatically.**"},
+      {"type": "text", "text": "**Not as much as conventional grammar or Tae Kim say: they don't conjugate. But they change the last kana (in a couple of cases a little more), and verbs and adjectives attach helper verbs, adjectives and nouns.** That's fundamental to how Japanese works."},
+      {"type": "text", "text": "**A noun never changes for grammatical purposes. Particles attach to nouns but stay the same. Conjunctions like から and けれど don't change either. Only the three engines do.**"},
+      {"type": "text", "text": "**Textbooks mostly don't tell us the copula is one of these. We know だ becomes だった in the past, and that one change just makes it look like an oddity. It isn't: like verbs and adjectives, the copula is a fully transforming element, if a slightly limited one.**"}
+    ]},
+    {"title": "The copula's で and な", "train": "s4", "blocks": [
+      {"type": "text", "text": "**The copula has a て-form, like verbs and adjectives: で. The same で for the だ version and the です version.**"},
+      {"type": "text", "text": "**It also has a connective form, な, used when it comes before the noun it describes. 女の子はきれいだ, the girl is pretty; turn it round, きれいな女の子, and だ has become な.**"},
       {"type": "train", "sentence": "s2"},
-      {"type": "keypoints", "items": ["Three ways to end a logical sentence: verb, adjective, noun + copula.", "だ changes form like a verb or adjective: だった, で, な, だろう.", "In casual speech だ can be dropped, but it is still understood."]}
+      {"type": "text", "text": "**To chain two describing nouns, we use the copula's て-form, just as we do with adjectives.**"},
+      {"type": "train", "sentence": "s3"},
+      {"type": "text", "text": "**With adjectives, the first goes into the て-form: さくらが小さくてきれいだ. Pretty and small: きれい is a noun, an adjectival noun, so its copula takes the て-form: さくらがきれいで小さい.**"},
+      {"type": "train", "sentence": "s5"},
+      {"type": "text", "text": "**さくらが元気だ, Sakura is lively; さくらが元気できれいだ, lively and pretty. Exactly what we do with adjectives.**"},
+      {"type": "text", "text": "**Textbooks never explain this. They call adjectival nouns な-adjectives, with な stuck on for no reason we can see, though at the end of a sentence they take だ like any noun. And most learners believe the particle で is used to chain them, for no reason at all.**"},
+      {"type": "text", "text": "**It's not the particle で: it's the て-form of the copula. And because nobody explains it, even someone as intelligent as Tae Kim can think だ is a mere declarative. Why would a verbal exclamation mark need a て-form? Or a soft connective form? It wouldn't.**"}
+    ]},
+    {"title": "である and でございます", "blocks": [
+      {"type": "text", "text": "**だ and です are the most common forms of the copula, but not the only two.**"},
+      {"type": "text", "text": "**である is something of a fossil: an old form of the copula, used in formal but not necessarily polite contexts, like newspaper reports that are formal and objective.**"},
+      {"type": "example", "jp": "吾輩は猫である。", "en": "I am a cat."},
+      {"type": "text", "text": "**The famous novel I Am a Cat. 吾輩 for I and である for the copula convey, as the English can't, the cat's character: a rather 偉そう, self-important gentleman, using an archaic, formal, not especially polite copula.**"},
+      {"type": "text", "text": "**でございます is ultra-polite: 敬語. You'll hear it in Japanese hotels and places like that.**"},
+      {"type": "text", "text": "**All of these are forms of the copula, and all have the same て-form, で, and the same connective form, な.**"}
+    ]},
+    {"title": "The eccentric です", "blocks": [
+      {"type": "text", "text": "**What else makes です look like a different thing from だ? です and ます are both a little eccentric** (lesson 17). **They do things no other modern Japanese words do: that's why it's best to leave them alone at first.**"},
+      {"type": "example", "jp": "女の子がかわいいです。", "en": "The girl is cute."},
+      {"type": "text", "text": "**です can be added to adjectives. Here it isn't acting as a copula: it's simply a formality marker. There's no formal version of the adjective engine, and Japanese settled on the formal copula as a formality marker in this one case.** だ and である are never put on the end of adjectives."},
+      {"type": "text", "text": "**The copula's で and な are also used in many places to form various constructions** (lesson 40). **Not knowing the copula has them, those constructions are hard to understand: with conventional grammar we probably won't know it, and with Tae Kim we won't even know there is a copula.**"}
+    ]},
+    {"title": "Conjugation", "blocks": [
+      {"type": "text", "text": "**The other problem, no worse than the textbooks but no better: like them, Tae Kim accepts the myth of conjugation. Japanese verbs just change one kana and attach helper nouns, verbs and adjectives.**"},
+      {"type": "text", "text": "**It matters here, because it makes です's eccentricity seem wider. Say です as a formality marker only joins adjectives, and someone may answer: what about 食べないです, 食べたいです? Those are conjugated verbs.**"},
+      {"type": "text", "text": "**No: they're adjectives. ない and たい are helper adjectives attached to the stem of 食べる** (lesson 7.5). **They look and act like adjectives in every way, because they are. So the empty formality-marker です attaches to one kind of word only: adjectives.**"},
+      {"type": "text", "text": "**One logical error feeds others. Not seeing the copula change leads to the bigger error that there's no copula. Believing in conjugation makes the formality-marker です seem to have many uses instead of one.**"},
+      {"type": "text", "text": "**Again, this isn't an attack. Tae Kim did a lot of exceptional work. He saw what was wrong with conventional grammar and tried to tidy it, but instead of sweeping it into the trash, he swept it onto the living-room carpet. Not because he's illogical: because he's logical, and nobody is teaching what's really going on.**"},
+      {"type": "keypoints", "title": "Remember", "items": ["A logical sentence ends in a verb, an adjective, or a noun + copula.", "Casual speech drops だ, and particles, but they're still needed.", "The 用言 (verbs, adjectives, the copula) change; nouns, particles and conjunctions never do.", "The copula's て-form is で: さくらがきれいで小さい. Not the particle で.", "Its connective form is な: きれいな女の子.", "Other forms: である (formal, not polite) and でございます (ultra-polite).", "です on an adjective is just a formality marker. 食べたいです: たい is an adjective."]}
     ]}
   ]
 }
