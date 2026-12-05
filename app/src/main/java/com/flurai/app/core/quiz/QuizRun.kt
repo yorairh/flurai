@@ -102,6 +102,23 @@ sealed class QuizKind(
         else -> null
     }
 
+    /** A course lesson test or a checkup: passed or failed, and worth taking again. */
+    val isCourseGraded: Boolean get() = this is CourseLesson || this is CourseCheckup
+
+    /**
+     * The line under the score of a test that is passed or failed ([passed] from [passed]).
+     * [resultTitle] is the saved result's title ("N5 checkpoint").
+     */
+    fun resultMessage(passed: Boolean, total: Int, resultTitle: String): String {
+        val name = if (this is CourseCheckup) "checkup" else "lesson"
+        return when {
+            isCourseGraded && passed -> "${name.replaceFirstChar { it.uppercase() }} passed!"
+            isCourseGraded -> "Not yet: ${kotlin.math.ceil(total * COURSE_PASS_FRACTION).toInt()} right out of $total passes the $name. Look over what you missed, then try again."
+            passed -> "Passed! You know ${resultTitle.substringBefore(' ')} well."
+            else -> "Not yet. Keep studying and try again."
+        }
+    }
+
     /** The number of questions is not known up front. */
     val adaptive: Boolean get() = this == Placement
 

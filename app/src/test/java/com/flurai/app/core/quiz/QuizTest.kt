@@ -203,4 +203,29 @@ class QuizTest {
         assertEquals(JlptLevel.Beginner, suggestedLevel(listOf(older, newer)))
         assertEquals(JlptLevel.N3, suggestedLevel(listOf(older)))
     }
+
+    @Test
+    fun checkupResultTalksAboutTheCheckup() {
+        val kind = QuizKind.CourseCheckup(lastLessonId = 50)
+        assertTrue(kind.isCourseGraded)
+        assertEquals("Checkup passed!", kind.resultMessage(passed = true, total = 20, resultTitle = "Checkup"))
+        assertEquals(
+            "Not yet: 16 right out of 20 passes the checkup. Look over what you missed, then try again.",
+            kind.resultMessage(passed = false, total = 20, resultTitle = "Checkup"),
+        )
+    }
+
+    @Test
+    fun lessonAndCheckpointResultMessages() {
+        val lesson = QuizKind.CourseLesson(lessonId = 10)
+        assertEquals("Lesson passed!", lesson.resultMessage(passed = true, total = 10, resultTitle = "Lesson test"))
+        assertEquals(
+            "Not yet: 8 right out of 10 passes the lesson. Look over what you missed, then try again.",
+            lesson.resultMessage(passed = false, total = 10, resultTitle = "Lesson test"),
+        )
+        val checkpoint = QuizKind.Checkpoint(5)
+        assertEquals(false, checkpoint.isCourseGraded)
+        assertEquals("Passed! You know N5 well.", checkpoint.resultMessage(passed = true, total = 30, resultTitle = "N5 checkpoint"))
+        assertEquals("Not yet. Keep studying and try again.", checkpoint.resultMessage(passed = false, total = 30, resultTitle = "N5 checkpoint"))
+    }
 }
