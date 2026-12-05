@@ -1,35 +1,51 @@
 {
   "id": 920,
-  "format": 1,
+  "format": 2,
   "number": "92",
   "kind": "note",
-  "title": "Will English eat Japanese?",
-  "summary": "A talk, not a grammar lesson: why English words enter Japanese, and why this does not change its structure.",
+  "title": "Will English Eat Japanese? The Loan-Word Invasion: Is It Really a Threat?",
+  "summary": "English words do flow into Japanese, for four connected reasons: English is the international language, the language of technology, and has prestige (cool, cute, clever), as French once had. None of that is unique to Japanese. It worries people more because katakana makes loan words stick out, especially to foreigners. But loan words mostly run alongside Japanese words rather than replacing them (ライオン is an exception; 象 and 虎 aren't). Count katakana on a page of a Japanese book: one or two, often none, many of them names. And foreign words come in as nouns (サボる is a rare exception): to use them as verbs we add する, as adjectives な or の. So even Chinese words, about 60% of the vocabulary, left the structure alone. Japanese assimilates words easily, and as the second-strongest popular culture in the world it is nearly self-sufficient: it won't turn into a hybrid English.",
   "video": "https://www.youtube.com/watch?v=bPWt-8Ecd7Y",
-  "sentences": {},
+  "source": "92-will-english-eat-japanese-loan-word-invasion-is-it-really-a-threat.md",
+  "readings": {"獅子": "{獅|し}{子|し}", "象": "{象|ぞう}", "虎": "{虎|とら}", "阪神": "{阪|はん}{神|しん}"},
+  "sentences": {
+  },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "This episode is a talk about vocabulary and culture, so there is no test. The big question: will English words take over Japanese? The short answer is no, and the reasons are below."}
+    {"title": "A terrible danger?", "blocks": [
+      {"type": "text", "text": "Ever since this channel started, people have raised it, and articles, mostly by foreigners, warn the Japanese of **the terrible danger to their language from the influx of English**, which might make it less Japanese."},
+      {"type": "text", "text": "Let's look at what's actually going on, what's likely to happen, and what isn't."}
     ]},
-    {"title": "Why English words come in", "blocks": [
-      {"type": "text", "text": "English words enter Japanese for the same reasons they enter other languages: English is the school language, the language of technology, and it carries prestige (cool, cute, clever)."}
+    {"title": "Why so many English words?", "blocks": [
+      {"type": "text", "text": "**It's quite true that English words are flowing into Japanese.** There are four main reasons, all connected."},
+      {"type": "text", "text": "**English is the international language**: most people learn it at school. That doesn't affect only Japanese. French purists have complained about **le weekend** and **le football** for over half a century, without much harm to French."},
+      {"type": "text", "text": "**English is the language of technology.** Digital technology has changed human life radically in a few decades, bringing a lot of new terms, and since most of it was developed in America, the terms are largely English."},
+      {"type": "text", "text": "**English has prestige.** It can seem **cool, cute or clever**. Decorative writing in Japan is likely to use the Roman alphabet and echo English: foreign, but something people know a bit of, **a friendly bit of foreign**."},
+      {"type": "text", "text": "When French was the prestige language most English speakers learned, the same thing happened: bits of French thrown in to look clever, or funny. **High-prestige languages get their words borrowed.**"},
+      {"type": "text", "text": "**None of this is unique to Japanese.** In almost any non-English-speaking country you'll see English on signs and products."}
     ]},
-    {"title": "They seem more numerous than they are", "blocks": [
-      {"type": "text", "text": "Katakana makes loan words stand out on the page, especially to foreigners. Try this: open any Japanese book and count the katakana words. Most are names or invented words, not loan words. In this sentence there is just one katakana word, which is the point."},
-      {"type": "example", "jp": "今日はコーヒーを飲みながらメールを送った。", "en": "Today I sent an email while drinking coffee."}
+    {"title": "Why worry about Japanese?", "blocks": [
+      {"type": "text", "text": "Why worry more about Japanese? Partly because **katakana English sticks out**. In French or German, a borrowed word is written in the same script as everything else."},
+      {"type": "text", "text": "And to foreigners especially, katakana English sounds weird: it's distorted, with lots of syllables added. It sticks out **far more to foreigners than to native speakers**."},
+      {"type": "text", "text": "But remember: **English loan words mostly don't replace Japanese words. They run alongside them**, maybe with a slightly different implication or feel."},
+      {"type": "table", "title": "Animals", "rows": [["English", "Usual word", "Note"], ["lion", "ライオン", "獅子 sounds literary now"], ["elephant", "象", "the Japanese word"], ["tiger", "虎", "the Japanese word"]]},
+      {"type": "text", "text": "**ライオン is an exception**: Japanese has 獅子, but it sounds literary and old-fashioned. **Most wild animals go by their Japanese names**, even when the English is known. The baseball team 阪神タイガース uses the foreign word because it sounds cool; **a tiger is normally 虎**."}
     ]},
-    {"title": "Loan words live beside native words", "blocks": [
-      {"type": "text", "text": "Loan words usually sit next to native words instead of replacing them."},
-      {"type": "table", "rows": [["Loan word", "Native word", "What happened"], ["ライオン", "獅子", "the loan word has largely replaced the old one"], ["タイガース", "虎", "the tiger is still 虎; the loan word is a team name"]]}
+    {"title": "How far has English really moved in?", "blocks": [
+      {"type": "text", "text": "**Try an experiment.** Open a few Japanese books (real ones, not textbooks or readers for foreigners) and count, on a few pages, **how many words are in katakana**."},
+      {"type": "text", "text": "**A very small share: one or two on most pages, often none.** And many of those are **names of people or places, or made-up words**: not loan words. In a page of text or a conversation, real loan words are few. Rising a bit, maybe, but not making real inroads."},
+      {"type": "text", "text": "**And foreign words come in as nouns. Almost always.** One tiny exception is **サボる**, skip school or work, from French sabotage (サボ, short for サボタージュ), with a hiragana る, treated as a verb. You'll find only a handful like it."},
+      {"type": "text", "text": "**Nearly all English words come in as nouns, whatever they were in English**, just as Chinese words did. **To use one as a verb, add する. As an adjective, it's an adjectival noun with な, or we use の.**"},
+      {"type": "table", "title": "Loan words are nouns", "rows": [["Use", "How"], ["verb", "コピーする"], ["describing", "ハンサムな人"]]},
+      {"type": "text", "text": "So structurally, **even if English words multiplied, they couldn't touch the structure of Japanese.** Chinese words, now **about 60% of the vocabulary**, had almost no influence on how sentences work. Likewise, Norman French gave English a huge amount of vocabulary, and hardly touched its structure."}
     ]},
-    {"title": "They arrive as nouns", "blocks": [
-      {"type": "text", "text": "Foreign words arrive as **nouns**: you add する to make a verb. So they do not change how sentences are built."},
-      {"type": "example", "jp": "毎朝、母にメールする。", "en": "Every morning I send my mother an email."},
-      {"type": "example", "jp": "この紙をコピーしてください。", "en": "Please copy this paper."}
-    ]},
-    {"title": "The history behind the talk", "blocks": [
-      {"type": "text", "text": "Chinese words, now about sixty percent of the vocabulary, changed Japanese vocabulary but not its structure, just as French changed English vocabulary and not its structure."},
-      {"type": "keypoints", "items": ["English words enter Japanese for the same reasons they enter other languages.", "Katakana makes loan words stand out, so they seem more numerous than they are.", "Loan words usually live beside native words rather than replacing them.", "Foreign words arrive as **nouns** (you add する to make a verb), so they do not change how sentences are built."]}
+    {"title": "Will it go on?", "blocks": [
+      {"type": "text", "text": "Will the so-called invasion continue? **We can't tell: it depends on the prestige of English.** No other international language is in sight, but its cultural prestige may decline."},
+      {"type": "text", "text": "**Japanese assimilates foreign words easily.** It doesn't let them into the structure, but it makes them part of the language and **Japanesifies** them."},
+      {"type": "text", "text": "**English makes surprisingly few inroads into the Japanese mind.** Japanese people are notorious for not learning English: a surprisingly large English vocabulary, a surprisingly small grasp of the language."},
+      {"type": "text", "text": "One reason: **Japanese is closer than any other non-English language to being culturally self-sufficient.** Speakers of French or German need English for the internet and the world's popular culture."},
+      {"type": "text", "text": "**Popular culture is dominated by English, but the second strongest is Japanese.** Manga and anime are popular everywhere. Even people with no interest in Japan know Mario, Sailor Moon, Ghibli films, Zelda, Pokémon. How many German, French or Spanish characters do they know?"},
+      {"type": "text", "text": "**So Japanese won't turn into a hybrid English.** That won't happen to most languages taking in English, and **Japanese is safer than the rest**."},
+      {"type": "keypoints", "title": "Remember", "items": ["English words come in because it's the international language, the language of technology, and prestigious: cool, cute, clever.", "Katakana makes them stick out, especially to foreigners.", "Loan words mostly run alongside Japanese words; ライオン is an exception.", "On a real book page they're few, and many katakana words are names.", "Foreign words come in as nouns: verbs need する, describing needs な or の. So the structure stays Japanese.", "Japanese is culturally almost self-sufficient: it won't become a hybrid English."]}
     ]}
   ]
 }

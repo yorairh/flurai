@@ -1,62 +1,102 @@
 {
   "id": 900,
-  "format": 1,
+  "format": 2,
   "number": "90",
   "kind": "lesson",
   "jlpt": 4,
-  "title": "Japanese punctuation",
-  "summary": "Most Japanese punctuation is a modern import with loose rules; only the full stop is structural.",
+  "title": "Japanese Punctuation: How It Really Works",
+  "summary": "Most Japanese punctuation came in during the Meiji era, about 150 years ago, partly to translate Western literature, so it has fewer fixed, structural meanings than in English. The exception is 。 (まる): it ends a sentence, and that matters in a language so heavy with modification. 市場で買って川に落としちゃったお菓子 is one noun with a long modifier; add が and an engine and it's a sentence. A logical clause ends either in 。 (after the B-engine, maybe with sentence enders) or in a clause connector (the て-form, から, けれど); a clause running straight into a noun is a modifier. The comma 、 is just a pause, with no logical rules. Questions and statements have the same structure; formal Japanese has か, informal speech uses rising intonation, so ？ (はてな) shows it, used freely. 「 」 marks what someone says (not thinks), 『 』 a quote inside a quote. Side-marks beside a word in books work like italics: emphasis or a special sense.",
   "video": "https://www.youtube.com/watch?v=LDQlGnqElTU",
+  "source": "90-japanese-punctuation-how-it-works.md",
   "related": [],
+  "readings": {"市場": "{市|いち}{場|ば}", "落としちゃった": "{落|お}としちゃった", "お菓子": "お{菓|か}{子|し}", "魚": "{魚|さかな}"},
   "sentences": {
-    "s1": {"segments": [{"role": "whiteEngine", "text": "昨日駅で拾って交番に届けた", "label": "describer"}, {"role": "flag", "text": "財布", "particle": "は"}, {"role": "zero", "particle": "が"}, {"role": "b", "text": "見つかっていない", "engine": "adjective"}], "caption": "Only 見つかっていない is the engine; 拾って and 届けた just describe 財布."}
+    "s1": {"segments": [{"role": "whiteEngine", "text": "市場で買って川に落としちゃった"}, {"role": "a", "text": "お菓子", "particle": "が"}, {"role": "white", "text": "魚さん", "particle": "に"}, {"role": "b", "text": "食べられた", "engine": "verb"}], "gloss": "Market-bought-and-river-dropped candy-が fish-に got-eaten.", "en": "The candy I bought at the market and dropped in the river got eaten by a fish."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "市場", "particle": "で"}, {"role": "linked", "text": "買って"}, {"role": "white", "text": "川", "particle": "に"}, {"role": "b", "text": "落としちゃった", "engine": "verb"}], "gloss": "(∅が) market-で bought-and, river-に done-dropped.", "en": "I bought it at the market and dropped it in the river."},
+    "s3": {"segments": [{"role": "a", "text": "コーヒー", "particle": "が"}, {"role": "b", "text": "熱い", "engine": "adjective"}], "gloss": "Coffee-が is-hot.", "en": "The coffee is hot."},
+    "s4": {"segments": [{"role": "a", "text": "コーヒー", "particle": "が"}, {"role": "b", "text": "熱いですか", "engine": "adjective"}], "gloss": "Coffee-が is-hot, ?", "en": "Is the coffee hot?"},
+    "s5": {"segments": [{"role": "flag", "text": "さくら", "particle": "は"}, {"role": "white", "text": "「こんにちは」", "particle": "と"}, {"role": "b", "text": "言った", "engine": "verb"}], "gloss": "As for Sakura, \"hello\"-と said.", "en": "Sakura said, \"Hello.\""}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "Japanese marks like 、 and ？ mostly arrived about 150 years ago, partly to translate Western books. So, unlike in English, they have few firm rules. The exception is the full stop."},
-      {"type": "table", "rows": [["Mark", "Name", "What it does"], ["。", "maru (full stop)", "ends a sentence; structural"], ["、", "comma", "a pause, wherever you like; no rules"], ["？", "question mark", "shows rising intonation; optional"], ["「 」", "quotation marks", "what someone says (not thinks)"], ["『 』", "double quotes", "a quote inside a quote"]]}
+    {"title": "A late arrival", "blocks": [
+      {"type": "text", "text": "Today: Japanese punctuation. **Most of it is a late arrival**: it came in during the **Meiji era, about 150 years ago**, as Japan modernized, much of it **to help translate Western literature**."},
+      {"type": "text", "text": "So in most cases **it doesn't have the fixed, structural meanings** that English punctuation has. We need to know what it does, and what it doesn't."}
     ]},
-    {"title": "The full stop tells you where a sentence ends", "blocks": [
-      {"type": "text", "text": "Japanese uses long modifiers: whole clauses that describe a noun. A clause that ends in a noun is a **modifier**, not a sentence. A real logical clause ends in one of two ways: with 。, or with a connector like て, から or けど."},
-      {"type": "text", "text": "First, a noun with a long modifier. It ends in a noun, so it says nothing yet."},
-      {"type": "example", "jp": "昨日駅で拾った傘。", "en": "the umbrella I picked up at the station yesterday (not a sentence)"},
-      {"type": "text", "text": "Now add a topic and an engine, and it becomes a sentence."},
-      {"type": "example", "jp": "昨日駅で拾って交番に届けた財布は、まだ見つかっていない。", "en": "The wallet that I picked up at the station yesterday and took to the police box has not been claimed yet."},
-      {"type": "train", "sentence": "s1"},
-      {"type": "text", "text": "Here 拾って and 届けた do not make statements: they just describe 財布. Only the final 見つかっていない (before 。) is the sentence's engine."}
+    {"title": "The full stop: 。", "train": "s1", "blocks": [
+      {"type": "text", "text": "First, the full stop, **まる**: a little circle at the foot of a character. **It's the exception: it really is structural. It ends a sentence.**"},
+      {"type": "text", "text": "That matters for reading complex sentences, because **Japanese is very modification-heavy**: much of what other languages do by other strategies, Japanese does by **using clauses to modify nouns** or other elements. Most of the structural heavy lifting not done by logical particles is done by modification."},
+      {"type": "example", "jp": "市場で買って川に落としちゃったお菓子。", "en": "The candy I bought at the market and done dropped in the river."},
+      {"type": "text", "text": "In a complex sentence, it's easy to mistake this for logical clauses. **Are we saying I bought something at the market? No. That I dropped something in the river? No.**"},
+      {"type": "text", "text": "**Both only modify お菓子**: they tell us what kind of candy it was. **All we have is one noun, heavily modified** by clauses that aren't working as logical clauses."},
+      {"type": "text", "text": "Add a logical particle to お菓子 and an engine, and we have a whole sentence: the candy got eaten by a fish. But how can we be sure, reading, whether something is a logical clause or a modifier?"}
     ]},
-    {"title": "Commas, question marks and quotes", "blocks": [
-      {"type": "text", "text": "The comma has no grammar: schools even discourage too many, because commas should not carry your meaning. Questions and statements have the same structure, so か, an ending の or a rising voice marks a question; ？ just shows that rising tone in text. Here the same words become a question by the mark alone."},
-      {"type": "example", "jp": "コーヒー、熱い。", "en": "The coffee is hot."},
-      {"type": "example", "jp": "コーヒー、熱い？", "en": "Is the coffee hot? (the ？ shows the rising voice)"},
-      {"type": "text", "text": "「 」 mark speech (not thoughts). Dots beside a word in vertical text mean emphasis, like italics."},
-      {"type": "example", "jp": "「早く行こう」と友達が言った。", "en": "\"Let's go quickly,\" my friend said."},
-      {"type": "keypoints", "items": ["**。** is the only structural mark: a logical clause ends before it or before a clause connector.", "**、** is just a pause.", "**？** marks a rising tone; **か** is not required to use it."]}
+    {"title": "Logical clause or modifier?", "train": "s2", "blocks": [
+      {"type": "text", "text": "**In any kind of Japanese writing** (except maybe Twitter) **a logical clause must end in one of two ways.**"},
+      {"type": "text", "text": "**With 。**, the end of a complete sentence. There may be a sentence-ender particle or two after it, but **what ends every logical clause is the B-engine**."},
+      {"type": "text", "text": "**Or with a clause connector**, which completes the clause and leads into the next: **the て-form, or a word like から or けれど**."},
+      {"type": "text", "text": "Here, 市場で買って川に落としちゃった, ending in 。, **is a complete pair of logical clauses** (what we bought may be presumed). In the candy example the same words **don't end in a connector or 。: they go straight into a noun**. So they're a modifier."},
+      {"type": "text", "text": "**That's how we tell a modifier from a logical clause**, and **the 。 tells us when the whole sentence is over**. (More on this method in lesson 34.) **The まる is vital.**"}
+    ]},
+    {"title": "The comma: 、", "blocks": [
+      {"type": "text", "text": "The comma is a little diagonal line at the foot of a character. **It's the opposite of 。: it isn't a logical element at all.** It was adopted, but **unlike European commas it has no logical rules**."},
+      {"type": "text", "text": "No sectioning off a subordinate clause with a comma at each end. **You put a comma wherever you want a pause. That's all it does.**"},
+      {"type": "text", "text": "Japanese schools discourage too many commas, not because of incorrect use (**there's no such thing as incorrect comma use in Japanese**) but because **commas aren't structural**: if you can't convey your meaning without them, it isn't good Japanese."}
+    ]},
+    {"title": "The question mark: ？", "train": "s3", "blocks": [
+      {"type": "text", "text": "Next, the question mark, **はてな**. In English, a question must end with one, and **questions are structurally different from statements**: the coffee is hot / is the coffee hot?"},
+      {"type": "text", "text": "**In Japanese, statements and questions are structured exactly the same.**"},
+      {"type": "train", "sentence": "s4"},
+      {"type": "text", "text": "**Formal Japanese** has the question particle **か**. **Informal Japanese** can use か but mostly doesn't; sometimes it uses の, but that's ambiguous, since の can also mark a statement."},
+      {"type": "text", "text": "**The only real way to tell is rising intonation**, which text can't carry. **So ？ has become a useful way to show that rise.**"},
+      {"type": "text", "text": "**English requires ？. Japanese has no such rule.** With か we don't use ？; without it, **pop in a ？ if you want to make clear it's a question**."}
+    ]},
+    {"title": "Quotation marks: 「 」", "train": "s5", "blocks": [
+      {"type": "text", "text": "Quotation marks look like little square brackets at each end, and **work just like English ones: they mark what someone says.** **Not what someone thinks**, as English sometimes does."},
+      {"type": "text", "text": "**Double quotation marks, 『 』, mark a quotation inside another quotation.**"}
+    ]},
+    {"title": "Side-marks", "blocks": [
+      {"type": "text", "text": "Last, something that puzzles many people. In Japanese books, especially vertical text, you'll sometimes see **little comma-like marks running along the side of a word or phrase**. Nobody seems to explain them."},
+      {"type": "text", "text": "They **emphasize the word or phrase, or show it's used in a special sense**: like **italics** in English. Probably they came in to render italics when translating Western literature: **Japanese characters have no italic form**."},
+      {"type": "text", "text": "Katakana can also show emphasis or a special sense, but when you see side-marks, that's what they mean."},
+      {"type": "keypoints", "title": "Remember", "items": ["Most Japanese punctuation arrived in the Meiji era: it's less structural than English.", "。 is structural: it ends a sentence.", "A logical clause ends in 。 (after the B-engine) or in a connector (て, から, けれど). A clause running into a noun is a modifier.", "、 is only a pause: no rules, no incorrect use.", "Questions are built like statements: か, or rising intonation, shown by an optional ？.", "「 」 marks what's said; 『 』 a quote within a quote. Side-marks work like italics."]}
     ]}
   ],
   "questions": [
-    {"id": 1, "type": "choice", "instruction": "Which punctuation mark is structural?", "prompt": "", "options": ["。", "、", "？", "『 』"], "answer": 0, "note": "The full stop ends a sentence."},
-    {"id": 2, "type": "choice", "instruction": "Is this a sentence?", "prompt": "駅で見た映画。", "options": ["No: a noun with a modifier", "Yes: a complete sentence", "Yes: a question", "No: a quote"], "answer": 0, "note": "Even with 。 it ends in a noun, so it says nothing yet.", "en": "the movie I saw at the station"},
-    {"id": 4, "type": "choice", "instruction": "Which one is a question?", "prompt": "", "options": ["コーヒー、飲む？", "コーヒー、飲む。", "コーヒー、飲んだ。", "コーヒーを飲む。"], "answer": 0, "note": "？ shows the rising tone of a question without か."},
-    {"id": 5, "type": "choice", "instruction": "Which part is spoken aloud?", "prompt": "母は「行ってきます」と言った。", "options": ["行ってきます", "母は", "言った", "None of it"], "answer": 0, "note": "「 」 mark what someone says.", "en": "Mother said, \"I'm leaving.\""},
-    {"id": 6, "type": "choice", "instruction": "What are 『 』 used for inside a 「 」 quote?", "prompt": "", "options": ["A quote inside a quote", "A comma", "A question", "A page number"], "answer": 0, "note": "Double quotes."},
-    {"id": 7, "type": "choice", "instruction": "True or false?", "prompt": "Japanese commas follow strict rules for subordinate clauses.", "options": ["True", "False"], "answer": 1, "note": "There are no comma rules; use them for pauses."},
-    {"id": 8, "type": "choice", "instruction": "Which word closes the first logical clause?", "prompt": "雨が降っているけど、出かける。", "options": ["けど", "雨が", "降って", "出かける"], "answer": 0, "note": "けど is a clause connector.", "en": "It's raining, but I'll go out."},
-    {"id": 12, "type": "choice", "instruction": "Which sentence ends in a noun and is still complete?", "prompt": "", "options": ["友達は先生だ。", "友達が来た人。", "友達に会った店", "昨日の友達"], "answer": 0, "note": "Noun + だ is an engine, so the sentence is complete."},
-    {"id": 13, "type": "choice", "instruction": "Which is a complete sentence?", "prompt": "", "options": ["昨日友達に会った人。", "友達に会った店。", "友達と食べたケーキ。", "昨日友達に会った。"], "answer": 3, "note": "Only the last one ends with an engine; the others end in a noun even with 。."},
-    {"id": 14, "type": "choice", "instruction": "What does 読んだ do in this sentence?", "prompt": "昨日読んだ本は、とても面白かった。", "options": ["It ends the sentence", "It modifies 本", "It asks a question", "It quotes someone"], "answer": 1, "note": "A clause ending in a noun's modifier form describes the noun.", "en": "The book I read yesterday was very interesting."},
-    {"id": 15, "type": "choice", "instruction": "Which word is a clause connector (the clause can end there without 。)?", "prompt": "", "options": ["を", "から", "に", "の"], "answer": 1, "note": "から, て, けど and similar words connect two clauses."},
-    {"id": 16, "type": "tap", "instruction": "Tap the connector that ends the first clause", "options": ["雨が", "降った", "から", "家に", "いた"], "answer": 2, "note": "から ends the first clause and joins it to the next.", "en": "Since it rained, I stayed home."},
-    {"id": 17, "type": "tap", "instruction": "Tap the noun that 作った modifies", "options": ["友達が", "作った", "料理は", "おいしい"], "answer": 2, "note": "作った describes 料理.", "en": "The food my friend made is delicious."},
-    {"id": 18, "type": "tap", "instruction": "Tap the engine of the whole sentence", "options": ["昨日", "買った", "本を", "読んだ"], "answer": 3, "note": "買った only modifies 本; 読んだ is the real engine.", "en": "I read the book I bought yesterday."},
-    {"id": 19, "type": "order", "instruction": "Build the sentence", "prompt": "The shop where I met my friend is old.", "options": ["友達に会った", "店は", "古い"], "note": "友達に会った modifies 店; 古い is the engine.", "en": "The shop where I met my friend is old."},
-    {"id": 20, "type": "order", "instruction": "Build the sentence", "prompt": "The movie I saw yesterday was fun.", "options": ["昨日見た", "映画は", "楽しかった"], "note": "昨日見た modifies 映画; 楽しかった ends the sentence.", "en": "The movie I saw yesterday was fun."},
-    {"id": 21, "type": "order", "instruction": "Build the sentence", "prompt": "I wrote a letter and sent it.", "options": ["手紙を", "書いて", "送った"], "note": "書いて is a clause connector; 送った ends the sentence.", "en": "I wrote a letter and sent it."},
-    {"id": 22, "type": "choice", "instruction": "True or false?", "prompt": "You must write ？ to ask a question in Japanese.", "options": ["True", "False"], "answer": 1, "note": "か, an ending の or a rising voice also make a question; ？ is optional."},
-    {"id": 23, "type": "choice", "instruction": "What does ？ show here?", "prompt": "お茶、熱い？", "options": ["A rising voice: a question", "The word is in the past", "A quote", "A pause"], "answer": 0, "note": "Questions and statements have the same structure; the tone shows a question.", "en": "Is the tea hot?"},
-    {"id": 24, "type": "choice", "instruction": "What do the brackets show?", "prompt": "妹が「ありがとう」と言った。", "options": ["What my sister thought", "A pause", "Words my sister said aloud", "The title of a book"], "answer": 2, "note": "「 」 mark speech.", "en": "My little sister said, \"Thank you.\""},
-    {"id": 25, "type": "choice", "instruction": "True or false?", "prompt": "A comma 、 can change the grammar of a Japanese sentence.", "options": ["True", "False"], "answer": 1, "note": "Commas are only pauses."},
-    {"id": 26, "type": "choice", "instruction": "Which one ends with an engine before 。?", "prompt": "", "options": ["お茶を飲んだ。", "お茶を飲んだ人。", "お茶を飲んだ人は", "お茶を飲んだ人が"], "answer": 0, "note": "Only 飲んだ is an engine; the others end in a noun."},
-    {"id": 27, "type": "tap", "instruction": "Tap the connector that ends the first clause", "prompt": "", "options": ["雨は", "止んだ", "けど", "風が", "強い"], "answer": 2, "note": "けど ends the first clause and joins it to the next.", "en": "The rain stopped, but the wind is strong."}
+    {"id": 1, "type": "choice", "instruction": "Which punctuation mark is structural?", "prompt": "", "options": ["。", "、", "？", "『 』"], "answer": 0, "why": {"、": "The comma is only a pause.", "？": "？ is optional: it shows rising intonation.", "『 』": "These only mark a quote inside a quote."}, "note": "まる ends a sentence."},
+    {"id": 2, "type": "choice", "instruction": "Is this a sentence?", "prompt": "駅で見た映画", "options": ["No: a noun with a modifier", "Yes: a complete sentence", "Yes: a question"], "answer": 0, "en": "the movie I saw at the station", "why": {"Yes: a complete sentence": "見た runs straight into a noun: it's a modifier.", "Yes: a question": "There's no question: it's a modified noun."}, "note": "No connector, no 。 after the engine."},
+    {"id": 4, "type": "choice", "instruction": "Which one is a question?", "prompt": "", "options": ["コーヒー、飲む？", "コーヒー、飲む。", "コーヒー、飲んだ。"], "answer": 0, "en": "Coffee? Want some?", "why": {"コーヒー、飲む。": "Same structure, but 。: a statement.", "コーヒー、飲んだ。": "A statement in the past."}, "note": "？ shows the rising voice."},
+    {"id": 5, "type": "choice", "instruction": "Which part was said aloud?", "prompt": "母は「行ってきます」と言った。", "options": ["行ってきます", "母は", "言った"], "answer": 0, "en": "Mother said, \"I'm off.\"", "why": {"母は": "母は is outside the brackets: it's the narration.", "言った": "言った is outside the brackets."}, "note": "「 」 marks what someone says."},
+    {"id": 6, "type": "choice", "instruction": "What are 『 』 for?", "prompt": "", "options": ["A quote inside a quote", "A pause", "A question"], "answer": 0, "why": {"A pause": "A pause is 、.", "A question": "A question can be shown by ？."}, "note": "Double quotation marks."},
+    {"id": 7, "type": "choice", "instruction": "True or false?", "prompt": "Japanese commas follow strict rules for subordinate clauses.", "options": ["True", "False"], "answer": 1, "why": {"True": "The comma has no logical rules: it's only a pause."}, "note": "No incorrect comma use."},
+    {"id": 8, "type": "choice", "instruction": "Which word closes the first logical clause?", "prompt": "雨が降っているけど、出かける。", "options": ["けど", "雨が", "出かける"], "answer": 0, "en": "It's raining, but I'll go out.", "why": {"雨が": "雨が is the A-car, not the end.", "出かける": "出かける ends the second clause, before 。."}, "note": "A clause connector completes the clause."},
+    {"id": 12, "type": "choice", "instruction": "Which one ends with a B-engine, a complete sentence?", "prompt": "", "options": ["友だちは先生だ。", "友だちに会った店", "昨日の友だち"], "answer": 0, "why": {"友だちに会った店": "会った runs into 店: a modified noun.", "昨日の友だち": "A noun with の: no engine at all."}, "note": "先生だ: noun + copula."},
+    {"id": 13, "type": "choice", "instruction": "Which is a complete sentence?", "prompt": "", "options": ["昨日友だちに会った人", "友だちと食べたケーキ", "昨日友だちに会った。"], "answer": 2, "why": {"昨日友だちに会った人": "It runs into 人: a modifier.", "友だちと食べたケーキ": "It runs into ケーキ: a modifier."}, "note": "The engine, then 。."},
+    {"id": 14, "type": "choice", "instruction": "What does 読んだ do here?", "prompt": "昨日読んだ本は、とても面白かった。", "options": ["It modifies 本", "It ends the sentence", "It asks a question"], "answer": 0, "en": "The book I read yesterday was really interesting.", "why": {"It ends the sentence": "It runs straight into 本: no connector, no 。.", "It asks a question": "Nothing here asks."}, "note": "A clause running into a noun."},
+    {"id": 15, "type": "choice", "instruction": "Which one is a clause connector?", "prompt": "", "options": ["から", "を", "の"], "answer": 0, "why": {"を": "を marks an object inside a clause.", "の": "の links nouns."}, "note": "から completes a clause and leads to the next."},
+    {"id": 16, "type": "tap", "instruction": "Tap the connector that ends the first clause", "options": ["雨が", "降った", "から", "家に", "いた"], "answer": 2, "en": "It rained, so I stayed home.", "note": "から: a clause connector."},
+    {"id": 17, "type": "tap", "instruction": "Tap the noun that 作った modifies", "options": ["友だちが", "作った", "料理は", "おいしい"], "answer": 2, "en": "The food my friend made is delicious.", "note": "作った runs straight into 料理."},
+    {"id": 18, "type": "tap", "instruction": "Tap the engine of the whole sentence", "options": ["昨日", "買った", "本を", "読んだ"], "answer": 3, "en": "I read the book I bought yesterday.", "note": "買った modifies 本; 読んだ ends it."},
+    {"id": 19, "type": "order", "instruction": "Build the sentence", "prompt": "The shop where I met my friend is old.", "options": ["友だちに会った", "店は", "古い"], "en": "The shop where I met my friend is old.", "note": "The modifier runs into 店."},
+    {"id": 20, "type": "order", "instruction": "Build the sentence", "prompt": "The movie I saw yesterday was fun.", "options": ["昨日見た", "映画は", "楽しかった"], "en": "The movie I saw yesterday was fun.", "note": "見た modifies 映画."},
+    {"id": 21, "type": "order", "instruction": "Build the sentence", "prompt": "I wrote a letter and sent it.", "options": ["手紙を", "書いて", "送った"], "en": "I wrote a letter and sent it.", "note": "The て-form connects two clauses."},
+    {"id": 22, "type": "choice", "instruction": "True or false?", "prompt": "You must write ？ to ask a question in Japanese.", "options": ["True", "False"], "answer": 1, "why": {"True": "There's no such rule: ？ is optional, and not used with か."}, "note": "Use it when you want to show the rise."},
+    {"id": 23, "type": "choice", "instruction": "What does ？ show here?", "prompt": "お茶、熱い？", "options": ["A rising voice: a question", "A pause", "A quote"], "answer": 0, "en": "Is the tea hot?", "why": {"A pause": "A pause is 、.", "A quote": "A quote is 「 」."}, "note": "Same structure as the statement."},
+    {"id": 24, "type": "choice", "instruction": "What do the brackets show?", "prompt": "妹が「ありがとう」と言った。", "options": ["Words my sister said aloud", "What my sister thought", "A pause"], "answer": 0, "en": "My little sister said, \"Thank you.\"", "why": {"What my sister thought": "Japanese doesn't use 「 」 for thoughts.", "A pause": "A pause is 、."}, "note": "「 」: what someone says."},
+    {"id": 25, "type": "choice", "instruction": "True or false?", "prompt": "A comma 、 can change the grammar of a Japanese sentence.", "options": ["True", "False"], "answer": 1, "why": {"True": "The comma isn't structural: it only marks a pause."}, "note": "Only 。 is structural."},
+    {"id": 26, "type": "choice", "instruction": "Which one ends with an engine before 。?", "prompt": "", "options": ["お茶を飲んだ。", "お茶を飲んだ人", "お茶を飲んだ人は"], "answer": 0, "why": {"お茶を飲んだ人": "飲んだ runs into 人: a modifier.", "お茶を飲んだ人は": "A flagged noun, waiting for its engine."}, "note": "The B-engine ends the clause."},
+    {"id": 27, "type": "tap", "instruction": "Tap the connector that ends the first clause", "options": ["雨は", "止んだ", "けど", "風が", "強い"], "answer": 2, "en": "The rain stopped, but the wind is strong.", "note": "けど: a clause connector."},
+    {"id": 28, "type": "train", "instruction": "Build the train: The candy I bought at the market and dropped in the river got eaten by a fish.", "sentence": "s1", "distractors": [{"role": "a", "text": "市場", "particle": "で"}], "note": "The clauses only modify お菓子."},
+    {"id": 29, "type": "train", "instruction": "Build the train: I bought it at the market and dropped it in the river.", "sentence": "s2", "distractors": [{"role": "linked", "text": "買った"}], "note": "The て-form connects two logical clauses."},
+    {"id": 30, "type": "train", "instruction": "Build the train: The coffee is hot.", "sentence": "s3", "distractors": [{"role": "b", "text": "熱いか", "engine": "adjective"}], "note": "A statement."},
+    {"id": 31, "type": "train", "instruction": "Build the train: Is the coffee hot?", "sentence": "s4", "distractors": [{"role": "b", "text": "熱いです", "engine": "adjective"}], "note": "Same structure; formal か makes it a question."},
+    {"id": 32, "type": "train", "instruction": "Build the train: Sakura said, \"Hello.\"", "sentence": "s5", "distractors": [{"role": "white", "text": "「こんにちは」", "particle": "が"}], "note": "「 」 + と + 言った."},
+    {"id": 33, "type": "gap", "instruction": "I bought it at the market and dropped it in the river.", "sentence": "s2", "blank": {"segment": 2, "part": "end", "chars": 1}, "options": ["て", "た"], "answer": 0, "why": {"た": "買った would run into 川: the river I bought. The て-form connects the clauses."}, "note": "A clause connector: 買って."},
+    {"id": 34, "type": "gap", "instruction": "The candy got eaten by a fish.", "sentence": "s1", "blank": {"segment": 1, "part": "particle"}, "options": ["が", "を"], "answer": 0, "why": {"を": "The candy is what got eaten: the subject of 食べられた."}, "note": "Add が, and the modified noun joins a sentence."},
+    {"id": 35, "type": "gap", "instruction": "Formally: is the coffee hot?", "sentence": "s4", "blank": {"segment": 1, "part": "end", "chars": 1}, "options": ["か", "よ"], "answer": 0, "why": {"よ": "よ makes it a statement: the coffee is hot!"}, "note": "Formal Japanese marks questions with か."},
+    {"id": 36, "type": "gap", "instruction": "Sakura said, \"Hello.\"", "sentence": "s5", "blank": {"segment": 1, "part": "particle"}, "options": ["と", "が"], "answer": 0, "why": {"が": "The quote isn't the one who spoke: と marks what was said."}, "note": "「こんにちは」と言った."},
+    {"id": 37, "type": "unmask", "instruction": "Telling a friend about your bad day, you say:", "sentence": "s2", "options": ["I, the speaker", "The candy"], "answer": 0, "why": {"The candy": "The candy is what was bought and dropped: the hidden object."}, "note": "(∅が) 市場で買って川に落としちゃった."},
+    {"id": 38, "type": "choice", "instruction": "What do side-marks along a word in a book do?", "prompt": "", "options": ["Emphasize it, or show a special sense, like italics", "Show it's a question", "Show where to pause"], "answer": 0, "why": {"Show it's a question": "That's ？.", "Show where to pause": "That's 、."}, "note": "Japanese has no italics."},
+    {"id": 39, "type": "choice", "instruction": "When did most Japanese punctuation come in?", "prompt": "", "options": ["The Meiji era, about 150 years ago", "With kanji, from China"], "answer": 0, "why": {"With kanji, from China": "Most of it arrived much later, partly to translate Western literature."}, "note": "That's why it's less structural than English."},
+    {"id": 40, "type": "choice", "instruction": "In informal Japanese, what really marks a question?", "prompt": "", "options": ["Rising intonation", "Word order", "A comma"], "answer": 0, "why": {"Word order": "Questions and statements are built exactly the same.", "A comma": "The comma only marks a pause."}, "note": "？ shows the rise in text."}
   ]
 }

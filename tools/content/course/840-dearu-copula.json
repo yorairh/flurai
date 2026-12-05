@@ -1,60 +1,111 @@
 {
   "id": 840,
-  "format": 1,
+  "format": 2,
   "number": "84",
   "kind": "lesson",
   "jlpt": 2,
-  "title": "である and the older copulas",
-  "summary": "である is the plain, straight copula; だ and です are its short forms, and でございます is its polite version.",
+  "title": "である and the Structure of Japanese: What Older Copulas Tell Us",
+  "summary": "であります, でござる and でございます are all variants of である: であります adds ます; ござる is ご + 座る, a keigo ある (samurai talk), now nearly always with ます; でございます is the keigo copula of shops and announcements. である is the straight copula: not casual like だ, not polite like です, used where we're being objective. だ and です only end a clause, and な only works for adjectival nouns, so to pre-modify with any other noun we use である: 大学生であるさくら, 円形であるさま. Historically だ is short for である and です for であります. Its で is the particle, which sets the field or boundary (公園で遊ぶ), and ある is exist: exist within a set, which is what the copula says. School grammar calls the copula a verb (きれいだ is a 形容動詞); the three-engine model keeps it apart, so we never confuse the copula with the verb of being, which English calls is too.",
   "video": "https://www.youtube.com/watch?v=hS02cADsjfI",
+  "source": "84-である-and-the-structure-of-japanese-what-older-copulas-tell-us-である-であります-でござる-でございます.md",
   "related": [526],
+  "readings": {"鷲": "{鷲|わし}", "円形": "{円形|えんけい}", "ご座る": "ご{座|ざ}る", "形容動詞": "{形容動詞|けいようどうし}", "動詞": "{動詞|どうし}"},
+  "extraKanji": "鷲",
   "sentences": {
-    "s1": {"segments": [{"role": "whiteEngine", "text": "医者である", "label": "describes 父"}, {"role": "flag", "text": "父", "particle": "は"}, {"role": "zero", "particle": "が"}, {"role": "b", "text": "忙しい", "engine": "adjective"}], "jp": "医者である父は忙しい。", "caption": "The describer sits in front of 父, and only 忙しい is the engine."}
+    "s1": {"segments": [{"role": "a", "text": "さくら", "particle": "が"}, {"role": "b", "text": "日本人だ", "engine": "copula"}], "gloss": "Sakura-が = Japanese person.", "en": "Sakura is Japanese."},
+    "s2": {"segments": [{"role": "a", "text": "花", "particle": "が"}, {"role": "b", "text": "きれいだ", "engine": "copula"}], "gloss": "Flower-が = pretty.", "en": "The flower is pretty."},
+    "s3": {"segments": [{"role": "a", "text": "鷲", "particle": "が"}, {"role": "b", "text": "鳥だ", "engine": "copula"}], "gloss": "Eagle-が = bird.", "en": "An eagle is a bird."},
+    "s4": {"segments": [{"role": "a", "text": "あの動物", "particle": "が"}, {"role": "b", "text": "うさぎだ", "engine": "copula"}], "gloss": "That-animal-が = rabbit.", "en": "That animal is a rabbit."},
+    "s5": {"segments": [{"role": "a", "text": "うさぎ", "particle": "が"}, {"role": "b", "text": "いる", "engine": "verb"}], "gloss": "Rabbit-が exists.", "en": "There is a rabbit."},
+    "s6": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "公園", "particle": "で"}, {"role": "b", "text": "遊ぶ", "engine": "verb"}], "gloss": "(∅が) park-で play.", "en": "(I) play in the park."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "**である** is the copula in its full form. Historically だ is a short で + ある, and です is a short であります. You meet である in essays, news and textbooks, because it is neutral: neither casual (だ) nor polite (です)."},
-      {"type": "table", "rows": [["Form", "Register", "Made of"], ["だ", "casual", "short で + ある"], ["です", "polite", "short であります"], ["である", "plain, written, objective", "で + ある"], ["であります", "polite version of である", "である + ます"], ["でございます", "very polite: shops and announcements", "で + ござる (polite ある) + ます"], ["でござる", "old-fashioned: samurai and period dramas", "で + ござる (polite ある)"]]}
+    {"title": "Less common copulas", "train": "s1", "blocks": [
+      {"type": "text", "text": "Back to the element that gives us the key to about **a third of all Japanese sentences**: the copula (lessons 40, 41, 55, 77, 79)."},
+      {"type": "text", "text": "Today: **less common versions** of it, which you'll meet a lot in immersion and which raise questions about the copula itself. They are **である, であります, でござる and でございます**."},
+      {"type": "text", "text": "The last three are quick: **they're all variants of the first, である**."}
     ]},
-    {"title": "Why で + ある?", "blocks": [
-      {"type": "text", "text": "The copula puts noun A inside the set named by noun B. The particle **で** draws a boundary (\"within which\") and **ある** means to exist, so で + ある means \"exists within this boundary\". Do not confuse the particle で with the て-form of the copula, which is also で."},
-      {"type": "example", "jp": "鯨は哺乳類である。", "en": "The whale is a mammal."}
+    {"title": "であります", "blocks": [
+      {"type": "text", "text": "**であります** is simply **である + the helper verb ます**."}
     ]},
-    {"title": "The big use: before a noun", "blocks": [
-      {"type": "text", "text": "だ and です can only end a clause. Only a な-noun can modify a noun, with な. For any other noun, である is the one way to build a modifier:"},
-      {"type": "example", "jp": "医者である父は忙しい。", "en": "My father, who is a doctor, is busy."},
-      {"type": "train", "sentence": "s1"},
-      {"type": "example", "jp": "丸であるさま", "en": "the state of being round"},
-      {"type": "text", "text": "Compare 医者の父 (\"doctor father\"), which is vaguer. And 丸のさま does not work, so we need である."}
+    {"title": "でござる", "blocks": [
+      {"type": "text", "text": "**ござる** is a polite, keigo version of **ある**, the verb of being. (How the verb of being gets in here: coming up.)"},
+      {"type": "text", "text": "It's the honorific **ご + 座る**, read ざる: originally **seated**, extended to **existing**. So ご座る is just ある in fancy form."},
+      {"type": "text", "text": "Being honorific, these days it nearly always comes **with ます**, so you won't hear でござる much. You may hear it in period drama: **it's samurai talk**."}
     ]},
-    {"title": "Copula or verb of being?", "blocks": [
-      {"type": "text", "text": "English uses \"is\" for both. Japanese keeps them apart: **copula** (これは猫だ, this belongs to the set \"cat\") versus **ある / いる** (庭に猫がいる, a cat exists there). Japanese teachers call the copula a kind of verb; this course keeps it as its own third engine, because it has its own て-form (で) and its own linking form (な)."},
-      {"type": "keypoints", "items": ["だ = casual, です = polite, である = plain and written.", "である can modify a noun; だ and です cannot.", "The copula says \"A belongs to set B\"; ある says \"A exists\"."]}
+    {"title": "でございます", "blocks": [
+      {"type": "text", "text": "**でございます is the copula of keigo.** You'll hear it **in shops and public announcements**, and from anime characters speaking very honorifically: sub-villains to the main villain, say."}
+    ]},
+    {"title": "である: the straight copula", "train": "s2", "blocks": [
+      {"type": "text", "text": "But **である, the root of them all**, needs our attention. Call it **the straight copula**: だ sounds casual, です is polite, **である is just the copula**."},
+      {"type": "text", "text": "We see it where we're simply **being objective**: academic papers, news reports. And elsewhere too, whatever the register, because it has **a particular quality**."},
+      {"type": "text", "text": "**だ and です can only end a logical clause.** They can't pre-modify a noun. A noun with the copula can pre-modify only if it's an **adjectival noun**, which can use the copula's pre-modifying form, **な**: 花がきれいだ, or きれいな花."},
+      {"type": "text", "text": "So what if the noun **isn't adjectival**? Often we work around it with の: 大学生のさくら, **the university student Sakura**. But to say **Sakura who is a university student**, a relative clause, we need the copula as a pre-modifier."},
+      {"type": "text", "text": "Not だ or です: they only end clauses. Not な: 大学生 isn't an adjectival noun. **である is our only choice:**"},
+      {"type": "example", "jp": "大学生であるさくら", "en": "Sakura, who is a university student"},
+      {"type": "text", "text": "Sometimes there's no choice at all. **さま** is a state or condition; **the state of being round** can't be 円形のさま:"},
+      {"type": "example", "jp": "円形であるさま", "en": "the state of being round"},
+      {"type": "text", "text": "There's another reason to call it the straight copula: historically, **だ is short for である** and **です is short for であります**."},
+      {"type": "text", "text": "That raises two questions. Isn't the copula one indivisible engine? Here it's **で + ある**, and looks like a verb. And **why** do で and ある add up to the copula?"}
+    ]},
+    {"title": "Why で + ある is the copula", "train": "s3", "blocks": [
+      {"type": "text", "text": "There are **two で**s: **the particle で** and **the て-form of the copula**. Here it must be **the particle**: the basic copula can't be built from its own て-form."},
+      {"type": "text", "text": "**What the copula does:** it takes two nouns, A and B, and says **A is part of the set B. That's all it does.** さくらが日本人だ: Sakura is in the set Japanese people."},
+      {"type": "text", "text": "The set can be **a set of one**: that person over there is Sakura, this particular Sakura, not other Sakuras."},
+      {"type": "text", "text": "**What the particle で does:** it sets **the limit, field or parameter** in which an action takes place or a state of being holds."},
+      {"type": "train", "sentence": "s6"},
+      {"type": "text", "text": "The park is the field I play in. 世界で一番おいしいラーメン: the world is the field in which this ramen is number one. Extended, で marks the material or the tool: **one parameter singled out** from the others."},
+      {"type": "text", "text": "So **である: exist (ある) within a boundary**, within a set. That's exactly what the copula says. 鷲が鳥だ: an eagle exists within the set birds. **である is a very precise build of the copula.**"}
+    ]},
+    {"title": "Is the copula a verb?", "train": "s4", "blocks": [
+      {"type": "text", "text": "ある is a verb, and that's why である can pre-modify: **any verb can pre-modify a noun**. So is the copula a verb, and not one of the three engines?"},
+      {"type": "text", "text": "**It's a question of modeling.** In grammar taught to Japanese students, **the copula is a verb**. An adjectival noun + copula is a **形容動詞**, an adjectival verb: きれい isn't one, **きれいな or きれいだ is**, and the 動詞, verb, part is the copula."},
+      {"type": "text", "text": "Our model keeps **verb** for words ending in an う-row kana that do what they do: the four stems and so on. **The modern copula doesn't work like that.** It's become an entity of its own, with **its own て-form and its own connective form, な**. Adjectives are verb-like too, yet they work differently. So: **three engines, three unique entities**."},
+      {"type": "text", "text": "This isn't a claim about etymology or the real truth of grammar: there's no such thing. **Grammar isn't the source code of language; it's a model that describes it.** Use another model if you prefer."},
+      {"type": "text", "text": "The other reason: we mustn't confuse **the copula's で with the particle で**, or **the copula with the verb of being, ある**. English confuses them easily: **is** does both jobs."},
+      {"type": "train", "sentence": "s5"},
+      {"type": "text", "text": "That animal **is** a rabbit: **the copula**, putting that animal in the set rabbit. There **is** a rabbit: **the verb of being**: a rabbit exists, there. Same English word, **different concepts**. So だ and です don't mean is everywhere: only when is is the copula."},
+      {"type": "keypoints", "title": "Remember", "items": ["であります = である + ます. ござる = ご + 座る, a keigo ある: samurai talk. でございます: the keigo copula of shops and announcements.", "である is the straight copula: not casual, not polite. Objective writing uses it.", "だ and です only end a clause; な only follows adjectival nouns. To pre-modify with any other noun: 大学生であるさくら.", "だ is short for である, です for であります.", "The copula says A is in the set B. The particle で sets a boundary; ある is exist. である: exist within a set.", "School grammar calls the copula a verb; we keep it as its own engine, and never confuse it with ある, being."]}
     ]}
   ],
   "questions": [
-    {"id": 13, "type": "choice", "instruction": "What register is である?", "prompt": "", "options": ["Plain, written, objective", "Casual", "Very polite", "Rude"], "answer": 0, "note": "である is neither casual (だ) nor polite (です)."},
-    {"id": 14, "type": "choice", "instruction": "Which form is very polite, used in shops and announcements?", "prompt": "", "options": ["だ", "である", "でございます", "じゃない"], "answer": 2, "note": "でございます is the very polite copula."},
-    {"id": 15, "type": "choice", "instruction": "Which form can modify a noun that is not a な-noun?", "prompt": "", "options": ["だ", "です", "ね", "である"], "answer": 3, "note": "だ and です only end a clause; である builds a modifier."},
-    {"id": 16, "type": "choice", "instruction": "Fill the gap", "prompt": "学生＿＿＿弟は、毎日勉強している。", "options": ["だ", "です", "である", "ない"], "answer": 2, "note": "である lets a noun modify the next noun.", "en": "My younger brother, who is a student, studies every day."},
-    {"id": 17, "type": "choice", "instruction": "Which sentence states plainly that Mother is a teacher?", "prompt": "", "options": ["先生の母は優しい", "先生である母は優しい", "先生な母は優しい", "先生だ母は優しい"], "answer": 1, "note": "である states it plainly; の is vaguer."},
-    {"id": 18, "type": "choice", "instruction": "Which form can only end a clause?", "prompt": "", "options": ["だ", "である", "の", "な"], "answer": 0, "note": "だ and です end a clause; である can sit before a noun."},
-    {"id": 19, "type": "choice", "instruction": "What does であります add to である?", "prompt": "", "options": ["Politeness", "A question", "The past", "A negative"], "answer": 0, "note": "であります is である + ます."},
-    {"id": 20, "type": "choice", "instruction": "What is the で in である?", "prompt": "", "options": ["The particle で, drawing a boundary", "The て-form of a verb", "A noun", "A question word"], "answer": 0, "note": "で + ある: exists within the boundary."},
-    {"id": 21, "type": "choice", "instruction": "Which sentence suits a news report?", "prompt": "", "options": ["彼は医者だよ", "彼は医者である", "彼は医者っす", "彼は医者じゃん"], "answer": 1, "note": "である is neutral and written."},
-    {"id": 22, "type": "choice", "instruction": "What does ある say?", "prompt": "", "options": ["That something exists", "That A belongs to set B", "That something is polite", "That something is a noun"], "answer": 0, "note": "ある / いる are verbs of existence."},
-    {"id": 23, "type": "choice", "instruction": "Which sentence uses the copula, not existence?", "prompt": "", "options": ["庭に猫がいる", "机の上に本がある", "公園に木がある", "これは猫である"], "answer": 3, "note": "これは猫である puts it in the set \"cat\"."},
-    {"id": 24, "type": "choice", "instruction": "Which sentence builds a modifier correctly?", "prompt": "", "options": ["学生のである弟", "学生である弟", "学生だ弟", "学生です弟"], "answer": 1, "note": "である + noun is the way to modify with a plain noun."},
-    {"id": 25, "type": "tap", "instruction": "Tap the copula", "prompt": "", "options": ["犬は", "動物", "である"], "answer": 2, "note": "である is the full-form copula.", "en": "A dog is an animal."},
-    {"id": 26, "type": "tap", "instruction": "Tap the noun that である attaches to", "prompt": "", "options": ["先生", "である", "母は", "忙しい"], "answer": 0, "note": "先生 + である modifies 母.", "en": "My mother, who is a teacher, is busy."},
-    {"id": 27, "type": "order", "instruction": "Build the sentence", "prompt": "My older brother, who is a student, lives near the school.", "options": ["学生である", "兄は", "学校の", "近くに", "住んでいる"], "note": "である lets 学生 modify 兄.", "en": "My older brother, who is a student, lives near the school."},
-    {"id": 28, "type": "order", "instruction": "Build the sentence", "prompt": "This is a big dog.", "options": ["これは", "大きな", "犬である"], "note": "Noun + である ends the sentence in a plain written style.", "en": "This is a big dog."},
-    {"id": 29, "type": "choice", "instruction": "Why does the course keep the copula as its own engine?", "prompt": "", "options": ["It has its own て-form and linking form", "It is a particle", "It is only polite", "It never ends a sentence"], "answer": 0, "note": "Its て-form is で and its linking form is な."},
-    {"id": 30, "type": "choice", "instruction": "Which is the polite version of である, the long form behind です?", "prompt": "", "options": ["であります", "だ", "じゃない", "ではない"], "answer": 0, "note": "であります is the polite version of である."},
-    {"id": 31, "type": "choice", "instruction": "True or false?", "prompt": "The particle で and the て-form of the copula are the same thing.", "options": ["True", "False"], "answer": 1, "note": "They look the same but do different jobs."},
-    {"id": 32, "type": "choice", "instruction": "Compare 先生の母 and 先生である母. Which is vaguer?", "prompt": "", "options": ["先生の母", "先生である母", "Equally vague", "Neither"], "answer": 0, "note": "である states plainly that she is a teacher; の is vaguer."},
-    {"id": 33, "type": "choice", "instruction": "Which needs である before a noun?", "prompt": "", "options": ["静か", "学生", "Both", "Neither"], "answer": 1, "note": "静か is a な-noun and takes な; 学生 needs である."},
-    {"id": 34, "type": "choice", "instruction": "Which word hides inside でございます?", "prompt": "", "options": ["ござる (a polite ある)", "する", "いる", "くる"], "answer": 0, "note": "でございます is で + ござる + ます."},
-    {"id": 35, "type": "choice", "instruction": "Which copula would a samurai in a period drama use?", "prompt": "", "options": ["でござる", "である", "です", "だ"], "answer": 0, "note": "でござる is the old-fashioned form from period dramas."}
+    {"id": 13, "type": "choice", "instruction": "What register is である?", "prompt": "", "options": ["Straight and objective", "Casual", "Very polite", "Rude"], "answer": 0, "why": {"Casual": "Casual is だ.", "Very polite": "Polite is です; very polite is でございます.", "Rude": "である isn't rude: it's just the copula."}, "note": "The straight copula: academic papers, news."},
+    {"id": 14, "type": "choice", "instruction": "Which form is the keigo copula of shops and announcements?", "prompt": "", "options": ["だ", "である", "でございます", "じゃない"], "answer": 2, "why": {"だ": "だ is casual.", "である": "である is objective, not keigo.", "じゃない": "じゃない is a casual negative."}, "note": "でございます."},
+    {"id": 15, "type": "choice", "instruction": "Which form can pre-modify a noun that isn't an adjectival noun?", "prompt": "", "options": ["だ", "です", "な", "である"], "answer": 3, "why": {"だ": "だ can only end a clause.", "です": "です can only end a clause.", "な": "な only works for adjectival nouns."}, "note": "である: ある is a verb, and verbs pre-modify."},
+    {"id": 16, "type": "choice", "instruction": "Fill the gap", "prompt": "学生＿＿＿弟は、毎日勉強している。", "options": ["だ", "です", "である", "な"], "answer": 2, "en": "My younger brother, who is a student, studies every day.", "why": {"だ": "だ only ends a clause: it can't sit before 弟.", "です": "です only ends a clause.", "な": "学生 isn't an adjectival noun: no な."}, "note": "学生である弟."},
+    {"id": 17, "type": "choice", "instruction": "Which one says: my mother, who is a teacher, is kind?", "prompt": "", "options": ["先生の母は優しい", "先生である母は優しい", "先生な母は優しい", "先生だ母は優しい"], "answer": 1, "why": {"先生の母は優しい": "の isn't a relative clause: it could even be my teacher's mother.", "先生な母は優しい": "先生 isn't an adjectival noun: no な.", "先生だ母は優しい": "だ can't pre-modify a noun."}, "note": "である pre-modifies: who is a teacher."},
+    {"id": 18, "type": "choice", "instruction": "Which form can only end a clause?", "prompt": "", "options": ["だ", "である", "な"], "answer": 0, "why": {"である": "である can pre-modify: 大学生である….", "な": "な is the pre-modifying form."}, "note": "だ and です end a logical clause."},
+    {"id": 19, "type": "choice", "instruction": "What does であります add to である?", "prompt": "", "options": ["Politeness: ます", "A question", "The past", "A negative"], "answer": 0, "why": {"A question": "That would be か.", "The past": "The past would be であった.", "A negative": "The negative would be ではない."}, "note": "である + ます."},
+    {"id": 20, "type": "choice", "instruction": "What is the で in である?", "prompt": "", "options": ["The particle で, setting a boundary", "The て-form of the copula"], "answer": 0, "why": {"The て-form of the copula": "The basic copula can't be built from its own て-form."}, "note": "で + ある: exist within a boundary."},
+    {"id": 21, "type": "choice", "instruction": "Which sentence suits a news report?", "prompt": "", "options": ["彼は医者だよ", "彼は医者である", "彼は医者じゃん"], "answer": 1, "why": {"彼は医者だよ": "だよ is casual talk.", "彼は医者じゃん": "じゃん is very casual."}, "note": "である is objective."},
+    {"id": 22, "type": "choice", "instruction": "What does ある say?", "prompt": "", "options": ["That something exists", "That A belongs to set B", "That something is polite"], "answer": 0, "why": {"That A belongs to set B": "That's the copula's job.", "That something is polite": "ある isn't a politeness word: ござる is the polite one."}, "note": "ある is the verb of being."},
+    {"id": 23, "type": "choice", "instruction": "Which sentence uses the copula, not existence?", "prompt": "", "options": ["庭に猫がいる", "机の上に本がある", "公園に木がある", "これは猫である"], "answer": 3, "why": {"庭に猫がいる": "いる says a cat exists, in the garden.", "机の上に本がある": "ある here says a book exists, on the desk.", "公園に木がある": "ある here says a tree exists, in the park."}, "note": "猫である: this is in the set cats."},
+    {"id": 24, "type": "choice", "instruction": "Which one is built correctly?", "prompt": "", "options": ["学生のである弟", "学生である弟", "学生だ弟", "学生です弟"], "answer": 1, "why": {"学生のである弟": "である joins the noun directly; no の.", "学生だ弟": "だ can't pre-modify.", "学生です弟": "です can't pre-modify."}, "note": "Noun + である + noun."},
+    {"id": 25, "type": "tap", "instruction": "Tap the copula", "options": ["犬は", "動物", "である"], "answer": 2, "en": "A dog is an animal.", "note": "Dogs are in the set animals."},
+    {"id": 26, "type": "tap", "instruction": "Tap the noun that である attaches to", "options": ["先生", "である", "母は", "忙しい"], "answer": 0, "en": "My mother, who is a teacher, is busy.", "note": "先生である: who is a teacher."},
+    {"id": 27, "type": "order", "instruction": "Build the sentence", "prompt": "My older brother, who is a student, lives near the school.", "options": ["学生である", "兄は", "学校の", "近くに", "住んでいる"], "en": "My older brother, who is a student, lives near the school.", "note": "である pre-modifies 兄."},
+    {"id": 28, "type": "order", "instruction": "Build the sentence", "prompt": "This is a dog.", "options": ["これは", "犬", "である"], "en": "This is a dog.", "note": "である ends the clause too."},
+    {"id": 29, "type": "choice", "instruction": "Why does our model keep the copula as its own engine?", "prompt": "", "options": ["It has its own て-form and connective form, unlike verbs", "It's really a particle", "It never ends a sentence"], "answer": 0, "why": {"It's really a particle": "It's an engine: it changes form; particles never do.", "It never ends a sentence": "It ends a third of all sentences."}, "note": "Three engines, three unique entities."},
+    {"id": 30, "type": "choice", "instruction": "です is historically short for…", "prompt": "", "options": ["であります", "である", "でござる"], "answer": 0, "why": {"である": "である became だ.", "でござる": "でござる is samurai talk, still around in period drama."}, "note": "だ ← である, です ← であります."},
+    {"id": 31, "type": "choice", "instruction": "True or false?", "prompt": "The particle で and the て-form of the copula are the same thing.", "options": ["True", "False"], "answer": 1, "why": {"True": "There are two で's: a particle and the copula's て-form."}, "note": "である uses the particle."},
+    {"id": 32, "type": "choice", "instruction": "Which could also mean \"my teacher's mother\"?", "prompt": "", "options": ["先生の母", "先生である母"], "answer": 0, "why": {"先生である母": "である says she is a teacher: a mother who is a teacher."}, "note": "の is a looser link than である."},
+    {"id": 33, "type": "choice", "instruction": "Which noun needs である to pre-modify another noun?", "prompt": "", "options": ["静か", "学生"], "answer": 1, "why": {"静か": "静か is an adjectival noun: 静かな部屋."}, "note": "学生 isn't adjectival: 学生である…."},
+    {"id": 34, "type": "choice", "instruction": "Which word hides inside でございます?", "prompt": "", "options": ["ござる (a polite ある)", "する", "いる"], "answer": 0, "why": {"する": "It's ござる: ご + 座る, existing.", "いる": "It's ござる: the keigo version of ある, not いる."}, "note": "ござる + ます."},
+    {"id": 35, "type": "choice", "instruction": "Which copula would a samurai in a period drama use?", "prompt": "", "options": ["でござる", "である", "です"], "answer": 0, "why": {"である": "である is objective writing.", "です": "です is everyday politeness."}, "note": "でござる: samurai talk."},
+    {"id": 36, "type": "train", "instruction": "Build the train: Sakura is Japanese.", "sentence": "s1", "distractors": [{"role": "b", "text": "日本人な", "engine": "copula"}], "note": "な pre-modifies; at the end, だ."},
+    {"id": 37, "type": "train", "instruction": "Build the train: The flower is pretty.", "sentence": "s2", "distractors": [{"role": "b", "text": "きれいな", "engine": "copula"}], "note": "Ending the clause: だ."},
+    {"id": 38, "type": "train", "instruction": "Build the train: An eagle is a bird.", "sentence": "s3", "distractors": [{"role": "b", "text": "鳥がいる", "engine": "verb"}], "note": "The copula puts the eagle in the set birds."},
+    {"id": 39, "type": "train", "instruction": "Build the train: That animal is a rabbit.", "sentence": "s4", "distractors": [{"role": "b", "text": "いる", "engine": "verb"}], "note": "Is = the copula here."},
+    {"id": 40, "type": "train", "instruction": "Build the train: There is a rabbit.", "sentence": "s5", "distractors": [{"role": "b", "text": "うさぎだ", "engine": "copula"}], "note": "Is = existence here: いる."},
+    {"id": 41, "type": "train", "instruction": "Build the train: (I) play in the park.", "sentence": "s6", "distractors": [{"role": "white", "text": "公園", "particle": "に"}], "note": "で sets the field of the action."},
+    {"id": 42, "type": "gap", "instruction": "Ending the sentence:", "sentence": "s2", "blank": {"segment": 1, "part": "end", "chars": 1}, "options": ["だ", "な"], "answer": 0, "why": {"な": "な is the pre-modifying form: きれいな花."}, "note": "花がきれいだ."},
+    {"id": 43, "type": "gap", "instruction": "That animal is a rabbit.", "sentence": "s4", "blank": {"segment": 1, "part": "end", "chars": 1}, "options": ["だ", "な"], "answer": 0, "why": {"な": "な pre-modifies, and only for adjectival nouns."}, "note": "The copula ends the clause."},
+    {"id": 44, "type": "gap", "instruction": "There is a rabbit.", "sentence": "s5", "blank": {"segment": 1, "part": "text"}, "options": ["いる", "だ"], "answer": 0, "why": {"だ": "うさぎがだ means nothing: existence needs the verb of being."}, "note": "Existence: いる."},
+    {"id": 45, "type": "gap", "instruction": "Where I play:", "sentence": "s6", "blank": {"segment": 1, "part": "particle"}, "options": ["で", "を"], "answer": 0, "why": {"を": "The park isn't what's played: it's the field."}, "note": "で: the field of the action."},
+    {"id": 46, "type": "unmask", "instruction": "Asked what you do on Sundays, you answer:", "sentence": "s6", "options": ["I, the speaker", "The park"], "answer": 0, "why": {"The park": "The park is marked by で: it's where, not who."}, "note": "(∅が) 公園で遊ぶ."},
+    {"id": 47, "type": "choice", "instruction": "Which \"is\" is the copula?", "prompt": "", "options": ["That animal is a dog.", "There is a dog in the garden."], "answer": 0, "why": {"There is a dog in the garden.": "That's the verb of being: a dog exists there."}, "note": "The copula places A in the set B."},
+    {"id": 48, "type": "choice", "instruction": "In school grammar, what is a 形容動詞?", "prompt": "", "options": ["An adjectival noun + the copula: きれいだ", "The adjectival noun alone: きれい", "Any verb"], "answer": 0, "why": {"The adjectival noun alone: きれい": "きれい alone isn't one: the verb part is the copula.", "Any verb": "形容動詞 means adjectival verb: a noun + copula."}, "note": "School grammar counts the copula as a verb."},
+    {"id": 49, "type": "choice", "instruction": "What is grammar, in this lesson's view?", "prompt": "", "options": ["A model that describes language", "The source code of language"], "answer": 0, "why": {"The source code of language": "Language comes first; grammar describes it."}, "note": "There's no real truth in grammar: only models."},
+    {"id": 50, "type": "choice", "instruction": "What does the copula do?", "prompt": "", "options": ["Says noun A is in the set of noun B", "Says something exists somewhere", "Makes a sentence polite"], "answer": 0, "why": {"Says something exists somewhere": "That's ある, the verb of being.", "Makes a sentence polite": "Politeness is ます or です's extra job, not the copula's."}, "note": "That's all it does."}
   ]
 }

@@ -1,65 +1,106 @@
 {
   "id": 850,
-  "format": 1,
+  "format": 2,
   "number": "85",
   "kind": "lesson",
   "jlpt": 1,
-  "title": "まい: the negative helper",
-  "summary": "まい is the negative volitional: it says something is unlikely, or that you firmly will not do it.",
+  "title": "まい: the Negative Helper",
+  "summary": "まい is a negative helper, a fossil like ず and ぬ, but common. It goes on the whole verb (行くまい); ichidan verbs can also use the stem (見まい or 見るまい), and 来る and する can be こまい and しまい. It's the volitional of a negative adjective, a sister to ない, and it never changes: no まくて, no まかった. It can't call to action (行くまい isn't let's not go) or mean try not to. Its main use: something is unlikely, our subjective view, like 欲しい or 怖い. あるまい = ないだろう, ではあるまい = ではないだろう, and unlike the positive volitional it goes straight on the verb: この降りでは彼はこまい. It also means a firm decision not to: 二度と行くまい. 行こうか行くまいか is whether I go or not, like 行くかどうか; and あるまいし is it's not as if: 金持ちではあるまいし.",
   "video": "https://www.youtube.com/watch?v=f4A9DK7Rtcw",
+  "source": "85-まい-the-negative-helper.md",
   "related": [239],
-  "sentences": {},
+  "readings": {"降り": "{降|ふ}り", "金持ち": "{金持|かねも}ち"},
+  "sentences": {
+    "s1": {"segments": [{"role": "flag", "text": "そんなこと", "particle": "は"}, {"role": "b", "text": "あるまい", "engine": "adjective"}], "gloss": "As for such a thing, is-unlikely-to-exist.", "en": "That's just not likely."},
+    "s2": {"segments": [{"role": "flag", "text": "この降りで", "particle": "は"}, {"role": "flag", "text": "彼", "particle": "は"}, {"role": "b", "text": "こまい", "engine": "adjective"}], "gloss": "As for in this downpour, as for him, unlikely-to-come.", "en": "In this downpour, I doubt he'll come."},
+    "s3": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "二度と"}, {"role": "b", "text": "行くまい", "engine": "adjective"}], "gloss": "(∅が) a-second-time won't-go.", "en": "I'll never go there again."},
+    "s4": {"segments": [{"role": "flag", "text": "さくら", "particle": "は"}, {"role": "white", "text": "すぐに"}, {"role": "b", "text": "来るでしょう", "engine": "copula"}], "gloss": "As for Sakura, soon comes, probably.", "en": "Sakura will probably come soon."}
+  },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "**まい** is an old-fashioned negative helper, a cousin of ない. It is a negative **volitional**: where ~よう means \"will / let's\", ~まい means \"will not / surely not\". It never changes (no past, no て-form), and it has two common jobs, plus two set patterns."}
+    {"title": "Never explained", "blocks": [
+      {"type": "text", "text": "Today: **まい**, unusual but not uncommon, and you'll certainly meet it. It confuses people because nobody explains **what it is, what it does, or why**: mostly there are lists of examples and translations."}
     ]},
-    {"title": "How it attaches", "blocks": [
-      {"type": "text", "text": "まい is usually stuck on the end of the dictionary form. An ichidan verb can also lose its る, and the two irregulars have extra forms."},
-      {"type": "table", "rows": [["Verb", "まい form"], ["行く", "行くまい"], ["見る", "見るまい / 見まい"], ["する", "するまい / しまい"], ["来る", "来るまい / こまい"]]}
+    {"title": "What is まい?", "train": "s3", "blocks": [
+      {"type": "text", "text": "**まい is a negative helper, like ず and ぬ.** Like them it's **something of a fossil**, not quite at home in modern Japanese, but used a lot."},
+      {"type": "text", "text": "Unusually, **it doesn't attach to a stem**: in most cases it goes **straight on the end of the verb**. 行く → 行くまい. Godan verbs always do this."},
+      {"type": "table", "title": "Attaching まい", "rows": [["Verb", "With まい"], ["行く (godan)", "行くまい"], ["見る (ichidan)", "見まい or 見るまい"], ["来る", "来るまい or こまい"], ["する", "するまい or しまい"]]},
+      {"type": "text", "text": "Ichidan verbs can use their universal stem (drop the る), but **just as often keep the whole verb**. Strictly, in the past, that was probably ungrammatical; now it's everywhere, even on the TV news."},
+      {"type": "text", "text": "So what is it? **A sister to the helper adjective ない.** The difference, apart from attaching: **まい is the volitional form.** Adjectives don't usually have one; here we do."},
+      {"type": "text", "text": "**Like ない, まい is an adjective. Unlike ない, it never changes**: no まくて, no まかった. Only まい: a static element."},
+      {"type": "text", "text": "That's natural: **the positive volitional doesn't change either.** 食べよう has no past and no て-form: that would make no sense for a volitional."}
     ]},
-    {"title": "Job 1: \"it is unlikely\"", "blocks": [
-      {"type": "text", "text": "This is the most common use. It is the negative partner of だろう, and it attaches straight to a verb, which the positive volitional cannot do: 来るだろう is fine, but 来よう never means \"he will surely come\"."},
-      {"type": "example", "jp": "そんな話はあるまい。", "en": "There is surely no such story."},
-      {"type": "example", "jp": "この雨では、彼は来るまい。", "en": "In this rain, he will surely not come."},
-      {"type": "text", "text": "あるまい means the same as ないだろう, and ではあるまい means ではないだろう."}
+    {"title": "What it can't do", "blocks": [
+      {"type": "text", "text": "**The negative volitional doesn't do everything the positive one does.**"},
+      {"type": "text", "text": "**No call to action.** 行きましょう is let's go, but **行くまい doesn't mean let's not go**."},
+      {"type": "text", "text": "**No try to.** The volitional + とする means try to do (lesson 18); まい can't make **try not to do**."}
     ]},
-    {"title": "Job 2: \"I will never\"", "blocks": [
-      {"type": "text", "text": "The second job is a firm resolution not to do something."},
-      {"type": "example", "jp": "二度と嘘はつくまい。", "en": "I will never lie again."}
+    {"title": "Unlikely", "train": "s1", "blocks": [
+      {"type": "text", "text": "Its uses are few, but useful. **By far the most common: saying something is unlikely.** It's a volitional negative, so it voices **a conjecture or assessment**, very often with ある: **あるまい**."},
+      {"type": "text", "text": "That's just not likely: I don't think such a thing is probable at all. **It works the same with any verb:**"},
+      {"type": "train", "sentence": "s2"},
+      {"type": "text", "text": "In this downpour, I doubt he'll come: こまい, from 来る."},
+      {"type": "text", "text": "It's related to the **adjectives of subjectivity** (lesson 9): **欲しい** points at what we desire, **怖い** at what we fear. まい points at **what we consider unlikely**: our subjectivity about how likely it is."},
+      {"type": "heading", "text": "An exact equivalent"},
+      {"type": "table", "title": "まい = ない + だろう / でしょう", "rows": [["まい", "Same as"], ["あるまい", "ないだろう, ないでしょう"], ["ではあるまい", "ではないだろう, じゃないでしょう"]]},
+      {"type": "text", "text": "A isn't B, I'd conjecture. Now the interesting point: **the positive volitional doesn't go straight on the verb** for a guess. **さくらはすぐに帰ろう doesn't mean Sakura will probably come**. We use the **volitional copula**:"},
+      {"type": "train", "sentence": "s4"},
+      {"type": "text", "text": "**まい can go straight on the verb.** そんなことはあるまい = そんなことはないでしょう. No ambiguity: まい has fewer meanings, and **it doesn't do calls to inaction**."},
+      {"type": "text", "text": "So its most common use is **the negative of the でしょう / だろう guess**."}
     ]},
-    {"title": "Set pattern 1: whether or not", "blocks": [
-      {"type": "text", "text": "The positive and negative volitional together mean \"whether or not\"."},
-      {"type": "example", "jp": "買おうか買うまいか迷う。", "en": "I can't decide whether to buy it or not."}
+    {"title": "A firm decision not to", "train": "s3", "blocks": [
+      {"type": "text", "text": "It also mirrors one more positive use. 二度と行くまい: I won't go there again (literally, a second time)."},
+      {"type": "text", "text": "**When it isn't about likelihood, まい is a strong decision or determination not to do something.**"},
+      {"type": "text", "text": "Beyond these, two common constructions use まい. You're almost certain to hear them."}
     ]},
-    {"title": "Set pattern 2: it's not as if", "blocks": [
-      {"type": "text", "text": "Adding し to まい gives \"it's not as if ...\", a reason that is obvious."},
-      {"type": "example", "jp": "子供ではあるまいし、泣くな。", "en": "You are not a child, so don't cry."},
-      {"type": "keypoints", "items": ["まい = negative volitional: **unlikely** or **I will never**.", "It does not make a negative invitation: 行くまい does not mean \"let's not go\".", "Set patterns: ～ようか～まいか (whether or not), ～まいし (it's not as if)."]}
+    {"title": "Positive and negative together", "blocks": [
+      {"type": "text", "text": "One puts **the positive and negative volitional together**: whether the verb is done or not."},
+      {"type": "example", "jp": "行こうか、行くまいか", "en": "whether I go or not"},
+      {"type": "text", "text": "It's very like **行くかどうか** (lesson 39): literally whether I go or how, more naturally **whether I go or what**."}
+    ]},
+    {"title": "まい + し", "blocks": [
+      {"type": "text", "text": "The other adds **し**, which lists causes, but often stands alone to **imply a list goes on** (lesson 63). The result is like English **it isn't as if…**"},
+      {"type": "example", "jp": "金持ちではあるまいし。", "en": "It's not as if we're rich."},
+      {"type": "example", "jp": "世界が終わるわけがあるまいし。", "en": "It's not as if the world is going to end."},
+      {"type": "text", "text": "In Japanese it's more like **it isn't that we're rich, or anything like that**: the し is the **anything like that**."},
+      {"type": "text", "text": "The volitional again marks **a negative hypothetical**. Someone may act as if the world were ending, **but it probably isn't**. We may look rich to some, **but we don't seem to be, do we?**"},
+      {"type": "keypoints", "title": "Remember", "items": ["まい is a negative helper, a fossil like ず and ぬ: it goes on the whole verb (行くまい); 見まい, こまい, しまい also exist.", "It's the volitional of a negative adjective, and it never changes: no まくて, no まかった.", "No call to action: 行くまい isn't let's not go. No try not to.", "Mostly: unlikely. あるまい = ないだろう, straight on the verb: この降りでは彼はこまい.", "Also a firm decision not to: 二度と行くまい.", "行こうか、行くまいか: whether I go or not. あるまいし: it's not as if."]}
     ]}
   ],
   "questions": [
-    {"id": 34, "type": "choice", "instruction": "What kind of helper is まい?", "prompt": "", "options": ["A negative volitional", "A past helper", "A polite helper", "A noun"], "answer": 0, "note": "よう means will / let's; まい means will not."},
-    {"id": 35, "type": "choice", "instruction": "How do you attach まい to 飲む?", "prompt": "", "options": ["飲みまい", "飲むまい", "飲んまい", "飲まないまい"], "answer": 1, "note": "まい goes on the end of the dictionary form."},
-    {"id": 36, "type": "choice", "instruction": "Which is the まい form of 見る?", "prompt": "", "options": ["見まい", "見てまい", "見らまい", "見ないまい"], "answer": 0, "note": "An ichidan verb can lose its る: 見まい."},
-    {"id": 37, "type": "choice", "instruction": "Which is the まい form of 来る in kana?", "prompt": "", "options": ["きまい", "こまい", "くらまい", "こないまい"], "answer": 1, "note": "来る → 来るまい / こまい."},
-    {"id": 38, "type": "choice", "instruction": "What does the sentence express?", "prompt": "この天気では、雪は降るまい。", "options": ["It is unlikely that snow will fall", "I will never let it snow", "Let's not make snow", "Snow fell"], "answer": 0, "note": "The first job of まい: it is unlikely.", "en": "In this weather, it surely won't snow."},
-    {"id": 39, "type": "choice", "instruction": "What does まい express?", "prompt": "もう二度と彼には会うまい。", "options": ["A guess", "A firm resolution", "An invitation", "A past event"], "answer": 1, "note": "The second job of まい: I will never.", "en": "I will never see him again."},
-    {"id": 40, "type": "choice", "instruction": "True or false?", "prompt": "行くまい means \"let's not go\".", "options": ["True", "False"], "answer": 1, "note": "まい never makes a negative invitation.", "en": "行くまい: I won't go."},
-    {"id": 41, "type": "choice", "instruction": "How does まい change in the past?", "prompt": "", "options": ["It does not change", "なかった", "まいた", "まいだ"], "answer": 0, "note": "まい never changes: no past, no て-form."},
-    {"id": 42, "type": "choice", "instruction": "あるまい means the same as...", "prompt": "", "options": ["ないだろう", "あるだろう", "なかった", "あります"], "answer": 0, "note": "まい is the negative partner of だろう."},
-    {"id": 43, "type": "choice", "instruction": "ではあるまい means the same as...", "prompt": "", "options": ["ではあるだろう", "ではないだろう", "ではなかった", "でもある"], "answer": 1, "note": "あるまい = ないだろう."},
-    {"id": 44, "type": "choice", "instruction": "Pick the \"surely not\" form", "prompt": "彼は今日は学校へ＿＿＿。", "options": ["来よう", "来ます", "来るまい", "来たい"], "answer": 2, "note": "まい on the dictionary form says it is unlikely.", "en": "He surely won't come to school today."},
-    {"id": 45, "type": "choice", "instruction": "Fill the gap", "prompt": "いいえ、もう二度と食べ＿＿＿。", "options": ["よう", "まい", "たい", "ます"], "answer": 1, "note": "A firm resolution: 食べまい.", "en": "No, I will never eat it again."},
-    {"id": 46, "type": "choice", "instruction": "Which sentence says \"whether to go or not\"?", "prompt": "", "options": ["行くまいか行くまいか迷う", "行こうか行こうか迷う", "行こうか行くまいか迷う", "行くか行かまいか迷う"], "answer": 2, "note": "Positive volitional + negative volitional: ようか～まいか."},
-    {"id": 47, "type": "choice", "instruction": "What does ～まいし mean?", "prompt": "学生ではあるまいし、毎日遊んではいられない。", "options": ["It's not as if (you are a student)", "Because I am a student", "Whether or not", "Let's not"], "answer": 0, "note": "Adding し to まい gives \"it's not as if ...\".", "en": "It's not as if you are a student; you can't play every day."},
-    {"id": 48, "type": "tap", "instruction": "Tap the verb that まい attaches to", "prompt": "", "options": ["そんな", "ことは", "言う", "まい"], "answer": 2, "note": "まい goes straight on the dictionary form 言う.", "en": "I won't say such a thing."},
-    {"id": 49, "type": "tap", "instruction": "Tap the negative helper", "prompt": "", "options": ["彼は", "来る", "まい", "と思う"], "answer": 2, "note": "まい is the negative helper: 来るまい.", "en": "I think he surely won't come."},
-    {"id": 50, "type": "order", "instruction": "Build the sentence", "prompt": "I will never be late again.", "options": ["二度と", "遅れ", "まい"], "note": "An ichidan verb loses る before まい.", "en": "I will never be late again."},
-    {"id": 51, "type": "order", "instruction": "Build the sentence", "prompt": "He surely won't know such a thing.", "options": ["そんなことは", "彼も", "知るまい"], "note": "まい on the dictionary form: unlikely.", "alt": [["彼も", "そんなことは", "知るまい"]], "en": "He surely won't know such a thing."},
-    {"id": 52, "type": "order", "instruction": "Build the sentence", "prompt": "I can't decide whether to go or not.", "options": ["行こうか", "行くまいか", "迷う"], "note": "ようか～まいか means whether or not.", "en": "I can't decide whether to go or not."},
-    {"id": 53, "type": "choice", "instruction": "Which is the opposite of ~よう (will)?", "prompt": "", "options": ["まい", "たい", "ない", "そう"], "answer": 0, "note": "よう is will; まい is will not."},
-    {"id": 54, "type": "choice", "instruction": "Which sentence means the same as 彼は行くまい?", "prompt": "", "options": ["彼は行きたい", "彼は行った", "彼は行かないだろう", "彼は行こう"], "answer": 2, "note": "まい: surely not."},
-    {"id": 55, "type": "order", "instruction": "Build the sentence", "prompt": "He will surely not win.", "options": ["彼は", "勝つ", "まい"], "note": "まい on the dictionary form: unlikely.", "en": "He will surely not win.", "alt": []},
-    {"id": 56, "type": "choice", "instruction": "What is the positive partner of まい for a guess?", "prompt": "", "options": ["だろう", "たい", "ない", "ます"], "answer": 0, "note": "まい and だろう are the two sides of a guess."}
+    {"id": 34, "type": "choice", "instruction": "What kind of helper is まい?", "prompt": "", "options": ["A negative volitional", "A past helper", "A polite helper"], "answer": 0, "why": {"A past helper": "まい never changes for the past: it's a volitional.", "A polite helper": "Politeness is ます. まい is a negative volitional."}, "note": "A sister to ない, in volitional form."},
+    {"id": 35, "type": "choice", "instruction": "How do you attach まい to 飲む?", "prompt": "", "options": ["飲みまい", "飲むまい", "飲んまい", "飲まないまい"], "answer": 1, "why": {"飲みまい": "Godan verbs take まい on the whole verb, not a stem.", "飲んまい": "飲ん is a て-stem sound: まい goes on the whole verb.", "飲まないまい": "まい is already negative: no ない."}, "note": "Godan: always the whole verb."},
+    {"id": 36, "type": "choice", "instruction": "Which is a まい form of 見る?", "prompt": "", "options": ["見まい", "見てまい", "見らまい", "見ないまい"], "answer": 0, "why": {"見てまい": "まい never goes on the て-form.", "見らまい": "Ichidan verbs drop る; nothing else changes.", "見ないまい": "まい is already negative."}, "note": "Ichidan stem 見 + まい (or 見るまい)."},
+    {"id": 37, "type": "choice", "instruction": "Which is a まい form of 来る, in kana?", "prompt": "", "options": ["きまい", "こまい", "くらまい", "こないまい"], "answer": 1, "why": {"きまい": "The short form is こまい.", "くらまい": "来る is irregular: くるまい or こまい.", "こないまい": "まい is already negative."}, "note": "来るまい or こまい."},
+    {"id": 38, "type": "choice", "instruction": "What does the sentence express?", "prompt": "この天気では、雪は降るまい。", "options": ["It's unlikely to snow", "I won't let it snow", "Let's not make snow", "Snow fell"], "answer": 0, "en": "In this weather, it surely won't snow.", "why": {"I won't let it snow": "A decision needs someone deciding: snow isn't up to us. It's a guess.", "Let's not make snow": "まい never calls to action.", "Snow fell": "まい isn't past."}, "note": "Unlikely: まい's main use."},
+    {"id": 39, "type": "choice", "instruction": "What does まい express?", "prompt": "もう二度と彼には会うまい。", "options": ["A guess", "A firm decision", "An invitation", "A past event"], "answer": 1, "en": "I'll never see him again.", "why": {"A guess": "With 二度と, the speaker decides: never again.", "An invitation": "まい never calls to action.", "A past event": "まい isn't past."}, "note": "A strong decision not to."},
+    {"id": 40, "type": "choice", "instruction": "True or false?", "prompt": "行くまい means \"let's not go\".", "options": ["True", "False"], "answer": 1, "en": "行くまい: \"let's not go\"?", "why": {"True": "まい doesn't do calls to action (or inaction)."}, "note": "行くまい: I won't go, or he surely won't go."},
+    {"id": 41, "type": "choice", "instruction": "How does まい change for the past?", "prompt": "", "options": ["It doesn't change", "まかった", "まいた", "まいだ"], "answer": 0, "why": {"まかった": "まい never morphs: no まくて, no まかった.", "まいた": "まい never morphs.", "まいだ": "まい never morphs."}, "note": "Like 食べよう, a volitional has no past."},
+    {"id": 42, "type": "choice", "instruction": "あるまい means the same as…", "prompt": "", "options": ["ないだろう", "あるだろう", "なかった", "あります"], "answer": 0, "why": {"あるだろう": "That's probably is: the positive guess.", "なかった": "That's a past fact, not a guess.", "あります": "That's a polite fact, not a guess."}, "note": "Doesn't exist, I conjecture."},
+    {"id": 43, "type": "choice", "instruction": "ではあるまい means the same as…", "prompt": "", "options": ["ではあるだろう", "ではないだろう", "ではなかった", "でもある"], "answer": 1, "why": {"ではあるだろう": "That's the positive guess.", "ではなかった": "That's a past fact.", "でもある": "That's is also."}, "note": "A isn't B, I'd conjecture."},
+    {"id": 44, "type": "choice", "instruction": "Pick the \"surely not\" form", "prompt": "彼は今日は学校へ＿＿＿。", "options": ["来よう", "来ます", "来るまい", "来たい"], "answer": 2, "en": "He surely won't come to school today.", "why": {"来よう": "The positive volitional doesn't guess about him: we'd say 来るでしょう.", "来ます": "来ます says he comes.", "来たい": "来たい is wants to come."}, "note": "まい goes straight on the verb."},
+    {"id": 45, "type": "choice", "instruction": "Fill the gap", "prompt": "いいえ、もう二度と食べ＿＿＿。", "options": ["よう", "まい", "たい", "ます"], "answer": 1, "en": "No, I'll never eat it again.", "why": {"よう": "食べよう is let's eat: the opposite.", "たい": "食べたい is want to eat.", "ます": "食べます is I'll eat it."}, "note": "Ichidan stem + まい: a firm decision."},
+    {"id": 46, "type": "choice", "instruction": "Which one says \"thinking about whether to buy it or not\"?", "prompt": "", "options": ["買うまいか買うまいか考えている", "買おうか買おうか考えている", "買おうか買うまいか考えている"], "answer": 2, "why": {"買うまいか買うまいか考えている": "It pairs the positive volitional with the negative.", "買おうか買おうか考えている": "It pairs the positive volitional with the negative."}, "note": "Positive + negative volitional: whether or not."},
+    {"id": 47, "type": "choice", "instruction": "What does ～まいし mean here?", "prompt": "学生ではあるまいし、毎日遊んではいられない。", "options": ["It's not as if (I'm a student)", "Because I'm a student", "Whether or not", "Let's not"], "answer": 0, "en": "It's not as if I'm a student: I can't play every day.", "why": {"Because I'm a student": "まい makes it a negative hypothetical: not a student.", "Whether or not": "That's 行こうか行くまいか.", "Let's not": "まい never calls to action."}, "note": "あるまいし: it isn't that…, or anything like that."},
+    {"id": 48, "type": "tap", "instruction": "Tap the verb that まい attaches to", "options": ["そんな", "ことは", "言う", "まい"], "answer": 2, "en": "I won't say such a thing.", "note": "The whole verb + まい."},
+    {"id": 49, "type": "tap", "instruction": "Tap the negative helper", "options": ["彼は", "来る", "まい", "と思う"], "answer": 2, "en": "I think he surely won't come.", "note": "来るまい: unlikely to come."},
+    {"id": 50, "type": "order", "instruction": "Build the sentence", "prompt": "I'll never be late again.", "options": ["二度と", "遅れ", "まい"], "en": "I'll never be late again.", "note": "Ichidan stem + まい."},
+    {"id": 51, "type": "order", "instruction": "Build the sentence", "prompt": "Even he surely won't know such a thing.", "options": ["そんなことは", "彼も", "知るまい"], "en": "Even he surely won't know such a thing.", "note": "Unlikely: 知るまい.", "alt": [["彼も", "そんなことは", "知るまい"]]},
+    {"id": 52, "type": "order", "instruction": "Build the sentence", "prompt": "I'm thinking about whether to buy it or not.", "options": ["買おうか", "買うまいか", "考えている"], "en": "I'm thinking about whether to buy it or not.", "note": "Whether or not: よう + まい."},
+    {"id": 53, "type": "choice", "instruction": "Which is the negative partner of the volitional ～よう?", "prompt": "", "options": ["まい", "たい", "ない", "そう"], "answer": 0, "why": {"たい": "たい is want to.", "ない": "ない is the plain negative, not volitional.", "そう": "そう is looks like."}, "note": "まい: the negative volitional."},
+    {"id": 54, "type": "choice", "instruction": "Which means the same as 彼は行くまい (a guess)?", "prompt": "", "options": ["彼は行きたい", "彼は行った", "彼は行かないだろう", "彼は行こう"], "answer": 2, "why": {"彼は行きたい": "That's he wants to go.", "彼は行った": "That's he went.", "彼は行こう": "The positive volitional doesn't guess about him."}, "note": "まい = ない + だろう."},
+    {"id": 55, "type": "order", "instruction": "Build the sentence", "prompt": "He surely won't win.", "options": ["彼は", "勝つ", "まい"], "en": "He surely won't win.", "note": "Unlikely: 勝つまい."},
+    {"id": 56, "type": "choice", "instruction": "For a positive guess, what do we use instead of the verb's volitional?", "prompt": "", "options": ["だろう / でしょう", "たい", "ない", "ます"], "answer": 0, "why": {"たい": "たい is want.", "ない": "ない is the plain negative.", "ます": "ます is politeness."}, "note": "The volitional copula: 来るでしょう."},
+    {"id": 57, "type": "train", "instruction": "Build the train: That's just not likely.", "sentence": "s1", "distractors": [{"role": "b", "text": "ないまい", "engine": "adjective"}], "note": "あるまい = ないだろう."},
+    {"id": 58, "type": "train", "instruction": "Build the train: In this downpour, I doubt he'll come.", "sentence": "s2", "distractors": [{"role": "b", "text": "こよう", "engine": "verb"}], "note": "まい goes straight on the verb: こまい."},
+    {"id": 59, "type": "train", "instruction": "Build the train: I'll never go there again.", "sentence": "s3", "distractors": [{"role": "b", "text": "行きまい", "engine": "adjective"}], "note": "Godan: まい on the whole verb."},
+    {"id": 60, "type": "train", "instruction": "Build the train: Sakura will probably come soon.", "sentence": "s4", "distractors": [{"role": "b", "text": "来よう", "engine": "verb"}], "note": "A positive guess uses the volitional copula."},
+    {"id": 61, "type": "gap", "instruction": "That's just not likely.", "sentence": "s1", "blank": {"segment": 1, "part": "text"}, "options": ["あるまい", "あろう"], "answer": 0, "why": {"あろう": "あろう guesses that it is: the opposite."}, "note": "あるまい: unlikely."},
+    {"id": 62, "type": "gap", "instruction": "I'll never go there again.", "sentence": "s3", "blank": {"segment": 2, "part": "text"}, "options": ["行くまい", "行こう"], "answer": 0, "why": {"行こう": "行こう is I'll go, or let's go: the opposite."}, "note": "A firm decision not to."},
+    {"id": 63, "type": "gap", "instruction": "In this downpour, I doubt he'll come.", "sentence": "s2", "blank": {"segment": 2, "part": "end", "chars": 2}, "options": ["まい", "よう"], "answer": 0, "why": {"よう": "The positive volitional doesn't guess about him, and it would say he'll come."}, "note": "こまい."},
+    {"id": 64, "type": "gap", "instruction": "Sakura will probably come soon.", "sentence": "s4", "blank": {"segment": 2, "part": "text"}, "options": ["来るでしょう", "来よう"], "answer": 0, "why": {"来よう": "The positive volitional doesn't go on the verb for a guess: we use でしょう."}, "note": "The volitional copula."},
+    {"id": 65, "type": "unmask", "instruction": "Leaving a terrible restaurant, you mutter:", "sentence": "s3", "options": ["I, the speaker", "The restaurant"], "answer": 0, "why": {"The restaurant": "The restaurant isn't going anywhere: you decide not to go."}, "note": "A decision: the speaker's."},
+    {"id": 66, "type": "choice", "instruction": "Which says \"it will probably rain\"?", "prompt": "", "options": ["雨が降るでしょう", "雨が降ろう"], "answer": 0, "why": {"雨が降ろう": "For a positive guess we don't put the volitional on the verb: we use でしょう."}, "note": "Only まい goes straight on the verb."},
+    {"id": 67, "type": "choice", "instruction": "Like 欲しい and 怖い, whose view does まい give?", "prompt": "", "options": ["The speaker's", "A neutral fact"], "answer": 0, "why": {"A neutral fact": "まい is subjective: what we consider unlikely."}, "note": "An adjective of subjectivity."},
+    {"id": 68, "type": "choice", "instruction": "Which is closest to 食べようか食べまいか?", "prompt": "", "options": ["食べるかどうか", "食べるかもしれない", "食べないで"], "answer": 0, "why": {"食べるかもしれない": "That's might eat: a guess, not whether or not.", "食べないで": "That's don't eat."}, "note": "Whether I eat or not."}
   ]
 }

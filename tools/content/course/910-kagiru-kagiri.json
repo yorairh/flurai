@@ -1,69 +1,101 @@
 {
   "id": 910,
-  "format": 1,
+  "format": 2,
   "number": "91",
   "kind": "lesson",
   "jlpt": 2,
-  "title": "限る and 限り",
-  "summary": "限る means to limit; its noun 限り is the edge of a boundary, and many set phrases come from that image.",
+  "title": "Outer Limits! 限る and 限り: Its Many Meanings and How They Work",
+  "summary": "限る is a verb, limit or restrict; 限り is its い-stem, the noun form. Where うち looks at the enclosure, 限り looks at its boundaries, the edges beyond which it doesn't reach. Literally: 出席は招待者に限る, attendance is limited to invited people; 声の限りに呼んだ, called at the limit of my voice. Then: 夏はアイスクリームに限る, summer reaches its limit at ice cream: nothing beats it. 彼女に限ってそんなことはしない: she's the very limit of people who wouldn't do that. Negatively, とは限らない sums up a statement and says it isn't limited to being so: 辞書に書いてあることが常に正しいとは限らない, not necessarily. 私の知っている限り, up to the limit of what I know: as far as I know, by modifying the noun 限り. 急いでいる時に限ってバスが遅れる: only when we're in a hurry. その場限り, limited to that occasion: off the top of one's head; ケンカはその場限りさ, quarrels should stay where they arise.",
   "video": "https://www.youtube.com/watch?v=jWCLPJwZS5E",
+  "source": "91-outer-limits-限る-限り-its-many-meanings-and-how-they-work-知っている限り-とは限らない-and-more.md",
   "related": [393, 327, 308],
-  "sentences": {},
+  "readings": {"限る": "{限|かぎ}る", "限り": "{限|かぎ}り", "限って": "{限|かぎ}って", "限らない": "{限|かぎ}らない", "出席": "{出|しゅっ}{席|せき}", "招待者": "{招|しょう}{待|たい}{者|しゃ}", "水泳": "{水|すい}{泳|えい}", "辞書": "{辞|じ}{書|しょ}", "常に": "{常|つね}に", "その場": "その{場|ば}"},
+  "sentences": {
+    "s1": {"segments": [{"role": "a", "text": "出席", "particle": "が"}, {"role": "white", "text": "招待者", "particle": "に"}, {"role": "b", "text": "限る", "engine": "verb"}], "gloss": "Attendance-が invited-people-に is-limited.", "en": "Attendance is limited to invited guests."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "声の限り", "particle": "に"}, {"role": "b", "text": "呼んだ", "engine": "verb"}], "gloss": "(∅が) voice's-limit-に called.", "en": "I called at the top of my voice."},
+    "s3": {"segments": [{"role": "flag", "text": "夏", "particle": "は"}, {"role": "white", "text": "アイスクリーム", "particle": "に"}, {"role": "b", "text": "限る", "engine": "verb"}], "gloss": "As for summer, ice-cream-に reaches-its-limit.", "en": "In summer, nothing beats ice cream."},
+    "s4": {"segments": [{"role": "white", "text": "運動", "particle": "なら"}, {"role": "white", "text": "水泳", "particle": "に"}, {"role": "b", "text": "限る", "engine": "verb"}], "gloss": "If-it's-exercise, swimming-に reaches-its-limit.", "en": "For exercise, nothing beats swimming."},
+    "s5": {"segments": [{"role": "white", "text": "彼女に限って"}, {"role": "flag", "text": "そんなこと", "particle": "は"}, {"role": "b", "text": "しない", "engine": "adjective"}], "gloss": "Her-at-the-limit, as for such a thing, doesn't-do.", "en": "She, of all people, wouldn't do such a thing."},
+    "s6": {"segments": [{"role": "flag", "text": "辞書に書いてあることが常に正しいと", "particle": "は"}, {"role": "b", "text": "限らない", "engine": "adjective"}], "gloss": "As for \"what's in a dictionary is always right\", isn't-limited-to-that.", "en": "What's in a dictionary isn't necessarily always right."},
+    "s7": {"segments": [{"role": "flag", "text": "私の知っている限りで", "particle": "は"}, {"role": "flag", "text": "そんな言葉", "particle": "は"}, {"role": "b", "text": "ない", "engine": "adjective"}], "gloss": "As for up-to-the-limit-of-what-I-know, as for such a word, doesn't-exist.", "en": "As far as I know, there's no such word."},
+    "s8": {"segments": [{"role": "white", "text": "急いでいる時に限って"}, {"role": "a", "text": "バス", "particle": "が"}, {"role": "b", "text": "遅れる", "engine": "verb"}], "gloss": "Limited-to-hurrying-times, bus-が is-late.", "en": "The bus is late just when we're in a hurry."},
+    "s9": {"segments": [{"role": "flag", "text": "ケンカ", "particle": "は"}, {"role": "b", "text": "その場限りさ", "engine": "copula"}], "gloss": "As for quarrels, = limited-to-that-occasion, come on.", "en": "Quarrels should stay where they arise."}
+  },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "The verb **限る** means to limit, and its い-stem noun **限り** means the limit, the edge of a boundary. Most of the phrases in this lesson come from that one image."},
-      {"type": "table", "rows": [["Pattern", "Literal idea", "Meaning", "Example"], ["Noun に限る", "limited to", "only; the best", "夏はアイスに限る"], ["Noun に限って", "of all these", "of all (people / times)", "彼に限って"], ["とは限らない", "not limited to always", "not necessarily", "高いとは限らない"], ["Modifier + 限り", "to the edge of", "as far as / as long as", "知る限り"], ["その場限り", "limited to the spot", "only for that occasion", "約束はその場限り"]]}
+    {"title": "Limits and boundaries", "blocks": [
+      {"type": "text", "text": "Today: **限る**, a verb meaning **limit, restrict**, and **限り**, its **い-stem**, so its **noun form** (lesson 72)."},
+      {"type": "text", "text": "**Japanese likes expressions of limits and boundaries.** **うち** (lesson 97) concentrates on the enclosure, the area we're in with everything else outside. **限り concentrates on the boundaries: the edges beyond which the enclosure doesn't reach.**"},
+      {"type": "text", "text": "That gives a whole range of expression strategies: some quite literal, some very metaphorical and confusing if we don't see where they come from."}
     ]},
-    {"title": "Limited to, and the best", "blocks": [
-      {"type": "text", "text": "限る = limit, so **Noun に限る** first means \"limited to that noun\"."},
-      {"type": "example", "jp": "参加は会員に限る。", "en": "Participation is limited to members."},
-      {"type": "text", "text": "Push the idea to the extreme and it becomes \"X is the pinnacle, nothing goes beyond it\": X is the best."},
-      {"type": "example", "jp": "暑い日はかき氷に限る。", "en": "On a hot day, nothing beats shaved ice."},
-      {"type": "text", "text": "限り, the noun, also means the extreme. With 声の (\"of the voice\") it means \"the very limit of your voice\"."},
-      {"type": "example", "jp": "声の限りに呼んだ。", "en": "(I) called at the top of my voice."}
+    {"title": "限る", "train": "s1", "blocks": [
+      {"type": "text", "text": "A simple use. **出席**, attendance at the event, **is limited at 招待者**, invited people. **Outside that limit, attendance doesn't exist.** You can't attend unless you're invited."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "text", "text": "Another mainly literal one: I called **at the limit of my voice**, as loud as it would go. English says at the top of my voice."},
+      {"type": "text", "text": "Those are easy. Then come expressions you've probably heard, and that confuse more."},
+      {"type": "train", "sentence": "s3"},
+      {"type": "text", "text": "Loosely: in summer, ice cream is the best thing. Actually: **when it comes to summer, it reaches its limit at ice cream.** Ice cream is the furthest you can take summer, its pinnacle: **there's nothing beyond it**."},
+      {"type": "train", "sentence": "s4"},
+      {"type": "text", "text": "If we're talking about exercise, it reaches its limit with swimming: **swimming is absolutely the best exercise.**"},
+      {"type": "train", "sentence": "s5"},
+      {"type": "text", "text": "Loosely: she **of all people** wouldn't do such a thing, she'd be **the last person** to do it. Actually: **she's the very limit of people who wouldn't do such a thing.** Others might, even if you'd think they wouldn't; she is the extreme."}
     ]},
-    {"title": "Of all (people / times): に限って", "blocks": [
-      {"type": "text", "text": "**Noun に限って** picks one person or time out of all the others, often with surprise or bad luck."},
-      {"type": "example", "jp": "彼に限って、そんなことはしない。", "en": "He, of all people, would never do such a thing."},
-      {"type": "example", "jp": "急いでいる時に限って電車が遅れる。", "en": "It is just when I'm in a hurry that the train is late."}
+    {"title": "Not limited to: とは限らない", "train": "s6", "blocks": [
+      {"type": "text", "text": "**限る is often used negatively**: something is **not limited to** a particular statement."},
+      {"type": "text", "text": "**-とは限らない sums up the statement before it** and says it **isn't limited to being the case**. The statement: things written in a dictionary are always right. Quote it, add とは限らない: **it's not necessarily the case** that they're always right."},
+      {"type": "text", "text": "We've found that out to be true on various occasions."}
     ]},
-    {"title": "Not limited to: とは限らない", "blocks": [
-      {"type": "text", "text": "A statement + **とは限らない** denies it as always true: \"it is not necessarily the case\"."},
-      {"type": "example", "jp": "高い物が良い物だとは限らない。", "en": "Expensive things are not necessarily good things."}
-    ]},
-    {"title": "限り: as far as", "blocks": [
-      {"type": "text", "text": "The modifier fills the noun 限り: \"to the limit of what I know\"."},
-      {"type": "example", "jp": "私の知る限り、そんな店はない。", "en": "As far as I know, there is no such shop."}
-    ]},
-    {"title": "その場限り: for that occasion only", "blocks": [
-      {"type": "text", "text": "その場 is \"that spot\" and 限り is the limit, so something is limited to that moment and does not carry on."},
-      {"type": "example", "jp": "約束はその場限りだった。", "en": "The promise held only for that occasion."},
-      {"type": "example", "jp": "けんかはその場限りにしよう。", "en": "Let's not let the quarrel outlast the moment."},
-      {"type": "keypoints", "items": ["**Noun に限る** = limited to, or the best.", "**Noun に限って** = of all (people / times).", "**とは限らない** = not necessarily.", "**Modifier + 限り** = as far as / as long as."]}
+    {"title": "限り", "train": "s7", "blocks": [
+      {"type": "text", "text": "限り is very often used for **the limits of one's knowledge**. English: as far as I know, there's no such word."},
+      {"type": "text", "text": "The Japanese strategy **modifies the noun 限り**: 私の知っている限り, **the limit of what I know**. Up to the limit of what I know, there's no such word. Pretty close to English: **as far as I know, to the limit of what I know**."},
+      {"type": "text", "text": "Where English says as far as, **Japanese modifies the noun 限り**. As in lesson 90: **modification does a lot of the heavy lifting** that English does other ways."},
+      {"type": "train", "sentence": "s8"},
+      {"type": "text", "text": "**Limited to** times when we're in a hurry, the bus comes late. **Not literal**, but a feeling we all know: the bus does what we don't want **just when we can least afford it**. English says it too: it's only when we really need it that it doesn't happen."},
+      {"type": "heading", "text": "その場限り"},
+      {"type": "example", "jp": "その場限りのことを言う。", "en": "She says things on the spur of the moment."},
+      {"type": "text", "text": "**その場** (lesson 75) is literally **that place**, the place one happens to be at; as in other languages, a place can also mean **a time or an occasion**. So: things that arise from that occasion and nothing else, **limited to it**, with no relevance beyond it. Talk of no real value, off the top of her head."},
+      {"type": "heading", "text": "ケンカはその場限りさ"},
+      {"type": "train", "sentence": "s9"},
+      {"type": "text", "text": "**A popular saying, not exactly a full sentence.** **さ makes it a should**: come on, that's how it ought to be. It's been translated quarrels should not be continued, even let not the sun go down on your wrath, which isn't what it says."},
+      {"type": "text", "text": "**The point: a quarrel should be limited to the occasion where it arises.** Quarrel with someone today, and don't carry it on tomorrow. Very good advice."},
+      {"type": "text", "text": "There are other uses, but this range shows how the 限り / 限る concept works."},
+      {"type": "keypoints", "title": "Remember", "items": ["限る: limit, restrict. 限り: its い-stem noun. It looks at the boundaries, the edges.", "Literal: 出席は招待者に限る; 声の限りに呼んだ, at the top of my voice.", "X に限る: X is the limit, nothing beats it. 夏はアイスクリームに限る.", "彼女に限って: she of all people, the very limit.", "とは限らない: not necessarily, not limited to being so.", "私の知っている限り: as far as I know. 急いでいる時に限って: just when we're in a hurry.", "その場限り: limited to the occasion. ケンカはその場限りさ."]}
     ]}
   ],
   "questions": [
-    {"id": 1, "type": "choice", "instruction": "What does the sentence mean?", "prompt": "夏はアイスに限る。", "options": ["Nothing beats ice cream in summer", "Ice cream is forbidden in summer", "Summer is limited", "Ice cream is sold only in summer"], "answer": 0, "note": "に限る = it reaches its limit at ice cream, the best.", "en": "In summer, nothing beats ice cream."},
-    {"id": 2, "type": "choice", "instruction": "What does とは限らない express?", "prompt": "", "options": ["Not necessarily", "Always", "Never", "Only"], "answer": 0, "note": "It denies \"always\"."},
-    {"id": 5, "type": "choice", "instruction": "What does the sentence mean?", "prompt": "参加は大人に限る。", "options": ["Participation is for adults only", "Adults are tired", "Adults are limited in number", "Participation is forbidden for adults"], "answer": 0, "note": "The literal meaning of limiting.", "en": "Participation is limited to adults."},
-    {"id": 6, "type": "choice", "instruction": "What does the sentence suggest?", "prompt": "彼に限って嘘はつかない。", "options": ["He of all people wouldn't lie", "Only he lies", "He lies a little", "He has a limit"], "answer": 0, "note": "He is the extreme of people who would not.", "en": "He, of all people, doesn't lie."},
-    {"id": 7, "type": "choice", "instruction": "What is 限り in terms of the verb 限る?", "prompt": "", "options": ["Its い-stem noun", "Its past tense", "Its te-form", "A particle"], "answer": 0, "note": "An い-stem makes a noun."},
-    {"id": 8, "type": "choice", "instruction": "True or false?", "prompt": "限り can be used to say \"as far as I know\".", "options": ["True", "False"], "answer": 0, "note": "私の知る限り."},
-    {"id": 9, "type": "choice", "instruction": "True or false?", "prompt": "とは限らない means \"always\".", "options": ["True", "False"], "answer": 1, "note": "It is a denial of always.", "en": "Not necessarily."},
-    {"id": 12, "type": "choice", "instruction": "What does その場限り imply?", "prompt": "", "options": ["It only counts for that occasion", "It is a limited edition", "It is permanent", "It is expensive"], "answer": 0, "note": "Limited to the moment."},
-    {"id": 13, "type": "choice", "instruction": "Fill the gap", "prompt": "あの人＿＿、そんな悪いことはしない。", "options": ["に限る", "に限って", "とは限らない", "の限り"], "answer": 1, "note": "に限って means \"of all people\".", "en": "That person, of all people, would never do such a bad thing."},
-    {"id": 14, "type": "choice", "instruction": "Fill the gap", "prompt": "寒い日は、温かいラーメン＿＿。", "options": ["とは限らない", "の限り", "に限る", "に限って"], "answer": 2, "note": "Noun に限る ends the sentence: nothing beats it.", "en": "On a cold day, nothing beats hot ramen."},
-    {"id": 15, "type": "choice", "instruction": "Fill the gap", "prompt": "お金持ちが親切＿＿。", "options": ["に限る", "だとは限らない", "だと限る", "の限り"], "answer": 1, "note": "だとは限らない denies that something is always true.", "en": "Rich people are not necessarily kind."},
-    {"id": 16, "type": "choice", "instruction": "Fill the gap", "prompt": "私が知っている＿＿、この町に図書館はない。", "options": ["限る", "限って", "限り", "限れば"], "answer": 2, "note": "Modifier + 限り means as far as.", "en": "As far as I know, there is no library in this town."},
-    {"id": 17, "type": "choice", "instruction": "Fill the gap", "prompt": "出かける時＿＿、雨が降る。", "options": ["に限る", "とは限らない", "の限り", "に限って"], "answer": 3, "note": "に限って picks out just those times.", "en": "It's just when I go out that it rains."},
-    {"id": 18, "type": "tap", "instruction": "Tap the phrase that means \"not necessarily\"", "options": ["大きい", "犬が", "強い", "とは限らない"], "answer": 3, "note": "とは限らない denies it is always the case.", "en": "Big dogs are not necessarily strong."},
-    {"id": 19, "type": "tap", "instruction": "Tap the word that means \"as long as\"", "options": ["生きている", "限り", "日本語を", "勉強する"], "answer": 1, "note": "Modifier + 限り: as long as.", "en": "As long as I live, I'll study Japanese."},
-    {"id": 20, "type": "order", "instruction": "Build the sentence", "prompt": "I'll help as far as I can.", "options": ["できる", "限り", "手伝います"], "note": "Modifier + 限り: as far as I can.", "en": "I'll help as far as I can."},
-    {"id": 21, "type": "order", "instruction": "Build the sentence", "prompt": "Nothing beats a hot bath in winter.", "options": ["冬は", "熱いお風呂に", "限る"], "note": "Noun に限る ends the sentence.", "en": "Nothing beats a hot bath in winter."},
-    {"id": 22, "type": "order", "instruction": "Build the sentence", "prompt": "Cheap things are not necessarily bad.", "options": ["安い物が", "悪いとは", "限らない"], "note": "とは限らない: not necessarily.", "en": "Cheap things are not necessarily bad."},
-    {"id": 23, "type": "choice", "instruction": "True or false?", "prompt": "彼女に限って約束を忘れない means that she, of all people, would not forget a promise.", "options": ["True", "False"], "answer": 0, "note": "に限って picks out one person.", "en": "She, of all people, would not forget a promise."},
-    {"id": 24, "type": "choice", "instruction": "What does 限り mean here?", "prompt": "声の限りに歌った。", "options": ["At the top of my voice", "Only my voice", "Not necessarily my voice", "As far as I know"], "answer": 0, "note": "限り is the extreme: the very limit of the voice.", "en": "(I) sang at the top of my voice."},
-    {"id": 25, "type": "choice", "instruction": "Which sentence says \"That's not necessarily true\"?", "prompt": "", "options": ["そうに限る。", "そうと限る。", "そうの限り。", "そうとは限らない。"], "answer": 3, "note": "とは限らない is the not-necessarily pattern."},
-    {"id": 26, "type": "choice", "instruction": "What does 限り mean here?", "prompt": "できる限り、早く行く。", "options": ["As far as possible", "Never", "Not necessarily", "The best"], "answer": 0, "note": "Modifier + 限り: as far as I can.", "en": "I'll go as early as I possibly can."}
+    {"id": 1, "type": "choice", "instruction": "What does the sentence mean?", "prompt": "夏はスイカに限る。", "options": ["Nothing beats watermelon in summer", "Watermelon is forbidden in summer", "Watermelon is sold only in summer"], "answer": 0, "en": "In summer, nothing beats watermelon.", "why": {"Watermelon is forbidden in summer": "Summer reaches its limit at watermelon: it's the best.", "Watermelon is sold only in summer": "It's not about selling: watermelon is the pinnacle of summer."}, "note": "X に限る: nothing beyond X."},
+    {"id": 2, "type": "choice", "instruction": "What does とは限らない express?", "prompt": "", "options": ["Not necessarily", "Always", "Never"], "answer": 0, "why": {"Always": "It says the statement isn't limited to being so.", "Never": "It doesn't deny it: it's just not necessarily so."}, "note": "Not limited to being the case."},
+    {"id": 5, "type": "choice", "instruction": "What does the sentence mean?", "prompt": "入場は大人に限る。", "options": ["Entry is for adults only", "Adults are limited in number", "Adults may not enter"], "answer": 0, "en": "Entry is limited to adults.", "why": {"Adults are limited in number": "It's entry that's limited: to adults.", "Adults may not enter": "Outside the limit, entry doesn't exist: only adults may."}, "note": "Literal 限る."},
+    {"id": 6, "type": "choice", "instruction": "What does the sentence suggest?", "prompt": "彼に限ってうそはつかない。", "options": ["He of all people wouldn't lie", "Only he lies", "He lies a little"], "answer": 0, "en": "He, of all people, wouldn't lie.", "why": {"Only he lies": "He's the very limit of people who wouldn't lie.", "He lies a little": "He's the extreme of people who wouldn't."}, "note": "彼に限って: of all people."},
+    {"id": 7, "type": "choice", "instruction": "What is 限り, from the verb 限る?", "prompt": "", "options": ["Its い-stem: a noun", "Its past", "Its て-form"], "answer": 0, "why": {"Its past": "The past is 限った.", "Its て-form": "The て-form is 限って."}, "note": "The い-stem makes the noun form."},
+    {"id": 8, "type": "choice", "instruction": "True or false?", "prompt": "限り can say \"as far as I know\".", "options": ["True", "False"], "answer": 0, "why": {"False": "知っている限り: up to the limit of what I know."}, "note": "By modifying the noun 限り."},
+    {"id": 9, "type": "choice", "instruction": "True or false?", "prompt": "とは限らない means \"always\".", "options": ["True", "False"], "answer": 1, "en": "Does とは限らない mean always?", "why": {"True": "It means not necessarily: not limited to being so."}, "note": "Not necessarily."},
+    {"id": 12, "type": "choice", "instruction": "What does その場限り imply?", "prompt": "", "options": ["It only counts for that occasion", "It's a limited edition", "It's permanent"], "answer": 0, "en": "limited to that occasion", "why": {"It's a limited edition": "その場 is the occasion: limited to it, no relevance beyond.", "It's permanent": "The opposite: limited to that moment."}, "note": "Off the top of one's head."},
+    {"id": 13, "type": "choice", "instruction": "Fill the gap", "prompt": "あの人＿＿、そんな悪いことはしない。", "options": ["に限る", "に限って", "とは限らない"], "answer": 1, "en": "That person, of all people, would never do such a bad thing.", "why": {"に限る": "に限る ends a sentence: nothing beats.", "とは限らない": "とは限らない follows a statement: not necessarily."}, "note": "Of all people: に限って."},
+    {"id": 14, "type": "choice", "instruction": "Fill the gap", "prompt": "寒い日は、温かいラーメン＿＿。", "options": ["とは限らない", "の限り", "に限る"], "answer": 2, "en": "On a cold day, nothing beats hot ramen.", "why": {"とは限らない": "That would say not necessarily.", "の限り": "の限り needs something after it: the limit of…."}, "note": "A cold day reaches its limit at ramen."},
+    {"id": 15, "type": "choice", "instruction": "Fill the gap", "prompt": "お金持ちが親切＿＿。", "options": ["に限る", "だとは限らない", "の限り"], "answer": 1, "en": "Rich people aren't necessarily kind.", "why": {"に限る": "That says nothing beats kindness for the rich: nonsense here.", "の限り": "の限り needs something after it."}, "note": "Statement + とは限らない."},
+    {"id": 16, "type": "choice", "instruction": "Fill the gap", "prompt": "私が知っている＿＿、この町に図書館はない。", "options": ["限る", "限って", "限り"], "answer": 2, "en": "As far as I know, there's no library in this town.", "why": {"限る": "We modify the noun: 知っている限り.", "限って": "We modify the noun 限り: the limit of what I know."}, "note": "The limit of what I know."},
+    {"id": 17, "type": "choice", "instruction": "Fill the gap", "prompt": "出かける時＿＿、雨が降る。", "options": ["に限る", "とは限らない", "に限って"], "answer": 2, "en": "It rains just when I go out.", "why": {"に限る": "That would say nothing beats going out.", "とは限らない": "That follows a statement: not necessarily."}, "note": "Limited to those times: just when."},
+    {"id": 18, "type": "tap", "instruction": "Tap the phrase that means \"not necessarily\"", "options": ["大きい", "犬が", "強い", "とは限らない"], "answer": 3, "en": "Big dogs aren't necessarily strong.", "note": "It sums up the statement before it."},
+    {"id": 21, "type": "order", "instruction": "Build the sentence", "prompt": "Nothing beats a hot bath in winter.", "options": ["冬は", "熱いお風呂に", "限る"], "en": "Nothing beats a hot bath in winter.", "note": "Winter reaches its limit at a hot bath."},
+    {"id": 22, "type": "order", "instruction": "Build the sentence", "prompt": "Cheap things aren't necessarily bad.", "options": ["安い物が", "悪いとは", "限らない"], "en": "Cheap things aren't necessarily bad.", "note": "Statement + とは限らない."},
+    {"id": 23, "type": "choice", "instruction": "True or false?", "prompt": "彼女に限って約束を忘れない: she, of all people, wouldn't forget a promise.", "options": ["True", "False"], "answer": 0, "en": "She, of all people, wouldn't forget a promise.", "why": {"False": "That's exactly it: she's the very limit of people who wouldn't."}, "note": "に限って."},
+    {"id": 24, "type": "choice", "instruction": "What does 限り mean here?", "prompt": "声の限りに歌った。", "options": ["At the top of my voice", "Only my voice", "Not necessarily my voice"], "answer": 0, "en": "I sang at the top of my voice.", "why": {"Only my voice": "限り is the limit: as loud as my voice would go.", "Not necessarily my voice": "That would be とは限らない."}, "note": "The limit of my voice."},
+    {"id": 25, "type": "choice", "instruction": "Which one says \"That's not necessarily so\"?", "prompt": "", "options": ["そうに限る。", "そうの限り。", "そうとは限らない。"], "answer": 2, "why": {"そうに限る。": "に限る is nothing beats.", "そうの限り。": "That's not a phrase."}, "note": "とは限らない."},
+    {"id": 27, "type": "train", "instruction": "Build the train: Attendance is limited to invited guests.", "sentence": "s1", "distractors": [{"role": "white", "text": "招待者", "particle": "で"}], "note": "Limited at invited people: に."},
+    {"id": 28, "type": "train", "instruction": "Build the train: In summer, nothing beats ice cream.", "sentence": "s3", "distractors": [{"role": "b", "text": "限らない", "engine": "adjective"}], "note": "Summer reaches its limit at ice cream."},
+    {"id": 29, "type": "train", "instruction": "Build the train: She, of all people, wouldn't do such a thing.", "sentence": "s5", "distractors": [{"role": "white", "text": "彼女に限る"}], "note": "に限って: the very limit."},
+    {"id": 30, "type": "train", "instruction": "Build the train: What's in a dictionary isn't necessarily always right.", "sentence": "s6", "distractors": [{"role": "b", "text": "限る", "engine": "verb"}], "note": "Not limited to being so: 限らない."},
+    {"id": 31, "type": "train", "instruction": "Build the train: As far as I know, there's no such word.", "sentence": "s7", "distractors": [{"role": "flag", "text": "私の知っている限るで", "particle": "は"}], "note": "Modify the noun 限り."},
+    {"id": 32, "type": "train", "instruction": "Build the train: The bus is late just when we're in a hurry.", "sentence": "s8", "distractors": [{"role": "white", "text": "急いでいる時に限る"}], "note": "Limited to those times: に限って."},
+    {"id": 33, "type": "gap", "instruction": "Attendance is limited to invited guests.", "sentence": "s1", "blank": {"segment": 1, "part": "particle"}, "options": ["に", "を"], "answer": 0, "why": {"を": "Invited guests aren't what's limited: they're where the limit is."}, "note": "招待者に限る."},
+    {"id": 34, "type": "gap", "instruction": "In summer, nothing beats ice cream.", "sentence": "s3", "blank": {"segment": 1, "part": "particle"}, "options": ["に", "が"], "answer": 0, "why": {"が": "Summer reaches its limit at ice cream: に marks the limit."}, "note": "アイスクリームに限る."},
+    {"id": 35, "type": "gap", "instruction": "Not necessarily always right:", "sentence": "s6", "blank": {"segment": 1, "part": "text"}, "options": ["限らない", "限る"], "answer": 0, "why": {"限る": "限る would say it is limited to that: the opposite."}, "note": "Not limited to being so."},
+    {"id": 36, "type": "gap", "instruction": "Just when we're in a hurry:", "sentence": "s8", "blank": {"segment": 0, "part": "end", "chars": 2}, "options": ["って", "る"], "answer": 0, "why": {"る": "限る would end a sentence: nothing beats. We need the link to the next clause."}, "note": "急いでいる時に限って."},
+    {"id": 37, "type": "gap", "instruction": "I called at the top of my voice.", "sentence": "s2", "blank": {"segment": 1, "part": "particle"}, "options": ["に", "を"], "answer": 0, "why": {"を": "The limit isn't what's called: it's how far I called."}, "note": "声の限りに."},
+    {"id": 38, "type": "unmask", "instruction": "Telling how you lost your dog in the park, you say:", "sentence": "s2", "options": ["I, the speaker", "The dog"], "answer": 0, "why": {"The dog": "You did the calling; the dog was lost."}, "note": "(∅が) 声の限りに呼んだ."},
+    {"id": 39, "type": "choice", "instruction": "Compared with うち, what does 限り look at?", "prompt": "", "options": ["The edges of the enclosure", "The inside of the enclosure"], "answer": 0, "why": {"The inside of the enclosure": "That's うち. 限り looks at the boundaries."}, "note": "Where the enclosure stops."},
+    {"id": 40, "type": "choice", "instruction": "What does ケンカはその場限りさ advise?", "prompt": "", "options": ["Don't carry a quarrel on past the occasion", "Never quarrel at all"], "answer": 0, "en": "Quarrels should stay where they arise.", "why": {"Never quarrel at all": "It limits the quarrel to its occasion: don't bring it up tomorrow."}, "note": "さ: that's how it ought to be."},
+    {"id": 41, "type": "choice", "instruction": "What does this mean?", "prompt": "勉強なら朝に限る。", "options": ["For study, nothing beats the morning", "You may study only in the morning"], "answer": 0, "en": "For studying, nothing beats the morning.", "why": {"You may study only in the morning": "It's not a rule: study reaches its limit, its best, in the morning."}, "note": "Like 運動なら水泳に限る."},
+    {"id": 42, "type": "choice", "instruction": "What does その場限りのことを言う say about someone?", "prompt": "", "options": ["She says things off the top of her head", "She says only the truth"], "answer": 0, "en": "She says things on the spur of the moment.", "why": {"She says only the truth": "Limited to the occasion: no real value beyond it."}, "note": "その場: the occasion."}
   ]
 }
