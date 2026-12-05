@@ -1,72 +1,97 @@
 {
   "id": 970,
-  "format": 1,
+  "format": 2,
   "number": "97",
   "kind": "lesson",
   "jlpt": 3,
-  "title": "うち: inside the boundary",
-  "summary": "うち is an enclosure defined by its contents: home, our group, a span of time, and a pool to choose from.",
+  "title": "The Meanings of うち: Home, Self, Social Boundary, Time Marker",
+  "summary": "うち has a long list of dictionary meanings, all from one idea. 家 can be いえ, the building, or うち, the home: the family and life inside (さくらんち is さくらのうち). Whether written 家 or 内, うち is a spiritual interior, an enclosure defined by its contents. A Kansai girl may say うち for I, as こちら, this side, can mean me: the individual and the group blur, so it's うちの妹, our family's little sister. From this comes うち and そと, the in-group and everything outside, which even shapes grammar: くれる gives down to the うち, which can be a sister or friend. うち can be a group to choose from (多くのうちから選ぶ), or an enclosure of time defined by its contents: 温かいうちに食べる, 若いうち. 今のうち is while now's circumstances last. そのうち uses the その of the appropriate one (さくらとその犬, その場): within a fitting span of time, sooner or later.",
   "video": "https://www.youtube.com/watch?v=56sy0qfY0Js",
+  "source": "97-the-meanings-of-うち-home-self-social-boundary-time-marker-いまのうち-そのうち.md",
   "related": [476],
-  "sentences": {},
+  "readings": {"家": "家", "内": "内", "外": "外", "妹": "{妹|いもうと}", "多く": "{多|おお}く", "選ぶ": "{選|えら}ぶ", "温かい": "{温|あたた}かい", "立ち会う": "{立|た}ち{会|あ}う", "証人": "{証|しょう}{人|にん}", "その場": "その{場|ば}", "逃げよう": "{逃|に}げよう"},
+  "sentences": {
+    "s1": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "さくらのうち", "particle": "に"}, {"role": "b", "text": "行く", "engine": "verb"}], "gloss": "(∅が) Sakura's-home-に go.", "en": "I'm going to Sakura's place."},
+    "s2": {"segments": [{"role": "flag", "text": "うちの妹", "particle": "は"}, {"role": "b", "text": "学生だ", "engine": "copula"}], "gloss": "As for our-house's little sister, = student.", "en": "My little sister is a student."},
+    "s3": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "多くのうち", "particle": "から"}, {"role": "b", "text": "選ぶ", "engine": "verb"}], "gloss": "(∅が) a-group-of-many-から choose.", "en": "I choose from a large number."},
+    "s4": {"segments": [{"role": "zero", "particle": "が", "stands": "you"}, {"role": "white", "text": "温かいうち", "particle": "に"}, {"role": "b", "text": "食べる", "engine": "verb"}], "gloss": "(∅が) warm-enclosure-に eat.", "en": "Eat it while it's warm."},
+    "s5": {"segments": [{"role": "zero", "particle": "が", "stands": "we"}, {"role": "white", "text": "今のうち", "particle": "に"}, {"role": "b", "text": "逃げよう", "engine": "verb"}], "gloss": "(∅が) now's-enclosure-に let's-run.", "en": "Let's run while we can!"},
+    "s6": {"segments": [{"role": "zero", "particle": "が", "stands": "you"}, {"role": "white", "text": "そのうち"}, {"role": "b", "text": "分かる", "engine": "verb"}], "gloss": "(∅が) in-the-fitting-span understand.", "en": "You'll understand sooner or later."}
+  },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "**うち** is an enclosure, defined by what is inside it. Every meaning comes from that one picture."},
-      {"type": "table", "rows": [["Meaning", "Example"], ["home (family life, not just the building)", "うちに来て"], ["our group, me", "うちの母"], ["the in-group vs. outsiders (うち / そと)", "うちとそと"], ["a group to choose from", "三つのうちから選ぶ"], ["a span of time", "若いうちに"]]}
+    {"title": "Home", "train": "s1", "blocks": [
+      {"type": "text", "text": "Today: a word with a long list of dictionary meanings that seem unrelated. We'll skip the list, take the word, and see how the meanings grow. **うち**, learned early on."},
+      {"type": "text", "text": "Probably first as a reading of **家**: it can be **いえ** or **うち**, both **house**. The other うち is written **内**. **They aren't really different words**: a native Japanese word, with Chinese kanji added later, which help a little to show which sense we mean."},
+      {"type": "text", "text": "As house, **いえ is the physical building; うち is its spiritual interior: the family, the life lived inside.** Somewhat like English **house** and **home**. Visiting someone, we usually say うち: we visit their home, not the building."},
+      {"type": "text", "text": "A side note: you'll meet **さくらんち**, a very common short form of **さくらのうち**."},
+      {"type": "text", "text": "**This gives the basis of every other meaning, whichever kanji: a spiritual interior, an enclosure defined by its contents.**"}
     ]},
-    {"title": "Home and our group", "blocks": [
-      {"type": "text", "text": "いえ is the building; **うち** is the family life inside it. Compare the two."},
-      {"type": "example", "jp": "新しい家を建てた。", "en": "(We) built a new house. (the building)"},
-      {"type": "example", "jp": "うちに帰る。", "en": "(I) go home. (the family life)"},
-      {"type": "text", "text": "Japanese often says うちの to mean \"our\": うちの母, even with no big difference between self and group. This is the **うち / そと** (in-group / out-group) split that shapes language, including くれる, which gives **down to** our group (lesson 11)."},
-      {"type": "example", "jp": "うちの犬はよく吠える。", "en": "Our dog barks a lot."}
+    {"title": "うち as me", "train": "s2", "blocks": [
+      {"type": "text", "text": "Next you may meet うち in anime, from a girl speaking **Kansai-ben**: **うち instead of 私**. It can mean **me**, mostly feminine and Kansai, though not only."},
+      {"type": "text", "text": "It's like **こちら** for me: **this side, the side that includes me**. Behind it: **in Japanese culture, the line between an individual and their family or group is much fainter than in the West**, and was fainter still in the past."},
+      {"type": "text", "text": "For my little sister, Japanese people usually don't say 僕の妹 or 私の妹 but **うちの妹**: our house's, our family's, our group's little sister. Even **うちのきょう**, our family's religion, since religion is still largely **inherited with the family group** rather than an individual decision."}
     ]},
-    {"title": "うち as \"me\"", "blocks": [
-      {"type": "text", "text": "In Kansai speech, and for girls in anime, うち can mean \"I\" itself. A noun + んち is a casual \"someone's place\", short for うち."},
-      {"type": "example", "jp": "うち、もう帰るわ。", "en": "I'm heading home now. (Kansai-style うち = I)"},
-      {"type": "example", "jp": "さくらんちに行こう。", "en": "Let's go to Sakura's place. (さくらんち = さくらのうち)"}
+    {"title": "うち and そと", "blocks": [
+      {"type": "text", "text": "From this comes a very fundamental distinction: **内, うち, the group one belongs to, the in-group; 外, そと, everything outside it.** It has wide implications for Japanese culture, and for the language."},
+      {"type": "text", "text": "**くれる and あげる** are explained as giving down to oneself or up from oneself. **But it isn't strictly the self: it's the うち**, which can be oneself or one's group. Someone くれる-s to our sister or our friend **because they're part of our うち**: it's giving down to us."},
+      {"type": "text", "text": "You'll even see くれる **where there's no real link**, when the speaker identifies with the receiver, treating them, for now, **as more うち than そと**. So うち and そと shape grammar too."}
     ]},
-    {"title": "A group to choose from", "blocks": [
-      {"type": "text", "text": "The enclosure can be a group, and うち then means \"among\". Use it to pick one or several out of the group."},
-      {"type": "example", "jp": "三つのうち一つだけ選んでください。", "en": "Please choose just one of the three."},
-      {"type": "example", "jp": "多くの本のうちから、これを選んだ。", "en": "I chose this one from among many books."}
+    {"title": "A group, a span of time", "train": "s3", "blocks": [
+      {"type": "text", "text": "**うち can define any group that something belongs to.** Choose from a large number: strictly, **from a group made of a large number**."},
+      {"type": "train", "sentence": "s4"},
+      {"type": "text", "text": "**It can be more abstract: an うち of time, an enclosure of time, again defined by its contents.** 温かいうち is **the period while the food is warm**. When does it end? **When the food stops being warm.**"},
+      {"type": "text", "text": "**若いうち**: while one is young. Do this and that while you're young; **when you stop being young, that's the edge of the enclosure.**"},
+      {"type": "heading", "text": "今のうち"},
+      {"type": "train", "sentence": "s5"},
+      {"type": "text", "text": "Often in anime: the enemy is down, it's time for the magical purification, and someone shouts **今のうち!** Literally, **in the enclosure of now**. Not this exact instant, but **while now lasts**."},
+      {"type": "text", "text": "Now means **the situation as it is**: while the villain can be purified, while we can still run, while the Great Door hasn't closed. **While the present circumstances still hold.** Once they don't, it's no longer 今のうち."}
     ]},
-    {"title": "Enclosures of time", "blocks": [
-      {"type": "text", "text": "A noun or clause + うちに means \"while it lasts\": the time is an enclosure defined by its contents."},
-      {"type": "example", "jp": "温かいうちにどうぞ。", "en": "Please enjoy it while it's warm."},
-      {"type": "example", "jp": "今のうちに勉強しよう。", "en": "Let's study while we still can."},
-      {"type": "text", "text": "With a negative, ないうちに means \"before it happens\". With a verb in the ている form, ているうちに means \"while doing it, before I knew it\"."},
-      {"type": "example", "jp": "暗くならないうちに帰ろう。", "en": "Let's go home before it gets dark."},
-      {"type": "example", "jp": "歩いているうちに、道がわからなくなった。", "en": "While I was walking, I lost my way before I knew it."},
-      {"type": "text", "text": "今のうち means \"while the present situation lasts\". そのうち is \"in that enclosure\", something vaguely coming in the near future."},
-      {"type": "example", "jp": "そのうち会えるよ。", "en": "We'll meet sooner or later."},
-      {"type": "keypoints", "items": ["うち = an enclosure defined by its contents.", "**うちに** = while a condition lasts.", "**今のうち** = while we still can; **そのうち** = sooner or later."]}
+    {"title": "そのうち", "train": "s6", "blocks": [
+      {"type": "text", "text": "**そのうち** means **sooner or later, some time in the future, by and by**. Why? We need うち, and a little more about **その**."},
+      {"type": "text", "text": "As in lesson 75, **その often stands in for an English pronoun.** さくらとその犬 isn't Sakura and that dog: it's **Sakura and her dog**. その implies something related to what we're talking about, one way round Japanese's sparing use of pronouns."},
+      {"type": "example", "jp": "証人としてその場に出る。", "en": "To appear at the scene as a witness. (A dictionary's definition of 立ち会う)"},
+      {"type": "text", "text": "More abstract: **その場 here is just whatever place it is, the place that fits the situation.**"},
+      {"type": "text", "text": "**That's the その of そのうち: within the span of time that fits whatever we're talking about.** It will happen within a reasonable time. Vague, but no vaguer than **one of these days, before long**, and a little more specific: **not too late to be of use**."},
+      {"type": "text", "text": "So うち grows from specific meanings to more and more abstract ones, **all closely tied to the core: an enclosure defined by its contents**."},
+      {"type": "keypoints", "title": "Remember", "items": ["いえ is the building; うち is the home inside it. さくらんち = さくらのうち.", "うち is an enclosure defined by its contents, whether written 家 or 内.", "うち can be I (Kansai, feminine); うちの妹: our family's little sister.", "うち and そと: the in-group and outside. くれる gives down to the うち.", "A group to choose from: 多くのうちから選ぶ.", "A span of time: 温かいうちに, 若いうち, 今のうち (while things are as they are).", "そのうち: within a fitting span of time: sooner or later."]}
     ]}
   ],
   "questions": [
-    {"id": 1, "type": "choice", "instruction": "Which word means the family life inside a house?", "prompt": "", "options": ["うち", "いえ", "やね", "へや"], "answer": 0, "note": "うち is the interior; いえ is the building."},
-    {"id": 2, "type": "choice", "instruction": "What does うちの母 emphasize?", "prompt": "", "options": ["Our mother (my in-group)", "The building", "A different mother", "Other people's mother"], "answer": 0, "note": "Group identity."},
-    {"id": 5, "type": "choice", "instruction": "What does 今のうち mean?", "prompt": "", "options": ["While we still can", "Right now only", "Never", "The next time"], "answer": 0, "note": "While the present situation continues."},
-    {"id": 6, "type": "choice", "instruction": "What does そのうち mean?", "prompt": "", "options": ["Sooner or later", "Within that thing's boundary only", "Immediately", "Never"], "answer": 0, "note": "A vague future."},
-    {"id": 7, "type": "choice", "instruction": "True or false?", "prompt": "いえ refers mainly to the physical building.", "options": ["True", "False"], "answer": 0, "note": "うち is the family life inside."},
-    {"id": 8, "type": "choice", "instruction": "What does うち mean here?", "prompt": "うち、お腹すいたわ。", "options": ["I (Kansai-style)", "Home", "A span of time", "Among"], "answer": 0, "note": "Some speakers use うち for \"I\".", "en": "I'm hungry."},
-    {"id": 11, "type": "choice", "instruction": "Which phrase picks one out of a group?", "prompt": "", "options": ["三人のうち一人", "三人のくせに", "三人のほど", "三人のまま"], "answer": 0, "note": "のうち: among the group."},
-    {"id": 12, "type": "choice", "instruction": "Fill the gap", "prompt": "忙しくならない＿＿に、友達に会おう。", "options": ["まま", "くせ", "うち", "ほど"], "answer": 2, "note": "Clause + うちに: while it lasts.", "en": "Let's see our friends while we're not busy yet."},
-    {"id": 13, "type": "choice", "instruction": "Fill the gap", "prompt": "冷たい＿＿に飲んでください。", "options": ["あと", "うち", "ため", "ところ"], "answer": 1, "note": "冷たいうちに: while it is still cold.", "en": "Please drink it while it's cold."},
-    {"id": 14, "type": "choice", "instruction": "Fill the gap", "prompt": "＿＿の父は、先生です。", "options": ["いえ", "へや", "やね", "うち"], "answer": 3, "note": "うちの: our family's.", "en": "My father (our dad) is a teacher."},
-    {"id": 15, "type": "choice", "instruction": "Fill the gap", "prompt": "＿＿また会いましょう。", "options": ["そのうち", "そのまま", "そのほど", "そのくせ"], "answer": 0, "note": "そのうち: sooner or later.", "en": "Let's meet again sooner or later."},
-    {"id": 16, "type": "choice", "instruction": "Fill the gap", "prompt": "若い＿＿に、いろいろな国へ行きたい。", "options": ["くせ", "ほど", "うち", "まで"], "answer": 2, "note": "若いうちに: while I'm young.", "en": "I want to visit many countries while I'm young."},
-    {"id": 17, "type": "choice", "instruction": "What does 今のうちに mean here?", "prompt": "今のうちに宿題をしておこう。", "options": ["While we still can", "After everything is done", "Never", "Because of now"], "answer": 0, "note": "今のうち: while the present situation lasts.", "en": "Let's do the homework while we still can."},
-    {"id": 18, "type": "choice", "instruction": "Which sentence uses いえ for the building?", "prompt": "", "options": ["山の上に家を建てた。", "うちの父は先生だ。", "うちの猫が好きだ。", "うちでご飯を食べる。"], "answer": 0, "note": "家 is the building; うち is the family life inside."},
-    {"id": 19, "type": "choice", "instruction": "What does うち mean here?", "prompt": "この三つのうち、どれが好きですか。", "options": ["Home", "A span of time", "Among (a group to choose from)", "Outside"], "answer": 2, "note": "A group to choose from.", "en": "Of these three, which do you like?"},
-    {"id": 20, "type": "tap", "instruction": "Tap the word that means \"while\"", "options": ["雨が", "降らない", "うちに", "帰ろう"], "answer": 2, "note": "Clause + うちに: while it lasts.", "en": "Let's go home while it isn't raining."},
-    {"id": 21, "type": "tap", "instruction": "Tap the word that means \"our\"", "options": ["うちの", "猫は", "魚が", "好きだ"], "answer": 0, "note": "うちの: our (my group's).", "en": "Our cat likes fish."},
-    {"id": 22, "type": "tap", "instruction": "Tap the word that means \"sooner or later\"", "options": ["そのうち", "雨が", "止むよ"], "answer": 0, "note": "そのうち: some time soon.", "en": "It'll stop raining sooner or later."},
-    {"id": 23, "type": "order", "instruction": "Build the sentence", "prompt": "Let's go while it's still early.", "options": ["早い", "うちに", "行こう"], "note": "い-adjective + うちに.", "en": "Let's go while it's still early."},
-    {"id": 24, "type": "order", "instruction": "Build the sentence", "prompt": "Let's eat before it gets cold.", "options": ["冷めない", "うちに", "食べよう"], "note": "Negative + うちに: before it happens.", "en": "Let's eat before it gets cold."},
-    {"id": 25, "type": "order", "instruction": "Build the sentence", "prompt": "Before I knew it, I fell asleep while reading.", "options": ["本を", "読んでいる", "うちに", "寝てしまった"], "note": "ているうちに: while doing it, before I knew it.", "en": "Before I knew it, I fell asleep while reading."},
-    {"id": 26, "type": "order", "instruction": "Build the sentence", "prompt": "Sooner or later you'll surely understand.", "options": ["そのうち", "きっと", "わかるよ"], "note": "そのうち: sooner or later.", "alt": [["きっと", "そのうち", "わかるよ"]], "en": "Sooner or later you'll surely understand."},
-    {"id": 27, "type": "choice", "instruction": "True or false?", "prompt": "In 若いうちに, うち means the place called home.", "options": ["True", "False"], "answer": 1, "note": "Here it is an enclosure of time: while I'm young.", "en": "while I'm young"},
-    {"id": 28, "type": "choice", "instruction": "What does んち mean?", "prompt": "田中んちに泊まった。", "options": ["Tanaka's place", "Tanaka's class", "Tanaka's friend", "Tanaka's family name"], "answer": 0, "note": "んち is a casual short form of うち.", "en": "(I) stayed at Tanaka's place."}
+    {"id": 1, "type": "choice", "instruction": "Which word means the home, the family life in a house?", "prompt": "", "options": ["うち", "いえ", "へや"], "answer": 0, "why": {"いえ": "いえ is the physical building.", "へや": "へや is a room."}, "note": "The spiritual interior."},
+    {"id": 2, "type": "choice", "instruction": "What does うちの母 suggest?", "prompt": "", "options": ["Our mother: my family, my in-group", "The building", "Someone else's mother"], "answer": 0, "en": "my mother", "why": {"The building": "うち is the home, the family inside.", "Someone else's mother": "うち is our side: the in-group."}, "note": "The family's, not just mine."},
+    {"id": 5, "type": "choice", "instruction": "What does 今のうち mean?", "prompt": "", "options": ["While things are still as they are", "This exact instant only", "The next time"], "answer": 0, "why": {"This exact instant only": "Not this instant: while now's circumstances last.", "The next time": "It's the enclosure of now."}, "note": "While we still can."},
+    {"id": 6, "type": "choice", "instruction": "What does そのうち mean?", "prompt": "", "options": ["Sooner or later", "Immediately", "Never"], "answer": 0, "why": {"Immediately": "It's a fitting span of time, not right now.", "Never": "It will happen, within a reasonable time."}, "note": "The その of the appropriate one."},
+    {"id": 7, "type": "choice", "instruction": "True or false?", "prompt": "いえ refers mainly to the physical building.", "options": ["True", "False"], "answer": 0, "en": "Is いえ the building?", "why": {"False": "That's the difference: いえ is the building, うち the home."}, "note": "Like house and home."},
+    {"id": 8, "type": "choice", "instruction": "What does うち mean here?", "prompt": "うち、おなかすいたわ。", "options": ["I (Kansai-style)", "Home", "A span of time"], "answer": 0, "en": "I'm hungry.", "why": {"Home": "A home can't be hungry: it's the speaker.", "A span of time": "No time here: it's the speaker."}, "note": "Like こちら: this side."},
+    {"id": 11, "type": "choice", "instruction": "Which phrase picks one out of a group?", "prompt": "", "options": ["三人のうち一人", "三人のくせに", "三人のほど"], "answer": 0, "why": {"三人のくせに": "くせに criticizes: despite being three.", "三人のほど": "ほど is an extent, not a group."}, "note": "うち: the group chosen from."},
+    {"id": 13, "type": "choice", "instruction": "Fill the gap", "prompt": "冷たい＿＿に飲んでください。", "options": ["あと", "うち", "ため"], "answer": 1, "en": "Please drink it while it's cold.", "why": {"あと": "あと would be after: when it's no longer cold.", "ため": "ため is for the sake of."}, "note": "The enclosure while it's cold."},
+    {"id": 14, "type": "choice", "instruction": "Fill the gap", "prompt": "＿＿の父は、先生です。", "options": ["いえ", "へや", "うち"], "answer": 2, "en": "My father is a teacher.", "why": {"いえ": "The building has no father: our family is うち.", "へや": "A room has no father."}, "note": "うちの父: our family's father."},
+    {"id": 15, "type": "choice", "instruction": "Fill the gap", "prompt": "＿＿また会いましょう。", "options": ["そのうち", "そのまま", "そのくせ"], "answer": 0, "en": "Let's meet again one of these days.", "why": {"そのまま": "そのまま is as it is.", "そのくせ": "そのくせ is and yet."}, "note": "Within a fitting span of time."},
+    {"id": 16, "type": "choice", "instruction": "Fill the gap", "prompt": "若い＿＿に、いろいろな国へ行きたい。", "options": ["くせ", "ほど", "うち"], "answer": 2, "en": "I want to visit lots of countries while I'm young.", "why": {"くせ": "くせに criticizes: no criticism here.", "ほど": "ほど is an extent: it doesn't take に here."}, "note": "The enclosure of youth."},
+    {"id": 17, "type": "choice", "instruction": "What does 今のうちに mean here?", "prompt": "今のうちに宿題をしておこう。", "options": ["While we still can", "After everything is done", "Because of now"], "answer": 0, "en": "Let's do the homework while we still can.", "why": {"After everything is done": "うち is inside the enclosure of now, not after.", "Because of now": "It's a span of time, not a reason."}, "note": "While things are as they are."},
+    {"id": 18, "type": "choice", "instruction": "Which sentence means the building?", "prompt": "", "options": ["山の上にいえを建てた。", "うちの父は先生だ。", "うちの猫が好きだ。"], "answer": 0, "en": "I built a house on top of the mountain.", "why": {"うちの父は先生だ。": "That's the family: our dad.", "うちの猫が好きだ。": "That's the family: our cat."}, "note": "You build a building: いえ."},
+    {"id": 19, "type": "choice", "instruction": "What does うち mean here?", "prompt": "この三つのうち、どれが好きですか。", "options": ["Among (a group to choose from)", "Home", "A span of time"], "answer": 0, "en": "Of these three, which do you like?", "why": {"Home": "Three things aren't a home: they're a group.", "A span of time": "No time here: a group to choose from."}, "note": "A group defined by its contents."},
+    {"id": 20, "type": "tap", "instruction": "Tap the word that means \"while\"", "options": ["雨が", "降らない", "うちに", "帰ろう"], "answer": 2, "en": "Let's go home while it isn't raining.", "note": "An enclosure of time."},
+    {"id": 21, "type": "tap", "instruction": "Tap the word that means \"our\"", "options": ["うちの", "猫は", "魚が", "好きだ"], "answer": 0, "en": "Our cat likes fish.", "note": "The in-group."},
+    {"id": 22, "type": "tap", "instruction": "Tap the word that means \"sooner or later\"", "options": ["そのうち", "雨が", "止むよ"], "answer": 0, "en": "It'll stop raining sooner or later.", "note": "A fitting span of time."},
+    {"id": 23, "type": "order", "instruction": "Build the sentence", "prompt": "Let's go while it's still early.", "options": ["早い", "うちに", "行こう"], "en": "Let's go while it's still early.", "note": "The enclosure while it's early."},
+    {"id": 24, "type": "order", "instruction": "Build the sentence", "prompt": "Let's eat before it gets cold.", "options": ["冷めない", "うちに", "食べよう"], "en": "Let's eat before it gets cold.", "note": "While it hasn't cooled."},
+    {"id": 26, "type": "order", "instruction": "Build the sentence", "prompt": "Sooner or later you'll surely understand.", "options": ["そのうち", "きっと", "わかるよ"], "en": "Sooner or later you'll surely understand.", "note": "そのうち.", "alt": [["きっと", "そのうち", "わかるよ"]]},
+    {"id": 27, "type": "choice", "instruction": "True or false?", "prompt": "In 若いうちに, うち means a home.", "options": ["True", "False"], "answer": 1, "en": "while I'm young", "why": {"True": "Here うち is an enclosure of time: while young."}, "note": "Defined by its contents."},
+    {"id": 28, "type": "choice", "instruction": "What does んち mean?", "prompt": "田中んちに泊まった。", "options": ["Tanaka's place", "Tanaka's class", "Tanaka's friend"], "answer": 0, "en": "I stayed at Tanaka's place.", "why": {"Tanaka's class": "んち is のうち: home.", "Tanaka's friend": "んち is のうち: home."}, "note": "田中のうち."},
+    {"id": 29, "type": "train", "instruction": "Build the train: I'm going to Sakura's place.", "sentence": "s1", "distractors": [{"role": "white", "text": "さくらのいえ", "particle": "を"}], "note": "Visiting a home: うち."},
+    {"id": 30, "type": "train", "instruction": "Build the train: I choose from a large number.", "sentence": "s3", "distractors": [{"role": "white", "text": "多くのうち", "particle": "を"}], "note": "From a group: から."},
+    {"id": 31, "type": "train", "instruction": "Build the train: Eat it while it's warm.", "sentence": "s4", "distractors": [{"role": "white", "text": "温かいあと", "particle": "に"}], "note": "While: the enclosure of warmth."},
+    {"id": 32, "type": "train", "instruction": "Build the train: Let's run while we can!", "sentence": "s5", "distractors": [{"role": "white", "text": "今のまま", "particle": "に"}], "note": "While now lasts: 今のうち."},
+    {"id": 33, "type": "train", "instruction": "Build the train: You'll understand sooner or later.", "sentence": "s6", "distractors": [{"role": "white", "text": "そのまま"}], "note": "A fitting span of time."},
+    {"id": 34, "type": "train", "instruction": "Build the train: My little sister is a student.", "sentence": "s2", "distractors": [{"role": "flag", "text": "いえの妹", "particle": "は"}], "note": "Our family's: うちの."},
+    {"id": 35, "type": "gap", "instruction": "Eat it while it's warm.", "sentence": "s4", "blank": {"segment": 1, "part": "particle"}, "options": ["に", "を"], "answer": 0, "why": {"を": "The span of time isn't eaten: に places the eating in it."}, "note": "温かいうちに."},
+    {"id": 36, "type": "gap", "instruction": "I choose from a large number.", "sentence": "s3", "blank": {"segment": 1, "part": "particle"}, "options": ["から", "を"], "answer": 0, "why": {"を": "We choose one from the group, not the whole group."}, "note": "多くのうちから."},
+    {"id": 37, "type": "gap", "instruction": "Let's run while we can!", "sentence": "s5", "blank": {"segment": 1, "part": "text"}, "options": ["今のうち", "今のいえ"], "answer": 0, "why": {"今のいえ": "いえ is a building; the enclosure of now is うち."}, "note": "While now lasts."},
+    {"id": 38, "type": "gap", "instruction": "You'll understand sooner or later.", "sentence": "s6", "blank": {"segment": 1, "part": "text"}, "options": ["そのうち", "そのまま"], "answer": 0, "why": {"そのまま": "そのまま is as it is, unchanged."}, "note": "Within a fitting time."},
+    {"id": 39, "type": "unmask", "instruction": "Grandma puts a steaming bowl in front of you and says:", "sentence": "s4", "options": ["You, the grandchild", "Grandma"], "answer": 0, "why": {"Grandma": "She's telling you to eat."}, "note": "(∅が) 温かいうちに食べる."},
+    {"id": 40, "type": "unmask", "instruction": "The monster is stunned. The hero shouts to his friends:", "sentence": "s5", "options": ["We, the hero and his friends", "The monster"], "answer": 0, "why": {"The monster": "The monster is stunned: it's the friends who'll run."}, "note": "逃げよう: let's."},
+    {"id": 41, "type": "choice", "instruction": "Why can someone くれる to your friend?", "prompt": "", "options": ["Your friend is part of your うち", "くれる means give to anyone"], "answer": 0, "why": {"くれる means give to anyone": "くれる gives down to the うち: you, or your group."}, "note": "Giving down to us."},
+    {"id": 42, "type": "choice", "instruction": "What does こちら share with うち as \"me\"?", "prompt": "", "options": ["It's this side, the side that includes me", "It's a polite word for you"], "answer": 0, "why": {"It's a polite word for you": "こちら is this side: the speaker's side."}, "note": "The self and the group blur."}
   ]
 }
