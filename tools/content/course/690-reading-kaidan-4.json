@@ -1,39 +1,74 @@
 {
   "id": 690,
-  "format": 1,
+  "format": 2,
   "number": "69",
   "kind": "note",
-  "title": "Note: reading a ghost story, part 4",
-  "summary": "A short ghost story to read with the tools from earlier lessons: clauses with と, receptive verbs, たら chains, hearsay and てほしい.",
+  "title": "Japanese in the Wild! Tackling Native Japanese Material: 怪談 4",
+  "summary": "The ghost story's next day, sentence by sentence: 通りかかると, just happening to pass, with the if-or-when と; 集まっている, in a state of gathered; 殺されたというのだ, the receptive plus という and のだ; 荒らされており, a literary おる in its い-stem joining clauses; a chain of たら ending in こんなことにならなかったのに, it wouldn't have come to this; ながら; いた, not あった, so a person; 見てほしい with に like てもらう; んですが and んです; 青ざめた; and 書かれていた.",
   "video": "https://www.youtube.com/watch?v=Iezf0NR-cTE",
+  "source": "69-japanese-in-the-wild-tackling-native-japanese-material-怪談-4.md",
   "sentences": {
-    "s1": {"segments": [{"role": "flag", "text": "窓", "particle": "は"}, {"role": "plain", "text": "閉められ", "label": "shut (by someone)"}, {"role": "plain", "text": "ており", "label": "written join"}, {"role": "b", "text": "空気は冷たかった", "engine": "verb"}], "caption": "A written join: 閉められ + ており, then the next clause."}
+    "s1": {"segments": [{"role": "white", "text": "翌日"}, {"role": "flag", "text": "美咲", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "she, Misaki"}, {"role": "white", "text": "友達のアパートの前", "particle": "を"}, {"role": "b", "text": "通りかかった", "engine": "verb"}], "gloss": "Next day, as for Misaki, (∅が) friend's-apartment's-front-を passed-hanging.", "en": "The next day, Misaki happened to pass in front of her friend's apartment."},
+    "s2": {"segments": [{"role": "plain", "text": "なぜか"}, {"role": "a", "text": "大勢の警官", "particle": "が"}, {"role": "b", "text": "集まっている", "engine": "verb"}], "gloss": "For some reason, a-crowd-of-police-が exist in a state of gathered.", "en": "For some reason, a crowd of police had gathered."},
+    "s3": {"segments": [{"role": "a", "text": "あの友達", "particle": "が"}, {"role": "white", "text": "部屋", "particle": "で"}, {"role": "b", "text": "殺された", "engine": "verb"}], "gloss": "That-friend-が room-で received killing.", "en": "Her friend had been killed in the room."},
+    "s4": {"segments": [{"role": "a", "text": "部屋", "particle": "が"}, {"role": "b", "text": "荒らされていた", "engine": "verb"}], "gloss": "Room-が was in a state of having received messing up.", "en": "The room had been ransacked."},
+    "s5": {"segments": [{"role": "zero", "particle": "が", "stands": "it, all this"}, {"role": "white", "text": "こんなこと", "particle": "に"}, {"role": "b", "text": "ならなかったのに", "engine": "verb"}], "gloss": "(∅が) this-kind-of-thing-に didn't become, and yet.", "en": "It wouldn't have come to this."},
+    "s6": {"segments": [{"role": "white", "text": "部屋の奥", "particle": "から"}, {"role": "a", "text": "刑事", "particle": "が"}, {"role": "b", "text": "現れた", "engine": "verb"}], "gloss": "Room's-interior-から detective-が appeared.", "en": "A detective appeared from inside the room."},
+    "s7": {"segments": [{"role": "white", "text": "彼女", "particle": "に"}, {"role": "whiteEngine", "text": "見てほしい"}, {"role": "a", "text": "物", "particle": "が"}, {"role": "b", "text": "ある", "engine": "verb"}], "gloss": "Her-に want-to-see thing-が exists.", "en": "There's something I'd like you to see."},
+    "s8": {"segments": [{"role": "flag", "text": "美咲", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "she, Misaki"}, {"role": "white", "text": "そのメモ", "particle": "を"}, {"role": "linked", "text": "見て"}, {"role": "b", "text": "青ざめた", "engine": "verb"}], "gloss": "As for Misaki, (∅が) that-memo-を seeing, faded blue.", "en": "Misaki looked at the memo and turned pale."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "This note is practice, not new grammar. Read the story one sentence at a time and break each sentence into clauses before you look for the meaning. So far: Mika lives in an old apartment. Every night at two o'clock she hears footsteps in the empty room upstairs."}
+    {"title": "The story so far", "blocks": [
+      {"type": "text", "text": "**Back to the 怪談, the scary story from a few lessons ago, to take on more of the challenges of real native Japanese.** The original lesson reads its own story; as before, we read our own, built from the same structures."},
+      {"type": "text", "text": "**So far: Misaki went to a drinking party at a friend's apartment, and walking home late, found she'd left her scarf there. She went back, rang, got no answer, tried the door: unlocked. She went in.**"},
+      {"type": "text", "text": "**It was pitch dark, so she assumed her friend had gone to bed.** She thought of turning on the light and waking her, but remembering how sleepy her friend had been, she decided not to. **She felt around in the dark, found her scarf, and left.**"}
     ]},
-    {"title": "The next morning", "blocks": [
-      {"type": "text", "text": "The first sentence uses a **と** that links two clauses: when she went up, the door was open. The next two use receptive verbs (並べられていた, 閉められており) that say what was done to the dolls and the window, without saying who did it."},
-      {"type": "example", "jp": "次の日の朝、みかが二階の部屋に行くと、ドアが少し開いていた。", "en": "The next morning, when Mika went up to the room on the second floor, the door was a little open."},
-      {"type": "example", "jp": "部屋は暗くて、古い人形が床に並べられていた。", "en": "The room was dark, and old dolls had been lined up on the floor."},
-      {"type": "example", "jp": "窓は閉められており、空気は冷たかった。", "en": "The window was shut and the air was cold."},
-      {"type": "text", "text": "閉められており is a written way of joining clauses. It means the same as 閉められていて, only more formal. You will see it in stories and news."},
-      {"type": "train", "sentence": "s1"}
+    {"title": "The next day", "train": "s1", "blocks": [
+      {"type": "text", "text": "**翌日: the next day. The kanji 翌 is feathers, or wings, over stand:** the day standing in the wings, waiting to come on stage, as it now has."},
+      {"type": "example", "jp": "翌日、美咲が友達のアパートの前を通りかかると、なぜか大勢の警官が集まっている。", "en": "The next day, as Misaki happened to pass her friend's apartment, for some reason a crowd of police had gathered."},
+      {"type": "text", "text": "**The first clause ends in と, the if-or-when connector: something will follow.** 通りかかる is literally pass-hang, but Japanese dictionaries explain it as just happening to pass that place. **She didn't go there for a reason: she happened to be passing.**"},
+      {"type": "train", "sentence": "s2"},
+      {"type": "text", "text": "**大勢 is a large number, a crowd, of people. 警官 is a police officer. なぜか: for some reason.** 集まる is gather; **集まっている, exist in a state of gathered.** Notice the present tense in the middle of a past story: stories slip into the present to be vivid (lesson 45)."},
+      {"type": "example", "jp": "事情を聞いて、美咲は驚いた。", "en": "When she asked what had happened, Misaki was shocked."},
+      {"type": "text", "text": "**事情 is the situation, the circumstances: English would say she asked what was going on.** 驚いた is usually translated be surprised, but it can be stronger, and here it is: **shocked.** And 美咲は throws the emphasis forward onto 驚いた (lesson 61)."}
     ]},
-    {"title": "What the landlord said", "blocks": [
-      {"type": "text", "text": "Mika asks the landlord about the room. The next sentences are hearsay: **という** says that someone told her."},
-      {"type": "example", "jp": "大家さんの話では、昔ここに住んでいた女の子が消えたという。", "en": "According to the landlord, a girl who used to live here disappeared."},
-      {"type": "example", "jp": "その子はまだこの家にいるかもしれないという。", "en": "They say she may still be in this house."}
+    {"title": "What she was told", "train": "s3", "blocks": [
+      {"type": "example", "jp": "なんと、あの友達が部屋で殺されたというのだ。", "en": "What's this: her friend had been killed in her room."},
+      {"type": "text", "text": "**なんと: what! what's this? 殺された is the receptive: the friend received the action of being killed.**"},
+      {"type": "text", "text": "**という: that's what she was told, what was said. のだ is the explaining ending** (another video covers it): it was that her friend had been killed in that room. **That was what was going on.**"},
+      {"type": "train", "sentence": "s4"},
+      {"type": "example", "jp": "部屋は荒らされており、泥棒の仕業かもしれないという。", "en": "The room had been ransacked, and they said it might be the work of a burglar."},
+      {"type": "text", "text": "**荒らす is storm, violate, mess up: the room received being messed up. The receptive is in its て-form, followed by おり.**"},
+      {"type": "text", "text": "**おる is the literary, old-fashioned いる** (lesson 53). **荒らされておる is 荒らされている: in a state of having been ransacked. Its い-stem, おり, is a literary way of joining two clauses** into a compound sentence."},
+      {"type": "text", "text": "**泥棒 is a burglar, a thief; 仕業 is someone's doing. かもしれない, maybe. And という, was said:** by whom? Presumably the police."}
     ]},
-    {"title": "The note, and the regret", "blocks": [
-      {"type": "text", "text": "There is a small paper next to the dolls. 誰かに見つけてほしかった: the person you want to do it takes に, just like in 〜てもらう. Then comes a chain of 〜たら thoughts that ends in のに: \"if I had not done it, it wouldn't have happened\"."},
-      {"type": "example", "jp": "紙には「誰かに見つけてほしかった」と書いてあった。", "en": "The paper said, \"I wanted someone to find me.\""},
-      {"type": "example", "jp": "あの時、二階に行かなかったら、こんなことにならなかったのに。", "en": "If I hadn't gone upstairs back then, it wouldn't have come to this."},
-      {"type": "example", "jp": "その夜、みかの部屋の前で、小さな足音が止まった。", "en": "That night, small footsteps stopped in front of Mika's room."},
-      {"type": "table", "rows": [["Phrase from the story", "What it does", "Lesson"], ["行くと、〜", "と links two clauses: when she went", "30"], ["並べられていた / 閉められており", "receptive: what was done, not who", "13"], ["〜という", "hearsay: they say", "74"], ["〜かもしれない", "maybe", "39"], ["誰かに見つけてほしい", "wanting someone (に) to do it", "9, 49"], ["行かなかったら、〜のに", "if I hadn't... it wouldn't have", "32, 93"]]},
-      {"type": "table", "rows": [["Word", "Reading", "Meaning"], ["大家さん", "おおやさん", "landlord"], ["人形", "にんぎょう", "doll"], ["足音", "あしおと", "footsteps"], ["昔", "むかし", "long ago"], ["消える", "きえる", "to disappear"]]},
-      {"type": "keypoints", "items": ["Break each sentence into clauses before you read the meaning.", "Look for と clauses, receptive verbs and たら chains.", "〜ており is a written way of saying 〜ていて.", "Read the story again after the table: the second time, you should need far less help."]}
+    {"title": "If only", "train": "s5", "blocks": [
+      {"type": "text", "text": "**Next comes something in the square Japanese quotation marks, 「」: Misaki is thinking to herself. Several clauses join, then all end in たら before the comment on them.** Every clause ending in たら is an if (lesson 32)."},
+      {"type": "example", "jp": "「あの時、電気をつけて友達を起こして、ちゃんと鍵をかけるように言っていたら、こんなことにならなかったのに」", "en": "\"If I'd turned on the light back then, woken my friend, and told her to lock the door properly, it wouldn't have come to this.\""},
+      {"type": "text", "text": "**あの時, at that time. 電気をつけて友達を起こして: turned on the light and woke my friend. ちゃんと is properly. 鍵をかける is lock.**"},
+      {"type": "text", "text": "**ように here is making something become like something: told her so that the door would be properly locked.** It all ends with たら: **if I'd done all that...**"},
+      {"type": "text", "text": "**こんなこと, a state of affairs like this. にならなかったのに: a logical clause needs a が-marked A-car. Which? A zero: (∅が)こんなことにならなかった, it wouldn't have become a thing like this.**"},
+      {"type": "text", "text": "**English has a very close match: it wouldn't have come to this.** The same strategy. **のに adds the regret: and yet.** If she'd made sure all was safe, even at the risk of waking a sleepy friend, this terrible thing wouldn't have happened."}
+    ]},
+    {"title": "A detective appears", "train": "s6", "blocks": [
+      {"type": "example", "jp": "自分を責める気持ちでいっぱいになりながら、昨日その部屋にいたことを警官に話すと、", "en": "Filled with self-blame, when she told the police she'd been in the room yesterday,"},
+      {"type": "text", "text": "**責める is blame, criticize. 自分を責める気持ち: feelings of blaming oneself. ながら is a helper meaning while: while becoming full of self-blame.**"},
+      {"type": "text", "text": "**Then と, if-or-when, again. 昨日その部屋にいたこと: the fact that she was in the room yesterday.** We know it's a person because it's いた: **it can only be Misaki herself.** Had it been あった, it might mean something that took place in the room."},
+      {"type": "example", "jp": "部屋の奥から刑事が現れて、彼女に見てほしい物があると言った。", "en": "a detective appeared from inside the room and said there was something he'd like her to see."},
+      {"type": "text", "text": "**The て-form leads on to more: a complex sentence, but not hard, because it's clear logical clauses built one on another.** 奥, the inside, the interior; 刑事, a police detective; 現れて, appeared."},
+      {"type": "train", "sentence": "s7"},
+      {"type": "text", "text": "**見てほしい is want someone else to see, just as 見てもらう is have someone else see** (lesson 49). **As with もらう, the one you want to do it takes に.** 彼女に見てほしい物がある: a want-her-to-see thing exists. In English: there's something I'd like you to look at."}
+    ]},
+    {"title": "The memo", "train": "s8", "blocks": [
+      {"type": "example", "jp": "「部屋の中でこんなメモを見つけたんですが、これの意味が分からなくて困ってるんですよ」", "en": "\"We found this memo in the room, but we can't make out what it means, and we're at a loss.\""},
+      {"type": "text", "text": "**見つけた, found. んですが: the explaining ending again, then が, but.** It is that we found this memo in the room, but..."},
+      {"type": "text", "text": "**これの意味が分からなくて: its meaning doesn't do understandable, and... 困る is be at a loss, not know what to do.** 困ってる is 困っている with the い dropped, and んです once more: **it is that we're at a loss.**"},
+      {"type": "text", "text": "**美咲はそのメモを見て青ざめた. 青ざめる is usually turn pale. Literally 青 is blue, and ざめる is fade, lose color: she faded blue.** Anime and manga draw it that way: a face shaded blue from the forehead down, for shock or sickness."},
+      {"type": "example", "jp": "そこにはこう書かれていた。", "en": "This is what was written there."},
+      {"type": "text", "text": "**そこ, there: on that piece of paper. 書かれていた: it was in a state of having received being written, this way.** English just says this is what was written."},
+      {"type": "example", "jp": "「あの時、明かりをつけなくてよかったね」", "en": "\"Good thing you didn't turn on the light that night.\""},
+      {"type": "text", "text": "**What do you make of that? Who wrote the memo, and what did they mean? What happened in that room that night?**"},
+      {"type": "keypoints", "title": "Remember", "items": ["通りかかる: just happen to pass. と after a clause: if, or when.", "集まっている: in a state of gathered. A story can slip into the present.", "殺されたというのだ: the receptive, という (was said), and the explaining のだ.", "荒らされており: literary おる in its い-stem, joining two clauses.", "A chain of たら ending in こんなことにならなかったのに: it wouldn't have come to this.", "ながら: while. いた, not あった, tells us it's a person.", "見てほしい: want someone to see; that someone takes に, as with もらう.", "青ざめた: faded blue, turned pale. 書かれていた: this is what was written."]}
     ]}
   ]
 }

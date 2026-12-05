@@ -1,65 +1,97 @@
 {
   "id": 650,
-  "format": 1,
+  "format": 2,
   "number": "65",
   "kind": "lesson",
   "jlpt": 4,
-  "title": "Coming and going: ていく and てくる",
-  "summary": "来る always moves toward where the speaker is, 行く away from it. Attached to a て-form they describe change in space, in time and in how you feel.",
+  "title": "Coming and Going: Deeper Secrets of 行く and 来る, て行く and て来る",
+  "summary": "来る is always movement from where the speaker isn't to where the speaker is; 行く is movement away, or from A to B while we're at C. So on the phone you can only go to someone. The place where I am can be a place, a time or a state of mind: 持ってくる brings, 持っていく takes; 雨が降ってきた, rain came toward us in time; 降っていく goes on into the future; 数学が分かってくる, math comes toward me, becoming understandable. てくる can also mean it touches me (寒くなってきた), while ていく is more objective (寒くなっていった). No rules: principles, then immersion.",
   "video": "https://www.youtube.com/watch?v=PsTsliRe2Cg",
+  "source": "65-coming-and-going-deeper-secrets-of-行く-and-来る-て行くand-て来る-te-iku-te-kuru.md",
   "related": [464],
   "sentences": {
-    "s1": {"segments": [{"role": "plain", "text": "past", "label": "where it began"}, {"role": "plain", "text": "てくる", "label": "arrives toward now"}, {"role": "b", "text": "now", "engine": "verb", "label": "the speaker"}, {"role": "plain", "text": "ていく", "label": "moves on, away"}, {"role": "plain", "text": "future", "label": "where it goes"}], "caption": "てくる brings a change toward now; ていく carries it away from now."}
+    "s1": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "そっち", "particle": "に"}, {"role": "b", "text": "行こうか", "engine": "verb"}], "gloss": "(∅が) there-に shall go?", "en": "Shall I come over to you?"},
+    "s2": {"segments": [{"role": "a", "text": "友達", "particle": "が"}, {"role": "white", "text": "ケーキ", "particle": "を"}, {"role": "b", "text": "持ってきた", "engine": "verb"}], "gloss": "Friend-が cake-を held-and-came.", "en": "My friend brought a cake."},
+    "s3": {"segments": [{"role": "a", "text": "雨", "particle": "が"}, {"role": "b", "text": "降ってきた", "engine": "verb"}], "gloss": "Rain-が fell-and-came.", "en": "It came on to rain."},
+    "s4": {"segments": [{"role": "plain", "text": "だんだん"}, {"role": "a", "text": "雨", "particle": "が"}, {"role": "b", "text": "降っていく", "engine": "verb"}], "gloss": "Gradually rain-が falls-and-goes.", "en": "It's getting rainier and rainier."},
+    "s5": {"segments": [{"role": "linked", "text": "勉強すれば"}, {"role": "plain", "text": "だんだん"}, {"role": "a", "text": "数学", "particle": "が"}, {"role": "b", "text": "分かってくる", "engine": "verb"}], "gloss": "If (you) study, gradually math-が does-understandable-and-comes.", "en": "If you study, math will gradually become clear to you."},
+    "s6": {"segments": [{"role": "zero", "particle": "が", "stands": "it, the weather"}, {"role": "b", "text": "寒くなってきた", "engine": "verb"}], "gloss": "(∅が) became-cold-and-came.", "en": "It's gotten cold (and I feel it)."},
+    "s7": {"segments": [{"role": "zero", "particle": "が", "stands": "it, the weather"}, {"role": "b", "text": "寒くなっていった", "engine": "verb"}], "gloss": "(∅が) became-cold-and-went.", "en": "It got colder."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "**来る** can only mean moving from somewhere the speaker is **not** to the place where the speaker **is** (in mind as well). **行く** is looser: it moves away, or between two places the speaker is not at. That is why you cannot tell someone on the phone \"I'll come to you\" with 来る: you say 行く."},
-      {"type": "example", "jp": "今からそっちに行くね。", "en": "I'm coming to you now. (On the phone you say 行く, never 来る.)"}
+    {"title": "Where the speaker is", "train": "s1", "blocks": [
+      {"type": "text", "text": "**Today: coming and going in Japanese.** 行く and 来る are among the first words we learn, as go and come, and broadly they are. **But as we advance, it isn't that simple.** They have many metaphorical, subtler meanings, and even the physical meaning isn't quite English come and go."},
+      {"type": "text", "text": "**Essentially, 行く means go from where the speaker is to somewhere else; 来る means come from somewhere else to where the speaker is.**"},
+      {"type": "text", "text": "**Isn't that English come and go? Not quite.** On the phone we say shall I come over to see you?, or will you come to me, or shall I come to you?"},
+      {"type": "text", "text": "**In Japanese that's impossible: you can't come to a place where you aren't.** Coming is from where the speaker isn't to where the speaker is. **So on the phone you can't say shall I come to you with 来る: only shall I go to you, with 行く.**"},
+      {"type": "text", "text": "**Shall I go to you sounds odd in English, so 来る and 行く don't line up exactly with come and go. 来る only ever means movement from where the speaker isn't to where the speaker is.**"},
+      {"type": "text", "text": "**行く is less strict. Someone can 行く from A to B while we're at C. But 来る must always be movement toward C, where we are.** That matters for the metaphorical meanings."}
     ]},
-    {"title": "Physical, then metaphorical", "blocks": [
-      {"type": "text", "text": "With a て-form, the helper keeps the same direction. 持って**くる** brings something toward me; 持って**いく** takes it away. Then the picture stretches to **time** and to **feeling**."},
-      {"type": "example", "jp": "お弁当を持ってきた。", "en": "I brought a lunch (to here)."},
-      {"type": "example", "jp": "お弁当を持っていく。", "en": "I'll take a lunch (away from here)."},
-      {"type": "example", "jp": "雨が降ってきた。", "en": "It has started to rain. (rain came toward the present)"},
-      {"type": "example", "jp": "これからも日本語を勉強していく。", "en": "I will keep studying Japanese from now on. (moving forward in time)"},
-      {"type": "train", "sentence": "s1"}
+    {"title": "Coming toward us in time", "train": "s2", "blocks": [
+      {"type": "text", "text": "**An earlier lesson covered extended meanings that are still physical, especially 来る and 行く on the て-form of a verb. 持ってくる is bring (to where I am); 持っていく is take (from where I am).**"},
+      {"type": "text", "text": "**But where I am can be a time, or a mental state of identification.** So we get more advanced meanings, all built on the physical picture: coming to where one is, going from where one is, or going from one place to another. **Not coming from one place to another: that isn't possible.**"},
+      {"type": "train", "sentence": "s3"},
+      {"type": "text", "text": "**A simple one: 雨が降ってきた. English has almost the same: it came on to rain.** The picture is time: **rain came toward us in time, from a time when it wasn't there to the time where we are, when it is.**"},
+      {"type": "train", "sentence": "s4"},
+      {"type": "text", "text": "**だんだん雨が降っていく: it's getting rainier and rainier, projected into the future. いく is moving from where we are into the future.**"},
+      {"type": "text", "text": "**Time, apparently, moves forward, so いく can only be forward in time, away from where we are, not backward:** that isn't possible yet."},
+      {"type": "text", "text": "**So 雨が降っていく here implies it has become rainy (降ってきた), and will go on getting more so.**"}
     ]},
-    {"title": "Go and come back", "blocks": [
-      {"type": "text", "text": "A very common use is 行ってくる: go somewhere and come back. The action happens over there, and you return to where you started."},
-      {"type": "example", "jp": "ちょっとコンビニでお茶を買ってくる。", "en": "I'll go buy some tea at the convenience store (and come right back)."}
+    {"title": "Coming toward my state of mind", "train": "s5", "blocks": [
+      {"type": "text", "text": "**くる and いく can be subtler still: not space or time, but subjectivity, our mental state. A very common one is 分かってくる,** which English might render come to understand. That would be wrong."},
+      {"type": "text", "text": "**勉強すれば、だんだん数学が分かってくる is normally translated if you study, you'll come to understand math.** See the contradiction? **You can't use くる for coming somewhere you aren't yet but will be. Surely it should be いく?**"},
+      {"type": "text", "text": "**Why くる? 分かる doesn't mean understand. It means be understandable, be clear: literally, do understandable** (lesson 59)."},
+      {"type": "text", "text": "**So it says: if you study, math will come to be understandable to you. Math comes from far away toward you, and becomes understandable.** くる is used in a subjective sense."}
     ]},
-    {"title": "Subjective and objective", "blocks": [
-      {"type": "text", "text": "**くる** is also a movement toward **my own state of mind**. 分かる means \"be clear\", so as you study, math comes to be clear to you. That is why it is くる and not いく."},
-      {"type": "example", "jp": "だんだん数学が分かってくる。", "en": "Math gradually becomes clear to me."},
-      {"type": "text", "text": "And **〜てきた** sounds like the change touches me or us, while **〜ていった** reports it from outside."},
-      {"type": "example", "jp": "最近、寒くなってきた。", "en": "It has been getting colder lately. (I feel it)"},
-      {"type": "example", "jp": "だんだん寒くなっていった。", "en": "It gradually got colder. (reported from outside, as a story)"},
-      {"type": "table", "rows": [["", "〜てくる", "〜ていく"], ["Space", "持ってくる: bring it here", "持っていく: take it away"], ["Time", "雨が降ってきた: it started raining", "毎日勉強していく: keep studying from now on"], ["Feeling", "日本語が分かってくる: it comes to me", "(reported from outside)"]]},
-      {"type": "keypoints", "items": ["**来る**: toward the speaker's place, time or state. **行く**: away from it.", "**〜てくる**: change arriving toward now; **〜ていく**: change continuing away, into the future.", "**くる** can be subjective (it touches me); **いく** can be objective.", "There are no strict rules: use the picture, and let immersion fill it in."]}
+    {"title": "Subjective and objective", "train": "s6", "blocks": [
+      {"type": "text", "text": "**くる and いく can show movement in time, toward us or away; in space, toward us or away; in subjectivity, toward our state of mind or away. And いく can also stand for objectivity, against くる for subjectivity.**"},
+      {"type": "text", "text": "**Why? Because いく can mean moving from A to B while we're at C. So いく can be a movement that doesn't involve us, physically, in time, or mentally and emotionally.**"},
+      {"type": "text", "text": "**寒くなってきた: it became cold, and きた relates it to us: coming toward me, toward us.** Not just that it became cold, but that it affects me subjectively."},
+      {"type": "train", "sentence": "s7"},
+      {"type": "text", "text": "**寒くなっていった is more objective. It doesn't involve us or say it affected us: it just happened, it got colder.** This is the いった that, in space, goes from A to B without involving us."}
+    ]},
+    {"title": "Principles, not rules", "blocks": [
+      {"type": "text", "text": "**How do you tell space from time, from mind, or when くる and いく mean subjective versus objective? There are no rules, and we shouldn't look for rules here.**"},
+      {"type": "text", "text": "**We learn how these work not as facts to learn for their own sake, but as an aid to understanding real Japanese.** As we immerse, through anime, novels, games in Japanese, they start to make sense."},
+      {"type": "text", "text": "**The principles give us a head start in making sense of them. But structure never replaces immersion: it's the underpinning that makes immersion quicker, easier and clearer.**"},
+      {"type": "table", "title": "Coming and going", "rows": [["", "てくる", "ていく"], ["Space", "Toward where I am", "Away from me, or A to B"], ["Time", "Up to now", "On into the future"], ["Mind", "Toward me: it touches me", "Objective: it just happened"]]},
+      {"type": "keypoints", "title": "Remember", "items": ["来る: from where the speaker isn't to where the speaker is. Always.", "行く: away from the speaker, or from A to B while we're at C.", "On the phone, you can only go to someone: そっちに行こうか.", "持ってくる brings; 持っていく takes.", "Where I am can be a time: 雨が降ってきた came toward now; 降っていく goes on into the future.", "Or a state of mind: 数学が分かってくる, math comes toward me, becoming understandable.", "寒くなってきた touches me; 寒くなっていった is objective.", "No rules: learn the principles, then immerse."]}
     ]}
   ],
   "questions": [
-    {"id": 101, "type": "choice", "instruction": "Fill the gap", "prompt": "友達の家に行くとき、ケーキを持って＿＿。", "options": ["くる", "いく", "みる", "おく"], "answer": 1, "en": "When I go to my friend's house, I'll take a cake.", "note": "The cake moves away from here, so いく."},
-    {"id": 102, "type": "choice", "instruction": "Fill the gap", "prompt": "友達が私の家に来て、ケーキを持って＿＿。", "options": ["いった", "きた", "みた", "おいた"], "answer": 1, "en": "My friend came to my house and brought a cake.", "note": "The cake arrives where the speaker is, so くる."},
-    {"id": 103, "type": "choice", "instruction": "Fill the gap", "prompt": "あ、雪が降って＿＿。", "options": ["いった", "しまった", "きた", "おいた"], "answer": 2, "en": "Oh, it has started to snow.", "note": "The change arrives toward the present moment: てくる."},
-    {"id": 104, "type": "choice", "instruction": "Fill the gap", "prompt": "これからも毎日走って＿＿つもりだ。", "options": ["くる", "いく", "しまう", "おく"], "answer": 1, "en": "I intend to keep running every day from now on.", "note": "Moving forward in time is ていく."},
-    {"id": 105, "type": "choice", "instruction": "Which sentence says \"I will keep doing my best from now on\"?", "prompt": "", "options": ["これからもがんばってくる。", "これからもがんばっていく。", "これからもがんばってしまう。", "これからもがんばっておく。"], "answer": 1, "note": "ていく carries an action forward in time."},
-    {"id": 106, "type": "choice", "instruction": "On the phone, which verb do you use to say you are heading to your friend's house?", "prompt": "今から、あなたの家に＿＿よ。", "options": ["来る", "行く"], "answer": 1, "en": "I'm heading to your place now.", "note": "来る only moves to where the speaker is."},
-    {"id": 107, "type": "choice", "instruction": "What does 来る point toward?", "prompt": "", "options": ["Away from the speaker", "Only the past", "Toward the speaker's place, time or state", "Between two places the speaker is not at"], "answer": 2, "note": "来る always comes toward the speaker's side."},
-    {"id": 108, "type": "choice", "instruction": "What does 〜ていく show about a change?", "prompt": "", "options": ["It arrives toward now", "It continues away, into the future", "It is a request", "It is finished"], "answer": 1, "note": "いく is movement away from now."},
-    {"id": 109, "type": "tap", "instruction": "Tap the helper verb that brings the change toward me", "options": ["だんだん", "上手に", "なって", "きた"], "answer": 3, "en": "I have become gradually better (and I feel it).", "note": "きた: the change reached my own state."},
-    {"id": 110, "type": "tap", "instruction": "Tap the word that points the movement away from here", "options": ["弟は", "かばんを", "持って", "出ていった"], "answer": 3, "en": "My younger brother left, taking his bag.", "note": "〜ていった moves away from the speaker."},
-    {"id": 111, "type": "order", "instruction": "Build the sentence", "prompt": "Let's take an umbrella (with us).", "options": ["かさを", "持って", "いこう"], "en": "Let's take an umbrella (with us).", "note": "て-form + いく: carry it away from here."},
-    {"id": 112, "type": "order", "instruction": "Build the sentence", "prompt": "It has gotten dark outside.", "options": ["外が", "暗く", "なってきた"], "en": "It has gotten dark outside.", "note": "てきた: the change has reached the present."},
-    {"id": 113, "type": "order", "instruction": "Build the sentence", "prompt": "Gradually English is becoming clear to me.", "options": ["だんだん", "英語が", "分かって", "きた"], "en": "Gradually English is becoming clear to me.", "note": "くる is also movement toward my own state of mind."},
-    {"id": 114, "type": "order", "instruction": "Build the sentence", "prompt": "I'll go and buy some bread (and come back).", "options": ["ちょっと", "パンを", "買って", "くる"], "en": "I'll go and buy some bread (and come back).", "note": "て-form + くる: go, do it, and come back."},
-    {"id": 115, "type": "choice", "instruction": "True or false? 〜てくる can describe a change that reaches the speaker's own feeling.", "prompt": "", "options": ["True", "False"], "answer": 0, "note": "くる can be a movement toward my state of mind."},
-    {"id": 116, "type": "choice", "instruction": "Which sentence means \"I'll go buy some water and come right back\"?", "prompt": "", "options": ["水を買ってくる。", "水を買ってしまう。", "水を買っておく。", "水を買ってみる。"], "answer": 0, "note": "て-form + くる can mean go, do it, and come back."},
-    {"id": 117, "type": "choice", "instruction": "Which sounds like the change touches me or us?", "prompt": "", "options": ["〜てきた", "〜ていった", "〜ておいた"], "answer": 0, "note": "〜ていった reports it from outside."},
-    {"id": 118, "type": "choice", "instruction": "Fill the gap", "prompt": "友達が遠くから歩いて＿＿。", "options": ["いった", "おいた", "しまった", "きた"], "answer": 3, "en": "My friend came walking from far away.", "note": "The friend moves toward the speaker."},
-    {"id": 119, "type": "choice", "instruction": "What does 行ってくる picture?", "prompt": "", "options": ["Go there, then come back to where you are", "Go there and stay", "Come here and stay", "Come here, then leave again"], "answer": 0, "note": "The going happens away from here; くる brings you back."},
-    {"id": 120, "type": "choice", "instruction": "In 日本語が分かってくる, what is くる picturing?", "prompt": "", "options": ["Someone coming to my house", "Time going into the past", "Understanding arriving toward my own state of mind", "A request"], "answer": 2, "note": "Clarity comes toward me as I study."},
-    {"id": 121, "type": "choice", "instruction": "Fill the gap", "prompt": "ちょっと銀行へ行って＿＿。", "options": ["くる", "いく", "みる", "しまう"], "answer": 0, "note": "Go and come back: て-form + くる.", "en": "I'll go to the bank (and come back)."},
-    {"id": 122, "type": "choice", "instruction": "Fill the gap", "prompt": "春になって、だんだんあたたかく＿＿。", "options": ["なってみた", "なっておいた", "なってきた", "なってあげた"], "answer": 2, "en": "With spring here, it has gradually gotten warmer.", "note": "A change reaching the present is てきた."}
+    {"id": 101, "type": "choice", "instruction": "Fill the gap", "prompt": "友達の家に行くとき、ケーキを持って＿＿。", "options": ["くる", "いく", "みる", "おく"], "answer": 1, "en": "When I go to my friend's house, I'll take a cake.", "note": "Away from where I am: 持っていく, take.", "why": {"くる": "The cake goes away from me, to my friend's: いく.", "みる": "みる is try. Taking it along: いく.", "おく": "おく is put in place. Taking it along: いく."}},
+    {"id": 102, "type": "choice", "instruction": "Fill the gap", "prompt": "友達が私の家に来て、ケーキを持って＿＿。", "options": ["いった", "きた", "みた", "おいた"], "answer": 1, "en": "My friend came to my house and brought a cake.", "note": "Toward where I am: 持ってきた, brought.", "why": {"いった": "The cake came to me, at my house: きた.", "みた": "みた is tried. Brought to me: きた.", "おいた": "おいた is put in place. Brought to me: きた."}},
+    {"id": 103, "type": "choice", "instruction": "Fill the gap", "prompt": "あ、雪が降って＿＿。", "options": ["いった", "しまった", "きた", "おいた"], "answer": 2, "en": "Oh, it's come on to snow.", "note": "Snow came toward us in time.", "why": {"いった": "いった goes away from now. Snow arriving to now: きた.", "しまった": "しまった adds an oops. It came on to snow: きた.", "おいた": "Nobody put the snow in place: it came, きた."}},
+    {"id": 104, "type": "choice", "instruction": "Fill the gap", "prompt": "これからも毎日走って＿＿つもりだ。", "options": ["くる", "いく", "しまう", "おく"], "answer": 1, "en": "I mean to keep running every day from now on.", "note": "From now into the future: いく.", "why": {"くる": "くる comes toward now. From now on, into the future: いく.", "しまう": "しまう is going ahead, an exclamation. On into the future: いく.", "おく": "おく is put in place. On into the future: いく."}},
+    {"id": 105, "type": "choice", "instruction": "Which says \"I'll keep doing my best from now on\"?", "prompt": "", "options": ["これからもがんばってくる。", "これからもがんばっていく。", "これからもがんばってしまう。"], "answer": 1, "note": "Moving forward in time, away from now: いく.", "why": {"これからもがんばってくる。": "くる moves toward now, not on into the future.", "これからもがんばってしまう。": "しまう is going ahead, it happened: no from now on."}},
+    {"id": 106, "type": "choice", "instruction": "On the phone, telling your friend you're heading to their house:", "prompt": "今から、あなたの家に＿＿よ。", "options": ["来る", "行く"], "answer": 1, "en": "I'm heading to your place now.", "note": "You can't come where you aren't: 行く.", "why": {"来る": "来る is only toward where the speaker is. I'm not at your house: 行く."}},
+    {"id": 107, "type": "choice", "instruction": "What does 来る point toward?", "prompt": "", "options": ["Away from the speaker", "Only the past", "Where the speaker is: a place, a time, a state"], "answer": 2, "note": "Always toward where we are.", "why": {"Away from the speaker": "That's 行く.", "Only the past": "来る can be a place, a time or a mind, not only the past."}},
+    {"id": 108, "type": "choice", "instruction": "What does ていく show about a change in time?", "prompt": "", "options": ["It arrives toward now", "It goes on into the future", "It's a request"], "answer": 1, "note": "いく moves forward from where we are.", "why": {"It arrives toward now": "That's てくる.", "It's a request": "A request would be てください."}},
+    {"id": 109, "type": "tap", "instruction": "Tap the helper verb that brings the change toward me", "options": ["だんだん", "上手に", "なって", "きた"], "answer": 3, "en": "I've gradually gotten better (and I feel it).", "note": "きた: the change comes toward me."},
+    {"id": 110, "type": "tap", "instruction": "Tap the word that moves away from here", "options": ["弟は", "かばんを", "持って", "出ていった"], "answer": 3, "en": "My little brother went out, taking his bag.", "note": "いった: away from where I am."},
+    {"id": 111, "type": "order", "instruction": "Build the sentence", "prompt": "Let's take an umbrella (with us).", "options": ["かさを", "持って", "いこう"], "en": "Let's take an umbrella (with us).", "note": "Away from here: 持っていく."},
+    {"id": 112, "type": "order", "instruction": "Build the sentence", "prompt": "It's gotten dark outside.", "options": ["外が", "暗く", "なってきた"], "en": "It's gotten dark outside.", "note": "The change came toward us in time."},
+    {"id": 113, "type": "order", "instruction": "Build the sentence", "prompt": "English is gradually becoming clear to me.", "options": ["だんだん", "英語が", "分かって", "きた"], "en": "English is gradually becoming clear to me.", "note": "English comes toward me, becoming understandable.", "alt": [["英語が", "だんだん", "分かって", "きた"]]},
+    {"id": 115, "type": "choice", "instruction": "True or false? てくる can show a change reaching the speaker's own state of mind.", "prompt": "", "options": ["True", "False"], "answer": 0, "note": "分かってくる: it comes toward me.", "why": {"False": "Where I am can be a state of mind: 分かってくる."}},
+    {"id": 117, "type": "choice", "instruction": "Which sounds like the change touches me or us?", "prompt": "", "options": ["てきた", "ていった", "ておいた"], "answer": 0, "note": "くる relates it to us.", "why": {"ていった": "いった is more objective: it just happened.", "ておいた": "おいた puts an action in place."}},
+    {"id": 118, "type": "choice", "instruction": "Fill the gap", "prompt": "友達が遠くから歩いて＿＿。", "options": ["いった", "おいた", "しまった", "きた"], "answer": 3, "en": "My friend came walking from far away.", "note": "Toward where I am: きた.", "why": {"いった": "From far away toward me: きた, not いった.", "おいた": "おいた is put in place. Coming toward me: きた.", "しまった": "しまった is it happened. Coming toward me: きた."}},
+    {"id": 120, "type": "choice", "instruction": "In 日本語が分かってくる, what is くる picturing?", "prompt": "", "options": ["Someone coming to my house", "Time going into the past", "Japanese coming toward my state of mind"], "answer": 2, "en": "Japanese is becoming clear to me.", "note": "Japanese comes toward me, becoming understandable.", "why": {"Someone coming to my house": "No one moves: Japanese comes toward my mind.", "Time going into the past": "Time can't go backward: くる comes toward now, or toward me."}},
+    {"id": 122, "type": "choice", "instruction": "Fill the gap", "prompt": "春になって、だんだんあたたかく＿＿。", "options": ["なってみた", "なっておいた", "なってきた"], "answer": 2, "en": "With spring here, it's gradually gotten warmer.", "note": "The warmth came toward us.", "why": {"なってみた": "Nobody tried it: the warmth came. なってきた.", "なっておいた": "Nobody put it in place: the warmth came. なってきた."}},
+    {"id": 123, "type": "choice", "instruction": "You're at C. Someone goes from A to B. Which verb works?", "prompt": "", "options": ["行く", "来る"], "answer": 0, "note": "来る must come toward C, where we are.", "why": {"来る": "来る must move toward where we are, C. From A to B: 行く."}},
+    {"id": 124, "type": "choice", "instruction": "Why is it 数学が分かってくる, though I'm not there yet?", "prompt": "", "options": ["Math comes toward me: 分かる is do understandable", "くる is always the future", "It's a mistake"], "answer": 0, "note": "Math moves; I stay put.", "why": {"くる is always the future": "くる moves toward where we are. Here, math comes to me.", "It's a mistake": "It's correct: 分かる is math doing understandable, coming toward me."}},
+    {"id": 125, "type": "choice", "instruction": "Which is more objective, just reporting a change?", "prompt": "", "options": ["暗くなっていった", "暗くなってきた"], "answer": 0, "note": "いった: A to B, without involving us.", "why": {"暗くなってきた": "きた relates the dark to us: it touches me."}},
+    {"id": 126, "type": "train", "instruction": "Build the train: Shall I come over to you? (on the phone)", "sentence": "s1", "distractors": [{"role": "b", "text": "来ようか", "engine": "verb"}], "note": "You can't come where you aren't: 行こうか."},
+    {"id": 127, "type": "train", "instruction": "Build the train: My friend brought a cake.", "sentence": "s2", "distractors": [{"role": "b", "text": "持っていった", "engine": "verb"}], "note": "Toward where I am: 持ってきた."},
+    {"id": 128, "type": "train", "instruction": "Build the train: It came on to rain.", "sentence": "s3", "distractors": [{"role": "b", "text": "降っていった", "engine": "verb"}], "note": "Rain came toward us in time: きた."},
+    {"id": 129, "type": "train", "instruction": "Build the train: It's getting rainier and rainier.", "sentence": "s4", "distractors": [{"role": "b", "text": "降ってくる", "engine": "verb"}], "note": "On into the future: いく."},
+    {"id": 130, "type": "train", "instruction": "Build the train: If you study, math will gradually become clear to you.", "sentence": "s5", "distractors": [{"role": "white", "text": "数学", "particle": "を"}], "note": "Math does understandable: が."},
+    {"id": 131, "type": "train", "instruction": "Build the train: It's gotten cold (and I feel it).", "sentence": "s6", "distractors": [{"role": "b", "text": "寒くなっていった", "engine": "verb"}], "note": "Touching me: きた."},
+    {"id": 132, "type": "gap", "instruction": "Brought to me:", "sentence": "s2", "blank": {"segment": 2, "part": "end", "chars": 2}, "options": ["きた", "いった"], "answer": 0, "why": {"いった": "The cake came to where I am: きた."}, "note": "持ってきた."},
+    {"id": 133, "type": "gap", "instruction": "On the phone, heading to them:", "sentence": "s1", "blank": {"segment": 2, "part": "text"}, "options": ["行こうか", "来ようか"], "answer": 0, "why": {"来ようか": "来る is only toward where the speaker is. I'm not there: 行こうか."}, "note": "そっちに行こうか."},
+    {"id": 134, "type": "gap", "instruction": "From now into the future:", "sentence": "s4", "blank": {"segment": 2, "part": "end", "chars": 2}, "options": ["いく", "くる"], "answer": 0, "why": {"くる": "くる comes toward now. Into the future: いく."}, "note": "降っていく."},
+    {"id": 135, "type": "gap", "instruction": "Math does understandable:", "sentence": "s5", "blank": {"segment": 2, "part": "particle"}, "options": ["が", "を"], "answer": 0, "why": {"を": "分かる isn't done to math: math does understandable. が."}, "note": "数学が分かってくる."},
+    {"id": 136, "type": "gap", "instruction": "Just reporting it, objectively:", "sentence": "s7", "blank": {"segment": 1, "part": "end", "chars": 3}, "options": ["いった", "きた"], "answer": 0, "why": {"きた": "きた relates it to us. Objective: いった."}, "note": "寒くなっていった."},
+    {"id": 137, "type": "unmask", "instruction": "On the phone, you offer:", "sentence": "s1", "options": ["I, the speaker", "My friend on the phone"], "answer": 0, "why": {"My friend on the phone": "My friend is そっち, where I'd go. The one going is me."}, "note": "(∅が)そっちに行こうか."},
+    {"id": 138, "type": "unmask", "instruction": "Stepping outside in November, you shiver and say:", "sentence": "s6", "options": ["It, the weather", "My coat", "My friend"], "answer": 0, "why": {"My coat": "Coats don't become cold here: the weather does.", "My friend": "Nobody became cold as a person: the weather did."}, "note": "(∅が)寒くなってきた."}
   ]
 }
