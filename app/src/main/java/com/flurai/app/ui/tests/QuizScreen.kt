@@ -288,7 +288,7 @@ private fun ResultView(
     onRetry: () -> Unit,
     onOpenLesson: (Int) -> Unit,
 ) {
-    val lessonTest = viewModel.kind is QuizKind.CourseLesson
+    val courseTest = viewModel.kind.isCourseGraded
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -298,12 +298,7 @@ private fun ResultView(
         Text("${result.correct} / ${result.total}", style = MaterialTheme.typography.displayLarge)
         result.passed?.let { passed ->
             Text(
-                when {
-                    lessonTest && passed -> if (viewModel.kind is QuizKind.CourseCheckup) "Checkup passed!" else "Lesson passed!"
-                    lessonTest -> "Not yet: ${kotlin.math.ceil(result.total * 0.8).toInt()} right out of ${result.total} passes the ${if (viewModel.kind is QuizKind.CourseCheckup) "checkup" else "lesson"}. Look over what you missed, then try again."
-                    passed -> "Passed! You know ${result.title.substringBefore(' ')} well."
-                    else -> "Not yet. Keep studying and try again."
-                },
+                viewModel.kind.resultMessage(passed, result.total, result.title),
                 style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center,
             )
@@ -348,13 +343,19 @@ private fun ResultView(
             Text("The words you missed are already in your flashcards.", color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
         }
         if (result.missed.isNotEmpty()) MissedList(result.missed)
-        if (lessonTest) {
+        if (courseTest) {
             result.nextLessonId?.takeIf { result.passed == true }?.let { next ->
                 Button(onClick = { onOpenLesson(next) }, modifier = Modifier.fillMaxWidth()) { Text("Next lesson") }
             }
             OutlinedButton(onClick = onRetry, modifier = Modifier.fillMaxWidth()) { Text("Try again") }
         }
-        TextButton(onClick = onBack) { Text(if (lessonTest) "Back to the lesson" else "Done") }
+        TextButton(onClick = onBack) { Text(
+            when (viewModel.kind) {
+                is QuizKind.CourseLesson -> "Back to the lesson"
+                is QuizKind.CourseCheckup -> "Back to the course"
+                else -> "Done"
+            },
+        ) }
     }
 }
 
