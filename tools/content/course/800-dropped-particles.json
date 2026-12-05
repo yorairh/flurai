@@ -1,66 +1,103 @@
 {
   "id": 800,
-  "format": 1,
+  "format": 2,
   "number": "80",
   "kind": "lesson",
   "jlpt": 3,
-  "title": "Dropped particles and casual omissions",
-  "summary": "Casual Japanese leaves out particles, だ and parts of words. It is not random: know the three kinds of omission and what to look for.",
+  "title": "Dropped Particles and Casual Omissions",
+  "summary": "Real Japanese seems to leave half of it out, but there's a system. A legal omission is grammatical anywhere: English the night we met; Japanese 疲れた, where the zero defaults to I. A strictly illegal omission is fine in casual speech, in three kinds. Bits of words: してる, しとく, 分かんない, つまんない. Markers on nouns, where the role is clear: が, を, the は flag and the copula だ (私、アンドロイド). だ drops easily because a noun at the end can only be noun + copula, so saying it can add stress; です doesn't drop because it's what makes 丁寧語 polite. Don't learn rules for dropping: understand it. And whole clauses: a sentence ending in て, から or けど leads into one left unsaid.",
   "video": "https://www.youtube.com/watch?v=wamt3AAJI6M",
+  "source": "80-dropped-particles-casual-omissions.md",
   "related": [740, 739, 741],
   "sentences": {
-    "s1": {"segments": [{"role": "zero", "particle": "が", "label": "I"}, {"role": "b", "text": "疲れた", "engine": "verb"}], "jp": "疲れた。", "caption": "The invisible carriage is always legal."},
-    "s2": {"segments": [{"role": "white", "text": "私", "label": "は dropped"}, {"role": "zero", "particle": "が"}, {"role": "b", "text": "学生", "engine": "verb", "label": "だ dropped"}], "jp": "私、学生。", "caption": "Full form: 私は学生だ。"}
+    "s1": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "b", "text": "疲れた", "engine": "verb"}], "gloss": "(∅が) tired.", "en": "I'm tired."},
+    "s2": {"segments": [{"role": "white", "text": "私"}, {"role": "b", "text": "アンドロイド", "engine": "copula"}], "gloss": "Me (は), android (だ).", "en": "I'm an android."},
+    "s3": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "宿題"}, {"role": "b", "text": "してる", "engine": "verb"}], "gloss": "(∅が) homework (を) do-ing.", "en": "I'm doing my homework."},
+    "s4": {"segments": [{"role": "zero", "particle": "が", "stands": "you"}, {"role": "white", "text": "お茶"}, {"role": "b", "text": "飲む", "engine": "verb"}], "gloss": "(∅が) tea (を) drink?", "en": "Want some tea?"},
+    "s5": {"segments": [{"role": "zero", "particle": "が", "stands": "it, this"}, {"role": "b", "text": "分かんない", "engine": "adjective"}], "gloss": "(∅が) doesn't do understandable.", "en": "I don't get it."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "Real, casual Japanese seems to leave out half of what is said. It is less of a problem than it looks, because the omissions are of a few kinds. Some are **legal** in every style. Others are **casual shortcuts** that would be wrong in formal writing."},
-      {"type": "table", "rows": [["Kind", "What goes missing", "Example"], ["Legal", "The zero pronoun", "疲れた"], ["Casual", "Parts of words", "している → してる"], ["Casual", "Markers: が, を, は, だ", "私、学生"]]}
+    {"title": "They leave half of it out!", "blocks": [
+      {"type": "text", "text": "**Once we immerse in real Japanese, often casual, not textbook, many people feel: good heavens, they leave out half of what they say! How are we meant to guess what they're talking about?**"},
+      {"type": "text", "text": "**It's much less of a problem than it seems, but we need to know what's going on and what to look for.**"},
+      {"type": "text", "text": "**There are fundamentally two kinds of omission in language: legal and illegal.**"}
     ]},
-    {"title": "Legal omission: the zero pronoun", "blocks": [
-      {"type": "text", "text": "You already know the invisible carriage. When the が-subject is clear, you can leave it out in any style, even in the most formal writing. English does this too, in \"the night (that) we met\": the \"that\" is optional even in formal English."},
-      {"type": "example", "jp": "疲れた。", "en": "(I'm) tired."},
-      {"type": "train", "sentence": "s1"}
+    {"title": "Legal omission", "train": "s1", "blocks": [
+      {"type": "text", "text": "**Legal omission is leaving something out where that's perfectly grammatical in the language.**"},
+      {"type": "text", "text": "**English: the night we met, meaning the night that we met. French or Spanish can't leave out that que. English can, anywhere, even in an academic paper or a legal document.** It isn't ungrammatical."},
+      {"type": "text", "text": "**In Japanese a very common example is the zero pronoun. (∅が)疲れた, tired, means I'm tired: 100% legal, grammatical Japanese, fine in an essay or a legal document.**"},
+      {"type": "text", "text": "**There's no doubt what it means. The zero defaults to I, and Japanese only lets us talk about what we can know: we can't state that someone else likes something, only that they seem to. Nor that someone else is tired. So 疲れた can only be (∅が)疲れた, 私が疲れた.**"}
     ]},
-    {"title": "Casual omission 1: parts of words", "blocks": [
-      {"type": "text", "text": "Some words get shorter in casual speech. These are as regular as \"shouldn't\" in English, and you will hear them all the time."},
-      {"type": "table", "rows": [["Full form", "Casual", "Pattern"], ["している", "してる", "い drops out"], ["しておく", "しとく", "ておく → とく"], ["分からない", "分かんない", "らない → んない"], ["つまらない", "つまんない", "らない → んない"], ["してしまう", "しちゃう", "てしまう → ちゃう"]]},
-      {"type": "example", "jp": "この本、つまんない。", "en": "This book is boring."},
-      {"type": "example", "jp": "窓を開けとく。", "en": "I'll leave the window open."},
-      {"type": "example", "jp": "もう宿題やってる？", "en": "Are you doing your homework already?"}
+    {"title": "Bits of words", "train": "s3", "blocks": [
+      {"type": "text", "text": "**All languages also have a lot of illegal omission: strictly illegal, but in ordinary casual speech, completely fine. Three kinds.**"},
+      {"type": "text", "text": "**First, leaving out bits of words or phrases. Instead of している we say してる; instead of しておく, しとく.**"},
+      {"type": "table", "title": "Shortened forms", "rows": [["Full", "Casual"], ["している", "してる"], ["しておく", "しとく"], ["分からない", "分かんない"], ["つまらない", "つまんない"]]},
+      {"type": "text", "text": "**してる and しとく are so regular they're no different from English shouldn't or hadn't: fine almost anywhere, but not in the most formal settings.** 分かんない and つまんない are a little further down the scale."},
+      {"type": "text", "text": "**They take a little getting used to, but once you know them they're no harder than anything else.**"}
     ]},
-    {"title": "Casual omission 2: dropped markers", "blocks": [
-      {"type": "text", "text": "The markers attached to nouns, **が, を, は**, can disappear when the role is clear from context. Short pauses (、) take their place."},
-      {"type": "example", "jp": "ご飯、食べた？", "en": "Did you eat?"},
-      {"type": "text", "text": "The copula だ drops most easily of all. A sentence can only end in a verb, an adjective, or a noun plus the copula, so a bare noun at the end can only mean \"noun + だ\"."},
-      {"type": "example", "jp": "私、学生。", "en": "I'm a student. (は and だ dropped)"},
-      {"type": "train", "sentence": "s2"},
-      {"type": "keypoints", "items": ["Words shorten: ている → てる, ておく → とく, らない → んない.", "Markers drop: が, を, は and だ vanish when the role is clear.", "Zero pronouns are always legal; shortcuts are for casual speech.", "Not in formal writing, essays or legal documents."]}
+    {"title": "Markers on nouns", "train": "s2", "blocks": [
+      {"type": "text", "text": "**Second, anything attached to a noun. Japanese is very noun-centered, and nouns always have something stuck to them: a logical particle telling us their role, sometimes a non-logical particle, sometimes a copula** (lesson 8.5)."},
+      {"type": "text", "text": "**Just about all of these can be dropped at some time. If a noun's role is clear without the marker, casual speech (not formal) can leave it off.**"},
+      {"type": "text", "text": "**The ones dropped most: が, を, the は flag, and the copula だ. 私、アンドロイド: I've left off the は after 私 and the だ after アンドロイド.** If you know I'm saying something about myself, there's no doubt what's going on."},
+      {"type": "train", "sentence": "s4"},
+      {"type": "text", "text": "**お茶、飲む？: nobody wonders what the tea is doing. It can only be what's drunk, so を can go.**"}
+    ]},
+    {"title": "Why だ drops and です doesn't", "train": "s5", "blocks": [
+      {"type": "text", "text": "**Tae Kim says that since だ is often dropped and です isn't, they aren't the same thing** (lessons 77 to 79). **There's a simple reason for both.**"},
+      {"type": "text", "text": "**Why does だ drop so often? A Japanese sentence can only end three ways: a verb, an adjective, or a noun + copula. Markers drop where the role is clear without them. A noun at the end can't be a verb sentence or an adjective sentence: it must be noun + copula. So we can drop the copula.**"},
+      {"type": "text", "text": "**That's what lures Tae Kim into calling だ a declarative, a verbal exclamation mark. There's a grain of truth: since casual speech can always drop it, someone who'd usually drop it may include it to stress what they're saying.** It's more complex (plenty of people don't drop it), but that's the grain of truth."},
+      {"type": "text", "text": "**Why not です? Because it's polite speech. We drop less in polite speech anyway. And even in loose polite speech, です stays.**"},
+      {"type": "text", "text": "**Only one thing makes 丁寧語 丁寧語: adding ます to verb sentences, and です to noun + copula sentences (and, redundantly, adjective sentences). Drop the です and you've dropped the 丁寧語.** As simple as that."}
+    ]},
+    {"title": "No need for rules", "blocks": [
+      {"type": "text", "text": "**There are rules about when you can and can't drop を from a casual sentence. In theory you can drop something whenever it isn't needed; in practice it sounds natural in some places and not in others. The rules are often complex, and even then don't always work.**"},
+      {"type": "text", "text": "**You don't need them. You need to know that markers can be dropped, and that they're dropped where you can work out what they were. Then you aren't swimming in an ocean of vagueness.**"},
+      {"type": "text", "text": "**The only reason to learn such rules is to reproduce very casual Japanese exactly as Japanese people do. Use all the particles all the time and your casual Japanese may sound a little stilted. So what? Foreigners' speech usually does: you've noticed it in English.**"},
+      {"type": "text", "text": "**Use Japanese a lot, and bit by bit you'll get used to where things drop naturally. If you won't, why learn rules to pretend you've acquired it naturally? You'd make mistakes anyway.** Learn Japanese naturally: understand how and why things are dropped, and how to understand them."}
+    ]},
+    {"title": "Whole clauses", "blocks": [
+      {"type": "text", "text": "**Third, whole clauses. People often end a sentence with a て-form, or a because or but kind of ending: から, けど.**"},
+      {"type": "text", "text": "**They're leading into a second clause that would add more, but they don't say it.** That can hint at something they don't want to say, or at something too obvious to say, or just soften what they're saying, or strengthen it a little (lesson 63)."},
+      {"type": "text", "text": "**These are the basic principles of omission in Japanese. Once you know them, it's all much less puzzling.**"},
+      {"type": "keypoints", "title": "Remember", "items": ["Legal omission is grammatical anywhere: (∅が)疲れた, where the zero defaults to I.", "Casual speech shortens words: してる, しとく, 分かんない, つまんない.", "Casual speech drops markers when the role is clear: が, を, は, だ. 私、アンドロイド.", "だ drops easily: a noun at the end can only be noun + copula.", "です doesn't drop: it's what makes 丁寧語 polite.", "Don't learn rules for dropping: understand how and why it happens.", "A sentence ending in て, から or けど leads into an unsaid clause."]}
     ]}
   ],
   "questions": [
-    {"id": 13, "type": "choice", "instruction": "Which is the casual form of 食べている?", "prompt": "", "options": ["食べてる", "食べとく", "食べんない", "食べちゃう"], "answer": 0, "note": "ている becomes てる in casual speech."},
-    {"id": 14, "type": "choice", "instruction": "Which is the casual form of 読んでおく?", "prompt": "", "options": ["読んでる", "読まんない", "読んどく", "読んとる"], "answer": 2, "note": "ておく becomes とく (んでおく becomes んどく)."},
-    {"id": 15, "type": "choice", "instruction": "Which is the casual form of 帰らない?", "prompt": "", "options": ["帰らん", "帰てない", "帰んない", "帰とく"], "answer": 2, "note": "らない becomes んない, like 分かんない."},
-    {"id": 34, "type": "choice", "instruction": "Pick the casual shortcut", "prompt": "いま台所でご飯を作っ＿＿＿よ。", "options": ["とく", "てる", "んない", "ない"], "answer": 1, "note": "てる is the casual ている: I'm making it right now.", "en": "I'm making dinner in the kitchen right now."},
-    {"id": 17, "type": "choice", "instruction": "Which particle was dropped?", "prompt": "水、飲む？", "options": ["を", "が", "に", "で"], "answer": 0, "note": "The role of 水 is clear, so を can vanish.", "en": "Are you going to drink water?"},
-    {"id": 18, "type": "choice", "instruction": "Which two things were dropped?", "prompt": "彼、先生。", "options": ["は and だ", "を and が", "に and で", "Nothing"], "answer": 0, "note": "は and the copula だ vanish when the role is clear.", "en": "He is a teacher."},
-    {"id": 19, "type": "choice", "instruction": "True or false?", "prompt": "The zero pronoun is legal in every speech style.", "options": ["True", "False"], "answer": 0, "note": "Zero pronouns are always legal; only the shortcuts are casual."},
-    {"id": 20, "type": "choice", "instruction": "True or false?", "prompt": "しとく is fine in a formal essay.", "options": ["True", "False"], "answer": 1, "note": "Shortcuts such as しとく are for casual speech, not formal writing."},
-    {"id": 21, "type": "choice", "instruction": "Where do casual shortcuts fit?", "prompt": "", "options": ["A legal document", "A formal essay", "Talking with a friend", "A newspaper article"], "answer": 2, "note": "They are casual, so friends and family."},
-    {"id": 22, "type": "choice", "instruction": "Which is the full form of 見てる?", "prompt": "", "options": ["見ている", "見ておく", "見られる", "見ない"], "answer": 0, "note": "てる is ている."},
-    {"id": 23, "type": "choice", "instruction": "Which is the full form of 買っとく?", "prompt": "", "options": ["買っている", "買ってある", "買わない", "買っておく"], "answer": 3, "note": "とく is ておく."},
-    {"id": 24, "type": "tap", "instruction": "Tap the shortened verb", "prompt": "", "options": ["弟は", "もう", "寝てる", "から"], "answer": 2, "note": "寝てる is 寝ている shortened.", "en": "Because my little brother is already asleep."},
-    {"id": 25, "type": "tap", "instruction": "Tap the shortened verb", "prompt": "", "options": ["今日は", "雨だから", "傘、", "持ってく？"], "answer": 3, "note": "持ってく is 持っていく shortened.", "en": "It's raining today, so are you taking an umbrella?"},
-    {"id": 26, "type": "order", "instruction": "Build the sentence", "prompt": "I'll leave the light on.", "options": ["私が", "電気を", "つけとく"], "note": "つけとく is つけておく: do it ahead and leave it.", "en": "I'll leave the light on.", "alt": [["電気を", "私が", "つけとく"]]},
-    {"id": 27, "type": "order", "instruction": "Build the sentence", "prompt": "Mom, are you asleep already?", "options": ["お母さん、", "もう", "寝てる？"], "note": "寝てる is 寝ている, casual.", "en": "Mom, are you asleep already?"},
-    {"id": 28, "type": "choice", "instruction": "Which sentence leaves out \"I\"?", "prompt": "", "options": ["寒くなった。", "私は寒くなった。", "私が寒い。", "彼は寒くなった。"], "answer": 0, "note": "The zero pronoun: nobody says 私 when it is clear."},
-    {"id": 29, "type": "choice", "instruction": "Which is NOT a regular shortening?", "prompt": "", "options": ["している → してる", "しておく → しとく", "分からない → 分かんない", "している → しない"], "answer": 3, "note": "しない is a different word; it does not shorten している."},
-    {"id": 30, "type": "choice", "instruction": "Pick the casual shortcut", "prompt": "この問題、全然分か＿＿。", "options": ["らない", "んない", "とく", "てる"], "answer": 1, "note": "分かんない is the casual 分からない.", "en": "I don't understand this problem at all."},
-    {"id": 31, "type": "choice", "instruction": "Which can drop in the question?", "prompt": "どこ行くの？", "options": ["へ or に", "を", "が", "Nothing"], "answer": 0, "note": "The direction particle is understood from 行く.", "en": "Where are you going?"},
-    {"id": 32, "type": "choice", "instruction": "Which omission is legal even in formal writing?", "prompt": "", "options": ["The zero pronoun in 疲れた", "しとく for しておく", "分かんない for 分からない", "てる for ている"], "answer": 0, "note": "Zero pronouns are always legal; the others are casual shortcuts."},
-    {"id": 33, "type": "choice", "instruction": "Why may が, を, は and だ vanish?", "prompt": "", "options": ["When the role is clear from context", "When the sentence is long", "Only in questions", "Never"], "answer": 0, "note": "The listener can fill the gap."},
-    {"id": 35, "type": "choice", "instruction": "Why can the bare noun in 私、学生。 mean 学生だ?", "prompt": "", "options": ["A sentence can only end in a verb, an adjective, or noun + copula", "学生 is a verb", "は is never dropped", "私 is the engine"], "answer": 0, "note": "A noun at the end can only mean noun + だ."},
-    {"id": 36, "type": "choice", "instruction": "Fill the gap", "prompt": "パン、もう食べ＿＿？", "options": ["てる", "とく", "んない", "ちゃ"], "answer": 0, "note": "てる is the casual ている: Are you eating it already?", "en": "Are you already eating the bread?"}
+    {"id": 13, "type": "choice", "instruction": "Which is the casual form of 食べている?", "prompt": "", "options": ["食べてる", "食べとく", "食べんない"], "answer": 0, "note": "ている becomes てる.", "why": {"食べとく": "とく is ておく shortened, not ている.", "食べんない": "んない shortens らない, as in 分かんない."}},
+    {"id": 14, "type": "choice", "instruction": "Which is the casual form of 読んでおく?", "prompt": "", "options": ["読んでる", "読まんない", "読んどく", "読んとる"], "answer": 2, "note": "でおく becomes どく.", "why": {"読んでる": "That's 読んでいる shortened.", "読まんない": "んない shortens らない, not ておく.", "読んとる": "ておく shortens to とく, here どく: 読んどく."}},
+    {"id": 15, "type": "choice", "instruction": "Which is the casual form of 帰らない?", "prompt": "", "options": ["帰てない", "帰んない", "帰とく"], "answer": 1, "note": "らない becomes んない, like 分かんない.", "why": {"帰てない": "らない shortens to んない: 帰んない.", "帰とく": "とく is ておく shortened."}},
+    {"id": 17, "type": "choice", "instruction": "Which particle was dropped?", "prompt": "水、飲む？", "options": ["を", "が", "に", "で"], "answer": 0, "en": "Want some water?", "note": "Water can only be what's drunk, so を can go.", "why": {"が": "Water doesn't drink: it's what's drunk, を.", "に": "Water isn't a target: it's what's drunk, を.", "で": "Water isn't a means: it's what's drunk, を."}},
+    {"id": 18, "type": "choice", "instruction": "Which two things were dropped?", "prompt": "彼、先生。", "options": ["は and だ", "を and が", "に and で", "Nothing"], "answer": 0, "en": "He's a teacher.", "note": "The flag は and the copula だ.", "why": {"を and が": "He isn't an object: it's the は flag. And 先生 needs だ.", "に and で": "He's the topic, with は, and 先生 needs だ.", "Nothing": "Grammatically it's 彼は先生だ: は and だ are gone."}},
+    {"id": 19, "type": "choice", "instruction": "True or false? The zero pronoun is legal in every speech style.", "prompt": "", "options": ["True", "False"], "answer": 0, "note": "It's a legal omission.", "why": {"False": "It's legal anywhere, even in an essay or a legal document."}},
+    {"id": 20, "type": "choice", "instruction": "True or false? しとく is fine in a formal essay.", "prompt": "", "options": ["True", "False"], "answer": 1, "note": "Fine almost anywhere, but not the most formal.", "why": {"True": "Like shouldn't in English: not for the most formal writing."}},
+    {"id": 21, "type": "choice", "instruction": "Where do casual shortcuts like 分かんない fit?", "prompt": "", "options": ["A legal document", "A formal essay", "Talking with a friend", "A newspaper article"], "answer": 2, "note": "Strictly illegal, fine in casual speech.", "why": {"A legal document": "Too formal for a casual shortcut.", "A formal essay": "Too formal for a casual shortcut.", "A newspaper article": "Too formal for a casual shortcut."}},
+    {"id": 22, "type": "choice", "instruction": "Which is the full form of 見てる?", "prompt": "", "options": ["見ている", "見ておく", "見られる", "見ない"], "answer": 0, "note": "てる is ている.", "why": {"見ておく": "That shortens to 見とく.", "見られる": "That's a different helper: てる is ている.", "見ない": "That's the negative: てる is ている."}},
+    {"id": 23, "type": "choice", "instruction": "Which is the full form of 買っとく?", "prompt": "", "options": ["買っている", "買ってある", "買わない", "買っておく"], "answer": 3, "note": "とく is ておく.", "why": {"買っている": "That shortens to 買ってる.", "買ってある": "とく is ておく.", "買わない": "That's the negative: とく is ておく."}},
+    {"id": 24, "type": "tap", "instruction": "Tap the shortened verb", "options": ["弟は", "もう", "寝てる", "から"], "answer": 2, "en": "My little brother's already asleep, so...", "note": "寝てる is 寝ている."},
+    {"id": 26, "type": "order", "instruction": "Build the sentence", "prompt": "I'll leave the light on.", "options": ["私が", "電気を", "つけとく"], "en": "I'll leave the light on.", "note": "つけとく is つけておく."},
+    {"id": 27, "type": "order", "instruction": "Build the sentence", "prompt": "Mom, are you asleep already?", "options": ["お母さん、", "もう", "寝てる？"], "en": "Mom, are you asleep already?", "note": "寝てる is 寝ている."},
+    {"id": 28, "type": "choice", "instruction": "Which sentence leaves out \"I\"?", "prompt": "", "options": ["寒くなった。", "私は寒くなった。", "私が寒い。", "彼は寒くなった。"], "answer": 0, "note": "The zero pronoun.", "why": {"私は寒くなった。": "That says 私 outright.", "私が寒い。": "That says 私 outright.", "彼は寒くなった。": "That says 彼, he."}},
+    {"id": 29, "type": "choice", "instruction": "Which is not a regular shortening?", "prompt": "", "options": ["している → してる", "しておく → しとく", "つまらない → つまんない", "している → しない"], "answer": 3, "note": "しない is a different word.", "why": {"している → してる": "Regular: ている to てる.", "しておく → しとく": "Regular: ておく to とく.", "つまらない → つまんない": "Regular: らない to んない."}},
+    {"id": 30, "type": "choice", "instruction": "Pick the casual shortcut", "prompt": "この問題、全然分か＿＿。", "options": ["らない", "んない", "とく", "てる"], "answer": 1, "en": "I don't get this problem at all.", "note": "分かんない is the casual 分からない.", "why": {"らない": "That's the full form: the casual one is んない.", "とく": "とく is ておく shortened.", "てる": "てる is ている shortened."}},
+    {"id": 31, "type": "choice", "instruction": "Which particle dropped from this question?", "prompt": "どこ行くの？", "options": ["に or へ", "を", "が", "Nothing"], "answer": 0, "en": "Where are you going?", "note": "The target of going is clear.", "why": {"を": "どこ is where you go: に or へ.", "が": "どこ isn't the one going: it's the target, に or へ.", "Nothing": "Grammatically it's どこに行くの: に is gone."}},
+    {"id": 32, "type": "choice", "instruction": "Which omission is legal even in formal writing?", "prompt": "", "options": ["The zero pronoun in 疲れた", "しとく for しておく", "つまんない for つまらない", "てる for ている"], "answer": 0, "note": "The others are casual shortcuts.", "why": {"しとく for しておく": "A casual shortcut: not the most formal writing.", "つまんない for つまらない": "A casual shortcut: not formal writing.", "てる for ている": "A casual shortcut: not the most formal writing."}},
+    {"id": 33, "type": "choice", "instruction": "Why may が, を, は and だ vanish?", "prompt": "", "options": ["When the role is clear without them", "When the sentence is long", "Only in questions", "Never"], "answer": 0, "note": "We can work out what they were.", "why": {"When the sentence is long": "Length doesn't matter: a clear role does.", "Only in questions": "Not only questions: wherever the role is clear.", "Never": "In casual speech they often do."}},
+    {"id": 35, "type": "choice", "instruction": "Why can the bare noun in 私、学生。 mean 学生だ?", "prompt": "", "options": ["A sentence can only end in a verb, an adjective, or noun + copula", "学生 is a verb", "は is never dropped", "私 is the engine"], "answer": 0, "en": "I'm a student.", "note": "A noun at the end can only mean noun + だ.", "why": {"学生 is a verb": "学生 is a noun: it needs だ, which can be dropped.", "は is never dropped": "は is dropped here too: 私、.", "私 is the engine": "The engine is last: 学生(だ)."}},
+    {"id": 36, "type": "choice", "instruction": "Fill the gap", "prompt": "パン、もう食べ＿＿？", "options": ["てる", "とく", "んない"], "answer": 0, "en": "Are you already eating the bread?", "note": "てる is the casual ている.", "why": {"とく": "とく is ておく: do it ahead. Eating now: てる.", "んない": "んない is a negative: it needs ら before it, as in 分かんない."}},
+    {"id": 37, "type": "choice", "instruction": "Why doesn't です drop like だ?", "prompt": "", "options": ["It's what makes polite speech polite", "It isn't a copula", "It's longer"], "answer": 0, "note": "Drop the です and you've dropped the 丁寧語.", "why": {"It isn't a copula": "It is the copula, the polite one. Dropping it drops the politeness.", "It's longer": "Length isn't the reason: です is what makes it 丁寧語."}},
+    {"id": 38, "type": "choice", "instruction": "Why would someone who usually drops だ say it?", "prompt": "", "options": ["To stress what they're saying", "Because it's a question", "To sound less polite"], "answer": 0, "note": "The grain of truth in calling it a declarative.", "why": {"Because it's a question": "だ doesn't make a question.", "To sound less polite": "Dropping it is already casual. Saying it adds stress."}},
+    {"id": 39, "type": "choice", "instruction": "What does a sentence ending in から leave out?", "prompt": "もう遅いから。", "options": ["A second clause", "The topic", "Nothing at all"], "answer": 0, "en": "It's late already, so...", "note": "It leads into a clause it doesn't say.", "why": {"The topic": "The point is the unsaid clause: so... what?", "Nothing at all": "It leads into a second clause that isn't said."}},
+    {"id": 40, "type": "choice", "instruction": "What's the casual form of つまらない?", "prompt": "", "options": ["つまんない", "つまてる", "つまとく"], "answer": 0, "note": "らない becomes んない.", "why": {"つまてる": "てる shortens ている. らない becomes んない.", "つまとく": "とく shortens ておく. らない becomes んない."}},
+    {"id": 41, "type": "choice", "instruction": "Is English \"the night we met\" a legal omission?", "prompt": "", "options": ["Yes: it's grammatical anywhere", "No: only in casual speech"], "answer": 0, "note": "Leaving out that is allowed in English.", "why": {"No: only in casual speech": "It's fine even in an academic paper: a legal omission."}},
+    {"id": 42, "type": "tap", "instruction": "Tap the noun whose を was dropped", "options": ["ねえ、", "その", "本", "貸して"], "answer": 2, "en": "Hey, lend me that book.", "note": "本 can only be what's lent."},
+    {"id": 43, "type": "train", "instruction": "Build the train: I'm tired.", "sentence": "s1", "distractors": [{"role": "flag", "text": "彼", "particle": "は"}], "note": "The zero defaults to I: no word needed."},
+    {"id": 44, "type": "train", "instruction": "Build the train (casual): I'm an android.", "sentence": "s2", "distractors": [{"role": "white", "text": "私", "particle": "を"}], "note": "The dropped marker is the は flag, not を."},
+    {"id": 45, "type": "train", "instruction": "Build the train (casual): I'm doing my homework.", "sentence": "s3", "distractors": [{"role": "b", "text": "しとく", "engine": "verb"}], "note": "Doing it now: してる, from している."},
+    {"id": 46, "type": "train", "instruction": "Build the train (casual): Want some tea?", "sentence": "s4", "distractors": [{"role": "white", "text": "お茶", "particle": "が"}], "note": "Tea is what's drunk: its を can drop, not turn into が."},
+    {"id": 47, "type": "train", "instruction": "Build the train (casual): I don't get it.", "sentence": "s5", "distractors": [{"role": "b", "text": "分かとく", "engine": "verb"}], "note": "らない becomes んない."},
+    {"id": 48, "type": "gap", "instruction": "The casual ている:", "sentence": "s3", "blank": {"segment": 2, "part": "end", "chars": 2}, "options": ["てる", "とく"], "answer": 0, "why": {"とく": "とく is ておく: do it ahead. Doing it now: てる."}, "note": "宿題してる."},
+    {"id": 49, "type": "gap", "instruction": "The casual らない:", "sentence": "s5", "blank": {"segment": 1, "part": "end", "chars": 3}, "options": ["んない", "てない"], "answer": 0, "why": {"てない": "らない shortens to んない: 分かんない."}, "note": "分かんない."},
+    {"id": 50, "type": "unmask", "instruction": "Coming home after a long day, you drop onto the sofa and say:", "sentence": "s1", "options": ["I, the speaker", "Someone else"], "answer": 0, "why": {"Someone else": "We can't state someone else's tiredness: the zero defaults to I."}, "note": "(∅が)疲れた."},
+    {"id": 51, "type": "unmask", "instruction": "Your friend comes over, and you hold up a teapot:", "sentence": "s4", "options": ["Your friend", "The tea"], "answer": 0, "why": {"The tea": "The tea is what's drunk: its を was dropped."}, "note": "(∅が)お茶(を)飲む？"}
   ]
 }

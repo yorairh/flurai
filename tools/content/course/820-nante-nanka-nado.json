@@ -1,69 +1,118 @@
 {
   "id": 820,
-  "format": 1,
+  "format": 2,
   "number": "82",
   "kind": "lesson",
   "jlpt": 3,
-  "title": "なんて, なんか and など",
-  "summary": "Three small words that mean \"and so on\" or \"things like\": など is neutral, なんて and なんか add surprise or a belittling tone.",
+  "title": "なんて, なんか, など: 3 Common Words Clarified",
+  "summary": "Three words with wide meanings that overlap. など is etcetera, with higher status than in English: formal (a dictionary's 自動車などの窓) and informal. Informally it also casts a mild negative light, knocking out other particles: タバコなど不要だ. なんか does that most strongly (お姉ちゃんなんか大嫌い, down to 雨なんか平気だ, and 私なんか for one's own lowly place); it's also 何か, something, then somehow (なんか違う, なんか好きじゃない), and in sloppy speech a filler like kinda. なんて is 何って: なんて言った? It opens what-a exclamations (なんて美しい景色だ), belittles nouns (試験なんて嫌いだ), shows surprise after a whole statement (腹を立てるなんて君らしくない), and is a doubtful という: 山田なんて人は知らない.",
   "video": "https://www.youtube.com/watch?v=OlUG9ym-b4Y",
+  "source": "82-なんて-なんか-など-3-common-words-clarified.md",
   "related": [711, 712, 454],
-  "sentences": {},
+  "sentences": {
+    "s1": {"segments": [{"role": "white", "text": "タバコ", "particle": "など"}, {"role": "zero", "particle": "が", "stands": "they, cigarettes"}, {"role": "b", "text": "不要だ", "engine": "copula"}], "gloss": "Cigarettes-など, (∅が) = unneeded.", "en": "I've no use for cigarettes."},
+    "s2": {"segments": [{"role": "white", "text": "お姉ちゃん", "particle": "なんか"}, {"role": "zero", "particle": "が", "stands": "she, my sister"}, {"role": "b", "text": "大嫌いだ", "engine": "copula"}], "gloss": "Big-sister-なんか, (∅が) = very hateful.", "en": "I hate my big sister!"},
+    "s3": {"segments": [{"role": "white", "text": "雨", "particle": "なんか"}, {"role": "zero", "particle": "が", "stands": "I"}, {"role": "b", "text": "平気だ", "engine": "copula"}], "gloss": "Rain-なんか, (∅が) = unbothered.", "en": "Rain doesn't bother me."},
+    "s4": {"segments": [{"role": "zero", "particle": "が", "stands": "it, this"}, {"role": "white", "text": "なんか"}, {"role": "b", "text": "違う", "engine": "verb"}], "gloss": "(∅が) somehow differs.", "en": "Something's different."},
+    "s5": {"segments": [{"role": "zero", "particle": "が", "stands": "this, the view"}, {"role": "plain", "text": "なんて"}, {"role": "whiteEngine", "text": "美しい"}, {"role": "b", "text": "景色だ", "engine": "copula"}], "gloss": "(∅が) what-a beautiful scenery =.", "en": "What beautiful scenery!"},
+    "s6": {"segments": [{"role": "white", "text": "腹を立てる", "particle": "なんて"}, {"role": "zero", "particle": "が", "stands": "it, getting angry"}, {"role": "b", "text": "君らしくない", "engine": "adjective"}], "gloss": "Stand-stomach-なんて, (∅が) isn't you-like.", "en": "Getting angry? That's not like you."},
+    "s7": {"segments": [{"role": "flag", "text": "山田なんて人", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "I"}, {"role": "b", "text": "知らない", "engine": "adjective"}], "gloss": "As for a so-called-Yamada person, (∅が) doesn't know.", "en": "I don't know anyone called Yamada."}
+  },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "These three words overlap, so a dictionary list of meanings feels random. Think of them as a scale from neutral to casual."},
-      {"type": "table", "rows": [["Word", "Feel", "Main jobs"], ["など", "neutral, fine in formal writing", "\"and so on\"; mildly downplays"], ["なんて", "in the middle", "\"what a ...\", surprise, downplaying, a vague という"], ["なんか", "very casual", "downplaying, \"something\", \"sort of\""]]}
+    {"title": "Three words", "blocks": [
+      {"type": "text", "text": "**Today: three words you'll meet often in immersion. Their meanings are wide, so dictionaries can't cover them fully, especially in their very colloquial uses.**"},
+      {"type": "text", "text": "**Thanks to everyone who tells me which words trouble them: it shows me what to cover and in what order. Many asked about なんて and なんか.**"},
+      {"type": "text", "text": "**The three are など, なんて and なんか. Their meanings differ but overlap in places. など is the simplest, so we start there.**"}
     ]},
-    {"title": "など: and so on", "blocks": [
-      {"type": "text", "text": "**など** is not a cop-out like \"etc.\" can be in English. It lists examples and sits right after the noun, even before other particles."},
-      {"type": "example", "jp": "机の上に本やペンなどがある。", "en": "On the desk there are books, pens and so on."},
-      {"type": "text", "text": "Because it is neutral, **など** also fits formal and written Japanese."},
-      {"type": "example", "jp": "電車やバスなどの交通は便利だ。", "en": "Transport such as trains and buses is convenient."},
-      {"type": "text", "text": "In casual speech it can also make light of a noun: the speaker rejects \"things like that\"."},
-      {"type": "example", "jp": "お世辞など言わない。", "en": "(I) don't say flattery or the like."},
-      {"type": "example", "jp": "宿題などしたくない。", "en": "I don't want to do homework or things like that. (など replaces を)"}
+    {"title": "など: etcetera", "blocks": [
+      {"type": "text", "text": "**など means pretty much etcetera. But it has higher status than English etcetera, which is often a cop-out, a way of not saying exactly what you mean. など has a broader meaning, and you'll meet it in completely formal writing and in casual talk.** It's indispensable."},
+      {"type": "text", "text": "**A formal example: a dictionary's definition of 車窓. Like many two-kanji words, it's really a phrase: two known things put together, like English car window. Put it in your Anki if you like, but don't treat it as a completely new thing.**"},
+      {"type": "text", "text": "**Know 車 and 窓 and their on-readings, しゃ and そう, and しゃそう is no problem. But remember: くるま usually means an automobile, 自動車, while しゃ is any surface vehicle: a 自転車 is a bicycle, a 電車 a train.**"},
+      {"type": "example", "jp": "自動車などの窓", "en": "the window of an automobile, etc."},
+      {"type": "text", "text": "**That's the definition: here meaning any surface vehicle with windows, so not a 自転車, but a 電車: the window of a vehicle.** A very typical use, formal and informal alike."}
     ]},
-    {"title": "なんか: things like, something, somehow", "blocks": [
-      {"type": "text", "text": "なんか is a squashed 何か (something). Its first and plainest job is exactly that: \"something\". From there it grows: **vague** (なんか変だ), **for some reason** (なんか眠い), and in sloppy talk a filler like \"kinda\". Attached to a noun it belittles it, often with real feeling, and it is common with oneself."},
-      {"type": "example", "jp": "なんか食べる？", "en": "Want to eat something? (なんか = 何か)"},
-      {"type": "example", "jp": "兄なんか大嫌い。", "en": "I can't stand a person like my big brother."},
-      {"type": "example", "jp": "私なんかには無理です。", "en": "Someone like me can't do that."},
-      {"type": "example", "jp": "なんか寒いね。", "en": "Somehow it's cold, isn't it."},
-      {"type": "text", "text": "A warning: a filler なんか… なんか… in every sentence sounds sloppy, so use it sparingly."}
+    {"title": "など casts a light", "train": "s1", "blocks": [
+      {"type": "text", "text": "**In informal Japanese, など has another use, which overlaps with the other two words: it mildly belittles the word it's attached to.** Belittle isn't quite right, and English has no quite right word: **it casts a negative light. With など it usually makes light of the thing, or slightly rejects it.**"},
+      {"type": "text", "text": "**タバコなど不要だ: I've no use for cigarettes. タバコは不要だ means essentially the same: notice that など knocks out other particles.** The only difference is the slightly disparaging light on cigarettes."},
+      {"type": "text", "text": "**In English: I don't need stuff like cigarettes. Not literally cigarettes, cigars, a pipe or a hookah: it means I don't need that kind of thing in my life.**"},
+      {"type": "text", "text": "**なんか and なんて can both cast this negative light on the noun before them. なんか is the strongest and most colloquial of the three; なんて is in the middle.**"}
     ]},
-    {"title": "なんて: a squashed なんと / 何という", "blocks": [
-      {"type": "text", "text": "なんて asks \"what?\" (なんて言ったの？), but it is also the exclamation **\"what a ...!\"**, a belittling marker after a noun, and a surprise marker after a whole clause."},
-      {"type": "example", "jp": "なんて広い部屋なんだ。", "en": "What a big room!"},
-      {"type": "example", "jp": "もう一度、なんて言った？", "en": "What did you say, once more? (the natural casual question)"},
-      {"type": "example", "jp": "勉強なんて嫌いだ。", "en": "I hate studying and things like it."},
-      {"type": "example", "jp": "雪が降るなんて信じられない。", "en": "I can't believe it's snowing! (of all things)"},
-      {"type": "example", "jp": "田中なんて人は知らない。", "en": "I don't know anybody called Tanaka. (and I doubt there is one)"},
-      {"type": "keypoints", "items": ["**など** is neutral, **なんて** is in the middle, **なんか** is the most casual.", "After a noun, なんか and なんて belittle it and replace が and を.", "After a whole clause, **なんて** shows surprise or disbelief; なんか never does that."]}
+    {"title": "なんか: stuff like", "train": "s2", "blocks": [
+      {"type": "text", "text": "**なんか is really a contraction of 何か, something, with quite a few colloquial uses.** The belittling one can be very strong."},
+      {"type": "text", "text": "**In an anime, a younger sister furious with her older sister may say お姉ちゃんなんか大嫌い!: I really hate stuff like my big sister. She doesn't literally mean stuff like her. Saying stuff like you throws a very disparaging light on it.**"},
+      {"type": "text", "text": "**It can be milder: サッカーなんか興味がない, I've no interest in stuff like soccer.**"},
+      {"type": "train", "sentence": "s3"},
+      {"type": "text", "text": "**Milder still: 雨なんか平気だ, rain doesn't bother me. なんか casts a slightly diminishing light on the rain, showing how little we worry about it.**"},
+      {"type": "text", "text": "**It's often used of oneself: 私なんか, often to stress a lowly or difficult position. 私なんかまるで子供扱いだ: I'm treated just like a child.**"}
+    ]},
+    {"title": "なんか: something, somehow", "train": "s4", "blocks": [
+      {"type": "text", "text": "**At heart, なんか is a contraction of 何か, something, and can be used just as that: なんか心配はある? is 何か心配はある?, is anything worrying you?**"},
+      {"type": "text", "text": "**From there it prefaces things to make them vaguer, like something or somewhat. なんか違う: something's different. I'm not sure what, but something is.**"},
+      {"type": "text", "text": "**From that, somehow: なんか好きじゃない, somehow, for some reason, I don't like it.**"},
+      {"type": "text", "text": "**Then it gets worse: vaguer still. In very casual, rather sloppy speech you hear なんか at the start of a sentence and several times in it: なんか this, なんか that.**"},
+      {"type": "text", "text": "**Used that way it's like kinda or like in English, and just as sloppy: not good Japanese, but you may hear it in some anime. It vagues things up and frees you from saying anything precisely.** Watch for it, and realize it doesn't mean much at all."}
+    ]},
+    {"title": "なんて: what", "train": "s5", "blocks": [
+      {"type": "text", "text": "**なんて is essentially a contraction of 何って; って is a contraction of と or という** (lesson 18). **Its simplest use: なんて言った?, what did you say?**"},
+      {"type": "text", "text": "**English speakers may be tempted to ask なにを言った?, but that isn't natural Japanese. なんと言った works, but in casual speech なんて言った? is more natural: what was it you said?** Hard to translate, since it uses the quoting と, morphed into なんて."},
+      {"type": "text", "text": "**You'll also see it a lot like English what in what a nice day!, what a stupid person!, what a beautiful flower! It's short for 何という, but even in not especially casual speech it's usually なんて.**"},
+      {"type": "text", "text": "**なんて美しい景色だ! What beautiful scenery! As in English, it can introduce any fairly strong reaction, negative or positive: what a this, what a that.**"},
+      {"type": "text", "text": "**It's also used, as we said, to belittle a noun: 試験なんて嫌いだ, I hate exams; お金なんていらない, I don't want money. Like なんか, it both stresses the noun and shows a negative, dismissive attitude.**"}
+    ]},
+    {"title": "なんて after a statement", "train": "s6", "blocks": [
+      {"type": "text", "text": "**It can also come at the end of a complete statement to express surprise, or sometimes disbelief or doubt.** Rather like the what-a use at the start."},
+      {"type": "example", "jp": "冬につばめを見るなんて。", "en": "Imagine seeing a swallow in winter!"},
+      {"type": "text", "text": "**See a swallow in winter + なんて: it turns the whole thing into an exclamation. Gosh, imagine seeing a swallow in winter!**"},
+      {"type": "text", "text": "**After the engine of a statement, it can be part of a longer sentence. 腹を立てる is literally stand your stomach: an expression for get angry. 腹を立てるなんて君らしくない: getting angry, that's not like you** (らしい, lesson 25)."},
+      {"type": "text", "text": "**Take out なんて and we'd need a particle: 腹を立てるのは君らしくない. But なんて expresses our surprise, because it's not like her.**"},
+      {"type": "text", "text": "**This can't be the belittling なんて: that one attaches to nouns. This attaches to a complete statement: surprise that she's angry, then the comment that it's not like her.**"}
+    ]},
+    {"title": "なんて as a doubtful という", "train": "s7", "blocks": [
+      {"type": "text", "text": "**Finally, なんて can come right back, more or less, to the original meaning of という, with some vagueness added.**"},
+      {"type": "text", "text": "**山田なんて人は知らない: I don't know anyone called Yamada. なんて could simply be という: 山田という人は知らない.**"},
+      {"type": "text", "text": "**The difference? 山田という人は知らない is I don't know a person called Yamada. 山田なんて人は知らない is more like I don't know any character called Yamada: much more doubt and questioning.**"},
+      {"type": "text", "text": "**Not exhaustive, but these are the basic keys to how these three work, what they mean and how they're used.**"},
+      {"type": "keypoints", "title": "Remember", "items": ["など: etcetera, with higher status than in English, formal or casual. 自動車などの窓.", "Informally, など casts a mild negative light and knocks out other particles: タバコなど不要だ.", "なんか belittles most strongly: お姉ちゃんなんか大嫌い. Down to 雨なんか平気だ, and 私なんか.", "なんか is also 何か: something, then somehow (なんか違う), and in sloppy speech a kinda.", "なんて is 何って: なんて言った? And what a: なんて美しい景色だ!", "なんて belittles nouns too: 試験なんて嫌いだ.", "After a statement, なんて shows surprise: 腹を立てるなんて君らしくない.", "山田なんて人: a doubtful called, like という."]}
     ]}
   ],
   "questions": [
-    {"id": 13, "type": "choice", "instruction": "Fill the gap", "prompt": "かばんの中に本＿＿ノートなどがある。", "options": ["を", "が", "や", "に"], "answer": 2, "note": "や lists examples, and など closes the list.", "en": "In the bag there are books, notebooks and so on."},
-    {"id": 14, "type": "choice", "instruction": "Which one is the most casual?", "prompt": "", "options": ["など", "なんて", "なんか", "なにか"], "answer": 2, "note": "など is neutral, なんて is in the middle, なんか is the most casual."},
-    {"id": 15, "type": "choice", "instruction": "Which one is neutral and fine in formal writing?", "prompt": "", "options": ["なんか", "など", "なんて", "なんだか"], "answer": 1, "note": "など sits right after the noun and suits formal writing."},
-    {"id": 16, "type": "choice", "instruction": "Fill the gap", "prompt": "＿＿きれいな花なんだ！", "options": ["なんで", "どこ", "いつ", "なんて"], "answer": 3, "note": "なんて + noun phrase makes the exclamation \"what a ...!\".", "en": "What a beautiful flower!"},
-    {"id": 17, "type": "choice", "instruction": "What does なんか add?", "prompt": "あんな人なんかに会いたくない。", "options": ["It belittles the noun", "It asks what", "It lists examples", "It makes it polite"], "answer": 0, "note": "After a noun, なんか belittles it.", "en": "I don't want to meet a person like that."},
-    {"id": 18, "type": "choice", "instruction": "What does なんか mean here?", "prompt": "なんか頭が痛い。", "options": ["A list of things", "A question about what", "Somehow, for some reason", "A command"], "answer": 2, "note": "なんか at the start of a clause is a vague \"somehow\".", "en": "My head hurts somehow."},
-    {"id": 19, "type": "choice", "instruction": "Fill the gap", "prompt": "テレビ＿＿＿見たくない。", "options": ["いつ", "どこ", "なんで", "なんか"], "answer": 3, "note": "なんか after a noun belittles it and replaces を.", "en": "I don't want to watch TV or the like."},
-    {"id": 20, "type": "choice", "instruction": "True or false?", "prompt": "After a whole clause, なんか shows surprise or disbelief.", "options": ["True", "False"], "answer": 1, "note": "Only なんて shows surprise after a whole clause."},
-    {"id": 21, "type": "choice", "instruction": "Which sentence shows surprise at a whole event?", "prompt": "", "options": ["彼が来るなんて思わなかった", "彼なんか大嫌いだ", "彼などの友達がいる", "なんか彼が変だ"], "answer": 0, "note": "After a whole clause, なんて shows surprise or disbelief."},
-    {"id": 22, "type": "choice", "instruction": "What does なんて express?", "prompt": "雨が降るなんて思わなかった。", "options": ["A question", "A list", "A command", "Surprise at the whole event"], "answer": 3, "note": "なんて after a whole clause shows surprise.", "en": "I never thought it would rain!"},
-    {"id": 23, "type": "choice", "instruction": "Which means \"someone like me\"?", "prompt": "", "options": ["私なにか", "私なんで", "私なんか", "私なら"], "answer": 2, "note": "なんか after a noun belittles it, often oneself."},
-    {"id": 24, "type": "tap", "instruction": "Tap the word that belittles", "prompt": "", "options": ["私は", "友だち", "なんて", "いらない"], "answer": 2, "note": "なんて after a noun belittles it.", "en": "I don't need friends or anything like that."},
-    {"id": 25, "type": "tap", "instruction": "Tap the word that means \"and so on\"", "prompt": "", "options": ["本や", "ノート", "など", "を", "買った"], "answer": 2, "note": "など closes a list of examples.", "en": "I bought books, notebooks and so on."},
-    {"id": 26, "type": "order", "instruction": "Build the sentence", "prompt": "What a kind teacher!", "options": ["なんて", "親切な", "先生なんだ"], "note": "なんて opens the exclamation.", "en": "What a kind teacher!"},
-    {"id": 27, "type": "order", "instruction": "Build the sentence", "prompt": "It's somehow hot today, isn't it.", "options": ["今日は", "なんか", "暑いね"], "note": "なんか: a vague \"somehow\" before the clause.", "en": "It's somehow hot today, isn't it.", "alt": [["なんか", "今日は", "暑いね"]]},
-    {"id": 28, "type": "order", "instruction": "Build the sentence", "prompt": "I don't eat vegetables or anything like that.", "options": ["私は", "野菜なんか", "食べない"], "note": "なんか after the noun replaces を and belittles it.", "en": "I don't eat vegetables or anything like that.", "alt": [["野菜なんか", "私は", "食べない"]]},
-    {"id": 29, "type": "choice", "instruction": "Which pair belittles a noun and can replace が / を?", "prompt": "", "options": ["など and や", "から and まで", "なんか and なんて", "だけ and しか"], "answer": 2, "note": "なんか and なんて are the belittling pair."},
-    {"id": 30, "type": "choice", "instruction": "Which sentence lists examples?", "prompt": "", "options": ["箱の中にりんごやバナナなどがある", "母なんか大嫌いだ", "なんて高い建物なんだ", "なんか今日は暑い"], "answer": 0, "note": "や ... など lists examples."},
-    {"id": 31, "type": "choice", "instruction": "なんか is a squashed what?", "prompt": "", "options": ["何か", "何と", "何で", "何も"], "answer": 0, "note": "なんか is a squashed 何か, \"something\"."},
-    {"id": 32, "type": "choice", "instruction": "なんて is a squashed what?", "prompt": "", "options": ["何か", "何という", "何で", "何も"], "answer": 1, "note": "なんて is a squashed なんと / 何という."},
-    {"id": 33, "type": "choice", "instruction": "Who is being belittled?", "prompt": "私なんかに先生は無理だ。", "options": ["The speaker", "The teacher", "A friend", "Nobody"], "answer": 0, "note": "なんか after 私 belittles oneself.", "en": "Someone like me can't be a teacher."},
-    {"id": 34, "type": "choice", "instruction": "Which is the natural casual \"what did you say?\"", "prompt": "", "options": ["なんて言ったの？", "なんか言ったの？", "など言ったの？", "なんで言ったの？"], "answer": 0, "note": "なんて言った？ asks what; なんか言った？ asks \"did you say something?\"; なんで asks why."},
-    {"id": 35, "type": "choice", "instruction": "What does なんか mean here?", "prompt": "なんか心配ある？", "options": ["Something (anything)", "Things like", "What a ...!", "Surprise"], "answer": 0, "note": "Here なんか is the plain 何か.", "en": "Is anything worrying you?"}
+    {"id": 14, "type": "choice", "instruction": "Which one is the most colloquial?", "prompt": "", "options": ["など", "なんて", "なんか"], "answer": 2, "note": "など, then なんて in the middle, then なんか.", "why": {"など": "など is the mildest, used in formal writing too.", "なんて": "なんて comes in the middle."}},
+    {"id": 15, "type": "choice", "instruction": "Which one is fine in formal writing?", "prompt": "", "options": ["なんか", "など", "なんて"], "answer": 1, "note": "Even dictionaries use など.", "why": {"なんか": "なんか is the most colloquial.", "なんて": "なんて is colloquial: など is the formal one."}},
+    {"id": 16, "type": "choice", "instruction": "Fill the gap", "prompt": "＿＿きれいな花なんだ！", "options": ["なんで", "どこ", "いつ", "なんて"], "answer": 3, "en": "What a beautiful flower!", "note": "なんて opens a what-a exclamation.", "why": {"なんで": "なんで asks why.", "どこ": "どこ asks where.", "いつ": "いつ asks when."}},
+    {"id": 17, "type": "choice", "instruction": "What does なんか add?", "prompt": "あんな人なんかに会いたくない。", "options": ["It belittles the noun", "It asks what", "It lists examples", "It makes it polite"], "answer": 0, "en": "I don't want to meet a person like that.", "note": "After a noun, なんか casts a negative light.", "why": {"It asks what": "There's no question: it belittles the person.", "It lists examples": "That's など as etcetera. Here なんか belittles.", "It makes it polite": "Quite the opposite: it's disparaging."}},
+    {"id": 18, "type": "choice", "instruction": "What does なんか mean here?", "prompt": "なんか頭が痛い。", "options": ["A list of things", "A question about what", "Somehow, for some reason", "A command"], "answer": 2, "en": "My head hurts, somehow.", "note": "At the start, なんか is a vague somehow.", "why": {"A list of things": "No list: なんか makes it vague.", "A question about what": "No question: it's a vague somehow.", "A command": "No command: it's a vague somehow."}},
+    {"id": 19, "type": "choice", "instruction": "Fill the gap", "prompt": "テレビ＿＿＿見たくない。", "options": ["いつ", "どこ", "なんで", "なんか"], "answer": 3, "en": "I don't want to watch stuff like TV.", "note": "なんか after a noun belittles it, knocking out を.", "why": {"いつ": "いつ asks when.", "どこ": "どこ asks where.", "なんで": "なんで asks why."}},
+    {"id": 20, "type": "choice", "instruction": "True or false? After a whole statement, なんか shows surprise.", "prompt": "", "options": ["True", "False"], "answer": 1, "note": "That's なんて.", "why": {"True": "Surprise after a statement is なんて: 腹を立てるなんて."}},
+    {"id": 21, "type": "choice", "instruction": "Which sentence shows surprise at a whole event?", "prompt": "", "options": ["彼が来るなんて思わなかった", "彼なんか大嫌いだ", "犬などの動物がいる", "なんか彼が変だ"], "answer": 0, "note": "なんて after a statement.", "why": {"彼なんか大嫌いだ": "なんか after a noun belittles it.", "犬などの動物がいる": "That's など as etcetera.", "なんか彼が変だ": "That's a vague somehow."}},
+    {"id": 22, "type": "choice", "instruction": "What does なんて express?", "prompt": "雨が降るなんて思わなかった。", "options": ["A question", "A list", "A command", "Surprise at the whole event"], "answer": 3, "en": "I never thought it would rain!", "note": "なんて after a statement.", "why": {"A question": "No question: なんて after a statement shows surprise.", "A list": "No list: なんて after a statement shows surprise.", "A command": "No command: なんて after a statement shows surprise."}},
+    {"id": 23, "type": "choice", "instruction": "Which means \"someone like me\"?", "prompt": "", "options": ["私なにか", "私なんで", "私なんか", "私なら"], "answer": 2, "note": "なんか after oneself: a lowly position.", "why": {"私なにか": "なにか is plain something. Someone like me: 私なんか.", "私なんで": "なんで asks why.", "私なら": "なら is if it's me."}},
+    {"id": 24, "type": "tap", "instruction": "Tap the word that belittles", "options": ["私は", "友だち", "なんて", "いらない"], "answer": 2, "en": "I don't need friends or anything like that.", "note": "なんて after a noun belittles it."},
+    {"id": 25, "type": "tap", "instruction": "Tap the word that means \"and so on\"", "options": ["りんご、", "バナナ", "などを", "買った"], "answer": 2, "en": "I bought apples, bananas and so on.", "note": "など: etcetera."},
+    {"id": 26, "type": "order", "instruction": "Build the sentence", "prompt": "What a kind teacher!", "options": ["なんて", "親切な", "先生なんだ"], "en": "What a kind teacher!", "note": "なんて opens the exclamation."},
+    {"id": 27, "type": "order", "instruction": "Build the sentence", "prompt": "Somehow, it's hot today.", "options": ["今日は", "なんか", "暑いね"], "en": "Somehow, it's hot today.", "note": "なんか: a vague somehow.", "alt": [["なんか", "今日は", "暑いね"]]},
+    {"id": 28, "type": "order", "instruction": "Build the sentence", "prompt": "I don't eat stuff like vegetables.", "options": ["私は", "野菜なんか", "食べない"], "en": "I don't eat stuff like vegetables.", "note": "なんか knocks out を and belittles."},
+    {"id": 29, "type": "choice", "instruction": "Which pair casts a negative light on a noun and knocks out its particle?", "prompt": "", "options": ["から and まで", "なんか and なんて", "だけ and しか"], "answer": 1, "note": "(など can too, more mildly.)", "why": {"から and まで": "These mark a start and an end.", "だけ and しか": "These limit: only."}},
+    {"id": 30, "type": "choice", "instruction": "Which sentence uses など as etcetera?", "prompt": "", "options": ["机の上にペン、ノートなどがある", "母なんか大嫌いだ", "なんて高い建物なんだ", "なんか今日は暑い"], "answer": 0, "note": "など after examples.", "why": {"母なんか大嫌いだ": "That's なんか belittling.", "なんて高い建物なんだ": "That's なんて, what a.", "なんか今日は暑い": "That's なんか, somehow."}},
+    {"id": 31, "type": "choice", "instruction": "なんか is a contraction of what?", "prompt": "", "options": ["何か", "何と", "何で", "何も"], "answer": 0, "note": "何か, something.", "why": {"何と": "That's where なんて comes from.", "何で": "That's なんで, why.", "何も": "That's nothing. なんか is 何か."}},
+    {"id": 32, "type": "choice", "instruction": "なんて is a contraction of what?", "prompt": "", "options": ["何か", "何って", "何で", "何も"], "answer": 1, "note": "って is と or という.", "why": {"何か": "That's なんか.", "何で": "That's なんで, why.", "何も": "That's nothing. なんて is 何って."}},
+    {"id": 33, "type": "choice", "instruction": "Who is being belittled?", "prompt": "私なんかに先生は無理だ。", "options": ["The speaker", "The teacher", "A friend", "Nobody"], "answer": 0, "en": "Someone like me could never be a teacher.", "note": "なんか after 私: one's own lowly place.", "why": {"The teacher": "なんか follows 私: the speaker.", "A friend": "なんか follows 私: the speaker.", "Nobody": "なんか follows 私: the speaker."}},
+    {"id": 34, "type": "choice", "instruction": "Which is the natural casual \"what did you say?\"", "prompt": "", "options": ["なんて言ったの？", "なんか言ったの？", "なにを言ったの？", "なんで言ったの？"], "answer": 0, "note": "なんて言った?", "why": {"なんか言ったの？": "That's did you say something?", "なにを言ったの？": "English speakers are tempted, but it isn't natural Japanese.", "なんで言ったの？": "That's why did you say it?"}},
+    {"id": 35, "type": "choice", "instruction": "What does なんか mean here?", "prompt": "なんか質問ある？", "options": ["Something, anything", "Stuff like", "What a!", "Surprise"], "answer": 0, "en": "Any questions?", "note": "Here なんか is just 何か.", "why": {"Stuff like": "No noun before it: it's simply 何か, anything.", "What a!": "That's なんて.", "Surprise": "That's なんて after a statement."}},
+    {"id": 36, "type": "choice", "instruction": "What's the difference?", "prompt": "田中なんて人／田中という人", "options": ["なんて adds doubt: any character called Tanaka", "They're completely the same", "なんて makes it polite"], "answer": 0, "en": "a person called Tanaka", "note": "A vague, doubtful という.", "why": {"They're completely the same": "Close, but なんて throws in doubt.", "なんて makes it polite": "Not polite: doubtful."}},
+    {"id": 37, "type": "choice", "instruction": "In casual speech, なんか, なんか, なんか all through a sentence is like English:", "prompt": "", "options": ["kinda, like", "and so on", "what a"], "answer": 0, "note": "Sloppy speech: it hardly means anything.", "why": {"and so on": "That's など.", "what a": "That's なんて."}},
+    {"id": 38, "type": "choice", "instruction": "Why can't the なんて in 怒るなんて君らしくない be the belittling one?", "prompt": "", "options": ["It follows a whole statement, not a noun", "It's at the end", "It's polite"], "answer": 0, "en": "Getting angry isn't like you.", "note": "The belittling なんて attaches to nouns.", "why": {"It's at the end": "It isn't at the end. It follows a statement, so it shows surprise.", "It's polite": "Politeness isn't it: it follows a statement."}},
+    {"id": 39, "type": "choice", "instruction": "What does 車 read as しゃ cover?", "prompt": "", "options": ["Any surface vehicle", "Only automobiles", "Only trains"], "answer": 0, "note": "自転車, 電車, 自動車.", "why": {"Only automobiles": "That's usually くるま. しゃ is any surface vehicle.", "Only trains": "A train is 電車, but しゃ covers bicycles and cars too."}},
+    {"id": 40, "type": "tap", "instruction": "Tap the word that shows surprise", "options": ["あの子が", "一人で", "来た", "なんて"], "answer": 3, "en": "That kid came all by herself!", "note": "なんて after a statement."},
+    {"id": 41, "type": "train", "instruction": "Build the train: I've no use for cigarettes.", "sentence": "s1", "distractors": [{"role": "white", "text": "タバコ", "particle": "を"}], "note": "など knocks out other particles."},
+    {"id": 42, "type": "train", "instruction": "Build the train: I hate my big sister!", "sentence": "s2", "distractors": [{"role": "white", "text": "お姉ちゃん", "particle": "など"}], "note": "The strongest, most colloquial: なんか."},
+    {"id": 43, "type": "train", "instruction": "Build the train: Something's different.", "sentence": "s4", "distractors": [{"role": "white", "text": "なんて"}], "note": "Something, somehow: なんか."},
+    {"id": 44, "type": "train", "instruction": "Build the train: What beautiful scenery!", "sentence": "s5", "distractors": [{"role": "plain", "text": "なんか"}], "note": "What a: なんて."},
+    {"id": 45, "type": "train", "instruction": "Build the train: Getting angry? That's not like you.", "sentence": "s6", "distractors": [{"role": "white", "text": "腹を立てる", "particle": "など"}], "note": "Surprise after a statement: なんて."},
+    {"id": 46, "type": "train", "instruction": "Build the train: I don't know anyone called Yamada.", "sentence": "s7", "distractors": [{"role": "flag", "text": "山田なんか人", "particle": "は"}], "note": "A doubtful called: なんて."},
+    {"id": 47, "type": "gap", "instruction": "A mild light on the rain:", "sentence": "s3", "blank": {"segment": 0, "part": "particle"}, "options": ["なんか", "なんて言った"], "answer": 0, "why": {"なんて言った": "That's what did you say?: it can't follow a noun like this."}, "note": "雨なんか平気だ."},
+    {"id": 48, "type": "gap", "instruction": "What a:", "sentence": "s5", "blank": {"segment": 1, "part": "text"}, "options": ["なんて", "なんか", "など"], "answer": 0, "why": {"なんか": "なんか is something, somehow. What a is なんて.", "など": "など is etcetera. What a is なんて."}, "note": "なんて美しい景色だ."},
+    {"id": 49, "type": "gap", "instruction": "Somehow:", "sentence": "s4", "blank": {"segment": 1, "part": "text"}, "options": ["なんか", "なんて"], "answer": 0, "why": {"なんて": "なんて is what or a surprise. Something, somehow: なんか."}, "note": "なんか違う."},
+    {"id": 50, "type": "gap", "instruction": "Surprise after a statement:", "sentence": "s6", "blank": {"segment": 0, "part": "particle"}, "options": ["なんて", "など"], "answer": 0, "why": {"など": "など attaches to nouns. After a whole statement, surprise: なんて."}, "note": "腹を立てるなんて."},
+    {"id": 51, "type": "unmask", "instruction": "Your friend shrugs at the forecast and says:", "sentence": "s3", "options": ["Your friend", "The rain"], "answer": 0, "why": {"The rain": "The rain is what doesn't bother her: it has なんか."}, "note": "雨なんか(∅が)平気だ."}
   ]
 }

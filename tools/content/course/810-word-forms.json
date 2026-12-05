@@ -1,69 +1,110 @@
 {
   "id": 810,
-  "format": 1,
+  "format": 2,
   "number": "81",
   "kind": "lesson",
   "jlpt": 4,
-  "title": "The global principle of word forms",
-  "summary": "Only verbs, adjectives and the copula change, they change only their last kana, and they always do it by the same stem-and-helper system.",
+  "title": "Global Principle of All Japanese Word Forms",
+  "summary": "The whole structure at once. Japanese has active, changing words (verbs, adjectives, the copula: the engines) and static ones, nearly all nouns, that never change. Every active word changes only its last kana, and always by the stem-helper system. The て-form is a stem system too: た and て are helpers. Verbs have a second stem system, the て-stem: う, つ, る become っ; ぬ, ぶ, む become ん with で, だ; く, ぐ become い (ぐ with で, だ); す becomes し. It takes て, た, たら, たり. Adjectives have four stems: く (ない, adverbs like 速く, て), かっ (た), けれ (ば), and the dropped い (そう, がる: 欲しがる, たがる). The copula: だっ + た, だろ + う, and で for its て-form.",
   "video": "https://www.youtube.com/watch?v=uoj5l8-Ppws",
+  "source": "81-global-principle-of-all-japanese-word-forms.md",
   "related": [578, 530, 534],
+  "readings": {"話いて": "{話|はな}いて"},
   "sentences": {
-    "s1": {"segments": [{"role": "flag", "text": "今日", "particle": "は"}, {"role": "zero", "particle": "が", "label": "it"}, {"role": "b", "text": "休みだった", "engine": "copula", "label": "noun + copula"}], "jp": "今日は休みだった。", "caption": "Today was a day off. 休み is not the carriage: it is the noun of the engine."},
-    "s2": {"segments": [{"role": "plain", "text": "休み", "label": "noun"}, {"role": "plain", "text": "だっ", "label": "stem"}, {"role": "plain", "text": "た", "label": "helper"}], "caption": "休み + だっ + た = 休みだった. The pieces of the engine."}
+    "s1": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "本", "particle": "を"}, {"role": "linked", "text": "読んで"}, {"role": "b", "text": "寝た", "engine": "verb"}], "gloss": "(∅が) book-を reading, slept.", "en": "I read a book and went to sleep."},
+    "s2": {"segments": [{"role": "a", "text": "車", "particle": "が"}, {"role": "white", "text": "速く"}, {"role": "b", "text": "走る", "engine": "verb"}], "gloss": "Car-が fast-ly runs.", "en": "The car goes fast."},
+    "s3": {"segments": [{"role": "a", "text": "料理", "particle": "が"}, {"role": "b", "text": "おいしかった", "engine": "adjective"}], "gloss": "Food-が was-delicious.", "en": "The food was delicious."},
+    "s4": {"segments": [{"role": "a", "text": "子供", "particle": "が"}, {"role": "white", "text": "おもちゃ", "particle": "を"}, {"role": "b", "text": "欲しがる", "engine": "verb"}], "gloss": "Child-が toy-を shows-wanting.", "en": "The child wants a toy."},
+    "s5": {"segments": [{"role": "flag", "text": "昨日", "particle": "は"}, {"role": "zero", "particle": "が", "stands": "it, the weather"}, {"role": "b", "text": "雨だった", "engine": "copula"}], "gloss": "As for yesterday, (∅が) = was rain.", "en": "It rained yesterday."}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "Until now you met the stem system one piece at a time. This lesson puts the whole picture in one place. Japanese has two kinds of words: **static words**, which never change (nearly all nouns), and **active words**, which can be an engine: verbs, adjectives and the **copula**. Every active word follows the same two rules."},
-      {"type": "text", "text": "Here is the whole system in two rules."},
-      {"type": "keypoints", "items": ["**Only the last kana changes.** Everything before it is as fixed as a noun: the う-row kana of a verb, the い of an adjective, the だ of the copula.", "**Every change is a stem with a helper.** The て-form and the past are not magic conjugations: a stem is made, then a helper (-て, -た, -ない, -ば, -そう ...) is attached."]}
+    {"title": "The whole structure", "blocks": [
+      {"type": "text", "text": "**Today: something we've never covered in full: the overall, global, cosmic structure of Japanese. We've touched on it, but never its totality, and there's a reason.**"},
+      {"type": "text", "text": "**It starts with what you know: the stem system. There's no conjugation in Japanese. Verbs make a small change to the one kana at the end, from the う-row to one of the four other rows, then attach helpers: helper nouns, verbs and adjectives.**"},
+      {"type": "text", "text": "**What I didn't say then is that it goes much further. I may have left you thinking the て-form and adjectives have some minor conjugation, like European conjugation and what textbooks teach. Not so.** I held back because, before the basics are in, it can feel complicated. Now let's look properly."}
     ]},
-    {"title": "Verbs have two stem systems", "blocks": [
-      {"type": "text", "text": "You already know the first one (あ, い, う, え, お stems). The second is the **て-stem**, which is used for -て, -た and also -たら and -たり. The last kana decides the stem:"},
-      {"type": "table", "rows": [["Ending", "Becomes", "Example"], ["う, つ, る", "っ", "買う → 買って"], ["ぬ, ぶ, む", "ん (then で)", "飲む → 飲んで"], ["く", "い", "書く → 書いて"], ["ぐ", "い (then で)", "泳ぐ → 泳いで"], ["す", "し", "話す → 話して"]]}
+    {"title": "Active and static words", "blocks": [
+      {"type": "text", "text": "**Japanese has two kinds of word: active, changeable words, and static, inert words.**"},
+      {"type": "text", "text": "**The active words are the three that can make the engine of a sentence: verbs, adjectives and the copula. Static words are nearly all nouns, and they never change in any way.**"},
+      {"type": "text", "text": "**All the active words change in exactly the same way. Two things to know.**"},
+      {"type": "text", "text": "**First: nothing changes in the base form except the last kana, the う-row kana of a verb or the い of an adjective. Everything before it is as fixed and inert as a noun. Only that last kana changes, and then things attach to it.**"},
+      {"type": "text", "text": "**Second: they all change by the stem-helper system. I introduced the て-form as a form, a morphing of the whole word. It's really a stem-helper system of its own. In real Japanese grammar, as Japanese natives teach it, た and て are helpers attaching to a stem.**"},
+      {"type": "text", "text": "**So verbs have not one stem system but two.** That's partly why I didn't bring it in at once: it feels overwhelming at first."}
     ]},
-    {"title": "Adjectives have four stems", "blocks": [
-      {"type": "text", "text": "An adjective drops its い or turns it into か, け or く. Each stem takes its own helpers."},
-      {"type": "table", "rows": [["Stem", "Used for", "Example"], ["く", "ない, て, and alone as an adverb", "高く, 高くない, 高くて"], ["かっ", "past -た", "高かった"], ["けれ", "conditional -ば", "高ければ"], ["(drop い)", "そう, がる", "高そう, 欲しがる"]]},
-      {"type": "example", "jp": "速く走る。", "en": "(I) run fast. (the く-stem as an adverb)"},
-      {"type": "example", "jp": "昨日の映画は面白かった。", "en": "Yesterday's movie was interesting."},
-      {"type": "example", "jp": "安ければ買う。", "en": "If it is cheap, (I) will buy it."},
-      {"type": "example", "jp": "弟はおもちゃを欲しがる。", "en": "My little brother shows signs of wanting a toy."}
+    {"title": "The て-stem system", "train": "s1", "blocks": [
+      {"type": "text", "text": "**You already know the second system, the て-stem. Briefly:**"},
+      {"type": "table", "title": "The て-stem", "rows": [["Ending", "Becomes", "Example"], ["う, つ, る", "っ", "待って"], ["ぬ, ぶ, む", "ん (で, だ)", "読んで"], ["く", "い", "書いて"], ["ぐ", "い (で, だ)", "泳いで"], ["す", "し", "話して"]]},
+      {"type": "text", "text": "**The う-つ-る group turns the last kana into a small っ, then adds た or て.**"},
+      {"type": "text", "text": "**The ぬ-ぶ-む group turns it into ん, and the softness of those kana and of ん itself turns て and た into で and だ.**"},
+      {"type": "text", "text": "**く and ぐ turn into い. This link between い and the か-row (か, き, く, け, こ) comes back in adjectives. With ぐ, the soft ten-ten sound again turns て and た into で and だ.**"},
+      {"type": "text", "text": "**す does just what it does for the い-stem: it becomes し.**"},
+      {"type": "text", "text": "**We use the て-stem not only for て and た but also for helpers like the conditional たら, and たり.**"}
     ]},
-    {"title": "The copula changes too", "blocks": [
-      {"type": "text", "text": "The copula だ is one kana, so it borrows a rider: だっ + た = だった, だろ + う = だろう, and its て-form is で. It is less regular because it has no relatives to be regular with."},
-      {"type": "train", "sentence": "s1"},
-      {"type": "text", "text": "Inside that engine the copula follows the same stem-and-helper pattern as every other active word."},
-      {"type": "train", "sentence": "s2"}
+    {"title": "Four adjective stems", "train": "s2", "blocks": [
+      {"type": "text", "text": "**Adjectives have their own stem system, with four stems: drop the い (as we drop the る of an ichidan verb), or change it to one of three か-row kana: か, け, く.** The link between the か-row and い again."},
+      {"type": "table", "title": "Adjective stems", "rows": [["Stem", "Attaches", "Example"], ["く", "ない, て, alone", "早くない, 速く"], ["かっ", "た", "おいしかった"], ["けれ", "ば", "寒ければ"], ["(no い)", "そう, がる", "欲しがる"]]},
+      {"type": "text", "text": "**The く-stem attaches the helper adjective ない, making it negative. Stems sometimes stand alone: a verb's い-stem alone is a noun, its え-stem alone the command. An adjective's く-stem alone is an adverb.**"},
+      {"type": "text", "text": "**速い車, a fast car (is-fast car); 速く走る, run fast: fast is an adverb. And the く-stem makes the て-form: just add て.**"},
+      {"type": "train", "sentence": "s3"},
+      {"type": "text", "text": "**The か-stem takes a small rider, っ, to become かっ, which attaches the past helper た: おいしかった, that was delicious.**"},
+      {"type": "text", "text": "**The け-stem takes the rider れ, making けれ, which attaches the conditional ば: 寒ければ, if it's cold** (lessons 30 to 32)."}
     ]},
-    {"title": "Bare stems can stand alone", "blocks": [
-      {"type": "text", "text": "A stem is a word-part you can use by itself. An い-stem works as a noun (話し, from 話す), an え-stem is a command (lesson 83), and a く-stem works as an adverb (速く). This is why one system explains so much."},
-      {"type": "keypoints", "items": ["Nouns never change; they only take particles.", "Verbs, adjectives and the copula change only their last kana, always by stem plus helper."]}
+    {"title": "The dropped い", "train": "s4", "blocks": [
+      {"type": "text", "text": "**Drop the い altogether, and we can attach things like the helper noun そう, appearing to have that quality, and helper verbs like がる.**"},
+      {"type": "text", "text": "**To the stem of 欲しい attach がる: 欲しがる, show signs of wanting something. Drop the い of the helper たい and attach がる: たがる, show signs of wanting to do something.**"},
+      {"type": "text", "text": "**So adjectives have a stem system of their own, a smaller version of the verbs', and attach a variety of helpers.**"}
+    ]},
+    {"title": "The copula", "train": "s5", "blocks": [
+      {"type": "text", "text": "**The copula is the other active element, the other engine. It's only one kana to start with, だ, so generally we add something.**"},
+      {"type": "text", "text": "**Add a small っ for the stem だっ, which takes the past helper た: だった. Add ろ, and it takes the volitional helper: だろう.**"},
+      {"type": "text", "text": "**In the て-form the だ itself changes (with one kana, it is the last kana): it becomes で.** A little less regular than the others, but only because there's just one copula, with nothing else in its group to be regular with."}
+    ]},
+    {"title": "Summary", "blocks": [
+      {"type": "text", "text": "**That's the overall structure of Japanese. Two kinds of words: active and inert, transforming and static.**"},
+      {"type": "text", "text": "**Inert words can't change in any way, but attach particles that tell us what they're doing. Since they never change, nouns are never tricky: the same particle does the same job whatever the noun.** Much simpler than many foreign grammars."},
+      {"type": "text", "text": "**Active words, verbs, adjectives and the copula, can change only their last kana, and always by the stem-helper system.** Understand that, and the whole thing becomes much easier to grasp."},
+      {"type": "keypoints", "title": "Remember", "items": ["Active words (verbs, adjectives, the copula) change; static words (nouns) never do.", "Only the last kana changes, and always by the stem-helper system.", "た and て are helpers. Verbs have a second stem system, the て-stem.", "う, つ, る: っ. ぬ, ぶ, む: ん, with で, だ. く: い. ぐ: い, with で, だ. す: し.", "Adjectives: く (ない, て, adverbs), かっ (た), けれ (ば), and the dropped い (そう, がる).", "The copula: だっ + た, だろ + う, and で for its て-form."]}
     ]}
   ],
   "questions": [
-    {"id": 14, "type": "choice", "instruction": "Which is the て-form of 待つ?", "prompt": "", "options": ["待いて", "待んで", "待って", "待して"], "answer": 2, "note": "つ becomes っ, then て."},
-    {"id": 15, "type": "choice", "instruction": "Which is the て-form of 読む?", "prompt": "", "options": ["読って", "読んで", "読いて", "読して"], "answer": 1, "note": "む becomes ん, then で."},
-    {"id": 16, "type": "choice", "instruction": "Which part of this word is the helper?", "prompt": "高かった", "options": ["た", "かっ", "高", "かった"], "answer": 0, "note": "高かっ is the stem; た is the helper.", "en": "It was expensive."},
-    {"id": 17, "type": "choice", "instruction": "Why does 学生 stay the same?", "prompt": "学生だった", "options": ["Nouns never change; only the copula does", "Because it is a verb", "Because it is too long", "Because it ends in い"], "answer": 0, "note": "Static words never change; だった is the changing part.", "en": "(He) was a student."},
-    {"id": 18, "type": "choice", "instruction": "What do you get from だっ + た?", "prompt": "", "options": ["だった", "だた", "でった", "だっで"], "answer": 0, "note": "The copula's stem だっ plus the helper た."},
-    {"id": 19, "type": "choice", "instruction": "Pick the past form of 暑い", "prompt": "", "options": ["暑かった", "暑いた", "暑った", "暑くだ"], "answer": 0, "note": "The かっ-stem plus た."},
-    {"id": 20, "type": "choice", "instruction": "Pick the ば-form of 寒い", "prompt": "", "options": ["寒いば", "寒くば", "寒かれば", "寒ければ"], "answer": 3, "note": "The けれ-stem plus ば."},
-    {"id": 21, "type": "choice", "instruction": "Which is the adverb form of 早い (early, fast)?", "prompt": "", "options": ["早いに", "早く", "早かった", "早けれ"], "answer": 1, "note": "The く-stem works as an adverb."},
-    {"id": 22, "type": "choice", "instruction": "Which says \"looks delicious\"?", "prompt": "", "options": ["おいしいそう", "おいしかそう", "おいしそう", "おいしくそう"], "answer": 2, "note": "For そう, drop the い and attach the helper."},
-    {"id": 23, "type": "choice", "instruction": "Fill the gap", "prompt": "昨日は休み＿＿＿。", "options": ["だ", "だった", "だろ", "で"], "answer": 1, "note": "The copula's past is だっ + た.", "en": "Yesterday was a day off."},
-    {"id": 24, "type": "choice", "instruction": "Fill the gap", "prompt": "彼は学生＿＿、まだ十八歳だ。", "options": ["で", "だ", "な", "に"], "answer": 0, "note": "The て-form of the copula is で.", "en": "He is a student and is only eighteen."},
-    {"id": 25, "type": "choice", "instruction": "True or false?", "prompt": "Nouns change their last kana like verbs.", "options": ["True", "False"], "answer": 1, "note": "Static words such as nouns never change."},
-    {"id": 26, "type": "choice", "instruction": "True or false?", "prompt": "食べる → 食べて changes only the last kana.", "options": ["True", "False"], "answer": 0, "note": "Only the last kana changes: る becomes て.", "en": "食べる becomes 食べて."},
-    {"id": 27, "type": "choice", "instruction": "Which is NOT a correct て-form?", "prompt": "", "options": ["書いて", "泳いで", "飲んで", "話いて"], "answer": 3, "note": "す becomes し, so 話して is correct."},
-    {"id": 28, "type": "choice", "instruction": "Which endings become ん and then で?", "prompt": "", "options": ["ぬ, ぶ, む", "う, つ, る", "く", "す"], "answer": 0, "note": "ぬ, ぶ and む all give ん + で."},
-    {"id": 29, "type": "choice", "instruction": "How many stems does an adjective have?", "prompt": "", "options": ["2", "3", "4", "5"], "answer": 2, "note": "く, かっ, けれ and the dropped-い stem."},
-    {"id": 30, "type": "choice", "instruction": "What is the て-form of the copula?", "prompt": "", "options": ["で", "て", "だって", "な"], "answer": 0, "note": "だ borrows で for its て-form."},
-    {"id": 31, "type": "tap", "instruction": "Tap the copula in the past", "prompt": "", "options": ["昨日は", "雨", "だった", "から"], "answer": 2, "note": "だっ + た = だった.", "en": "Because it was rainy yesterday."},
-    {"id": 32, "type": "tap", "instruction": "Tap the adjective in its て-stem", "prompt": "", "options": ["この", "店の", "ケーキは", "安くて", "おいしい"], "answer": 3, "note": "The く-stem plus て: 安くて.", "en": "The cakes at this shop are cheap and delicious."},
-    {"id": 33, "type": "order", "instruction": "Build the sentence", "prompt": "If it is hot, I open the window.", "options": ["暑ければ、", "窓を", "あける"], "note": "The けれ-stem plus ば makes the condition.", "en": "If it is hot, I open the window."},
-    {"id": 34, "type": "order", "instruction": "Build the sentence", "prompt": "My younger sister shows signs of wanting a new book.", "options": ["妹は", "新しい", "本を", "欲しがる"], "note": "欲しがる: the dropped-い stem plus がる means \"shows signs of wanting\".", "en": "My younger sister shows signs of wanting a new book.", "alt": [["新しい", "本を", "妹は", "欲しがる"]]},
-    {"id": 35, "type": "order", "instruction": "Build the sentence", "prompt": "I bought bread and drank milk.", "options": ["パンを", "買って、", "牛乳を", "飲んだ"], "note": "て-stem 買って and past 飲んだ.", "en": "I bought bread and drank milk."},
-    {"id": 36, "type": "choice", "instruction": "Which sentence is correct?", "prompt": "", "options": ["海で泳んだ", "海で泳いだ", "海で泳した", "海で泳った"], "answer": 1, "note": "ぐ becomes い, then だ."}
+    {"id": 14, "type": "choice", "instruction": "Which is the て-form of 待つ?", "prompt": "", "options": ["待いて", "待んで", "待って", "待して"], "answer": 2, "note": "つ becomes っ, then て.", "why": {"待いて": "い is for く and ぐ. つ becomes っ.", "待んで": "ん is for ぬ, ぶ, む. つ becomes っ.", "待して": "し is for す. つ becomes っ."}},
+    {"id": 15, "type": "choice", "instruction": "Which is the て-form of 読む?", "prompt": "", "options": ["読って", "読んで", "読いて", "読して"], "answer": 1, "note": "む becomes ん, then で.", "why": {"読って": "っ is for う, つ, る. む becomes ん.", "読いて": "い is for く and ぐ. む becomes ん.", "読して": "し is for す. む becomes ん."}},
+    {"id": 16, "type": "choice", "instruction": "Which part of this word is the helper?", "prompt": "高かった", "options": ["た", "かっ", "高", "かった"], "answer": 0, "en": "It was expensive.", "note": "高かっ is the stem; た is the helper.", "why": {"かっ": "かっ is the stem's changed ending. The helper is た.", "高": "高 never changes. The helper is た.", "かった": "かっ is part of the stem. Only た is the helper."}},
+    {"id": 17, "type": "choice", "instruction": "Why does 学生 stay the same?", "prompt": "学生だった", "options": ["Nouns never change; the copula does", "Because it's a verb", "Because it's too long", "Because it ends in い"], "answer": 0, "en": "He was a student.", "note": "Static words never change; だった is the changing part.", "why": {"Because it's a verb": "学生 is a noun: static.", "Because it's too long": "Length has nothing to do with it: nouns are static.", "Because it ends in い": "It doesn't end in い: it's a noun, and nouns never change."}},
+    {"id": 18, "type": "choice", "instruction": "What do you get from だっ + た?", "prompt": "", "options": ["だった", "だた", "でった", "だっで"], "answer": 0, "note": "The copula's stem だっ plus the helper た.", "why": {"だた": "The stem is だっ, with the small っ: だった.", "でった": "で is the て-form. The past stem is だっ.", "だっで": "The past helper is た, not で."}},
+    {"id": 19, "type": "choice", "instruction": "Pick the past form of 暑い", "prompt": "", "options": ["暑かった", "暑いた", "暑った", "暑くだ"], "answer": 0, "note": "The かっ-stem plus た.", "why": {"暑いた": "た attaches to the かっ-stem: 暑かった.", "暑った": "Adjectives use the かっ-stem: 暑かった.", "暑くだ": "The past is the かっ-stem plus た."}},
+    {"id": 20, "type": "choice", "instruction": "Pick the ば-form of 寒い", "prompt": "", "options": ["寒いば", "寒くば", "寒かれば", "寒ければ"], "answer": 3, "note": "The けれ-stem plus ば.", "why": {"寒いば": "ば attaches to the けれ-stem.", "寒くば": "The く-stem takes ない and て. ば takes けれ.", "寒かれば": "The stem is けれ, not かれ."}},
+    {"id": 21, "type": "choice", "instruction": "Which is the adverb form of 早い (early)?", "prompt": "", "options": ["早いに", "早く", "早かった", "早けれ"], "answer": 1, "note": "The く-stem alone is an adverb.", "why": {"早いに": "The adverb is the く-stem alone: 早く.", "早かった": "That's the past.", "早けれ": "That's the stem for ば."}},
+    {"id": 22, "type": "choice", "instruction": "Which says \"looks delicious\"?", "prompt": "", "options": ["おいしいそう", "おいしかそう", "おいしそう", "おいしくそう"], "answer": 2, "note": "For そう, drop the い.", "why": {"おいしいそう": "そう attaches to the stem with the い dropped.", "おいしかそう": "か is for かった. そう takes the dropped い.", "おいしくそう": "く is for ない, て, adverbs. そう takes the dropped い."}},
+    {"id": 23, "type": "choice", "instruction": "Fill the gap", "prompt": "昨日は休み＿＿＿。", "options": ["だ", "だった", "だろ", "で"], "answer": 1, "en": "Yesterday was a day off.", "note": "The copula's past: だっ + た.", "why": {"だ": "Yesterday is past: だった.", "だろ": "That's a stem: it needs う.", "で": "で is the て-form: it can't end the sentence."}},
+    {"id": 24, "type": "choice", "instruction": "Fill the gap", "prompt": "彼は学生＿＿、まだ十八だ。", "options": ["で", "だ", "な", "に"], "answer": 0, "en": "He's a student, and only eighteen.", "note": "The copula's て-form is で.", "why": {"だ": "だ ends a clause. To join on: the て-form, で.", "な": "な goes before a noun it describes.", "に": "に isn't the copula. Joining on: で."}},
+    {"id": 25, "type": "choice", "instruction": "True or false? Nouns change their last kana like verbs.", "prompt": "", "options": ["True", "False"], "answer": 1, "note": "Static words never change.", "why": {"True": "Nouns are static: they never change at all."}},
+    {"id": 26, "type": "choice", "instruction": "True or false? 食べる → 食べて changes only the last kana.", "prompt": "", "options": ["True", "False"], "answer": 0, "note": "る becomes て.", "why": {"False": "Only the last kana changes: 食べ stays fixed."}},
+    {"id": 27, "type": "choice", "instruction": "Which is not a correct て-form?", "prompt": "", "options": ["書いて", "泳いで", "飲んで", "話いて"], "answer": 3, "note": "す becomes し: 話して.", "why": {"書いて": "Correct: く becomes い.", "泳いで": "Correct: ぐ becomes い, with で.", "飲んで": "Correct: む becomes ん, with で."}},
+    {"id": 28, "type": "choice", "instruction": "Which endings become ん and then で?", "prompt": "", "options": ["ぬ, ぶ, む", "う, つ, る", "く", "す"], "answer": 0, "note": "Their softness turns て into で.", "why": {"う, つ, る": "These become っ.", "く": "く becomes い.", "す": "す becomes し."}},
+    {"id": 29, "type": "choice", "instruction": "How many stems does an adjective have?", "prompt": "", "options": ["2", "3", "4", "5"], "answer": 2, "note": "く, かっ, けれ and the dropped い.", "why": {"2": "There are four: く, かっ, けれ and the dropped い.", "3": "There are four: く, かっ, けれ and the dropped い.", "5": "There are four: く, かっ, けれ and the dropped い."}},
+    {"id": 30, "type": "choice", "instruction": "What is the て-form of the copula?", "prompt": "", "options": ["で", "て", "だって", "な"], "answer": 0, "note": "だ itself changes to で.", "why": {"て": "The copula's last kana だ becomes で.", "だって": "That's a different word. The て-form is で.", "な": "な is the form before a noun."}},
+    {"id": 31, "type": "tap", "instruction": "Tap the copula in the past", "options": ["昨日は", "休み", "だった", "から"], "answer": 2, "en": "Because yesterday was a day off.", "note": "だっ + た."},
+    {"id": 32, "type": "tap", "instruction": "Tap the adjective in its て-form", "options": ["この", "店の", "ケーキは", "安くて", "おいしい"], "answer": 3, "en": "The cakes at this shop are cheap and delicious.", "note": "The く-stem plus て."},
+    {"id": 33, "type": "order", "instruction": "Build the sentence", "prompt": "If it's hot, I open the window.", "options": ["暑ければ、", "窓を", "あける"], "en": "If it's hot, I open the window.", "note": "The けれ-stem plus ば."},
+    {"id": 34, "type": "order", "instruction": "Build the sentence", "prompt": "My younger sister wants a new book.", "options": ["妹は", "新しい", "本を", "欲しがる"], "en": "My younger sister wants a new book.", "note": "The dropped-い stem plus がる: shows signs of wanting."},
+    {"id": 35, "type": "order", "instruction": "Build the sentence", "prompt": "I bought bread and drank milk.", "options": ["パンを", "買って、", "牛乳を", "飲んだ"], "en": "I bought bread and drank milk.", "note": "The て-stem: 買って, 飲んだ."},
+    {"id": 36, "type": "choice", "instruction": "Which sentence is correct?", "prompt": "", "options": ["海で泳んだ", "海で泳いだ", "海で泳した", "海で泳った"], "answer": 1, "note": "ぐ becomes い, then だ.", "why": {"海で泳んだ": "ん is for ぬ, ぶ, む. ぐ becomes い.", "海で泳した": "し is for す. ぐ becomes い.", "海で泳った": "っ is for う, つ, る. ぐ becomes い."}},
+    {"id": 37, "type": "choice", "instruction": "Which word never changes?", "prompt": "", "options": ["山", "高い", "登る"], "answer": 0, "note": "A noun is static.", "why": {"高い": "An adjective: its い can change.", "登る": "A verb: its る can change."}},
+    {"id": 38, "type": "choice", "instruction": "Which is the negative of 高い?", "prompt": "", "options": ["高くない", "高いない", "高かない"], "answer": 0, "note": "The く-stem takes ない.", "why": {"高いない": "ない attaches to the く-stem: 高くない.", "高かない": "ない attaches to the く-stem: 高くない."}},
+    {"id": 39, "type": "choice", "instruction": "Which means \"shows signs of wanting to go\"?", "prompt": "", "options": ["行きたがる", "行きたいがる", "行きたくがる"], "answer": 0, "note": "Drop the い of たい and add がる.", "why": {"行きたいがる": "がる attaches with the い dropped: たがる.", "行きたくがる": "く is for ない and て. がる takes the dropped い."}},
+    {"id": 40, "type": "choice", "instruction": "Which helper does the て-stem also carry?", "prompt": "", "options": ["たら", "ます", "ない"], "answer": 0, "note": "て, た, たら, たり.", "why": {"ます": "ます attaches to the い-stem.", "ない": "ない attaches to the あ-stem."}},
+    {"id": 41, "type": "choice", "instruction": "Which is the copula's volitional?", "prompt": "", "options": ["だろう", "だっう", "でう"], "answer": 0, "note": "Add ろ, then う.", "why": {"だっう": "だっ takes た. The volitional is だろ + う.", "でう": "で is the て-form. The volitional is だろ + う."}},
+    {"id": 42, "type": "tap", "instruction": "Tap the adverb made from an adjective", "options": ["毎朝", "早く", "起きる"], "answer": 1, "en": "I get up early every morning.", "note": "The く-stem alone."},
+    {"id": 43, "type": "train", "instruction": "Build the train: I read a book and went to sleep.", "sentence": "s1", "distractors": [{"role": "linked", "text": "読って"}], "note": "む becomes ん, then で."},
+    {"id": 44, "type": "train", "instruction": "Build the train: The car goes fast.", "sentence": "s2", "distractors": [{"role": "white", "text": "速い"}], "note": "Describing the verb: the く-stem, 速く."},
+    {"id": 45, "type": "train", "instruction": "Build the train: The food was delicious.", "sentence": "s3", "distractors": [{"role": "b", "text": "おいしいだった", "engine": "copula"}], "note": "Past: the かっ-stem plus た."},
+    {"id": 46, "type": "train", "instruction": "Build the train: The child wants a toy.", "sentence": "s4", "distractors": [{"role": "b", "text": "欲しいがる", "engine": "verb"}], "note": "がる takes the dropped い."},
+    {"id": 47, "type": "train", "instruction": "Build the train: It rained yesterday.", "sentence": "s5", "distractors": [{"role": "b", "text": "雨でした", "engine": "copula"}], "note": "Plain past copula: だっ + た."},
+    {"id": 48, "type": "gap", "instruction": "Join the clauses (読む):", "sentence": "s1", "blank": {"segment": 2, "part": "end", "chars": 2}, "options": ["んで", "って", "いて"], "answer": 0, "why": {"って": "っ is for う, つ, る. む becomes ん, with で.", "いて": "い is for く and ぐ. む becomes ん, with で."}, "note": "読んで."},
+    {"id": 49, "type": "gap", "instruction": "Adjective into adverb:", "sentence": "s2", "blank": {"segment": 1, "part": "end", "chars": 1}, "options": ["く", "い", "かっ"], "answer": 0, "why": {"い": "速い describes a noun. To describe 走る: the く-stem.", "かっ": "かっ takes た, the past. The adverb is the く-stem."}, "note": "速く走る."},
+    {"id": 50, "type": "gap", "instruction": "Adjective in the past:", "sentence": "s3", "blank": {"segment": 1, "part": "end", "chars": 3}, "options": ["かった", "いた", "くた"], "answer": 0, "why": {"いた": "た attaches to the かっ-stem.", "くた": "The く-stem takes ない and て. た takes かっ."}, "note": "おいしかった."},
+    {"id": 51, "type": "gap", "instruction": "Copula in the past:", "sentence": "s5", "blank": {"segment": 2, "part": "end", "chars": 3}, "options": ["だった", "でた", "だた"], "answer": 0, "why": {"でた": "で is the て-form. The past stem is だっ.", "だた": "The past stem takes a small っ: だった."}, "note": "雨だった."},
+    {"id": 52, "type": "unmask", "instruction": "Telling a friend about your evening, you say:", "sentence": "s1", "options": ["I, the speaker", "The book"], "answer": 0, "why": {"The book": "The book has を: it's what was read."}, "note": "(∅が)本を読んで寝た."}
   ]
 }
