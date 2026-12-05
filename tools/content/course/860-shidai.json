@@ -1,62 +1,120 @@
 {
   "id": 860,
-  "format": 1,
+  "format": 2,
   "number": "86",
   "kind": "lesson",
   "jlpt": 2,
-  "title": "次第",
-  "summary": "次第 is a noun meaning \"next in sequence\", which explains as soon as, depends on, and gradually.",
+  "title": "次第: What It Really Means and How It Really Works",
+  "summary": "The dictionary gives 次第 a long list of unrelated meanings, but it's one idea. It's a noun of two kanji: 次, next, and 第, the Japanese ordinal (第三話, the third episode): next thing in sequence. It attaches to another noun, making a compound like 腕時計. On a verb's い-stem it's as soon as: 分かり次第お電話します. On a noun it's depending on, literally follows directly from: 天気次第だ, 気分次第; 手当たり次第, whatever comes to hand; あなた次第です, it's up to you. Then according to: 品次第で違う, 身分次第に暮らす. It can be the whole sequence: こんな次第だった, this course of events. And 次第 on its own used as an adverb, 次第に, is gradually, step by step: 夜は次第に長くなる. 身分次第に is not that: there the compound describes the verb.",
   "video": "https://www.youtube.com/watch?v=yIv12DTlQl0",
+  "source": "86-次第-shidai.md",
   "related": [361, 254],
-  "sentences": {},
+  "readings": {"次第": "{次|し}{第|だい}", "第三話": "{第|だい}{三|さん}{話|わ}", "腕時計": "{腕|うで}{時|ど}{計|けい}", "砂時計": "{砂|すな}{時|ど}{計|けい}", "身分": "{身|み}{分|ぶん}", "品": "{品|しな}", "手当たり": "{手|て}{当|あ}たり", "出来": "{出|で}{来|き}", "用意": "{用|よう}{意|い}"},
+  "sentences": {
+    "s1": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "分かり次第"}, {"role": "b", "text": "お電話します", "engine": "verb"}], "gloss": "(∅が) next-after-becoming-known, do-a-call.", "en": "I'll call you as soon as I know."},
+    "s2": {"segments": [{"role": "zero", "particle": "が", "stands": "we"}, {"role": "white", "text": "食事の用意が出来次第"}, {"role": "b", "text": "食べる", "engine": "verb"}], "gloss": "(∅が) next-after-meal-preparations-are-done, eat.", "en": "We'll eat as soon as the meal is ready."},
+    "s3": {"segments": [{"role": "flag", "text": "それ", "particle": "は"}, {"role": "b", "text": "天気次第だ", "engine": "copula"}], "gloss": "As for that, = follows-directly-from-the-weather.", "en": "That depends on the weather."},
+    "s4": {"segments": [{"role": "flag", "text": "彼の答え", "particle": "は"}, {"role": "b", "text": "気分次第だ", "engine": "copula"}], "gloss": "As for his answer, = follows-directly-from-mood.", "en": "His answer depends on his mood."},
+    "s5": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "手当たり次第"}, {"role": "white", "text": "本", "particle": "を"}, {"role": "b", "text": "読む", "engine": "verb"}], "gloss": "(∅が) following-hand-touch, book-を read.", "en": "I read whatever book comes to hand."},
+    "s6": {"segments": [{"role": "zero", "particle": "が", "stands": "it"}, {"role": "b", "text": "あなた次第です", "engine": "copula"}], "gloss": "(∅が) = follows-directly-from-you.", "en": "It's up to you."},
+    "s7": {"segments": [{"role": "flag", "text": "値段", "particle": "は"}, {"role": "white", "text": "品次第", "particle": "で"}, {"role": "b", "text": "違う", "engine": "verb"}], "gloss": "As for the price, following-the-goods-で differs.", "en": "The price differs according to the goods."},
+    "s8": {"segments": [{"role": "zero", "particle": "が", "stands": "I"}, {"role": "white", "text": "身分次第", "particle": "に"}, {"role": "b", "text": "暮らす", "engine": "verb"}], "gloss": "(∅が) following-station-に live.", "en": "I live according to my means."},
+    "s9": {"segments": [{"role": "flag", "text": "それ", "particle": "は"}, {"role": "b", "text": "こんな次第だった", "engine": "copula"}], "gloss": "As for that, = this-kind-of-sequence was.", "en": "That's how it happened."},
+    "s10": {"segments": [{"role": "flag", "text": "チェシャ猫", "particle": "は"}, {"role": "white", "text": "次第に"}, {"role": "b", "text": "消えた", "engine": "verb"}], "gloss": "As for the Cheshire Cat, step-by-step vanished.", "en": "The Cheshire Cat gradually vanished."},
+    "s11": {"segments": [{"role": "flag", "text": "夜", "particle": "は"}, {"role": "white", "text": "次第に"}, {"role": "b", "text": "長くなる", "engine": "verb"}], "gloss": "As for nights, step-by-step become long.", "en": "The nights grow longer, step by step."}
+  },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "A dictionary lists many meanings for 次第: \"as soon as\", \"depending on\", \"gradually\", \"circumstances\". They all grow from one idea. The kanji say it: 次 is \"next\" and 第 is the mark of an ordinal. So **次第 = the next thing in the sequence**, a noun that attaches to another noun."},
-      {"type": "table", "rows": [["Pattern", "Meaning", "Example"], ["い-stem + 次第", "as soon as", "着き次第"], ["Noun + 次第", "depends on, according to", "天気次第"], ["次第に", "gradually", "次第に暗く"]]}
+    {"title": "A long list of meanings", "blocks": [
+      {"type": "text", "text": "Some words, if we take the English-Japanese dictionary seriously, have a huge list of **apparently unconnected meanings**. The real problem: forcing the square peg of an English definition into the round hole of Japanese."},
+      {"type": "text", "text": "Today's word: **次第**. The dictionary says: depending on, as soon as, immediately upon, in accordance with, order, program, precedence, circumstances, course of events. And the textbooks' grammar point **次第に**: gradually, progressing into a state."},
+      {"type": "text", "text": "Let's make sense of it."}
     ]},
-    {"title": "As soon as: the い-stem + 次第", "blocks": [
-      {"type": "text", "text": "The い-stem of a verb is a noun, so it can sit before 次第. What follows is \"the next thing in the sequence\"."},
-      {"type": "example", "jp": "駅に着き次第、電話します。", "en": "As soon as I arrive at the station, I will call."},
-      {"type": "example", "jp": "準備ができ次第、出発する。", "en": "We'll leave as soon as the preparations are done."}
+    {"title": "What is 次第?", "blocks": [
+      {"type": "text", "text": "**次第 is two kanji and nothing else, so it's a noun.** That's all it can be."},
+      {"type": "text", "text": "**次** is the kanji of 次, **next**; its regular on-reading is し. **第** is **the Japanese ordinal**."},
+      {"type": "text", "text": "An ordinal is the -st of first, the -nd of second, the -th of fourth. Japanese has **one ordinal for every number, 第**, and puts it **before** the number:"},
+      {"type": "example", "jp": "第三話", "en": "the third episode"},
+      {"type": "text", "text": "第 is the -rd, 三 the three, 話 the counter for stories or episodes. So 次第 means **next thing in sequence, next in order**."},
+      {"type": "text", "text": "One more thing: **次第 usually attaches to another noun**, making a compound. 腕 + 時計: an arm-clock, a **wristwatch**. 砂時計: a sand-clock, an **hourglass**. The first noun tells us about the second. 次第 compounds work the same way."}
     ]},
-    {"title": "Depending on: Noun + 次第", "blocks": [
-      {"type": "text", "text": "If the next thing follows **directly** from the noun, the result depends on it. It works like the compound nouns 腕時計 and 砂時計, where the first noun tells you about the second: here the noun tells you what the outcome hangs on."},
-      {"type": "example", "jp": "明日の予定は天気次第だ。", "en": "Tomorrow's plan depends on the weather."},
-      {"type": "example", "jp": "あとはあなた次第です。", "en": "The rest is up to you."},
-      {"type": "text", "text": "The same pattern also means \"according to\", and it can take に or で to modify a verb."},
-      {"type": "example", "jp": "値段は品物次第で違う。", "en": "The price differs according to the goods."},
-      {"type": "example", "jp": "身分次第に暮らす。", "en": "(He) lives according to his means."}
+    {"title": "As soon as", "train": "s1", "blocks": [
+      {"type": "text", "text": "The simplest use replaces **as soon as, immediately upon**."},
+      {"type": "text", "text": "分かる is become known (literally do understandable). Its **い-stem, 分かり**, + 次第 makes a compound noun: **the next thing in sequence after becoming known** is that I'll call. As soon as we know the situation, I'll call you."},
+      {"type": "train", "sentence": "s2"},
+      {"type": "text", "text": "Here there's a whole logical clause, 食事の用意が出来る, the meal preparations are done (literally come out), but it's **the stem of できる, 出来**, that attaches to 次第. The next thing in sequence after the preparations is: eat."}
     ]},
-    {"title": "Gradually: 次第に", "blocks": [
-      {"type": "text", "text": "A noun used as an adverb. 次第 on its own, with nothing modifying it, becomes \"step by step\"."},
-      {"type": "example", "jp": "空は次第に暗くなった。", "en": "The sky gradually grew dark."},
-      {"type": "text", "text": "Not every 次第 + に is that adverb. In 身分次第に暮らす above, the modifier is the whole 身分次第. And 手当たり次第 means \"whatever comes to hand\"."},
-      {"type": "example", "jp": "手当たり次第に本を読む。", "en": "(I) read whatever books come to hand."},
-      {"type": "keypoints", "items": ["The **い-stem** + 次第 = as soon as.", "**Noun** + 次第 = depends on, up to.", "**次第に** on its own = gradually."]}
+    {"title": "Depending on", "train": "s3", "blocks": [
+      {"type": "text", "text": "From the same logic comes what looks in English like a different idea: **depending on**. English: that depends on the weather. Japanese: that **follows directly from** the weather. A different way of putting it, **fundamentally the same thing**."},
+      {"type": "train", "sentence": "s4"},
+      {"type": "text", "text": "His answer follows directly from his mood: it depends on what mood he's in."},
+      {"type": "heading", "text": "手当たり次第"},
+      {"type": "text", "text": "A useful phrase: **手当たり次第**. 手, hand, + 当たり, touch or contact: **whatever comes to hand**."},
+      {"type": "train", "sentence": "s5"},
+      {"type": "text", "text": "Literally, reading a book follows directly from hand-touch of a book. It fits all kinds of sentences: I eat, read, **throw at the neighbors** whatever comes to hand. 当たり is the noun form (い-stem) of 当たる, touch."},
+      {"type": "heading", "text": "次第 on a person"},
+      {"type": "train", "sentence": "s6"},
+      {"type": "text", "text": "**次第 attaches straight to a person.** It follows directly from you: **it's up to you**, not anyone else, not me."},
+      {"type": "text", "text": "English wouldn't say depends on here, and **it all depends on you** needs a different construction in Japanese altogether."},
+      {"type": "text", "text": "**The English and Japanese meaning spectrums differ, but in Japanese it's the same idea every time**, not the random selection the dictionary suggests."}
+    ]},
+    {"title": "According to", "train": "s7", "blocks": [
+      {"type": "text", "text": "From here come meanings like **according to**: the price differs, **directly following the goods**."},
+      {"type": "text", "text": "When the goods are the same kind, as here, 品次第 means **the quality, the type of goods**, just as 天気次第 is the type of weather and 気分次第 the type of mood."},
+      {"type": "text", "text": "Here we could still say depends on the quality. But not here:"},
+      {"type": "train", "sentence": "s8"},
+      {"type": "text", "text": "Live **according to** one's station in life, one's means. English can't use depend here; **for Japanese it's exactly the same idea**. 身分 isn't quite translatable: one's position, status, and today often how much money one has."}
+    ]},
+    {"title": "A course of events", "train": "s9", "blocks": [
+      {"type": "text", "text": "Extended a little, 次第, next in sequence, can stand for **the whole sequence**: **a process, a set of circumstances, a course of events**."},
+      {"type": "text", "text": "それはこんな次第だった: it was this kind of situation, this sequence of events."}
+    ]},
+    {"title": "次第に", "train": "s10", "blocks": [
+      {"type": "text", "text": "The textbooks' grammar point **次第に** is just standard practice: **a noun used adverbially** to describe a verb. Doing something in a 次第 manner: **as a sequence of steps, gradually**."},
+      {"type": "train", "sentence": "s11"},
+      {"type": "text", "text": "Day by day, step by step. **It always implies a process over time**, bit by bit, in clear stages or not."},
+      {"type": "text", "text": "Being sold as a grammar point, it can confuse. **Not every 次第 followed by に is this one.** It means gradually **only when 次第 stands alone as an independent adverb**, not modified by another noun."},
+      {"type": "text", "text": "身分次第に暮らす **isn't** this. It's adverbial, but what describes 暮らす is the compound **身分次第**, not 次第 alone."},
+      {"type": "text", "text": "Through English glasses these uses look very different. **Seen as they are, 次第 works pretty much the same way all the time.**"},
+      {"type": "keypoints", "title": "Remember", "items": ["次第 is a noun: 次, next + 第, the ordinal. Next thing in sequence.", "It attaches to another noun, making a compound, like 腕時計.", "い-stem + 次第: as soon as. 分かり次第お電話します.", "Noun + 次第: follows directly from, depends on. 天気次第だ, 手当たり次第, あなた次第です (it's up to you).", "Also according to: 品次第で違う, 身分次第に暮らす.", "It can be a whole course of events: こんな次第だった.", "次第 alone as an adverb, 次第に: gradually. 夜は次第に長くなる."]}
     ]}
   ],
   "questions": [
-    {"id": 12, "type": "choice", "instruction": "What is the one idea behind 次第?", "prompt": "", "options": ["The next thing in the sequence", "A kind of weather", "A polite ending", "A question"], "answer": 0, "note": "次 is next and 第 marks an ordinal."},
-    {"id": 13, "type": "choice", "instruction": "Fill the gap", "prompt": "仕事が終わり＿＿＿、帰ります。", "options": ["ばかり", "ながら", "次第", "すぎ"], "answer": 2, "note": "い-stem + 次第 means as soon as.", "en": "I'll go home as soon as work finishes."},
-    {"id": 14, "type": "choice", "instruction": "Fill the gap", "prompt": "旅行に行くかどうかはお金＿＿＿だ。", "options": ["ばかり", "次第", "ながら", "ほど"], "answer": 1, "note": "Noun + 次第 means it depends on that noun.", "en": "Whether we go on the trip depends on money."},
-    {"id": 15, "type": "choice", "instruction": "Fill the gap", "prompt": "雨は次第に＿＿＿なった。", "options": ["強い", "強いに", "強く", "強さ"], "answer": 2, "note": "次第に modifies a verb, and 強く is the adverb form.", "en": "The rain gradually got stronger."},
-    {"id": 16, "type": "choice", "instruction": "Which part of the verb comes before 次第 in the \"as soon as\" use?", "prompt": "", "options": ["The い-stem", "The dictionary form", "The て-form", "The ない-form"], "answer": 0, "note": "The い-stem is a noun, so it can sit before 次第."},
-    {"id": 17, "type": "choice", "instruction": "Which one means \"depends on\"?", "prompt": "", "options": ["気持ち次第だ", "家に着き次第", "次第に暗い", "次第、行く"], "answer": 0, "note": "Noun + 次第: the result depends on the noun."},
-    {"id": 18, "type": "choice", "instruction": "What does 次第 mean here?", "prompt": "料金は人数次第で違う。", "options": ["According to the number of people", "As soon as the people come", "Gradually", "Next to the people"], "answer": 0, "note": "Noun + 次第 can mean \"according to\".", "en": "The fee differs according to the number of people."},
-    {"id": 19, "type": "choice", "instruction": "What does 次第 mean here?", "prompt": "それは先生次第です。", "options": ["It depends on the teacher", "As soon as the teacher comes", "Gradually the teacher", "Next to the teacher"], "answer": 0, "note": "Noun + 次第 means depends on.", "en": "That depends on the teacher."},
-    {"id": 20, "type": "choice", "instruction": "True or false?", "prompt": "天気次第 means \"depending on the weather\".", "options": ["True", "False"], "answer": 0, "note": "Noun + 次第: the result depends on the noun.", "en": "天気次第: depending on the weather."},
-    {"id": 21, "type": "choice", "instruction": "Which one means \"it is up to you\"?", "prompt": "", "options": ["あなた次第", "あなたに次第", "あなたが次第", "あなたの次第"], "answer": 0, "note": "Noun + 次第 with nothing between them.", "en": "次第に: gradually."},
-    {"id": 22, "type": "choice", "instruction": "Which sentence means \"It gradually got cold\"?", "prompt": "", "options": ["次第に寒くなった", "寒く次第なった", "寒い次第になった", "次第寒くなった"], "answer": 0, "note": "次第に is the adverb: step by step."},
-    {"id": 23, "type": "tap", "instruction": "Tap the word that means \"as soon as\"", "prompt": "", "options": ["料理が", "でき", "次第、", "食べましょう"], "answer": 2, "note": "い-stem でき + 次第.", "en": "Let's eat as soon as the food is ready."},
-    {"id": 24, "type": "tap", "instruction": "Tap the adverb that means \"gradually\"", "prompt": "", "options": ["冬に", "なって、", "次第に", "寒く", "なった"], "answer": 2, "note": "次第に on its own means step by step.", "en": "It became winter, and it gradually got cold."},
-    {"id": 25, "type": "tap", "instruction": "Tap the noun that decides the result", "prompt": "", "options": ["この", "旅行は", "天気", "次第だ"], "answer": 2, "note": "Noun + 次第: the plan depends on the weather.", "en": "This trip depends on the weather."},
-    {"id": 26, "type": "order", "instruction": "Build the sentence", "prompt": "I will call as soon as I get home.", "options": ["家に", "帰り次第、", "電話します"], "note": "い-stem 帰り + 次第.", "en": "I will call as soon as I get home."},
-    {"id": 27, "type": "order", "instruction": "Build the sentence", "prompt": "As soon as the rain stops, we'll go out.", "options": ["雨が", "やみ次第、", "出かけます"], "note": "い-stem やみ + 次第.", "en": "As soon as the rain stops, we'll go out."},
-    {"id": 28, "type": "order", "instruction": "Build the sentence", "prompt": "The air gradually became warm.", "options": ["空気が", "次第に", "暖かく", "なった"], "note": "次第に is an adverb that modifies なった.", "en": "The air gradually became warm."},
-    {"id": 29, "type": "order", "instruction": "Build the sentence", "prompt": "The rest depends on the teacher.", "options": ["あとは", "先生", "次第です"], "note": "Noun + 次第 means depends on.", "en": "The rest depends on the teacher."},
-    {"id": 30, "type": "choice", "instruction": "Which sentence means \"as soon as I get the money, I'll buy it\"?", "prompt": "", "options": ["お金が入る次第、買います", "お金が入って次第、買います", "お金が入らない次第、買います", "お金が入り次第、買います"], "answer": 3, "note": "い-stem 入り + 次第."},
-    {"id": 31, "type": "choice", "instruction": "What do 次 and 第 mean?", "prompt": "", "options": ["Next, and the mark of an ordinal", "Time, and place", "Tree, and book", "Polite, and plain"], "answer": 0, "note": "次 is next and 第 marks an ordinal."},
-    {"id": 32, "type": "choice", "instruction": "What does 手当たり次第 mean?", "prompt": "", "options": ["As soon as I hit it", "Whatever comes to hand", "It depends on my hand", "Gradually"], "answer": 1, "note": "次第 here means 'in the order it comes': whatever is at hand."},
-    {"id": 33, "type": "order", "instruction": "Build the sentence", "prompt": "I'll decide tomorrow according to the weather.", "options": ["明日は", "天気次第で", "決めます"], "note": "Noun + 次第 + で: according to the weather.", "en": "I'll decide tomorrow according to the weather."}
+    {"id": 12, "type": "choice", "instruction": "What is the one idea behind 次第?", "prompt": "", "options": ["The next thing in sequence", "A kind of weather", "A polite ending"], "answer": 0, "why": {"A kind of weather": "Weather was only one example: 天気次第.", "A polite ending": "次第 is a noun: 次, next + 第, the ordinal."}, "note": "Next in sequence, every time."},
+    {"id": 13, "type": "choice", "instruction": "Fill the gap", "prompt": "仕事が終わり＿＿＿、帰ります。", "options": ["ばかり", "ながら", "次第", "すぎ"], "answer": 2, "en": "I'll go home as soon as work is over.", "why": {"ばかり": "ばかり doesn't make as soon as here.", "ながら": "ながら is while: you can't go home while finishing.", "すぎ": "すぎ is too much."}, "note": "い-stem + 次第: as soon as."},
+    {"id": 14, "type": "choice", "instruction": "Fill the gap", "prompt": "旅行に行くかどうかはお金＿＿＿だ。", "options": ["ばかり", "次第", "ながら", "ほど"], "answer": 1, "en": "Whether we go on the trip depends on money.", "why": {"ばかり": "お金ばかりだ is it's all money.", "ながら": "ながら goes on a verb stem.", "ほど": "ほど is extent, not depends on."}, "note": "Follows directly from money."},
+    {"id": 15, "type": "choice", "instruction": "Fill the gap", "prompt": "雨は次第に＿＿＿なった。", "options": ["強い", "強いに", "強く", "強さ"], "answer": 2, "en": "The rain gradually got stronger.", "why": {"強い": "Before なる an adjective takes its く form.", "強いに": "Adjectives don't take に.", "強さ": "強さ is strength, a noun: 強さになった doesn't work."}, "note": "強くなる."},
+    {"id": 16, "type": "choice", "instruction": "Which part of the verb comes before 次第 for \"as soon as\"?", "prompt": "", "options": ["The い-stem", "The dictionary form", "The て-form", "The ない-form"], "answer": 0, "why": {"The dictionary form": "次第 makes a compound noun: it takes the い-stem, 分かり.", "The て-form": "It takes the い-stem: 分かり, 出来.", "The ない-form": "It takes the い-stem: 分かり, 出来."}, "note": "The noun form of the verb + 次第."},
+    {"id": 17, "type": "choice", "instruction": "Which one means \"depends on\"?", "prompt": "", "options": ["気持ち次第だ", "家に着き次第", "次第に暗くなる"], "answer": 0, "why": {"家に着き次第": "い-stem + 次第 is as soon as.", "次第に暗くなる": "次第に alone is gradually."}, "note": "Noun + 次第: follows directly from."},
+    {"id": 18, "type": "choice", "instruction": "What does 次第 mean here?", "prompt": "料金は人数次第で違う。", "options": ["According to the number of people", "As soon as the people come", "Gradually"], "answer": 0, "en": "The fee differs according to the number of people.", "why": {"As soon as the people come": "As soon as needs a verb's い-stem; 人数 is a noun.", "Gradually": "Gradually is 次第 on its own, not 人数次第."}, "note": "Following the number of people."},
+    {"id": 19, "type": "choice", "instruction": "What does 次第 mean here?", "prompt": "それは先生次第です。", "options": ["It's up to the teacher", "As soon as the teacher comes", "Gradually, the teacher"], "answer": 0, "en": "That's up to the teacher.", "why": {"As soon as the teacher comes": "There's no verb: 次第 is on a person.", "Gradually, the teacher": "Gradually is 次第に alone."}, "note": "It follows directly from the teacher."},
+    {"id": 20, "type": "choice", "instruction": "True or false?", "prompt": "In 天気次第, the result follows directly from the weather.", "options": ["True", "False"], "answer": 0, "en": "天気次第: depending on the weather.", "why": {"False": "That's exactly the Japanese idea: depends on = follows directly from."}, "note": "Next in sequence after the weather."},
+    {"id": 21, "type": "choice", "instruction": "Which one means \"it's up to you\"?", "prompt": "", "options": ["あなた次第", "あなたに次第", "あなたが次第", "あなたの次第"], "answer": 0, "why": {"あなたに次第": "次第 attaches straight to the person: no particle.", "あなたが次第": "次第 attaches straight to the person: no particle.", "あなたの次第": "次第 attaches straight to the person: no particle."}, "note": "A compound: あなた次第."},
+    {"id": 22, "type": "choice", "instruction": "Which sentence means \"It gradually got cold\"?", "prompt": "", "options": ["次第に寒くなった", "寒く次第なった", "寒い次第になった"], "answer": 0, "why": {"寒く次第なった": "Gradually is 次第に, before the verb it describes.", "寒い次第になった": "Gradually is 次第 alone + に, describing なった."}, "note": "次第に: in a step-by-step manner."},
+    {"id": 23, "type": "tap", "instruction": "Tap the word that means \"as soon as\"", "options": ["料理が", "でき", "次第、", "食べましょう"], "answer": 2, "en": "Let's eat as soon as the food is ready.", "note": "でき (い-stem) + 次第."},
+    {"id": 24, "type": "tap", "instruction": "Tap the adverb that means \"gradually\"", "options": ["冬に", "なって、", "次第に", "寒く", "なった"], "answer": 2, "en": "Winter came, and it gradually got cold.", "note": "次第 alone, used adverbially."},
+    {"id": 25, "type": "tap", "instruction": "Tap the noun the result follows from", "options": ["この", "旅行は", "天気", "次第だ"], "answer": 2, "en": "This trip depends on the weather.", "note": "天気次第: follows directly from the weather."},
+    {"id": 26, "type": "order", "instruction": "Build the sentence", "prompt": "I'll call as soon as I get home.", "options": ["家に", "帰り次第、", "電話します"], "en": "I'll call as soon as I get home.", "note": "帰り (い-stem) + 次第."},
+    {"id": 27, "type": "order", "instruction": "Build the sentence", "prompt": "As soon as the rain stops, we'll go out.", "options": ["雨が", "やみ次第、", "出かけます"], "en": "As soon as the rain stops, we'll go out.", "note": "やみ (い-stem of やむ) + 次第."},
+    {"id": 28, "type": "order", "instruction": "Build the sentence", "prompt": "The air gradually grew warm.", "options": ["空気が", "次第に", "暖かく", "なった"], "en": "The air gradually grew warm.", "note": "次第に describes なった.", "alt": [["次第に", "空気が", "暖かく", "なった"]]},
+    {"id": 29, "type": "order", "instruction": "Build the sentence", "prompt": "The rest is up to the teacher.", "options": ["あとは", "先生", "次第です"], "en": "The rest is up to the teacher.", "note": "次第 on a person."},
+    {"id": 30, "type": "choice", "instruction": "Which one means \"as soon as the money comes in, I'll buy it\"?", "prompt": "", "options": ["お金が入る次第、買います", "お金が入って次第、買います", "お金が入り次第、買います"], "answer": 2, "why": {"お金が入る次第、買います": "As soon as takes the い-stem: 入り.", "お金が入って次第、買います": "As soon as takes the い-stem, not the て-form."}, "note": "入り + 次第."},
+    {"id": 31, "type": "choice", "instruction": "What do 次 and 第 mean?", "prompt": "", "options": ["Next, and the ordinal", "Time, and place", "Polite, and plain"], "answer": 0, "why": {"Time, and place": "次 is next; 第 is the ordinal, as in 第三話.", "Polite, and plain": "次 is next; 第 is the ordinal, as in 第三話."}, "note": "Next thing in sequence."},
+    {"id": 32, "type": "choice", "instruction": "What does 手当たり次第 mean?", "prompt": "", "options": ["As soon as I touch it", "Whatever comes to hand", "Gradually"], "answer": 1, "why": {"As soon as I touch it": "手当たり is a noun here, and the phrase is fixed: whatever follows from hand-touch.", "Gradually": "Gradually is 次第 alone, 次第に."}, "note": "Hand-touch + 次第."},
+    {"id": 33, "type": "order", "instruction": "Build the sentence", "prompt": "I'll decide tomorrow according to the weather.", "options": ["明日は", "天気次第で", "決めます"], "en": "I'll decide tomorrow according to the weather.", "note": "Following the weather.", "alt": [["天気次第で", "明日は", "決めます"]]},
+    {"id": 34, "type": "train", "instruction": "Build the train: I'll call you as soon as I know.", "sentence": "s1", "distractors": [{"role": "white", "text": "分かる次第"}], "note": "い-stem + 次第: 分かり次第."},
+    {"id": 35, "type": "train", "instruction": "Build the train: That depends on the weather.", "sentence": "s3", "distractors": [{"role": "b", "text": "天気次第に", "engine": "copula"}], "note": "Noun + 次第 + だ."},
+    {"id": 36, "type": "train", "instruction": "Build the train: I read whatever book comes to hand.", "sentence": "s5", "distractors": [{"role": "white", "text": "手当たる次第"}], "note": "当たり, the い-stem, + 次第."},
+    {"id": 37, "type": "train", "instruction": "Build the train: The price differs according to the goods.", "sentence": "s7", "distractors": [{"role": "white", "text": "品", "particle": "が"}], "note": "品次第で: following the goods."},
+    {"id": 38, "type": "train", "instruction": "Build the train: The Cheshire Cat gradually vanished.", "sentence": "s10", "distractors": [{"role": "white", "text": "次第", "particle": "で"}], "note": "次第 alone + に: gradually."},
+    {"id": 39, "type": "train", "instruction": "Build the train: It's up to you.", "sentence": "s6", "distractors": [{"role": "white", "text": "あなた", "particle": "に"}], "note": "次第 attaches straight to the person."},
+    {"id": 40, "type": "gap", "instruction": "As soon as I know:", "sentence": "s1", "blank": {"segment": 1, "part": "text"}, "options": ["分かり次第", "分かる次第"], "answer": 0, "why": {"分かる次第": "As soon as takes the い-stem: 分かり."}, "note": "A compound noun."},
+    {"id": 41, "type": "gap", "instruction": "As soon as the meal is ready:", "sentence": "s2", "blank": {"segment": 1, "part": "end", "chars": 3}, "options": ["来次第", "来る次第"], "answer": 0, "why": {"来る次第": "It's the stem of できる, 出来, that attaches."}, "note": "出来次第."},
+    {"id": 42, "type": "gap", "instruction": "That depends on the weather.", "sentence": "s3", "blank": {"segment": 1, "part": "end", "chars": 1}, "options": ["だ", "に"], "answer": 0, "why": {"に": "に would make it an adverb with no verb to describe: the copula ends the sentence."}, "note": "天気次第だ."},
+    {"id": 43, "type": "gap", "instruction": "Nights grow longer, step by step.", "sentence": "s11", "blank": {"segment": 1, "part": "text"}, "options": ["次第に", "次第で"], "answer": 0, "why": {"次第で": "Gradually is 次第 used as an adverb: 次第に."}, "note": "次第 alone, adverbial."},
+    {"id": 44, "type": "unmask", "instruction": "A shop assistant on the phone says:", "sentence": "s1", "options": ["The shop assistant", "The customer"], "answer": 0, "why": {"The customer": "お電話します is humble: the assistant does the calling."}, "note": "(∅が) 分かり次第お電話します."},
+    {"id": 45, "type": "unmask", "instruction": "Asked how you choose your books, you say:", "sentence": "s5", "options": ["I, the speaker", "The book"], "answer": 0, "why": {"The book": "The book is marked by を: it's what's read."}, "note": "(∅が) 手当たり次第本を読む."},
+    {"id": 46, "type": "choice", "instruction": "Which one is NOT the \"gradually\" 次第に?", "prompt": "", "options": ["お金次第に暮らす", "次第に暗くなった"], "answer": 0, "en": "Live according to one's money / It gradually got dark.", "why": {"次第に暗くなった": "Here 次第 stands alone: gradually."}, "note": "お金次第 is a compound: according to money."},
+    {"id": 47, "type": "choice", "instruction": "What does 次第 mean here?", "prompt": "それはこういう次第です。", "options": ["A course of events", "As soon as", "Gradually"], "answer": 0, "en": "That's how things went.", "why": {"As soon as": "There's no verb stem before it.", "Gradually": "Gradually needs 次第 alone + に."}, "note": "The whole sequence."},
+    {"id": 48, "type": "choice", "instruction": "What does 第 do in 第五話?", "prompt": "", "options": ["Makes it an ordinal: the fifth", "Counts the stories", "Means next"], "answer": 0, "en": "the fifth episode", "why": {"Counts the stories": "話 is the counter.", "Means next": "Next is 次."}, "note": "第 goes before the number."}
   ]
 }

@@ -1,65 +1,94 @@
 {
   "id": 870,
-  "format": 1,
+  "format": 2,
   "number": "87",
   "kind": "lesson",
   "jlpt": 4,
-  "title": "しか: the inverted selection",
-  "summary": "しか picks a noun and then makes everything else the subject, which is why the verb must be negative.",
+  "title": "Japanese Structure Inverted: the Strange Life of しか",
+  "summary": "The particle しか does two things. Like か, it knocks out が, which is still logically there. And it inverts the selection, as in Photoshop: が selects a noun as the A-car; しか selects it and inverts, so everything other than that noun is the A-car. さくらしかいない: everyone other than Sakura is not here. 奈良なら鹿しか叱られない: in the case of Nara, everything other than the deer is not scolded. It's a smart invert: it selects for relevance (no other people, not no trees). With a が subject, しか marks the counter, which works as an adverb: タオルが一枚しかありません, towels, all but one, don't exist. Colloquially, しかない goes after a verb: 逃げるしかない, every course of action other than running doesn't exist: we've got to run.",
   "video": "https://www.youtube.com/watch?v=iEnUH0L6VYs",
+  "source": "87-japanese-structure-inverted-strange-life-of-しか.md",
   "related": [488],
+  "readings": {"奈良": "{奈|な}{良|ら}", "鹿": "{鹿|しか}", "叱られない": "{叱|しか}られない", "泥棒": "{泥|どろ}{棒|ぼう}", "一枚": "{一|いち}{枚|まい}", "二枚": "{二|に}{枚|まい}", "逃げる": "{逃|に}げる"},
   "sentences": {
-    "s1": {"segments": [{"role": "a", "text": "私しか", "label": "everyone but me"}, {"role": "b", "text": "いない", "engine": "adjective"}], "jp": "私しかいない。", "caption": "Nobody other than me is here."},
-    "s2": {"segments": [{"role": "a", "text": "コップ", "particle": "が"}, {"role": "whiteEngine", "text": "一つしか", "label": "every amount but one"}, {"role": "b", "text": "ない", "engine": "adjective"}], "jp": "コップが一つしかない。", "caption": "The subject stays; the counter is flipped."}
+    "s1": {"segments": [{"role": "a", "text": "さくら", "particle": "しか"}, {"role": "b", "text": "いない", "engine": "adjective"}], "gloss": "All-but-Sakura is-not-here.", "en": "There's nobody here but Sakura."},
+    "s2": {"segments": [{"role": "white", "text": "奈良", "particle": "なら"}, {"role": "a", "text": "鹿", "particle": "しか"}, {"role": "b", "text": "叱られない", "engine": "adjective"}], "gloss": "If-it's-Nara, all-but-the-deer aren't-scolded.", "en": "In Nara, only the deer get scolded."},
+    "s3": {"segments": [{"role": "a", "text": "タオル", "particle": "が"}, {"role": "white", "text": "一枚", "particle": "しか"}, {"role": "b", "text": "ありません", "engine": "verb"}], "gloss": "Towel-が all-but-one-flat-thing-ly doesn't-exist.", "en": "There's only one towel."},
+    "s4": {"segments": [{"role": "a", "text": "泥棒", "particle": "が"}, {"role": "white", "text": "三人"}, {"role": "b", "text": "いる", "engine": "verb"}], "gloss": "Robber-が three-person-ly exists.", "en": "There are three robbers."},
+    "s5": {"segments": [{"role": "a", "text": "タオル", "particle": "が"}, {"role": "white", "text": "一枚"}, {"role": "b", "text": "ある", "engine": "verb"}], "gloss": "Towel-が one-flat-thing-ly exists.", "en": "There's one towel."},
+    "s6": {"segments": [{"role": "a", "text": "この古い車", "particle": "しか"}, {"role": "b", "text": "ない", "engine": "adjective"}], "gloss": "All-but-this-old-car doesn't-exist.", "en": "There's only this old car."},
+    "s7": {"segments": [{"role": "a", "text": "逃げる", "particle": "しか"}, {"role": "b", "text": "ない", "engine": "adjective"}], "gloss": "All-but-run doesn't-exist.", "en": "We've got to run!"}
   },
   "pages": [
-    {"title": "Introduction", "blocks": [
-      {"type": "text", "text": "**しか** looks like a simple \"only\", but its structure is unusual. Think of the invert button in a photo editor: you select an object, press invert, and now everything except it is selected. That is what しか does with the **main carriage**."},
-      {"type": "train", "sentence": "s1"},
-      {"type": "text", "text": "The main carriage is not 私 but \"everyone except me\", and the engine says that group is **not** here. That is why しか always needs a negative engine. Like か, しか pushes out が (we never say がしか). It also selects for relevance: it means \"no other people\", not \"no trees or birds either\". For the difference from だけ, see lesson 33."}
+    {"title": "Deer and しか", "train": "s2", "blocks": [
+      {"type": "text", "text": "鹿, **しか**, means deer. But there's another しか: **a particle**, with an unusual effect on the structure of the sentence."},
+      {"type": "text", "text": "A charming word play: **ならならしかしかしかられない**. Nara, in Kansai, is famous for its deer. In natural English: **in Nara, only the deer get scolded**."},
+      {"type": "text", "text": "Strictly, 奈良なら isn't in Nara: it's **if it's Nara**, more naturally **in the case of Nara**. But the rest?"},
+      {"type": "text", "text": "**What is the A-car here? Is there a zero, or no A-car at all?** It looks hard partly because of しか's effect, and partly because the receptive helper (叱られる) is in it."}
     ]},
-    {"title": "Keeping other particles", "blocks": [
-      {"type": "text", "text": "しか replaces が and を, but every other particle stays, and しか goes right after it."},
-      {"type": "example", "jp": "このパンは駅の店でしか買えない。", "en": "You can only buy this bread at the shop in the station."}
-    ]},
-    {"title": "With a counter", "blocks": [
-      {"type": "text", "text": "A counter works as an adverb. When しか marks it, it flips the amount, not the subject."},
-      {"type": "example", "jp": "コップが一つしかない。", "en": "There is only one glass."},
+    {"title": "しか", "train": "s1", "blocks": [
+      {"type": "text", "text": "Start simple. In English: there's nobody here but Sakura. **しか does two things.**"},
+      {"type": "text", "text": "**First, it knocks out が, just like か.** With か we never say がか or かが: か displaces が, **but が is still logically there**. しか does the same."},
+      {"type": "text", "text": "**Second, something more unusual.** In Photoshop you can **invert a selection**: select an object, invert, and everything **outside** it is selected. The object is the only thing not selected."},
+      {"type": "text", "text": "**That's exactly what しか does.** が selects a noun and marks it as the A-car. **しか selects the noun, inverts the selection, and marks that as the A-car.** Everything other than that noun is now the A-car."},
+      {"type": "text", "text": "So さくらしかいない literally means **everyone other than Sakura is not here**. The engine is negative: everything else **isn't**."},
       {"type": "train", "sentence": "s2"},
-      {"type": "text", "text": "The subject (コップ) stays; しか takes \"one\" and inverts it to \"every amount but one\", and those do not exist."}
+      {"type": "text", "text": "The same thing: in the case of Nara, **everything other than the deer** is not scolded. Select the deer, invert, and that's the A-car of **not scolded**."},
+      {"type": "text", "text": "There's also **an implicit relevance clause**. さくらしかいない doesn't mean nothing but Sakura: no trees, no bushes, no flying saucers. **It means nobody but Sakura.** いない helps, but it also doesn't mean no rabbits, no birds, no capybaras."},
+      {"type": "text", "text": "**しか inverts, but it's a smart invert: it selects for relevance.**"}
     ]},
-    {"title": "Casual: Verb + しかない", "blocks": [
-      {"type": "text", "text": "In speech しか can follow a whole action: \"every other course of action does not exist\", i.e. \"there is nothing for it but to ...\"."},
-      {"type": "example", "jp": "もう寝るしかない。", "en": "I have no choice but to go to bed."}
+    {"title": "しか with a が subject", "train": "s3", "blocks": [
+      {"type": "text", "text": "Some しか sentences **do** have a が subject. In English: there's only one towel."},
+      {"type": "text", "text": "**The が subject is towel, or towels**: Japanese makes no difference. And, as in lesson 71, **a counter here works as an adverb**: it tells us more about the engine."},
+      {"type": "train", "sentence": "s4"},
+      {"type": "text", "text": "Robbers exist **three-person-ly**."},
+      {"type": "train", "sentence": "s5"},
+      {"type": "text", "text": "Towel exists **one-flat-thing-ly**; タオルが二枚ある, two-flat-thing-ly."},
+      {"type": "text", "text": "In タオルが一枚しかありません **the subject is towels**, and **しか marks the counter 一枚**. We select one towel, then invert: **every towel but that one**. Not every flat thing: the subject is already towel."},
+      {"type": "text", "text": "So: **towels, everything but one, don't exist**. In English: there's only one towel. That's the **inverse-selection structure** of a しか sentence."}
     ]},
-    {"title": "A tongue twister", "blocks": [
-      {"type": "text", "text": "This famous line plays with しか and the receptive (lesson 13) of 叱る, \"to scold\". The pun is that 鹿 (deer) and しか sound alike."},
-      {"type": "example", "jp": "奈良なら鹿しか叱られない。", "en": "In Nara, only the deer don't get scolded. (a pun on 鹿 and しか)"},
-      {"type": "keypoints", "items": ["**しか** selects a noun, then flips it: everything else is the main carriage.", "The engine is always negative.", "しか replaces が and を, but keeps other particles (駅でしか)."]}
+    {"title": "しかない (colloquial)", "train": "s6", "blocks": [
+      {"type": "text", "text": "One more use, **more colloquial: しかない**."},
+      {"type": "text", "text": "An ordinary one first: there's only this old car. Select the car, invert: **all cars other than this old car don't exist**."},
+      {"type": "train", "sentence": "s7"},
+      {"type": "text", "text": "But we can also put しかない **after a logical clause**, or a verb standing in for one. **Strictly it isn't grammatical**, but colloquially it often happens."},
+      {"type": "text", "text": "In anime: 逃げるしかない! We've gotta run! Literally, しか selects 逃げる and inverts: **everything other than run**. Smart selection again: **every course of action other than running doesn't exist**."},
+      {"type": "text", "text": "Of course other courses exist, but not as far as we're concerned: **there's nothing for it but to run**. English says it's run or nothing, **ungrammatical for the same reason**: run isn't a noun. But when that thing's coming after you, who cares about grammar?"},
+      {"type": "keypoints", "title": "Remember", "items": ["しか knocks out が, like か: never がしか. が is still logically there.", "しか inverts the selection: everything other than the noun is the A-car. さくらしかいない: everyone but Sakura isn't here.", "It's a smart invert: it selects what's relevant (people, not trees).", "With a が subject, しか marks the counter: タオルが一枚しかありません.", "Colloquially, verb + しかない: 逃げるしかない, nothing for it but to run."]}
     ]}
   ],
   "questions": [
-    {"id": 12, "type": "choice", "instruction": "What must the engine of a しか sentence be?", "prompt": "", "options": ["Always negative", "Always positive", "Always past", "Always a question"], "answer": 0, "note": "しか flips the main carriage, so the engine says that group is not here."},
-    {"id": 13, "type": "choice", "instruction": "Fill the gap", "prompt": "かばんに千円＿＿ない。", "options": ["だけ", "しか", "まで", "から"], "answer": 1, "note": "しか needs a negative engine: ない.", "en": "I have only 1000 yen in my bag."},
-    {"id": 14, "type": "choice", "instruction": "Fill the gap", "prompt": "箱にりんごが二つ＿＿ない。", "options": ["だけ", "まで", "しか", "から"], "answer": 2, "note": "A counter marked by しか flips the amount.", "en": "There are only two apples in the box."},
-    {"id": 15, "type": "choice", "instruction": "What does the main carriage stand for?", "prompt": "彼しかいない。", "options": ["Everyone except him", "Only him", "Him and others", "Nobody"], "answer": 0, "note": "しか inverts: everyone except him is not here.", "en": "Nobody but him is here."},
-    {"id": 16, "type": "choice", "instruction": "True or false?", "prompt": "We say がしか.", "options": ["True", "False"], "answer": 1, "note": "Like か, しか pushes out が."},
-    {"id": 17, "type": "choice", "instruction": "What does the sentence say?", "prompt": "山田さんしかいない。", "options": ["Only Yamada is here", "Yamada is not here", "Everyone is here", "Yamada is a student"], "answer": 0, "note": "Everyone except Yamada does not exist.", "en": "Only Yamada is here."},
-    {"id": 18, "type": "choice", "instruction": "Which sentence means \"I have only one pen\"?", "prompt": "", "options": ["ペンが一本だけない", "ペンが一本しかない", "ペンが一本もある", "ペンがしか一本ない"], "answer": 1, "note": "A counter + しか + a negative engine."},
-    {"id": 19, "type": "choice", "instruction": "Which two particles does しか usually take the place of?", "prompt": "", "options": ["が and を", "で and に", "と and へ", "は and も"], "answer": 0, "note": "しか replaces が and を but keeps other particles."},
-    {"id": 20, "type": "choice", "instruction": "Which one means \"I can buy it only at the station\"?", "prompt": "", "options": ["駅でしか買う", "駅しかで買えない", "駅でしか買えない", "駅がしか買えない"], "answer": 2, "note": "で is kept, and しか goes after it with a negative engine."},
-    {"id": 21, "type": "choice", "instruction": "What does しか flip?", "prompt": "りんごが三つしかない。", "options": ["The amount (three)", "The subject (apples)", "The verb", "The particle"], "answer": 0, "note": "しか takes \"three\" and inverts it to every other amount, which do not exist.", "en": "There are only three apples."},
-    {"id": 22, "type": "choice", "instruction": "Fill the gap", "prompt": "もう帰る＿＿＿ない。", "options": ["ばかり", "ほど", "しか", "だけ"], "answer": 2, "note": "Verb + しかない: nothing for it but to.", "en": "There is nothing for it but to go home."},
-    {"id": 23, "type": "choice", "instruction": "What does the sentence mean?", "prompt": "やるしかない。", "options": ["I have no choice but to do it", "I will not do it", "Let's not do it", "I did it"], "answer": 0, "note": "Every other course of action does not exist.", "en": "There is nothing to do but do it."},
-    {"id": 24, "type": "choice", "instruction": "Does the sentence say the desks and chairs are absent?", "prompt": "教室には先生しかいなかった。", "options": ["No: it means no other people", "Yes, nothing else was there", "Yes, but only desks", "It does not say anything"], "answer": 0, "note": "しか selects for relevance: other people, not furniture.", "en": "There was only the teacher in the classroom."},
-    {"id": 25, "type": "tap", "instruction": "Tap the noun that しか selects", "prompt": "", "options": ["彼女は", "野菜", "しか", "食べない"], "answer": 1, "note": "野菜 is taken, and everything else is flipped.", "en": "She eats only vegetables."},
-    {"id": 26, "type": "tap", "instruction": "Tap the counter that しか flips", "prompt": "", "options": ["昨日は", "三時間", "しか", "寝なかった"], "answer": 1, "note": "三時間 is flipped: every other amount did not happen.", "en": "Yesterday I slept only three hours."},
-    {"id": 27, "type": "tap", "instruction": "Tap the negative engine", "prompt": "", "options": ["時間が", "五分", "しか", "ない"], "answer": 3, "note": "しか always needs a negative engine.", "en": "I have only five minutes."},
-    {"id": 28, "type": "order", "instruction": "Build the sentence", "prompt": "I have only one friend.", "options": ["友だちが", "一人", "しか", "いない"], "note": "A counter + しか + a negative engine.", "en": "I have only one friend."},
-    {"id": 29, "type": "order", "instruction": "Build the sentence", "prompt": "There is only one bank near the station.", "options": ["駅の近くには", "銀行が", "一つしか", "ない"], "note": "The counter 一つ is marked by しか.", "en": "There is only one bank near the station."},
-    {"id": 30, "type": "order", "instruction": "Build the sentence", "prompt": "I have no choice but to wait here.", "options": ["ここで", "待つ", "しか", "ない"], "note": "Verb + しかない.", "en": "I have no choice but to wait here."},
-    {"id": 31, "type": "choice", "instruction": "Which sentence is correct?", "prompt": "", "options": ["先生しか来なかった", "先生がしか来なかった", "先生しかが来なかった", "先生しか来た"], "answer": 0, "note": "しか pushes out が and needs a negative engine."},
-    {"id": 32, "type": "choice", "instruction": "What does the sentence mean?", "prompt": "ここは日本語しか話せない。", "options": ["Only Japanese can be spoken here", "No Japanese is spoken here", "Japanese is not here", "Everything but Japanese is fine"], "answer": 0, "note": "しか keeps the selected noun and negates the rest.", "en": "You can speak only Japanese here."},
-    {"id": 33, "type": "choice", "instruction": "How does しか differ from だけ?", "prompt": "", "options": ["しか needs a negative engine; だけ does not", "だけ needs a negative engine; しか does not", "They are identical", "しか is only for people"], "answer": 0, "note": "しか flips the selection, so its engine is negative."}
+    {"id": 12, "type": "choice", "instruction": "What kind of engine does a しか sentence have?", "prompt": "", "options": ["A negative one", "A positive one", "A question"], "answer": 0, "why": {"A positive one": "Everything other than X is not: the engine is negative.", "A question": "しか isn't a question word: everything else is not."}, "note": "Everything else non-exists."},
+    {"id": 13, "type": "choice", "instruction": "Fill the gap", "prompt": "かばんに千円＿＿ない。", "options": ["が", "しか", "まで", "から"], "answer": 1, "en": "There's only 1,000 yen in my bag.", "why": {"が": "千円がない says there's no 1,000 yen.", "まで": "まで is up to, not only.", "から": "から is from."}, "note": "All but 1,000 yen doesn't exist."},
+    {"id": 14, "type": "choice", "instruction": "Fill the gap", "prompt": "箱にりんごが二つ＿＿ない。", "options": ["も", "まで", "しか", "から"], "answer": 2, "en": "There are only two apples in the box.", "why": {"も": "二つもない is not even two.", "まで": "まで is up to.", "から": "から is from."}, "note": "しか marks the counter."},
+    {"id": 15, "type": "choice", "instruction": "What does the A-car stand for?", "prompt": "彼しかいない。", "options": ["Everyone except him", "Him", "Nobody"], "answer": 0, "en": "There's nobody here but him.", "why": {"Him": "しか inverts: the A-car is everyone other than him.", "Nobody": "The A-car is everyone but him, and they're not here."}, "note": "Select him, invert."},
+    {"id": 16, "type": "choice", "instruction": "True or false?", "prompt": "We say がしか.", "options": ["True", "False"], "answer": 1, "en": "がしか?", "why": {"True": "Like か, しか displaces が."}, "note": "が is still logically there."},
+    {"id": 17, "type": "choice", "instruction": "What does the sentence say?", "prompt": "山田さんしかいない。", "options": ["Nobody but Yamada is here", "Yamada isn't here", "Everyone is here"], "answer": 0, "en": "Nobody but Yamada is here.", "why": {"Yamada isn't here": "That would be 山田さんがいない. しか inverts.", "Everyone is here": "Everyone other than Yamada is not here."}, "note": "Everyone other than Yamada is not here."},
+    {"id": 18, "type": "choice", "instruction": "Which one means \"I have only one pen\"?", "prompt": "", "options": ["ペンが一本もない", "ペンが一本しかない", "ペンがしか一本ない"], "answer": 1, "why": {"ペンが一本もない": "That's not even one pen.", "ペンがしか一本ない": "しか marks the counter, and never follows が."}, "note": "しか on the counter."},
+    {"id": 21, "type": "choice", "instruction": "What does しか invert here?", "prompt": "りんごが三つしかない。", "options": ["The amount (three)", "The subject (apples)"], "answer": 0, "en": "There are only three apples.", "why": {"The subject (apples)": "Apples is the が subject; しか marks the counter: all but three."}, "note": "Apples, all but three, don't exist."},
+    {"id": 22, "type": "choice", "instruction": "Fill the gap", "prompt": "もう帰る＿＿＿ない。", "options": ["ばかり", "ほど", "しか"], "answer": 2, "en": "There's nothing for it but to go home.", "why": {"ばかり": "ばかりない isn't a phrase.", "ほど": "ほどない means not much (time) left."}, "note": "Colloquial verb + しかない."},
+    {"id": 23, "type": "choice", "instruction": "What does the sentence mean?", "prompt": "やるしかない。", "options": ["There's nothing for it but to do it", "I won't do it", "Let's not do it"], "answer": 0, "en": "There's nothing for it but to do it.", "why": {"I won't do it": "Every course but doing it doesn't exist: so do it.", "Let's not do it": "しか inverts: everything other than doing it is out."}, "note": "Every other course of action doesn't exist."},
+    {"id": 24, "type": "choice", "instruction": "Does it say the desks and chairs were absent?", "prompt": "教室には先生しかいなかった。", "options": ["No: it means no other people", "Yes: nothing else was there"], "answer": 0, "en": "There was only the teacher in the classroom.", "why": {"Yes: nothing else was there": "しか is a smart invert: it selects for relevance."}, "note": "Nobody but the teacher."},
+    {"id": 25, "type": "tap", "instruction": "Tap the noun that しか selects", "options": ["彼女は", "野菜", "しか", "食べない"], "answer": 1, "en": "She eats nothing but vegetables.", "note": "Select vegetables, invert."},
+    {"id": 26, "type": "tap", "instruction": "Tap the counter that しか inverts", "options": ["昨日は", "三時間", "しか", "寝なかった"], "answer": 1, "en": "Yesterday I slept only three hours.", "note": "The counter works as an adverb."},
+    {"id": 27, "type": "tap", "instruction": "Tap the negative engine", "options": ["時間が", "五分", "しか", "ない"], "answer": 3, "en": "I have only five minutes.", "note": "Time, all but five minutes, doesn't exist."},
+    {"id": 28, "type": "order", "instruction": "Build the sentence", "prompt": "I have only one friend.", "options": ["友だちが", "一人", "しか", "いない"], "en": "I have only one friend.", "note": "しか on the counter."},
+    {"id": 29, "type": "order", "instruction": "Build the sentence", "prompt": "There's only one bank near the station.", "options": ["駅の近くには", "銀行が", "一つしか", "ない"], "en": "There's only one bank near the station.", "note": "Banks, all but one, don't exist."},
+    {"id": 30, "type": "order", "instruction": "Build the sentence", "prompt": "There's nothing for it but to wait here.", "options": ["ここで", "待つ", "しか", "ない"], "en": "There's nothing for it but to wait here.", "note": "Colloquial しかない."},
+    {"id": 31, "type": "choice", "instruction": "Which sentence is correct?", "prompt": "", "options": ["先生しか来なかった", "先生がしか来なかった", "先生しか来た"], "answer": 0, "why": {"先生がしか来なかった": "しか displaces が.", "先生しか来た": "Everyone but the teacher didn't come: the engine is negative."}, "note": "Nobody but the teacher came."},
+    {"id": 34, "type": "train", "instruction": "Build the train: There's nobody here but Sakura.", "sentence": "s1", "distractors": [{"role": "a", "text": "さくら", "particle": "が"}], "note": "しか, not が: invert the selection."},
+    {"id": 35, "type": "train", "instruction": "Build the train: In Nara, only the deer get scolded.", "sentence": "s2", "distractors": [{"role": "b", "text": "叱られる", "engine": "verb"}], "note": "Everything other than the deer is not scolded."},
+    {"id": 36, "type": "train", "instruction": "Build the train: There's only one towel.", "sentence": "s3", "distractors": [{"role": "white", "text": "一枚", "particle": "が"}], "note": "しか marks the counter."},
+    {"id": 37, "type": "train", "instruction": "Build the train: There's only this old car.", "sentence": "s6", "distractors": [{"role": "b", "text": "ある", "engine": "verb"}], "note": "All other cars don't exist."},
+    {"id": 38, "type": "train", "instruction": "Build the train: We've got to run!", "sentence": "s7", "distractors": [{"role": "a", "text": "逃げる", "particle": "が"}], "note": "Colloquial: verb + しかない."},
+    {"id": 39, "type": "train", "instruction": "Build the train: There are three robbers.", "sentence": "s4", "distractors": [{"role": "white", "text": "三人", "particle": "が"}], "note": "The counter is an adverb: no particle."},
+    {"id": 40, "type": "gap", "instruction": "There's nobody here but Sakura.", "sentence": "s1", "blank": {"segment": 0, "part": "particle"}, "options": ["しか", "が"], "answer": 0, "why": {"が": "さくらがいない says Sakura isn't here."}, "note": "Invert the selection."},
+    {"id": 41, "type": "gap", "instruction": "In Nara, only the deer get scolded.", "sentence": "s2", "blank": {"segment": 1, "part": "particle"}, "options": ["しか", "が"], "answer": 0, "why": {"が": "鹿が叱られない says the deer don't get scolded."}, "note": "Everything but the deer isn't scolded."},
+    {"id": 42, "type": "gap", "instruction": "There's only one towel.", "sentence": "s3", "blank": {"segment": 1, "part": "particle"}, "options": ["しか", "も"], "answer": 0, "why": {"も": "一枚もありません is not even one towel."}, "note": "All towels but one don't exist."},
+    {"id": 43, "type": "gap", "instruction": "There's only this old car.", "sentence": "s6", "blank": {"segment": 0, "part": "particle"}, "options": ["しか", "が"], "answer": 0, "why": {"が": "この古い車がない says this old car isn't here."}, "note": "Select, invert."},
+    {"id": 44, "type": "choice", "instruction": "In タオルが一枚しかない, what's the が subject?", "prompt": "", "options": ["Towels", "Flat things", "One"], "answer": 0, "en": "There's only one towel.", "why": {"Flat things": "が already marks towel: we invert to all towels but one, not all flat things.", "One": "一枚 is the counter, working as an adverb."}, "note": "しか inverts the counter, among towels."},
+    {"id": 45, "type": "choice", "instruction": "Which particle does しか knock out, just as か does?", "prompt": "", "options": ["が", "の", "と"], "answer": 0, "why": {"の": "It's が that しか displaces.", "と": "It's が that しか displaces."}, "note": "Never がしか: が is still logically there."},
+    {"id": 46, "type": "choice", "instruction": "Is verb + しかない strictly grammatical?", "prompt": "", "options": ["No, but it's common colloquially", "Yes, it's formal"], "answer": 0, "why": {"Yes, it's formal": "しか should mark a noun; on a verb it's colloquial, like English it's run or nothing."}, "note": "Who cares, when something's chasing you?"},
+    {"id": 47, "type": "choice", "instruction": "What does 京都なら mean?", "prompt": "", "options": ["In the case of Kyoto", "Only Kyoto", "From Kyoto"], "answer": 0, "en": "if it's Kyoto", "why": {"Only Kyoto": "Only would need しか.", "From Kyoto": "From would be から."}, "note": "なら: if it's, in the case of."}
   ]
 }
