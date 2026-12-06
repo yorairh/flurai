@@ -70,6 +70,8 @@ import javax.inject.Inject
 data class DeckUiState(
     val loading: Boolean = true,
     val name: String = "",
+    /** The deck's lasting key (what the daily plan stores). */
+    val key: String = "",
     val words: List<WordEntity> = emptyList(),
     /** Ids of the deck's words that already have a flashcard. */
     val started: Set<Int> = emptySet(),
@@ -85,6 +87,7 @@ class DeckViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val auth: AuthRepository,
     private val decks: DeckRepository,
+    private val profiles: com.flurai.app.core.profile.StudyProfileRepository,
     study: StudyRepository,
     wordSource: com.flurai.app.core.dictionary.WordSource,
 ) : ViewModel() {
@@ -98,7 +101,7 @@ class DeckViewModel @Inject constructor(
             val byId = wordSource.words(ids).associateBy { it.id }
             val started = introduced.filter { it.itemType == ItemType.Word }.map { it.itemId }.toSet()
             DeckUiState(
-                loading = false, name = deck.name, words = ids.mapNotNull { byId[it] }, started = started,
+                loading = false, name = deck.name, key = deck.key, words = ids.mapNotNull { byId[it] }, started = started,
                 credit = if (deck.source?.startsWith("jiten:") == true) "Word list from jiten.moe (CC BY-SA)." else null,
             )
         }
@@ -111,7 +114,12 @@ class DeckViewModel @Inject constructor(
 
     fun delete() {
         val uid = auth.uid ?: return
-        viewModelScope.launch { decks.delete(uid, deckId) }
+        val key = state.value.key
+        viewModelScope.launch {
+            decks.delete(uid, deckId)
+            // A deleted deck gives no new words; take it out of the daily plan too.
+            if (key.isNotEmpty()) profiles.setPlanEntry(uid, com.flurai.app.core.study.PlanSource.Deck(key), null)
+        }
     }
 
     fun remove(wordId: Int) {
@@ -155,6 +163,7 @@ fun DeckScreen(
                     modifier = Modifier.fillMaxWidth().height(52.dp),
                 ) { Text("Study this deck") }
             }
+            item { LearnEveryDayCard(com.flurai.app.core.study.PlanSource.Deck(state.key)) }
             item {
                 OutlinedButton(onClick = { onAddWords(viewModel.deckId) }, modifier = Modifier.fillMaxWidth()) { Text("Add words") }
             }

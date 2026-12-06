@@ -132,6 +132,7 @@ fun SourceDeckScreen(
                     )
                 }
             }
+            viewModel.source.planSource()?.let { source -> item { LearnEveryDayCard(source) } }
             val script = (viewModel.source as? StudySource.KanaDeck)?.script
             if (script != null) {
                 item { KanaChart(script, started = state.rows.filter { it.started }.map { it.key.toInt() }.toSet()) }

@@ -2,6 +2,7 @@ package com.flurai.app.core.study
 
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import com.flurai.app.core.activity.SettingsRepository
@@ -80,11 +81,6 @@ class StudyRepository @Inject constructor(
                 study.unstartedCount(uid, StudyDay.end(now).toEpochMilli(), now.toEpochMilli(), listening)
             }
 
-    /** New items started today (counts against the daily allowance); follows the rollover too. */
-    @OptIn(ExperimentalCoroutinesApi::class)
-    fun introducedToday(uid: String): Flow<Int> =
-        StudyDay.ticks().flatMapLatest { now -> study.introducedSince(uid, StudyDay.start(now).toEpochMilli()) }
-
     fun introducedItems(uid: String): Flow<List<ItemRef>> = study.introducedItemsFlow(uid)
 
     /** Ids of the words that already have a card (started, added by hand, or in a deck being studied). */
@@ -101,7 +97,7 @@ class StudyRepository @Inject constructor(
     suspend fun wordLevels(): Map<Int, Int> =
         levels ?: content.wordLevels().associate { it.id to it.jlpt }.also { levels = it }
 
-    /** Due cards plus today's remaining allowance of new items from [source]. */
+    /** Due cards plus today's new items: for [StudySource.Auto] the daily plan's share of each source, else a batch from [source]. */
     suspend fun loadSession(uid: String, profile: StudyProfile, source: StudySource, now: Instant): SessionData {
         val endOfDay = StudyDay.end(now)
         val due = study.dueCards(uid, endOfDay.toEpochMilli(), now.toEpochMilli(), listeningOn(uid))
@@ -118,13 +114,13 @@ class StudyRepository @Inject constructor(
                 due.filter { it.itemType == ItemType.Word && it.itemId in inDeck }
             }
         }
-        // The daily allowance paces the automatic session. A deck you chose yourself always gets a batch.
-        val allowance = if (source == StudySource.Auto) {
-            (profile.newCardsPerDay - study.introducedSince(uid, StudyDay.start(now).toEpochMilli()).first()).coerceAtLeast(0)
+        // The daily plan paces the automatic session. A deck you chose yourself always gets a batch.
+        val newItems = if (source == StudySource.Auto) {
+            planProgress(uid, profile, now).flatMap { it.picked }
         } else {
-            profile.newCardsPerDay
+            // A batch the size of the day's total (an empty plan still gets the default batch).
+            newCandidates(uid, profile, source).take(profile.newCardsPerDay.takeIf { it > 0 } ?: DailyPlan.DEFAULT_PER_DAY)
         }
-        val newItems = if (allowance == 0) emptyList() else newCandidates(uid, profile, source).take(allowance)
         return SessionData(cards, newItems, endOfDay)
     }
 
@@ -142,32 +138,64 @@ class StudyRepository @Inject constructor(
         return wordLevels().filterKeys { it !in introduced }.values.toSet()
     }
 
-    /** Items not yet studied, in teaching order. */
+    /** Today's state of each entry of the learner's daily plan: how many it gave, what it still gives, whether it is finished. */
+    suspend fun planProgress(uid: String, profile: StudyProfile, now: Instant): List<PlanProgress> {
+        val introduced = study.introducedItems(uid).toSet()
+        val today = study.introducedItemsSince(uid, StudyDay.start(now).toEpochMilli())
+        val items = profile.plan.entries.associate { it.source to sourceItems(uid, profile, it.source, introduced) }
+        return allocateNewItems(profile.plan, today) { items.getValue(it) }
+    }
+
+    /** New words the daily plan still gives today; follows answers, the rollover and plan changes. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun planLeftToday(uid: String, profile: StudyProfile): Flow<Int> =
+        combine(study.introducedItemsFlow(uid), StudyDay.ticks()) { _, now -> now }
+            .mapLatest { now -> planProgress(uid, profile, now).sumOf { it.leftToday } }
+
+    /** The plan's sources that still have items never studied (a deleted deck is not one). */
+    suspend fun openPlanSources(uid: String, profile: StudyProfile): Set<PlanSource> {
+        val introduced = study.introducedItems(uid).toSet()
+        return profile.plan.entries.map { it.source }.filter { sourceItems(uid, profile, it, introduced).fresh.isNotEmpty() }.toSet()
+    }
+
+    /** Every item of one plan source, and the ones not studied yet in teaching order. */
+    private suspend fun sourceItems(uid: String, profile: StudyProfile, source: PlanSource, introduced: Set<ItemRef>): SourceItems {
+        fun of(all: List<ItemRef>) = SourceItems(all.toSet(), all.filter { it !in introduced })
+        fun kana(script: KanaScript) = KanaData.of(script).map { ItemRef(ItemType.Kana, it.id) }
+        suspend fun words(jlpt: Int) = levelWordIds(jlpt).map { ItemRef(ItemType.Word, it) }
+        return when (source) {
+            is PlanSource.Kana -> of(kana(source.script))
+            is PlanSource.Level -> of(words(source.jlpt))
+            is PlanSource.Deck -> of(deckWords.wordIdsByKey(uid, source.key).orEmpty().map { ItemRef(ItemType.Word, it) })
+            PlanSource.YourLevel -> {
+                // As before plans: unknown kana first (beginners), then the level's list, then the easier ones, one at a time.
+                val groups = buildList {
+                    if (profile.level == JlptLevel.Beginner) {
+                        if (!profile.knowsHiragana) add(kana(KanaScript.Hiragana))
+                        if (!profile.knowsKatakana) add(kana(KanaScript.Katakana))
+                    }
+                    for (jlpt in profile.level.firstWordList() downTo 1) add(words(jlpt))
+                }
+                SourceItems(groups.flatten().toSet(), groups.firstNotNullOfOrNull { g -> g.filter { it !in introduced }.ifEmpty { null } }.orEmpty())
+            }
+        }
+    }
+
+    private val levelLists = java.util.concurrent.ConcurrentHashMap<Int, List<Int>>()
+
+    /** A JLPT list's word ids in teaching order, read once (the content never changes while the app runs). */
+    private suspend fun levelWordIds(jlpt: Int): List<Int> =
+        levelLists[jlpt] ?: content.wordIdsInStudyOrder(jlpt).also { levelLists[jlpt] = it }
+
+    /** Items not yet studied, in teaching order. For [StudySource.Auto]: every source of the daily plan, in its order. */
     private suspend fun newCandidates(uid: String, profile: StudyProfile, source: StudySource): List<ItemRef> {
         val introduced = study.introducedItems(uid).toSet()
         fun fresh(items: List<ItemRef>) = items.filter { it !in introduced }
-        fun kana(script: KanaScript) = fresh(KanaData.of(script).map { ItemRef(ItemType.Kana, it.id) })
-        suspend fun words(jlpt: Int) = fresh(content.wordIdsInStudyOrder(jlpt).map { ItemRef(ItemType.Word, it) })
-
         return when (source) {
-            is StudySource.KanaDeck -> kana(source.script)
-            is StudySource.Level -> words(source.jlpt)
+            is StudySource.KanaDeck -> sourceItems(uid, profile, PlanSource.Kana(source.script), introduced).fresh
+            is StudySource.Level -> sourceItems(uid, profile, PlanSource.Level(source.jlpt), introduced).fresh
             is StudySource.Deck -> fresh(deckWords.wordIds(source.id).map { ItemRef(ItemType.Word, it) })
-            StudySource.Auto -> {
-                if (profile.level == JlptLevel.Beginner) {
-                    if (!profile.knowsHiragana) kana(KanaScript.Hiragana).ifEmpty { null }?.let { return it }
-                    if (!profile.knowsKatakana) kana(KanaScript.Katakana).ifEmpty { null }?.let { return it }
-                }
-                profile.studyDeckKey?.let { key ->
-                    val fromDeck = deckWords.wordIdsByKey(uid, key)?.let { ids -> fresh(ids.map { ItemRef(ItemType.Word, it) }) }
-                    if (!fromDeck.isNullOrEmpty()) return fromDeck
-                }
-                for (jlpt in profile.level.firstWordList() downTo 1) {
-                    val remaining = words(jlpt)
-                    if (remaining.isNotEmpty()) return remaining
-                }
-                emptyList()
-            }
+            StudySource.Auto -> profile.plan.entries.flatMap { sourceItems(uid, profile, it.source, introduced).fresh }.distinct()
         }
     }
 

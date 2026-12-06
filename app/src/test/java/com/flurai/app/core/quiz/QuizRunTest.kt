@@ -16,7 +16,7 @@ import java.time.Instant
 /** A whole test from the learner's side: what is on screen after each tap, and what gets saved. */
 class QuizRunTest {
     private var time = Instant.parse("2026-03-10T10:00:00Z")
-    private val profile = StudyProfile(JlptLevel.N4, 15, 10, true, true)
+    private val profile = StudyProfile(JlptLevel.N4, 15, com.flurai.app.core.study.DailyPlan.default(10), true, true)
     private val credited = mutableListOf<Pair<Int, Int>>()
 
     private class FakeBackend : QuizBackend {

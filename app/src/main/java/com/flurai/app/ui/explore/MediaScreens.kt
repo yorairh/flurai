@@ -175,6 +175,7 @@ fun MediaDetailScreen(onBack: () -> Unit, viewModel: MediaDetailViewModel = hilt
             state = state,
             onOptions = viewModel::setOptions,
             onStudyFromDeck = viewModel::setStudyFromDeck,
+            onStudyPerDay = viewModel::setStudyPerDay,
             onImport = { viewModel.importDeck(); showSheet = false },
             onDismiss = { showSheet = false },
         )
@@ -243,7 +244,7 @@ fun MediaDetailScreen(onBack: () -> Unit, viewModel: MediaDetailViewModel = hilt
                     state.imported?.let { done ->
                         val what = if (done.isNew) "Made the deck \"${done.name}\" with ${done.total} words"
                         else "Added ${done.added} words to \"${done.name}\" (${done.total} in all)"
-                        val study = if (state.studyingFromImported) " New words now come from this deck." else ""
+                        val study = if (state.studyingFromImported) " It is in your daily new words now." else ""
                         Text("$what (Learn → Flashcards → My decks).$study", style = MaterialTheme.typography.bodyMedium)
                     }
                 }
@@ -274,6 +275,7 @@ private fun ImportSheet(
     state: MediaDetailState,
     onOptions: (ImportOptions) -> Unit,
     onStudyFromDeck: (Boolean) -> Unit,
+    onStudyPerDay: (Int) -> Unit,
     onImport: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -308,7 +310,13 @@ private fun ImportSheet(
                 FilterChip(selected = !o.storyOrder, onClick = { onOptions(o.copy(storyOrder = false)) }, label = { Text("Most frequent first") })
                 FilterChip(selected = o.storyOrder, onClick = { onOptions(o.copy(storyOrder = true)) }, label = { Text("Story order") })
             }
-            SwitchRow("Take my daily new words from this deck", state.studyFromDeck, onStudyFromDeck)
+            SwitchRow("Learn new words from this deck every day", state.studyFromDeck, onStudyFromDeck)
+            if (state.studyFromDeck) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text("New words a day", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    com.flurai.app.ui.profile.PerDayStepper(state.studyPerDay, onStudyPerDay)
+                }
+            }
             val count = state.picked.size
             Button(onClick = onImport, enabled = count > 0 && !state.importing, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                 Text(

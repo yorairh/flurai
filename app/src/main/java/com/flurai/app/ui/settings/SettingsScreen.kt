@@ -150,7 +150,7 @@ fun SettingsScreen(
 
             SettingsCard("Study goals") {
                 Text("Daily goal: ${profile.dailyMinutes} minutes", style = MaterialTheme.typography.bodyLarge)
-                Text("New words per day: ${profile.newCardsPerDay}", style = MaterialTheme.typography.bodyLarge)
+                Text("New words per day: ${profile.newCardsPerDay} (set per deck)", style = MaterialTheme.typography.bodyLarge)
                 OutlinedButton(onClick = onEditProfile, modifier = Modifier.fillMaxWidth()) { Text("Edit level & goals") }
             }
 

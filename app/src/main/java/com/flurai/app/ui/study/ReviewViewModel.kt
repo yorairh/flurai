@@ -39,6 +39,7 @@ class ReviewViewModel @Inject constructor(
     private val repository: StudyRepository,
     private val activity: StudyActivityRepository,
     private val content: CardContentSource,
+    private val finishedDecks: FinishedDeckSource,
     val speaker: JapaneseSpeaker,
 ) : ViewModel() {
 
@@ -47,6 +48,10 @@ class ReviewViewModel @Inject constructor(
     val state: StateFlow<SessionState> = _state.asStateFlow()
 
     private var session: StudySession? = null
+
+    /** The "You finished" page to show now: the first plan source this session finished and the learner hasn't closed yet. */
+    private val _finished = MutableStateFlow<FinishedDeck?>(null)
+    val finished: StateFlow<FinishedDeck?> = _finished.asStateFlow()
 
     init {
         speaker.start()
@@ -65,6 +70,16 @@ class ReviewViewModel @Inject constructor(
         var shown = 0
         session.state.collect { s ->
             _state.value = s
+            val next = s.finishedSources.firstOrNull()
+            if (next == null) {
+                _finished.value = null
+            } else if (_finished.value?.source != next) {
+                val uid = auth.uid
+                val profile = uid?.let { profiles.profile(it).first() }
+                val page = if (uid != null && profile != null) finishedDecks.describe(uid, profile, next) else null
+                // A deck deleted meanwhile has nothing to celebrate.
+                if (page == null) session.acknowledgeFinished(next) else _finished.value = page
+            }
             if (s.shown != shown) {
                 shown = s.shown
                 s.current?.takeIf { it.item.kind == CardKind.Listening }?.let { speaker.speak(it.content.speech) }
@@ -101,6 +116,11 @@ class ReviewViewModel @Inject constructor(
 
     /** Called when the screen comes back into view, so learning cards that became due show up. */
     fun refresh() = withSession { refresh() }
+
+    /** The learner closed the "You finished" page of [deck]. */
+    fun closeFinished(deck: FinishedDeck) {
+        session?.acknowledgeFinished(deck.source)
+    }
 
     fun onPause() {
         session?.pause()

@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.flurai.app.core.model.JlptLevel
 import com.flurai.app.core.profile.StudyProfile
 import com.flurai.app.core.profile.StudyProfileRepository
+import com.flurai.app.core.study.DailyPlan
+import com.flurai.app.core.study.PlanSource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -21,9 +23,8 @@ data class OnboardingUiState(
     val knowsHiragana: Boolean = false,
     val knowsKatakana: Boolean = false,
     val dailyMinutes: Int = StudyProfile.DEFAULT_DAILY_MINUTES,
-    val newCardsPerDay: Int = StudyProfile.DEFAULT_NEW_CARDS,
-    /** One of the learner's decks to take new words from first (only offered when editing). */
-    val studyDeckKey: String? = null,
+    /** Where new words come from (onboarding gives the level's list; edited on the edit screen and on deck pages). */
+    val plan: DailyPlan = DailyPlan.default(),
     val saving: Boolean = false,
     /** Set once an edit of an existing profile has been written. */
     val saved: Boolean = false,
@@ -36,15 +37,16 @@ data class OnboardingUiState(
     val stepIndex: Int get() = steps.indexOf(step)
     val canContinue: Boolean get() = step != OnboardingStep.Level || level != null
 
+    fun toProfileOrNull(): StudyProfile? = if (level == null) null else toProfile()
+
     fun toProfile(): StudyProfile {
         val beginner = level == JlptLevel.Beginner
         return StudyProfile(
             level = requireNotNull(level),
             dailyMinutes = dailyMinutes,
-            newCardsPerDay = newCardsPerDay,
+            plan = plan,
             knowsHiragana = !beginner || knowsHiragana,
             knowsKatakana = !beginner || knowsKatakana,
-            studyDeckKey = studyDeckKey,
         )
     }
 }
@@ -59,12 +61,11 @@ class OnboardingViewModel @Inject constructor(
 
     fun selectLevel(level: JlptLevel) = _state.update { it.copy(level = level) }
 
-    /** Takes new words from the deck with [key] first; null for the level's word lists only. */
-    fun selectDeck(key: String?) = _state.update { it.copy(studyDeckKey = key) }
+    /** Sets how many new words a day come from [source]; null takes it out of the plan. */
+    fun setPlanEntry(source: PlanSource, perDay: Int?) = _state.update { it.copy(plan = it.plan.with(source, perDay)) }
     fun setKnowsHiragana(value: Boolean) = _state.update { it.copy(knowsHiragana = value) }
     fun setKnowsKatakana(value: Boolean) = _state.update { it.copy(knowsKatakana = value) }
     fun setDailyMinutes(value: Int) = _state.update { it.copy(dailyMinutes = value) }
-    fun setNewCardsPerDay(value: Int) = _state.update { it.copy(newCardsPerDay = value) }
 
     /** Moves to the next step, or saves the profile on the last one (which ends onboarding). */
     fun next(uid: String) {
@@ -93,8 +94,7 @@ class OnboardingViewModel @Inject constructor(
             knowsHiragana = profile.knowsHiragana,
             knowsKatakana = profile.knowsKatakana,
             dailyMinutes = profile.dailyMinutes,
-            newCardsPerDay = profile.newCardsPerDay,
-            studyDeckKey = profile.studyDeckKey,
+            plan = profile.plan,
         )
     }
 

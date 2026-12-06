@@ -75,6 +75,8 @@ data class SessionState(
     val deckHasMore: Boolean = false,
     /** Goes up by one each time a card is put on screen (so the screen can play a Listening card's audio once). */
     val shown: Int = 0,
+    /** Sources of the daily plan whose last new word came up in this session, not yet acknowledged (the "You finished" page). */
+    val finishedSources: List<PlanSource> = emptyList(),
 )
 
 /**
@@ -101,7 +103,11 @@ class StudySession(
     private var queue: StudyQueue? = null
     private var shownAt: Instant = now()
 
+    /** Plan sources that still had words never studied, the last time this was checked. */
+    private var openSources: Set<PlanSource> = emptySet()
+
     suspend fun start() {
+        openSources = repository.openPlanSources(uid, profile)
         val data = repository.loadSession(uid, profile, source, now())
         queue = StudyQueue(data.cards, data.newItems, data.endOfDay, random = random)
         showNext()
@@ -139,6 +145,10 @@ class StudySession(
         if (items.isEmpty()) _state.update { it.copy(loading = false, finished = true, noMoreWords = true) } else showNext()
     }
 
+    /** The learner has seen the "You finished" page of [finished]. */
+    fun acknowledgeFinished(finished: PlanSource) =
+        _state.update { it.copy(finishedSources = it.finishedSources - finished) }
+
     /** The screen came back into view: learning cards that became due while it was finished show up. */
     suspend fun refresh() {
         if (_state.value.finished && _state.value.comeBackAt != null) showNext()
@@ -167,11 +177,16 @@ class StudySession(
             val chosen = source != StudySource.Auto
             val levels = if (chosen) emptySet() else repository.levelsWithNewWords(uid)
             val more = chosen && repository.hasMoreNew(uid, profile, source)
+            // A plan source that had words left when last checked and has none now was finished in this session.
+            val stillOpen = repository.openPlanSources(uid, profile)
+            val justFinished = openSources - stillOpen
+            openSources = stillOpen
             _state.update {
                 it.copy(
                     loading = false, current = null, finished = true, counts = queue.counts(),
                     comeBackAt = queue.nextLearningDue(), levelsWithWords = levels, noMoreWords = false,
                     deckSession = chosen, deckHasMore = more,
+                    finishedSources = (it.finishedSources + justFinished).distinct(),
                 )
             }
             return

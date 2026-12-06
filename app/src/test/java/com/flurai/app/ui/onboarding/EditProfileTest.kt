@@ -20,6 +20,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import com.flurai.app.core.study.DailyPlan
+import com.flurai.app.core.study.KanaScript
+import com.flurai.app.core.study.PlanEntry
+import com.flurai.app.core.study.PlanSource
 import org.junit.rules.TemporaryFolder
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -39,7 +43,7 @@ class EditProfileTest {
                 tmp.newFile("edit.preferences_pb").also { it.delete() }
             },
         )
-        val original = StudyProfile(JlptLevel.N5, 15, 10, knowsHiragana = true, knowsKatakana = true, studyDeckKey = "anime")
+        val original = StudyProfile(JlptLevel.N5, 15, DailyPlan(listOf(PlanEntry(PlanSource.Deck("anime"), 8), PlanEntry(PlanSource.Level(5), 7))), knowsHiragana = true, knowsKatakana = true)
         // Only one write per test: DataStore replaces its file by renaming, which fails on Windows
         // when the file already exists (Android is fine).
         val vm = OnboardingViewModel(repo)
@@ -50,13 +54,18 @@ class EditProfileTest {
 
         vm.selectLevel(JlptLevel.N4)
         vm.setDailyMinutes(30)
+        // The plan can be changed again and again before saving; the last change is what is saved.
+        vm.setPlanEntry(PlanSource.Level(5), 9)
+        vm.setPlanEntry(PlanSource.Kana(KanaScript.Katakana), 4)
+        vm.setPlanEntry(PlanSource.Kana(KanaScript.Katakana), null)
+        vm.setPlanEntry(PlanSource.Level(5), 6)
         vm.startEditing(original) // a second call (e.g. recomposition) must not wipe the edits
         vm.saveEdits("uid")
 
         // DataStore writes the file on a background thread, so wait for the save to finish.
         assertTrue(withTimeout(5_000) { vm.state.first { it.saved } }.saved)
-        // The deck new words come from is kept through the edit.
-        assertEquals(original.copy(level = JlptLevel.N4, dailyMinutes = 30), repo.profile("uid").first())
+        val plan = DailyPlan(listOf(PlanEntry(PlanSource.Deck("anime"), 8), PlanEntry(PlanSource.Level(5), 6)))
+        assertEquals(original.copy(level = JlptLevel.N4, dailyMinutes = 30, plan = plan), repo.profile("uid").first())
         dataStoreScope.cancel()
     }
 }

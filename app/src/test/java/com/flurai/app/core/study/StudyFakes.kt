@@ -27,6 +27,8 @@ class FakeStudyDao : StudyDao {
     override fun introducedItemsFlow(uid: String) = cards.map { m -> m.values.map { ItemRef(it.itemType, it.itemId) }.distinct() }
     override fun introducedSince(uid: String, since: Long) =
         cards.map { logs.count { it.kind == CardKind.Recognition && it.stateBefore == 0 && it.reviewedAt >= since } }
+    override suspend fun introducedItemsSince(uid: String, since: Long) =
+        logs.filter { it.kind == CardKind.Recognition && it.stateBefore == 0 && it.reviewedAt >= since }.map { ItemRef(it.itemType, it.itemId) }.distinct()
     override fun cardsForItem(uid: String, itemType: ItemType, itemId: Int) =
         cards.map { m -> m.values.filter { it.itemType == itemType && it.itemId == itemId } }
     override fun allCards(uid: String) = cards.map { it.values.toList() }

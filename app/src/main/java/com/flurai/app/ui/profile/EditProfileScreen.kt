@@ -31,10 +31,6 @@ import com.flurai.app.ui.onboarding.KanaToggle
 import com.flurai.app.ui.onboarding.LevelCard
 import com.flurai.app.ui.onboarding.OnboardingViewModel
 import com.flurai.app.ui.theme.japanese
-import androidx.compose.material3.RadioButton
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
-import androidx.compose.foundation.clickable
 
 /** Change the choices made at onboarding: level, kana knowledge and daily goal. */
 @Composable
@@ -59,31 +55,15 @@ fun EditProfileScreen(
             Text("設定", style = MaterialTheme.typography.labelLarge.japanese(), color = MaterialTheme.colorScheme.secondary)
             Text("Level & goals", style = MaterialTheme.typography.headlineMedium)
             Text(
-                "Changes apply right away. This chooses which word list new words come from; your level is worked out from what you know and your checkpoints.",
+                "This chooses the word list behind \"Your level's word list\" below; your level itself is worked out from what you know and your checkpoints.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
             Spacer(Modifier.height(4.dp))
-            Text("Study new words from", style = MaterialTheme.typography.titleMedium)
+            Text("Your level's word list", style = MaterialTheme.typography.titleMedium)
             JlptLevel.entries.forEach { level ->
                 LevelCard(level, state.level == level) { viewModel.selectLevel(level) }
-            }
-
-            val deckSource: StudyDeckViewModel = hiltViewModel()
-            val decks by remember(user.uid) { deckSource.decks(user.uid) }.collectAsStateWithLifecycle(emptyList())
-            if (decks.isNotEmpty()) {
-                Spacer(Modifier.height(4.dp))
-                Text("Take new words from a deck first", style = MaterialTheme.typography.titleMedium)
-                Text(
-                    "New words come from the deck, in its order, within your daily number. When it has none left, they come from the word list chosen above.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                DeckChoice("No deck: the level's word list", state.studyDeckKey == null) { viewModel.selectDeck(null) }
-                decks.forEach { deck ->
-                    DeckChoice(deck.name, state.studyDeckKey == deck.key) { viewModel.selectDeck(deck.key) }
-                }
             }
 
             if (state.level == JlptLevel.Beginner) {
@@ -92,6 +72,9 @@ fun EditProfileScreen(
                 KanaToggle("ひらがな", "Hiragana", "あ い う え お", state.knowsHiragana, viewModel::setKnowsHiragana)
                 KanaToggle("カタカナ", "Katakana", "ア イ ウ エ オ", state.knowsKatakana, viewModel::setKnowsKatakana)
             }
+
+            Spacer(Modifier.height(4.dp))
+            DailyPlanEditor(user.uid, state.toProfileOrNull() ?: profile, state.plan, viewModel::setPlanEntry)
 
             Spacer(Modifier.height(4.dp))
             GoalPickers(state, viewModel)
@@ -109,13 +92,5 @@ fun EditProfileScreen(
                 else Text("Save")
             }
         }
-    }
-}
-
-@Composable
-private fun DeckChoice(label: String, selected: Boolean, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        RadioButton(selected = selected, onClick = onClick)
-        Text(label, style = MaterialTheme.typography.bodyLarge)
     }
 }

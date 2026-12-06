@@ -44,7 +44,7 @@ class StudySessionTest {
         }
     }
 
-    private fun profile(newPerDay: Int = 10, level: JlptLevel = JlptLevel.N5) = StudyProfile(level, 15, newPerDay, true, true)
+    private fun profile(newPerDay: Int = 10, level: JlptLevel = JlptLevel.N5) = StudyProfile(level, 15, DailyPlan.default(newPerDay), true, true)
 
     private fun session(profile: StudyProfile = profile(), source: StudySource = StudySource.Auto) = StudySession(
         "u", profile, source, repo, content,
@@ -137,6 +137,26 @@ class StudySessionTest {
         assertTrue(s.state.value.finished)
         assertEquals(setOf(4, 5), s.state.value.levelsWithWords)
         assertFalse(s.state.value.deckSession)
+    }
+
+    // -- a finished deck ----------------------------------------------------------------------------
+
+    @Test
+    fun finishingAPlanSourceIsReportedOnceAtTheEndOfTheSession() = runTest {
+        val p = StudyProfile(JlptLevel.N5, 15, DailyPlan(listOf(PlanEntry(PlanSource.Level(4), 5), PlanEntry(PlanSource.Level(5), 1))), true, true)
+        val s = session(p)
+        s.start()
+        while (!s.state.value.finished) s.answerCurrent(Rating.Easy)
+
+        // N4 had two words, both met today: it is finished. N5 still has words.
+        assertEquals(listOf<PlanSource>(PlanSource.Level(4)), s.state.value.finishedSources)
+        s.acknowledgeFinished(PlanSource.Level(4))
+        assertEquals(emptyList<PlanSource>(), s.state.value.finishedSources)
+
+        // Learning more does not report it again.
+        s.learnMore()
+        while (!s.state.value.finished) s.answerCurrent(Rating.Easy)
+        assertFalse(PlanSource.Level(4) in s.state.value.finishedSources)
     }
 
     // -- nothing to study --------------------------------------------------------------------------
