@@ -76,8 +76,18 @@ private val ReviewGreen = Color(0xFF3C9A4E)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ReviewScreen(onBack: () -> Unit, viewModel: ReviewViewModel = hiltViewModel()) {
+fun ReviewScreen(onBack: () -> Unit, onChooseDecks: () -> Unit = {}, viewModel: ReviewViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val finishedDeck by viewModel.finished.collectAsStateWithLifecycle()
+    finishedDeck?.takeIf { state.finished }?.let { deck ->
+        androidx.activity.compose.BackHandler { viewModel.closeFinished(deck) }
+        DeckFinishedPage(
+            deck,
+            onChooseDecks = { viewModel.closeFinished(deck); onChooseDecks() },
+            onLater = { viewModel.closeFinished(deck) },
+        )
+        return
+    }
     val speech by viewModel.speaker.status.collectAsStateWithLifecycle()
     var menuOpen by remember { mutableStateOf(false) }
     StudyClockEffects(onResume = { viewModel.refresh(); viewModel.onResume() }, onPause = viewModel::onPause)

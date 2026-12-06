@@ -7,7 +7,6 @@ import androidx.compose.runtime.remember
 import com.flurai.app.core.study.DeckRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -134,11 +133,9 @@ private fun AccountCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             HorizontalDivider(Modifier.padding(vertical = 4.dp))
-            val deckName = profile.studyDeckKey?.let { key ->
-                val names: StudyDeckViewModel = hiltViewModel()
-                remember(user.uid, key) { names.deckName(user.uid, key) }.collectAsStateWithLifecycle(null).value
-            }
-            InfoRow("Studying from", if (deckName != null) "$deckName, then ${profile.level.label}" else profile.level.label)
+            val deckNames: StudyDeckViewModel = hiltViewModel()
+            val decks by remember(user.uid) { deckNames.decks(user.uid) }.collectAsStateWithLifecycle(emptyList())
+            InfoRow("Studying from", planSummary(profile.plan, profile.level, decks))
             InfoRow("Daily goal", "${profile.dailyMinutes} minutes")
             InfoRow("New words per day", profile.newCardsPerDay.toString())
             Button(onClick = onEditProfile, modifier = Modifier.fillMaxWidth()) {
@@ -171,15 +168,19 @@ private fun AccountCard(
 @Composable
 private fun InfoRow(label: String, value: String) {
     Row(Modifier.fillMaxWidth()) {
-        Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-        Text(value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+        Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(end = 12.dp))
+        Text(
+            value,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.primary,
+            textAlign = androidx.compose.ui.text.style.TextAlign.End,
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 
-/** The learner's decks for "Studying from" a deck: the one chosen (null when it was deleted) and the list to choose from. */
+/** The learner's decks, to name the decks of the daily plan. */
 @HiltViewModel
 class StudyDeckViewModel @Inject constructor(private val decks: DeckRepository) : ViewModel() {
     fun decks(uid: String): Flow<List<com.flurai.app.core.study.DeckEntity>> = decks.decks(uid)
-
-    fun deckName(uid: String, key: String): Flow<String?> = decks.decks(uid).map { list -> list.firstOrNull { it.key == key }?.name }
 }

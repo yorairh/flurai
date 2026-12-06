@@ -215,7 +215,7 @@ private fun HomeScreenPreview() {
     FluRaiTheme {
         HomeContent(
             user = AuthUser("uid", "Aki", "aki@example.com"),
-            profile = StudyProfile(JlptLevel.N5, 15, 10, knowsHiragana = true, knowsKatakana = true),
+            profile = StudyProfile(JlptLevel.N5, 15, com.flurai.app.core.study.DailyPlan.default(), knowsHiragana = true, knowsKatakana = true),
             state = ProgressUiState(),
             activity = null,
             onStudy = {},

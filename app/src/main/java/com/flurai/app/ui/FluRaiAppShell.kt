@@ -289,7 +289,9 @@ fun FluRaiAppShell(user: AuthUser, profile: StudyProfile, onSignOut: () -> Unit)
                     onOpenLesson = { id -> navController.navigate(CourseLessonRoute(id)) { popUpTo<QuizRoute> { inclusive = true } } },
                 )
             }
-            screen<StudyRoute> { ReviewScreen(onBack = { navController.popBackStack() }) }
+            screen<StudyRoute> {
+                ReviewScreen(onBack = { navController.popBackStack() }, onChooseDecks = { navController.navigate(EditProfileRoute) })
+            }
             screen<ExploreRoute> { ExploreScreen(onOpenVideos = { navController.navigate(VideosRoute) }, onOpenMedia = { navController.navigate(MediaRoute) }) }
             screen<MediaRoute> {
                 MediaScreen(onBack = { navController.popBackStack() }, onOpen = { navController.navigate(MediaDetailRoute(it)) })

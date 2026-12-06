@@ -199,6 +199,10 @@ interface StudyDao {
     @Query("SELECT COUNT(*) FROM review_log WHERE uid = :uid AND kind = 'Recognition' AND state_before = 0 AND reviewed_at >= :since")
     fun introducedSince(uid: String, since: Long): Flow<Int>
 
+    /** The items counted by [introducedSince], to tell which source of the daily plan each came from. */
+    @Query("SELECT DISTINCT item_type AS itemType, item_id AS itemId FROM review_log WHERE uid = :uid AND kind = 'Recognition' AND state_before = 0 AND reviewed_at >= :since")
+    suspend fun introducedItemsSince(uid: String, since: Long): List<ItemRef>
+
     @Query("SELECT * FROM card WHERE uid = :uid AND item_type = :itemType AND item_id = :itemId ORDER BY kind")
     fun cardsForItem(uid: String, itemType: ItemType, itemId: Int): Flow<List<CardEntity>>
 

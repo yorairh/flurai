@@ -40,6 +40,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.flurai.app.core.auth.AuthUser
 import com.flurai.app.core.model.JlptLevel
 import com.flurai.app.core.profile.StudyProfile
+import com.flurai.app.core.study.DailyPlan
 import com.flurai.app.ui.theme.japanese
 
 @Composable
@@ -196,6 +197,13 @@ private fun GoalStep(state: OnboardingUiState, viewModel: OnboardingViewModel) {
         subtitle = "Small and steady beats big and rare. You can change this any time on the Me tab.",
     )
     GoalPickers(state, viewModel)
+    Spacer(Modifier.height(8.dp))
+    Text(
+        "New words start at ${DailyPlan.DEFAULT_PER_DAY} a day from your level's word list. To take them from other decks, " +
+            "or change how many, use Me → Edit level & goals or a deck's page.",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -211,21 +219,4 @@ internal fun GoalPickers(state: OnboardingUiState, viewModel: OnboardingViewMode
             )
         }
     }
-    Spacer(Modifier.height(8.dp))
-    Text("New words per day", style = MaterialTheme.typography.titleMedium)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        StudyProfile.NewCardOptions.forEach { count ->
-            FilterChip(
-                selected = state.newCardsPerDay == count,
-                onClick = { viewModel.setNewCardsPerDay(count) },
-                label = { Text("$count") },
-            )
-        }
-    }
-    Text(
-        "Each new word comes back for review over the following days, so 10 new words a day " +
-            "means roughly 100 reviews a day after a few weeks.",
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
 }

@@ -35,7 +35,10 @@ class StudyRepositoryTest {
     private val decksByKey = mutableMapOf<String, List<Int>>()
 
     private fun profile(level: JlptLevel, newPerDay: Int = 10, hiragana: Boolean = true, katakana: Boolean = true) =
-        StudyProfile(level, 15, newPerDay, hiragana, katakana)
+        StudyProfile(level, 15, DailyPlan.default(newPerDay), hiragana, katakana)
+
+    private fun planned(vararg entries: Pair<PlanSource, Int>, level: JlptLevel = JlptLevel.N5) =
+        StudyProfile(level, 15, DailyPlan(entries.map { (source, n) -> PlanEntry(source, n) }), true, true)
 
     @Test
     fun beginnersWhoCantReadKanaStartWithHiragana() = runTest {
@@ -55,15 +58,29 @@ class StudyRepositoryTest {
     }
 
     @Test
-    fun studyingFromADeckTakesItsWordsFirstWithinTheDailyAllowance() = runTest {
+    fun eachSourceOfThePlanGivesItsOwnNumberOfNewWords() = runTest {
         decksByKey["anime"] = listOf(1_358_999, 2, 1_400_000, 5_000)
-        val p = profile(JlptLevel.N5, newPerDay = 3).copy(studyDeckKey = "anime")
+        val p = planned(PlanSource.Deck("anime") to 2, PlanSource.Level(4) to 1)
         val first = repo.loadSession("u", p, StudySource.Auto, now)
-        assertEquals(listOf(1_358_999, 2, 1_400_000), first.newItems.map { it.itemId })
+        assertEquals(listOf(1_358_999, 2, 10), first.newItems.map { it.itemId })
+        assertEquals(3, repo.planProgress("u", p, now).sumOf { it.leftToday })
 
-        first.newItems.forEach { repo.answer("u", QueueItem.New(it), Rating.Good, now, Duration.ZERO) }
-        // The allowance is used up for today.
-        assertEquals(emptyList<ItemRef>(), repo.loadSession("u", p, StudySource.Auto, now).newItems)
+        first.newItems.take(2).forEach { repo.answer("u", QueueItem.New(it), Rating.Good, now, Duration.ZERO) }
+        // The deck's two are used up for today; the N4 list still gives its one.
+        assertEquals(listOf(10), repo.loadSession("u", p, StudySource.Auto, now).newItems.map { it.itemId })
+        assertEquals(listOf(2, 0), repo.planProgress("u", p, now).map { it.doneToday })
+
+        // The next day each source gives its number again.
+        val tomorrow = StudyDay.end(now).plusSeconds(60)
+        assertEquals(listOf(1_400_000, 5_000, 10), repo.loadSession("u", p, StudySource.Auto, tomorrow).newItems.map { it.itemId })
+    }
+
+    @Test
+    fun aWordStudiedElsewhereDoesNotUseTheNumberOfASourceThatDoesNotHoldIt() = runTest {
+        val p = planned(PlanSource.Level(4) to 2)
+        // Studying the N5 deck by itself today does not use the N4 list's two.
+        repo.answer("u", QueueItem.New(ItemRef(ItemType.Word, 3)), Rating.Good, now, Duration.ZERO)
+        assertEquals(listOf(10, 11), repo.loadSession("u", p, StudySource.Auto, now).newItems.map { it.itemId })
     }
 
     @Test
@@ -76,14 +93,43 @@ class StudyRepositoryTest {
     }
 
     @Test
-    fun aFinishedOrDeletedStudyDeckFallsBackToTheLevelLists() = runTest {
+    fun aFinishedOrDeletedDeckGivesNothingAndTheOthersKeepTheirNumber() = runTest {
         decksByKey["done"] = listOf(3)
         repo.answer("u", QueueItem.New(ItemRef(ItemType.Word, 3)), Rating.Good, now.minus(Duration.ofDays(2)), Duration.ZERO)
-        val finished = repo.loadSession("u", profile(JlptLevel.N5).copy(studyDeckKey = "done"), StudySource.Auto, now)
-        assertEquals(listOf(1, 2), finished.newItems.map { it.itemId })
+        val p = planned(PlanSource.Deck("done") to 5, PlanSource.Deck("gone") to 5, PlanSource.YourLevel to 1)
+        assertEquals(listOf(1), repo.loadSession("u", p, StudySource.Auto, now).newItems.map { it.itemId })
+        assertEquals(setOf<PlanSource>(PlanSource.YourLevel), repo.openPlanSources("u", p))
+        // A deck studied on its own is checked too.
+        decksByKey["mine"] = listOf(10)
+        assertEquals(setOf(PlanSource.YourLevel, PlanSource.Deck("mine")), repo.openPlanSources("u", p, PlanSource.Deck("mine")))
+        val progress = repo.planProgress("u", p, now)
+        assertEquals(listOf(false, false, true), progress.map { it.hasMoreNew })
+    }
 
-        val deleted = repo.loadSession("u", profile(JlptLevel.N5).copy(studyDeckKey = "gone"), StudySource.Auto, now)
-        assertEquals(listOf(1, 2), deleted.newItems.map { it.itemId })
+    @Test
+    fun kanaAndLevelListsCanBeInThePlanAndLearnMoreGoesThroughEverySource() = runTest {
+        val p = planned(PlanSource.Kana(KanaScript.Katakana) to 1, PlanSource.Level(5) to 1)
+        val kata = KanaData.of(KanaScript.Katakana).first().id
+        assertEquals(listOf(ItemRef(ItemType.Kana, kata), ItemRef(ItemType.Word, 3)), repo.loadSession("u", p, StudySource.Auto, now).newItems)
+        val more = repo.loadMore("u", p, StudySource.Auto, 200)
+        assertEquals(KanaData.of(KanaScript.Katakana).size + 3, more.size)
+        assertTrue(repo.hasMoreNew("u", p, StudySource.Auto))
+    }
+
+    @Test
+    fun yourLevelsWordListSaysWhichDeckItIsDrawingFrom() = runTest {
+        assertEquals(PlanSource.Kana(KanaScript.Hiragana), repo.yourLevelDeck("u", profile(JlptLevel.Beginner, hiragana = false)))
+        assertEquals(PlanSource.Level(5), repo.yourLevelDeck("u", profile(JlptLevel.N5)))
+        // Once N5 has no new words, it moves on to N4.
+        listOf(3, 1, 2).forEach { repo.answer("u", QueueItem.New(ItemRef(ItemType.Word, it)), Rating.Good, now, Duration.ZERO) }
+        assertEquals(PlanSource.Level(4), repo.yourLevelDeck("u", profile(JlptLevel.N5)))
+    }
+
+    @Test
+    fun anEmptyPlanAddsNoNewWordsButAChosenDeckStillGivesABatch() = runTest {
+        val p = planned()
+        assertEquals(0, repo.loadSession("u", p, StudySource.Auto, now).newItems.size)
+        assertEquals(3, repo.loadSession("u", p, StudySource.Level(5), now).newItems.size)
     }
 
     @Test

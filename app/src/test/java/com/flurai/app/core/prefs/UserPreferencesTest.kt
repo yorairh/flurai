@@ -113,4 +113,14 @@ class UserPreferencesTest {
         assertNull(prefs.uploadedHash("a", "channels"))
         assertNull(prefs.uploadedHash("b", "decks"))
     }
+
+    @Test
+    fun theDailyPlanTravelsWithTheCloudCopyOfTheProfile() = runTest {
+        val profiles = com.flurai.app.core.profile.StudyProfileRepository(store)
+        val plan = com.flurai.app.core.study.DailyPlan.decode("n5=7;deck:anime=8")
+        profiles.save("a", com.flurai.app.core.profile.StudyProfile(com.flurai.app.core.model.JlptLevel.N5, 15, plan, true, true))
+        // A fresh install of the same account gets the backup (numbers come back as Longs).
+        prefs.import("b", prefs.export("a").mapValues { (_, v) -> if (v is Int) v.toLong() else v })
+        assertEquals(plan, profiles.profile("b").first()!!.plan)
+    }
 }

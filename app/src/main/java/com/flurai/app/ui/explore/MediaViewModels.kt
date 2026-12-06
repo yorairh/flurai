@@ -98,8 +98,9 @@ data class MediaDetailState(
     /** The learner's study level: the "too hard" filter and its label follow it. */
     val studyLevel: JlptLevel = JlptLevel.N5,
     val options: ImportOptions = ImportOptions(),
-    /** Take the daily new words from the deck once it is made ("Studying from"). */
+    /** Add the deck to the daily plan once it is made ("Learn every day"), with [studyPerDay] new words a day. */
     val studyFromDeck: Boolean = false,
+    val studyPerDay: Int = com.flurai.app.core.study.DailyPlan.DEFAULT_DECK_PER_DAY,
     /** The deck made from this title before, if any (importing again adds the missing words to it). */
     val existingDeck: String? = null,
     val importing: Boolean = false,
@@ -151,6 +152,8 @@ class MediaDetailViewModel @Inject constructor(
 
     fun setStudyFromDeck(on: Boolean) = _state.update { it.copy(studyFromDeck = on) }
 
+    fun setStudyPerDay(perDay: Int) = _state.update { it.copy(studyPerDay = com.flurai.app.core.study.DailyPlan.clamp(perDay)) }
+
     /**
      * Makes the deck from the sheet's choices (or adds the missing words to the deck made from this title
      * before), without starting any cards. Optionally makes it the deck new words come from.
@@ -165,7 +168,7 @@ class MediaDetailViewModel @Inject constructor(
         viewModelScope.launch {
             val result = decks.importInto(uid, jitenSource(deckId), deck.englishTitle?.takeIf { it.isNotBlank() } ?: deck.originalTitle, words)
             if (s.studyFromDeck) {
-                profiles.profile(uid).first()?.let { profiles.save(uid, it.copy(studyDeckKey = result.key)) }
+                profiles.setPlanEntry(uid, com.flurai.app.core.study.PlanSource.Deck(result.key), s.studyPerDay)
             }
             _state.update { it.copy(importing = false, imported = result, existingDeck = result.name, studyingFromImported = s.studyFromDeck) }
         }

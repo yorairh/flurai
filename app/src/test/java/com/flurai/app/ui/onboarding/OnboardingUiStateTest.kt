@@ -41,7 +41,7 @@ class OnboardingUiStateTest {
     @Test
     fun appStateFollowsUserAndProfile() {
         val user = AuthUser("uid", "Aki", "aki@example.com")
-        val profile = StudyProfile(JlptLevel.N5, 15, 10, knowsHiragana = true, knowsKatakana = true)
+        val profile = StudyProfile(JlptLevel.N5, 15, com.flurai.app.core.study.DailyPlan.default(10), knowsHiragana = true, knowsKatakana = true)
         assertEquals(AppState.SignedOut, appStateOf(null, profile))
         assertEquals(AppState.NeedsOnboarding(user), appStateOf(user, null))
         assertEquals(AppState.NeedsVerification(user.copy(emailVerified = false)), appStateOf(user.copy(emailVerified = false), profile))

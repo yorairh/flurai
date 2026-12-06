@@ -41,13 +41,13 @@ class ProgressViewModel @Inject constructor(
             combine(
                 progress.snapshot(user.uid),
                 study.dueCount(user.uid),
-                study.introducedToday(user.uid),
+                study.planLeftToday(user.uid, profile),
                 study.unstartedCount(user.uid),
-            ) { snapshot, due, introduced, unstarted ->
+            ) { snapshot, due, planLeft, unstarted ->
                 ProgressUiState(
                     snapshot = snapshot,
                     dueNow = due,
-                    newLeftToday = (profile.newCardsPerDay - introduced).coerceAtLeast(0) + unstarted,
+                    newLeftToday = planLeft + unstarted,
                 )
             }
         }

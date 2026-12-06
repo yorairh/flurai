@@ -26,9 +26,13 @@ class StudySessionTest {
     private var time = Instant.parse("2026-03-10T03:00:00Z")
     private val dao = FakeStudyDao()
     private val deckWords = mutableMapOf<Long, List<Int>>()
+    private val decksByKey = mutableMapOf<String, List<Int>>()
     private val repo = StudyRepository(
         dao, FakeContentDao(), SettingsRepository(InMemoryPrefs()),
-        object : DeckWords { override suspend fun wordIds(deckId: Long) = deckWords[deckId].orEmpty() },
+        object : DeckWords {
+            override suspend fun wordIds(deckId: Long) = deckWords[deckId].orEmpty()
+            override suspend fun wordIdsByKey(uid: String, key: String) = decksByKey[key]
+        },
     )
 
     /** (seconds, reviews) credited to today's study time, in order. */
@@ -44,12 +48,13 @@ class StudySessionTest {
         }
     }
 
-    private fun profile(newPerDay: Int = 10, level: JlptLevel = JlptLevel.N5) = StudyProfile(level, 15, newPerDay, true, true)
+    private fun profile(newPerDay: Int = 10, level: JlptLevel = JlptLevel.N5) = StudyProfile(level, 15, DailyPlan.default(newPerDay), true, true)
 
-    private fun session(profile: StudyProfile = profile(), source: StudySource = StudySource.Auto) = StudySession(
+    private fun session(profile: StudyProfile = profile(), source: StudySource = StudySource.Auto, chosen: PlanSource? = null) = StudySession(
         "u", profile, source, repo, content,
         StudyClock({ "u" }, { time }) { _, _, seconds, reviews -> credited += seconds to reviews },
         now = { time },
+        chosen = chosen,
     )
 
     private fun card(id: Int, state: SrsState = SrsState.Review, due: Instant = time, kind: CardKind = CardKind.Recognition) = CardEntity(
@@ -137,6 +142,41 @@ class StudySessionTest {
         assertTrue(s.state.value.finished)
         assertEquals(setOf(4, 5), s.state.value.levelsWithWords)
         assertFalse(s.state.value.deckSession)
+    }
+
+    // -- a finished deck ----------------------------------------------------------------------------
+
+    @Test
+    fun finishingAPlanSourceIsReportedOnceAtTheEndOfTheSession() = runTest {
+        val p = StudyProfile(JlptLevel.N5, 15, DailyPlan(listOf(PlanEntry(PlanSource.Level(4), 5), PlanEntry(PlanSource.Level(5), 1))), true, true)
+        val s = session(p)
+        s.start()
+        while (!s.state.value.finished) s.answerCurrent(Rating.Easy)
+
+        // N4 had two words, both met today: it is finished. N5 still has words.
+        assertEquals(listOf<PlanSource>(PlanSource.Level(4)), s.state.value.finishedSources)
+        s.acknowledgeFinished(PlanSource.Level(4))
+        assertEquals(emptyList<PlanSource>(), s.state.value.finishedSources)
+
+        // Learning more does not report it again.
+        s.learnMore()
+        while (!s.state.value.finished) s.answerCurrent(Rating.Easy)
+        assertFalse(PlanSource.Level(4) in s.state.value.finishedSources)
+    }
+
+    @Test
+    fun finishingADeckStudiedOnItsOwnIsReportedEvenWhenItIsNotInThePlan() = runTest {
+        deckWords[7] = listOf(10)
+        decksByKey["a"] = listOf(10)
+        val s = session(profile(), StudySource.Deck(7), chosen = PlanSource.Deck("a"))
+        s.start()
+        while (!s.state.value.finished) s.answerCurrent(Rating.Easy)
+        assertEquals(listOf<PlanSource>(PlanSource.Deck("a")), s.state.value.finishedSources)
+
+        // Studying it again (nothing new left) reports nothing.
+        val again = session(profile(), StudySource.Deck(7), chosen = PlanSource.Deck("a"))
+        again.start()
+        assertEquals(emptyList<PlanSource>(), again.state.value.finishedSources)
     }
 
     // -- nothing to study --------------------------------------------------------------------------
