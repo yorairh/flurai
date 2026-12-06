@@ -96,6 +96,8 @@ class StudySession(
     private val clock: StudyClock,
     private val now: () -> Instant = Instant::now,
     private val random: Random = Random.Default,
+    /** The deck a "Study this deck" session is for: finishing it shows the "You finished" page too, in the plan or not. */
+    private val chosen: PlanSource? = null,
 ) {
     private val _state = MutableStateFlow(SessionState())
     val state: StateFlow<SessionState> = _state.asStateFlow()
@@ -107,7 +109,7 @@ class StudySession(
     private var openSources: Set<PlanSource> = emptySet()
 
     suspend fun start() {
-        openSources = repository.openPlanSources(uid, profile)
+        openSources = repository.openPlanSources(uid, profile, chosen)
         val data = repository.loadSession(uid, profile, source, now())
         queue = StudyQueue(data.cards, data.newItems, data.endOfDay, random = random)
         showNext()
@@ -178,7 +180,7 @@ class StudySession(
             val levels = if (chosen) emptySet() else repository.levelsWithNewWords(uid)
             val more = chosen && repository.hasMoreNew(uid, profile, source)
             // A plan source that had words left when last checked and has none now was finished in this session.
-            val stillOpen = repository.openPlanSources(uid, profile)
+            val stillOpen = repository.openPlanSources(uid, profile, this.chosen)
             val justFinished = openSources - stillOpen
             openSources = stillOpen
             _state.update {

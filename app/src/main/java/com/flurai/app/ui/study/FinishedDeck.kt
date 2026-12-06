@@ -16,7 +16,14 @@ import javax.inject.Inject
 data class FloatingWord(val text: String, val meaning: String)
 
 /** The "You finished" page of one source of the daily plan. */
-data class FinishedDeck(val source: PlanSource, val name: String, val total: Int, val words: List<FloatingWord>)
+data class FinishedDeck(
+    val source: PlanSource,
+    val name: String,
+    val total: Int,
+    val words: List<FloatingWord>,
+    /** The deck is in the daily plan (it adds no new words by itself now); else it was studied on its own. */
+    val inPlan: Boolean = true,
+)
 
 /** Names a finished plan source and picks some of its words to float around its page. */
 class FinishedDeckSource @Inject constructor(
@@ -29,7 +36,7 @@ class FinishedDeckSource @Inject constructor(
         if (source is PlanSource.Kana) {
             val kana = KanaData.of(source.script)
             val name = planSourceName(source, profile.level, emptyList()) ?: return null
-            return FinishedDeck(source, name, kana.size, kana.shuffled().take(MAX_WORDS).map { FloatingWord(it.kana, it.romaji) })
+            return FinishedDeck(source, name, kana.size, kana.shuffled().take(MAX_WORDS).map { FloatingWord(it.kana, it.romaji) }, inPlan(profile, source))
         }
         val (name, ids) = when (source) {
             is PlanSource.Deck -> {
@@ -41,8 +48,11 @@ class FinishedDeckSource @Inject constructor(
             is PlanSource.Kana -> return null
         }
         val picked = words.words(ids.shuffled().take(MAX_WORDS)).map { FloatingWord(it.expression, firstGloss(it.meanings)) }
-        return FinishedDeck(source, name, ids.size, picked)
+        return FinishedDeck(source, name, ids.size, picked, inPlan(profile, source))
     }
+
+    private fun inPlan(profile: StudyProfile, source: PlanSource) =
+        profile.plan.perDay(source) != null || source == PlanSource.YourLevel
 
     private companion object {
         const val MAX_WORDS = 36

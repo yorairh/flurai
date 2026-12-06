@@ -99,6 +99,9 @@ class StudyRepositoryTest {
         val p = planned(PlanSource.Deck("done") to 5, PlanSource.Deck("gone") to 5, PlanSource.YourLevel to 1)
         assertEquals(listOf(1), repo.loadSession("u", p, StudySource.Auto, now).newItems.map { it.itemId })
         assertEquals(setOf<PlanSource>(PlanSource.YourLevel), repo.openPlanSources("u", p))
+        // A deck studied on its own is checked too.
+        decksByKey["mine"] = listOf(10)
+        assertEquals(setOf(PlanSource.YourLevel, PlanSource.Deck("mine")), repo.openPlanSources("u", p, PlanSource.Deck("mine")))
         val progress = repo.planProgress("u", p, now)
         assertEquals(listOf(false, false, true), progress.map { it.hasMoreNew })
     }

@@ -153,9 +153,10 @@ class StudyRepository @Inject constructor(
             .mapLatest { now -> planProgress(uid, profile, now).sumOf { it.leftToday } }
 
     /** The plan's sources that still have items never studied (a deleted deck is not one). */
-    suspend fun openPlanSources(uid: String, profile: StudyProfile): Set<PlanSource> {
+    suspend fun openPlanSources(uid: String, profile: StudyProfile, extra: PlanSource? = null): Set<PlanSource> {
         val introduced = study.introducedItems(uid).toSet()
-        return profile.plan.entries.map { it.source }.filter { sourceItems(uid, profile, it, introduced).fresh.isNotEmpty() }.toSet()
+        return (profile.plan.entries.map { it.source } + listOfNotNull(extra)).distinct()
+            .filter { sourceItems(uid, profile, it, introduced).fresh.isNotEmpty() }.toSet()
     }
 
     /**

@@ -273,7 +273,8 @@ private fun Celebration(deck: FinishedDeck, still: Boolean, onChooseDecks: () ->
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            "This deck has no new words left, so it won't add any by itself. Add another deck to keep new words coming each day.",
+                            if (deck.inPlan) "This deck has no new words left, so it won't add any by itself. Add another deck to keep new words coming each day."
+                            else "Every word in this deck is now in your flashcards. Pick decks to learn from every day to keep new words coming.",
                             style = MaterialTheme.typography.bodyMedium,
                             textAlign = TextAlign.Center,
                         )

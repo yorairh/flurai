@@ -40,6 +40,7 @@ class ReviewViewModel @Inject constructor(
     private val activity: StudyActivityRepository,
     private val content: CardContentSource,
     private val finishedDecks: FinishedDeckSource,
+    private val decks: com.flurai.app.core.study.DeckRepository,
     val speaker: JapaneseSpeaker,
 ) : ViewModel() {
 
@@ -58,7 +59,11 @@ class ReviewViewModel @Inject constructor(
         viewModelScope.launch {
             val uid = auth.uid ?: return@launch
             val profile = profiles.profile(uid).first() ?: return@launch
-            val session = StudySession(uid, profile, source, repository, content, StudyClock(activity) { auth.uid })
+            val deckKey = (source as? StudySource.Deck)?.let { d -> decks.decks(uid).first().firstOrNull { it.id == d.id }?.key }
+            val session = StudySession(
+                uid, profile, source, repository, content, StudyClock(activity) { auth.uid },
+                chosen = source.planSource(deckKey),
+            )
             this@ReviewViewModel.session = session
             launch { follow(session) }
             session.start()
