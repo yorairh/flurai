@@ -73,6 +73,21 @@ fun allPlanSources(decks: List<DeckEntity>): List<PlanSource> =
         (5 downTo 1).map { PlanSource.Level(it) } +
         decks.map { PlanSource.Deck(it.key) }
 
+/**
+ * The sources "Add a deck" offers: those not in [plan] yet, and never two that give the same deck's words. While
+ * "Your level's word list" is in the plan, the deck it draws from now ([yourLevelNow]) is not offered; while that
+ * deck is in the plan, "Your level's word list" is not.
+ */
+fun addableSources(all: List<PlanSource>, plan: DailyPlan, yourLevelNow: PlanSource?): List<PlanSource> {
+    val hasYourLevel = plan.perDay(PlanSource.YourLevel) != null
+    val hasItsDeck = yourLevelNow != null && plan.perDay(yourLevelNow) != null
+    return all.filter { source ->
+        plan.perDay(source) == null &&
+            !(hasYourLevel && source == yourLevelNow) &&
+            !(hasItsDeck && source == PlanSource.YourLevel)
+    }
+}
+
 /** What a source is called on screen; null for a deck that no longer exists. */
 fun planSourceName(source: PlanSource, level: JlptLevel, decks: List<DeckEntity>): String? = when (source) {
     PlanSource.YourLevel -> "Your level's word list (${level.label})"
@@ -142,7 +157,7 @@ fun DailyPlanEditor(
     }
 
     if (adding) {
-        val choices = allPlanSources(decks).filter { plan.perDay(it) == null }
+        val choices = addableSources(allPlanSources(decks), plan, yourLevelNow)
         AlertDialog(
             onDismissRequest = { adding = false },
             title = { Text("Add a deck") },
