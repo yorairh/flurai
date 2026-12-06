@@ -61,6 +61,9 @@ class DailyPlanViewModel @Inject constructor(
 
     /** The sources of [profile]'s plan that still have words never studied. */
     suspend fun openSources(uid: String, profile: StudyProfile): Set<PlanSource> = study.openPlanSources(uid, profile)
+
+    /** The deck "Your level's word list" is taking its words from now. */
+    suspend fun yourLevelDeck(uid: String, profile: StudyProfile): PlanSource? = study.yourLevelDeck(uid, profile)
 }
 
 /** Every source the plan can take words from, in the order the Flashcards screen lists them. */
@@ -100,6 +103,9 @@ fun DailyPlanEditor(
     val open by produceState<Set<PlanSource>?>(null, uid, plan, profile.level, decks) {
         value = viewModel.openSources(uid, profile.copy(plan = plan))
     }
+    val yourLevelNow by produceState<PlanSource?>(null, uid, profile.level, profile.knowsHiragana, profile.knowsKatakana) {
+        value = viewModel.yourLevelDeck(uid, profile)
+    }
     var adding by rememberSaveable { mutableStateOf(false) }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -116,6 +122,9 @@ fun DailyPlanEditor(
                 japanese = entry.source is PlanSource.Kana,
                 perDay = entry.perDay,
                 finished = open?.let { entry.source !in it } ?: false,
+                note = if (entry.source == PlanSource.YourLevel) {
+                    yourLevelNow?.let { "Now from ${planSourceName(it, profile.level, decks)}, then the next level" }
+                } else null,
                 onSet = { onChange(entry.source, it) },
                 onRemove = { onChange(entry.source, null) },
             )
@@ -163,7 +172,7 @@ fun DailyPlanEditor(
 }
 
 @Composable
-private fun PlanRow(name: String, japanese: Boolean, perDay: Int, finished: Boolean, onSet: (Int) -> Unit, onRemove: () -> Unit) {
+private fun PlanRow(name: String, japanese: Boolean, perDay: Int, finished: Boolean, note: String?, onSet: (Int) -> Unit, onRemove: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
@@ -171,6 +180,9 @@ private fun PlanRow(name: String, japanese: Boolean, perDay: Int, finished: Bool
         Row(Modifier.padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(name, style = MaterialTheme.typography.titleSmall.let { if (japanese) it.japanese() else it })
+                if (note != null) {
+                    Text(note, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 if (finished) {
                     Text("Finished: no new words left", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
                 }

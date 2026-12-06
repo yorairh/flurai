@@ -158,6 +158,22 @@ class StudyRepository @Inject constructor(
         return profile.plan.entries.map { it.source }.filter { sourceItems(uid, profile, it, introduced).fresh.isNotEmpty() }.toSet()
     }
 
+    /**
+     * The built-in deck "Your level's word list" takes its new words from right now: the kana a beginner can't read,
+     * else the first JLPT list from the chosen level on that still has words. Null when every list is done.
+     */
+    suspend fun yourLevelDeck(uid: String, profile: StudyProfile): PlanSource? {
+        val introduced = study.introducedItems(uid).toSet()
+        if (profile.level == JlptLevel.Beginner) {
+            for ((knows, script) in listOf(profile.knowsHiragana to KanaScript.Hiragana, profile.knowsKatakana to KanaScript.Katakana)) {
+                if (!knows && KanaData.of(script).any { ItemRef(ItemType.Kana, it.id) !in introduced }) return PlanSource.Kana(script)
+            }
+        }
+        return (profile.level.firstWordList() downTo 1).firstOrNull { jlpt ->
+            levelWordIds(jlpt).any { ItemRef(ItemType.Word, it) !in introduced }
+        }?.let { PlanSource.Level(it) }
+    }
+
     /** Every item of one plan source, and the ones not studied yet in teaching order. */
     private suspend fun sourceItems(uid: String, profile: StudyProfile, source: PlanSource, introduced: Set<ItemRef>): SourceItems {
         fun of(all: List<ItemRef>) = SourceItems(all.toSet(), all.filter { it !in introduced })
@@ -168,7 +184,7 @@ class StudyRepository @Inject constructor(
             is PlanSource.Level -> of(words(source.jlpt))
             is PlanSource.Deck -> of(deckWords.wordIdsByKey(uid, source.key).orEmpty().map { ItemRef(ItemType.Word, it) })
             PlanSource.YourLevel -> {
-                // As before plans: unknown kana first (beginners), then the level's list, then the easier ones, one at a time.
+                // As before plans: unknown kana first (beginners), then the level's list, then the next harder ones, one at a time.
                 val groups = buildList {
                     if (profile.level == JlptLevel.Beginner) {
                         if (!profile.knowsHiragana) add(kana(KanaScript.Hiragana))

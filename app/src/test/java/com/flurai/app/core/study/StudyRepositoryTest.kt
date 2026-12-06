@@ -114,6 +114,15 @@ class StudyRepositoryTest {
     }
 
     @Test
+    fun yourLevelsWordListSaysWhichDeckItIsDrawingFrom() = runTest {
+        assertEquals(PlanSource.Kana(KanaScript.Hiragana), repo.yourLevelDeck("u", profile(JlptLevel.Beginner, hiragana = false)))
+        assertEquals(PlanSource.Level(5), repo.yourLevelDeck("u", profile(JlptLevel.N5)))
+        // Once N5 has no new words, it moves on to N4.
+        listOf(3, 1, 2).forEach { repo.answer("u", QueueItem.New(ItemRef(ItemType.Word, it)), Rating.Good, now, Duration.ZERO) }
+        assertEquals(PlanSource.Level(4), repo.yourLevelDeck("u", profile(JlptLevel.N5)))
+    }
+
+    @Test
     fun anEmptyPlanAddsNoNewWordsButAChosenDeckStillGivesABatch() = runTest {
         val p = planned()
         assertEquals(0, repo.loadSession("u", p, StudySource.Auto, now).newItems.size)

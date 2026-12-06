@@ -5,7 +5,7 @@ package com.flurai.app.core.study
  * this phone's row id, so a plan restored on another phone still points at the same deck.
  */
 sealed interface PlanSource {
-    /** The word list of the learner's chosen level, then the easier lists (kana first for a beginner who can't read it). */
+    /** The word list of the learner's chosen level, then the next harder lists (kana first for a beginner who can't read it). */
     data object YourLevel : PlanSource
 
     /** Exactly one JLPT list. */
