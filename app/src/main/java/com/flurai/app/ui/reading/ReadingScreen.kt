@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import com.flurai.app.ui.components.BackTopAppBar
 import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -84,14 +85,18 @@ fun ReadingScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val scroll = rememberStudyScroll(viewModel.clock)
-    var tab by rememberSaveable { mutableIntStateOf(0) }
+    // Opens on Sentences until there are stories; then the default becomes Stories (0).
+    var tab by rememberSaveable { mutableIntStateOf(1) }
     Column(Modifier.fillMaxSize()) {
         BackTopAppBar(title = { Text("Reading") }, onBack = onBack)
         PrimaryTabRow(selectedTabIndex = tab) {
-            Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Sentences") })
-            Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("More to read") })
+            Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Stories") })
+            Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Sentences") })
+            Tab(selected = tab == 2, onClick = { tab = 2 }, text = { Text("More to read") })
         }
         if (tab == 0) {
+            StoriesTab()
+        } else if (tab == 1) {
             MissingVoiceBanner(viewModel.speaker)
             Column(
                 Modifier.verticalScroll(scroll).padding(horizontal = 20.dp, vertical = 8.dp),
@@ -174,6 +179,19 @@ fun ReadingScreen(
             onAdd = { viewModel.addToFlashcards(word) },
             onDetails = { viewModel.select(null); onOpenWord(word.id) },
             onDismiss = { viewModel.select(null) },
+        )
+    }
+}
+
+/** Full short stories will live here; for now the tab only says they are coming. */
+@Composable
+private fun StoriesTab() {
+    Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+        Text(
+            "Short stories are coming soon.",
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
         )
     }
 }
