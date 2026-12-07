@@ -141,8 +141,8 @@ fun FluRaiAppShell(user: AuthUser, profile: StudyProfile, onSignOut: () -> Unit)
                         it.hasRoute(destination.routeClass) ||
                             (destination == TopLevelDestination.Profile && (it.hasRoute(EditProfileRoute::class) || it.hasRoute(LicencesRoute::class) || it.hasRoute(SettingsRoute::class) || (openedFromProfile && (it.hasRoute(ProgressRoute::class) || it.hasRoute(WordBrowserRoute::class))))) ||
                             (destination == TopLevelDestination.Home && !openedFromProfile && (it.hasRoute(ProgressRoute::class) || it.hasRoute(WordBrowserRoute::class))) ||
-                            (destination == TopLevelDestination.Learn && (it.hasRoute(LibraryRoute::class) || it.hasRoute(WordRoute::class) || it.hasRoute(VocabHubRoute::class) || it.hasRoute(DeckRoute::class) || it.hasRoute(AnkiImportRoute::class) || it.hasRoute(SourceDeckRoute::class) || it.hasRoute(TestsRoute::class) || it.hasRoute(GrammarListRoute::class) || it.hasRoute(GrammarRoute::class) || it.hasRoute(CourseLessonRoute::class) || it.hasRoute(ReadingRoute::class))) ||
-                            (destination == TopLevelDestination.Explore && (it.hasRoute(VideosRoute::class) || it.hasRoute(MediaRoute::class) || it.hasRoute(MediaDetailRoute::class)))
+                            (destination == TopLevelDestination.Learn && (it.hasRoute(LibraryRoute::class) || it.hasRoute(WordRoute::class) || it.hasRoute(VocabHubRoute::class) || it.hasRoute(DeckRoute::class) || it.hasRoute(AnkiImportRoute::class) || it.hasRoute(SourceDeckRoute::class) || it.hasRoute(TestsRoute::class) || it.hasRoute(GrammarListRoute::class) || it.hasRoute(GrammarRoute::class) || it.hasRoute(CourseLessonRoute::class))) ||
+                            (destination == TopLevelDestination.Explore && (it.hasRoute(ReadingRoute::class) || it.hasRoute(VideosRoute::class) || it.hasRoute(MediaRoute::class) || it.hasRoute(MediaDetailRoute::class)))
                     } == true
                     NavigationBarItem(
                         selected = selected,
@@ -186,7 +186,6 @@ fun FluRaiAppShell(user: AuthUser, profile: StudyProfile, onSignOut: () -> Unit)
                     onOpenLibrary = { navController.navigate(LibraryRoute()) },
                     onOpenTests = { navController.navigate(TestsRoute) },
                     onOpenGrammar = { navController.navigate(GrammarListRoute) },
-                    onOpenReading = { navController.navigate(ReadingRoute) },
                 )
             }
             screen<VocabHubRoute> {
@@ -292,7 +291,7 @@ fun FluRaiAppShell(user: AuthUser, profile: StudyProfile, onSignOut: () -> Unit)
             screen<StudyRoute> {
                 ReviewScreen(onBack = { navController.popBackStack() }, onChooseDecks = { navController.navigate(EditProfileRoute) })
             }
-            screen<ExploreRoute> { ExploreScreen(onOpenVideos = { navController.navigate(VideosRoute) }, onOpenMedia = { navController.navigate(MediaRoute) }) }
+            screen<ExploreRoute> { ExploreScreen(onOpenReading = { navController.navigate(ReadingRoute) }, onOpenVideos = { navController.navigate(VideosRoute) }, onOpenMedia = { navController.navigate(MediaRoute) }) }
             screen<MediaRoute> {
                 MediaScreen(onBack = { navController.popBackStack() }, onOpen = { navController.navigate(MediaDetailRoute(it)) })
             }
