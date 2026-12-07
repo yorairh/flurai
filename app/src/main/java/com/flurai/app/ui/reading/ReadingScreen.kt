@@ -85,8 +85,7 @@ fun ReadingScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val scroll = rememberStudyScroll(viewModel.clock)
-    // Opens on Sentences until there are stories; then the default becomes Stories (0).
-    var tab by rememberSaveable { mutableIntStateOf(1) }
+    var tab by rememberSaveable { mutableIntStateOf(0) }
     Column(Modifier.fillMaxSize()) {
         BackTopAppBar(title = { Text("Reading") }, onBack = onBack)
         PrimaryTabRow(selectedTabIndex = tab) {
