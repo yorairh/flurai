@@ -26,6 +26,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.Tab
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -78,91 +84,86 @@ fun ReadingScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val scroll = rememberStudyScroll(viewModel.clock)
-    val context = LocalContext.current
+    var tab by rememberSaveable { mutableIntStateOf(0) }
     Column(Modifier.fillMaxSize()) {
         BackTopAppBar(title = { Text("Reading") }, onBack = onBack)
-        MissingVoiceBanner(viewModel.speaker)
-        Column(
-            Modifier.verticalScroll(scroll).padding(horizontal = 20.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            LevelChips(state.jlpt, viewModel::chooseLevel)
-            Text(
-                "Tap an underlined word to see its meaning or add it to your flashcards.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Show translations", modifier = Modifier.weight(1f))
-                Switch(checked = state.showTranslations, onCheckedChange = { viewModel.toggleTranslations() })
-            }
+        PrimaryTabRow(selectedTabIndex = tab) {
+            Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Sentences") })
+            Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("More to read") })
+        }
+        if (tab == 0) {
+            MissingVoiceBanner(viewModel.speaker)
+            Column(
+                Modifier.verticalScroll(scroll).padding(horizontal = 20.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                LevelChips(state.jlpt, viewModel::chooseLevel)
+                Text(
+                    "Tap an underlined word to see its meaning or add it to your flashcards.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Show translations", modifier = Modifier.weight(1f))
+                    Switch(checked = state.showTranslations, onCheckedChange = { viewModel.toggleTranslations() })
+                }
 
-            if (state.loading) {
-                CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
-            } else if (state.lines.isEmpty()) {
-                Text("No sentences found for this level yet.")
-            } else {
-                state.lines.forEach { line ->
-                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
-                        Column(Modifier.fillMaxWidth().padding(16.dp)) {
-                            if (state.showFurigana) {
-                                RubySentence(line.parts, MaterialTheme.typography.titleLarge.japanese(), tokens = line.tokens, onWord = { viewModel.select(it) })
-                            } else {
-                                val linkStyle = TextLinkStyles(SpanStyle(textDecoration = TextDecoration.Underline))
-                                Text(
-                                    buildAnnotatedString {
-                                        line.tokens.forEach { token ->
-                                            val word = token.word
-                                            if (word == null) append(token.text) else {
-                                                withLink(LinkAnnotation.Clickable("w${word.id}", linkStyle) { viewModel.select(word) }) {
-                                                    append(token.text)
+                if (state.loading) {
+                    CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
+                } else if (state.lines.isEmpty()) {
+                    Text("No sentences found for this level yet.")
+                } else {
+                    state.lines.forEach { line ->
+                        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
+                            Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                                if (state.showFurigana) {
+                                    RubySentence(line.parts, MaterialTheme.typography.titleLarge.japanese(), tokens = line.tokens, onWord = { viewModel.select(it) })
+                                } else {
+                                    val linkStyle = TextLinkStyles(SpanStyle(textDecoration = TextDecoration.Underline))
+                                    Text(
+                                        buildAnnotatedString {
+                                            line.tokens.forEach { token ->
+                                                val word = token.word
+                                                if (word == null) append(token.text) else {
+                                                    withLink(LinkAnnotation.Clickable("w${word.id}", linkStyle) { viewModel.select(word) }) {
+                                                        append(token.text)
+                                                    }
                                                 }
                                             }
-                                        }
-                                    },
-                                    style = MaterialTheme.typography.titleLarge.japanese(),
-                                )
-                            }
-                            Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Spacer(Modifier.weight(1f))
-                                SentenceSpeakButton(onSpeak = { slow -> viewModel.speak(line.tokens.joinToString("") { it.text }, slow) })
-                            }
-                            if (state.showTranslations) {
-                                Text(
-                                    line.english,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(top = 8.dp),
-                                )
+                                        },
+                                        style = MaterialTheme.typography.titleLarge.japanese(),
+                                    )
+                                }
+                                Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Spacer(Modifier.weight(1f))
+                                    SentenceSpeakButton(onSpeak = { slow -> viewModel.speak(line.tokens.joinToString("") { it.text }, slow) })
+                                }
+                                if (state.showTranslations) {
+                                    Text(
+                                        line.english,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(top = 8.dp),
+                                    )
+                                }
                             }
                         }
                     }
                 }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedButton(onClick = { viewModel.newSet() }, modifier = Modifier.weight(1f)) { Text("New set") }
-                Button(onClick = { onCheck(state.jlpt) }, modifier = Modifier.weight(1f)) { Text("Check yourself") }
-            }
-
-            Text("More to read", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp))
-            externalLinks.forEach { (title, body, url) ->
-                Card(
-                    onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                ) {
-                    Column(Modifier.padding(16.dp)) {
-                        Text(title, style = MaterialTheme.typography.titleMedium)
-                        Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    OutlinedButton(onClick = { viewModel.newSet() }, modifier = Modifier.weight(1f)) { Text("New set") }
+                    Button(onClick = { onCheck(state.jlpt) }, modifier = Modifier.weight(1f)) { Text("Check yourself") }
                 }
+
+                Text(
+                    "Sentences come from Tatoeba.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(16.dp))
             }
-            Text(
-                "Sentences come from Tatoeba. These sites open in your browser.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(16.dp))
+        } else {
+            MoreToReadTab()
         }
     }
 
@@ -174,6 +175,40 @@ fun ReadingScreen(
             onDetails = { viewModel.select(null); onOpenWord(word.id) },
             onDismiss = { viewModel.select(null) },
         )
+    }
+}
+
+/** Outside reading: cards that open the sites in the browser. */
+@Composable
+private fun MoreToReadTab() {
+    val context = LocalContext.current
+    Column(
+        Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            "Graded reading on other sites, for when you want more than single sentences.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        externalLinks.forEach { (title, body, url) ->
+            Card(
+                onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) },
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+            ) {
+                Column(Modifier.padding(16.dp)) {
+                    Text(title, style = MaterialTheme.typography.titleMedium)
+                    Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+        Text(
+            "These sites open in your browser.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(16.dp))
     }
 }
 
