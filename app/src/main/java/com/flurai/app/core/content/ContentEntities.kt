@@ -166,6 +166,28 @@ data class CourseQuestionEntity(
     val data: String? = null,
 )
 
+/**
+ * A short story of Reading's Stories tab (built by the pipeline from tools/content/stories/). [cover] is a JSON object
+ * (`image`, `audio`, files in assets/stories/NNNN/); [pages] a JSON array of pages (`image`, `audio`, `text`, `en`,
+ * `ruby`, `segments`: `text` and, for a word, its `word` id); [questions] a JSON array of choice questions (`id`,
+ * `prompt`, `promptEn`, `options`, `optionsEn`, `answer`, `why`, `ruby` keyed by text); [credits] a JSON object
+ * (`text`, `illustration`, `translation`, `narration`). Read by `core/story/Story.kt`.
+ */
+@Entity(tableName = "story")
+data class StoryEntity(
+    @PrimaryKey val id: Int,
+    val title: String,
+    @ColumnInfo(name = "title_en") val titleEn: String,
+    @ColumnInfo(name = "title_ruby") val titleRuby: String?,
+    val jlpt: Int,
+    val cover: String,
+    val pages: String,
+    val questions: String,
+    val credits: String,
+    val license: String,
+    @ColumnInfo(name = "source_url") val sourceUrl: String,
+)
+
 /** Build metadata: data versions, build date, row counts. */
 @Entity(tableName = "content_info")
 data class ContentInfoEntity(

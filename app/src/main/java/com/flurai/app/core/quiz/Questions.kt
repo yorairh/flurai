@@ -7,10 +7,13 @@ import com.flurai.app.core.course.TrainPiece
 import com.flurai.app.core.model.JlptLevel
 import kotlin.random.Random
 
-enum class QuestionKind { WordMeaning, KanjiReading, GrammarBlank, SentenceMeaning, WordListening, CourseChoice, CourseTap, CourseOrder, CourseTrain, CourseGap, CourseUnmask;
+enum class QuestionKind { WordMeaning, KanjiReading, GrammarBlank, SentenceMeaning, WordListening, CourseChoice, CourseTap, CourseOrder, CourseTrain, CourseGap, CourseUnmask, StoryChoice;
 
     /** A question of the grammar course (drawn by the course's own question screen). */
     val isCourse: Boolean get() = name.startsWith("Course")
+
+    /** Drawn by the course's question screen, with its feedback (the reason a wrong option is wrong): course and story questions. */
+    val usesCourseView: Boolean get() = isCourse || this == StoryChoice
 }
 
 /**
@@ -58,6 +61,8 @@ data class Question(
     val pieces: List<TrainPiece>? = null,
     /** Course questions: why each wrong option is wrong, by option text. */
     val why: Map<String, String> = emptyMap(),
+    /** Story questions: the English of each option, in the order of [options] ([translation] is the prompt's). */
+    val optionsEn: List<String> = emptyList(),
 ) {
     val correctOption: String get() = correctText ?: options[answer]
 
@@ -223,3 +228,6 @@ class PlacementTest(private val perStage: Int = 6, private val passAt: Int = 5, 
 
 /** How a finished checkpoint or placement counts toward the level estimate. */
 const val CHECKPOINT_PASS_FRACTION = 0.8
+
+/** A story's comprehension check is passed at this share right. */
+const val STORY_PASS_FRACTION = 0.8

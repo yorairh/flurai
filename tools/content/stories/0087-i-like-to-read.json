@@ -1,0 +1,144 @@
+{
+  "id": 87,
+  "title": "本を読むのが好き！",
+  "titleEn": "I like to read!",
+  "jlpt": 5,
+  "source": "https://global-asp.github.io/storybooks-japan/stories/ja/0087",
+  "license": "CC BY 3.0",
+  "credits": {
+    "text": "Letta Machoga",
+    "illustration": "Wiehan de Jager",
+    "translation": "Tetsuya Okabe",
+    "narration": "Yumi Okano"
+  },
+  "cover": {"image": "01.jpg", "audio": "01.mp3"},
+  "readings": {"四回": "{四|よん}{回|かい}"},
+  "pages": [
+    {
+      "image": "02.jpg", "audio": "02.mp3",
+      "text": "本が読みたいな。",
+      "en": "I like to read.",
+      "words": [["本", "本"], "が", ["読みたい", "読む"], "な。"]
+    },
+    {
+      "image": "03.jpg", "audio": "03.mp3",
+      "text": "誰に読んであげようかな？",
+      "en": "Who can I read to?",
+      "words": [["誰", "誰"], "に", ["読んで", "読む"], ["あげよう", "あげる"], "かな？"]
+    },
+    {
+      "image": "04.jpg", "audio": "04.mp3",
+      "text": "妹は寝ている。",
+      "en": "My sister is asleep.",
+      "words": [["妹", "妹"], "は", ["寝ている", "寝る"], "。"]
+    },
+    {
+      "image": "05.jpg", "audio": "05.mp3",
+      "text": "誰に読んであげようかな？",
+      "en": "Who can I read to?",
+      "words": [["誰", "誰"], "に", ["読んで", "読む"], ["あげよう", "あげる"], "かな？"]
+    },
+    {
+      "image": "06.jpg", "audio": "06.mp3",
+      "text": "お母さんとお婆ちゃんは忙しそう。",
+      "en": "My mother and grandmother are busy.",
+      "words": [["お母さん", "お母さん"], "と", ["お婆ちゃん", "お婆ちゃん"], "は", ["忙しそう", "忙しい"], "。"]
+    },
+    {
+      "image": "07.jpg", "audio": "07.mp3",
+      "text": "誰に読んであげようかな？",
+      "en": "Who can I read to?",
+      "words": [["誰", "誰"], "に", ["読んで", "読む"], ["あげよう", "あげる"], "かな？"]
+    },
+    {
+      "image": "08.jpg", "audio": "08.mp3",
+      "text": "お父さんとお爺ちゃんも忙しそう。",
+      "en": "My father and grandfather are busy.",
+      "words": [["お父さん", "お父さん"], "と", ["お爺ちゃん", "お爺ちゃん"], "も", ["忙しそう", "忙しい"], "。"]
+    },
+    {
+      "image": "09.jpg", "audio": "09.mp3",
+      "text": "誰に読んであげようかな？自分に読んであげればいいんだ。",
+      "en": "Who can I read to? I can read to myself!",
+      "words": [
+        ["誰", "誰"], "に", ["読んで", "読む"], ["あげよう", "あげる"], "かな？",
+        ["自分", "自分"], "に", ["読んで", "読む"], ["あげれば", "あげる"], ["いい", "いい"], "んだ。"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "prompt": "この子は何がしたいですか。",
+      "promptEn": "What does this child want to do?",
+      "options": ["本を読みたい", "寝たい", "遊びたい"],
+      "optionsEn": ["wants to read a book", "wants to sleep", "wants to play"],
+      "answer": 0,
+      "why": {
+        "寝たい": "It is the little sister who is asleep. The child says 本が読みたいな: \"I want to read.\"",
+        "遊びたい": "Nobody plays in this story. The child says 本が読みたいな: \"I want to read.\""
+      }
+    },
+    {
+      "id": 2,
+      "prompt": "妹は何をしていますか。",
+      "promptEn": "What is the little sister doing?",
+      "options": ["寝ています", "本を読んでいます", "食べています"],
+      "optionsEn": ["she is sleeping", "she is reading a book", "she is eating"],
+      "answer": 0,
+      "why": {
+        "本を読んでいます": "The child is the one who wants to read. The page says 妹は寝ている: \"my sister is asleep.\"",
+        "食べています": "Nobody eats in the story. The page says 妹は寝ている: \"my sister is asleep.\""
+      }
+    },
+    {
+      "id": 3,
+      "prompt": "お母さんとお婆ちゃんはどうですか。",
+      "promptEn": "How are mother and grandmother?",
+      "options": ["忙しそうです", "寝ています", "本を読んでいます"],
+      "optionsEn": ["they look busy", "they are sleeping", "they are reading a book"],
+      "answer": 0,
+      "why": {
+        "寝ています": "That is the little sister. The page says お母さんとお婆ちゃんは忙しそう: they look busy.",
+        "本を読んでいます": "They have no time to read. The page says お母さんとお婆ちゃんは忙しそう: they look busy."
+      }
+    },
+    {
+      "id": 4,
+      "prompt": "お父さんとお爺ちゃんも忙しそうですか。",
+      "promptEn": "Do father and grandfather look busy too?",
+      "options": ["はい、忙しそうです", "いいえ、寝ています", "いいえ、本を読んでいます"],
+      "optionsEn": ["yes, they look busy", "no, they are sleeping", "no, they are reading a book"],
+      "answer": 0,
+      "why": {
+        "いいえ、寝ています": "The page says お父さんとお爺ちゃんも忙しそう. も means \"too\": they look busy too.",
+        "いいえ、本を読んでいます": "The page says お父さんとお爺ちゃんも忙しそう. も means \"too\": they look busy too."
+      }
+    },
+    {
+      "id": 5,
+      "prompt": "最後に、この子は誰に本を読みますか。",
+      "promptEn": "In the end, who does the child read to?",
+      "options": ["自分に", "妹に", "お母さんに", "お父さんに"],
+      "optionsEn": ["to themself", "to the little sister", "to mother", "to father"],
+      "answer": 0,
+      "why": {
+        "妹に": "The little sister is asleep. On the last page the child says 自分に読んであげればいいんだ: \"I can read to myself.\"",
+        "お母さんに": "Mother looks busy. On the last page the child says 自分に読んであげればいいんだ: \"I can read to myself.\"",
+        "お父さんに": "Father looks busy too. On the last page the child says 自分に読んであげればいいんだ: \"I can read to myself.\""
+      }
+    },
+    {
+      "id": 6,
+      "prompt": "「誰に読んであげようかな？」と何回言いますか。",
+      "promptEn": "How many times does the child say \"Who can I read to?\"",
+      "options": ["四回", "一回", "二回"],
+      "optionsEn": ["four times", "once", "twice"],
+      "answer": 0,
+      "why": {
+        "一回": "The child asks it again and again: on pages 2, 4, 6 and 8. That is four times.",
+        "二回": "The child asks it on pages 2, 4, 6 and 8. That is four times."
+      }
+    }
+  ]
+}

@@ -530,6 +530,7 @@ class QuizRunTest {
             QuizKind.Placement, QuizKind.Quick, QuizKind.Listening, QuizKind.Checkpoint(3),
             QuizKind.Grammar(4), QuizKind.Grammar(2, 777), QuizKind.Reading(1),
             QuizKind.CourseLesson(750), QuizKind.CourseReview(20), QuizKind.CourseCheckup(50), QuizKind.CourseMistakes,
+            QuizKind.Story(87, 5),
         )
         kinds.forEach { assertEquals(it, QuizKind.decode(it.encode())) }
     }
@@ -551,6 +552,11 @@ class QuizRunTest {
         assertNull(QuizKind.Listening.savedLevel(null))
         assertEquals(0, QuizKind.Placement.savedLevel(null))
         assertEquals(3, QuizKind.Placement.savedLevel(JlptLevel.N3))
+        assertEquals(TestType.Reading, QuizKind.Story(87, 5).testType)
+        assertEquals(5, QuizKind.Story(87, 5).savedLevel(null))
+        assertEquals(true, QuizKind.Story(87, 5).passed(5, 6))
+        assertEquals(false, QuizKind.Story(87, 5).passed(4, 6))
+        assertFalse(QuizKind.Story(87, 5).isCourse)
         assertTrue(QuizKind.Placement.adaptive)
         assertFalse(QuizKind.Quick.adaptive)
     }

@@ -81,6 +81,7 @@ fun ReadingScreen(
     onBack: () -> Unit,
     onCheck: (jlpt: Int) -> Unit,
     onOpenWord: (Int) -> Unit,
+    onOpenStory: (Int) -> Unit,
     viewModel: ReadingViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -94,7 +95,7 @@ fun ReadingScreen(
             Tab(selected = tab == 2, onClick = { tab = 2 }, text = { Text("More to read") })
         }
         if (tab == 0) {
-            StoriesTab()
+            StoriesTab(onOpenStory)
         } else if (tab == 1) {
             MissingVoiceBanner(viewModel.speaker)
             Column(
@@ -182,19 +183,6 @@ fun ReadingScreen(
     }
 }
 
-/** Full short stories will live here; for now the tab only says they are coming. */
-@Composable
-private fun StoriesTab() {
-    Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
-        Text(
-            "Short stories are coming soon.",
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
-    }
-}
-
 /** Outside reading: cards that open the sites in the browser. */
 @Composable
 private fun MoreToReadTab() {
@@ -226,23 +214,5 @@ private fun MoreToReadTab() {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(16.dp))
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun WordSheet(word: WordEntity, added: Boolean, onAdd: () -> Unit, onDetails: () -> Unit, onDismiss: () -> Unit) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            WordExpression(word, MaterialTheme.typography.displaySmall.japanese())
-            if (word.reading != word.expression && !wordHasRuby(word)) Text(word.reading, style = MaterialTheme.typography.titleLarge.japanese())
-            Text(word.meanings, style = MaterialTheme.typography.bodyLarge)
-            Text(word.levelLabel, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.height(8.dp))
-            Button(onClick = onAdd, enabled = !added, modifier = Modifier.fillMaxWidth()) {
-                Text(if (added) "Added to flashcards" else "Add to flashcards")
-            }
-            TextButton(onClick = onDetails, modifier = Modifier.fillMaxWidth()) { Text("Full details and examples") }
-        }
     }
 }

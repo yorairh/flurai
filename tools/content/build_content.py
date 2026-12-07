@@ -37,16 +37,19 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import ruby  # noqa: E402  (furigana markup for sentences, see ruby.py)
 import course  # noqa: E402  (the grammar course, see course.py)
+import story  # noqa: E402  (Reading's stories, see story.py)
 ROOT = HERE.parent.parent
 CACHE = HERE / ".cache"
 WORD_IDS = HERE / "word_ids.tsv"
 GRAMMAR = HERE / "grammar.json"
 COURSE_DIR = HERE / "course"
+STORY_DIR = HERE / "stories"
 WORD_IDS_HEADER = "guid\tword_id"
 SCHEMA_DIR = ROOT / "app" / "schemas" / "com.flurai.app.core.content.ContentDatabase"
 OUTPUT = ROOT / "app" / "src" / "main" / "assets" / "content.db"
 # Read by the app (ContentCopy.kt): a new stamp makes installed apps copy content.db again.
 STAMP = OUTPUT.with_name("content.db.stamp")
+STORY_ASSETS = OUTPUT.with_name("stories")
 DICT_SCHEMA_DIR = ROOT / "app" / "schemas" / "com.flurai.app.core.dictionary.DictionaryDatabase"
 DICT_OUTPUT = OUTPUT.with_name("dictionary.db")
 DICT_STAMP = OUTPUT.with_name("dictionary.db.stamp")
@@ -906,6 +909,7 @@ def write_database(
     sentence_levels: dict[int, int | None] | None = None,
     sentence_ruby: dict[int, str | None] | None = None,
     word_ruby: dict[int, str | None] | None = None,
+    story_rows: list[tuple] = (),
 ) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
@@ -957,6 +961,11 @@ def write_database(
         "INSERT INTO course_question (lesson_id, id, type, instruction, prompt, hint, options, answer, note, ruby, en, alt, data)"
         " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         course.question_rows(course_entries),
+    )
+    db.executemany(
+        "INSERT INTO story (id, title, title_en, title_ruby, jlpt, cover, pages, questions, credits, license, source_url)"
+        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        story_rows,
     )
     db.executemany("INSERT INTO content_info (key, value) VALUES (?, ?)", sorted(info.items()))
     db.commit()
@@ -1032,6 +1041,13 @@ def main() -> None:
         sys.exit("The grammar course has problems:\n  " + "\n  ".join(found))
     course.add_ruby(course_entries, lambda text: ruby.split_markup(ruby.text_markup(reader, text), kanji_readings) if text else None)
 
+    stories = story.load(STORY_DIR)
+    resolve_word = story.resolver(words, jmdict["words"])
+    found = story.problems(stories, resolve_word, STORY_ASSETS)
+    if found:
+        sys.exit("The stories have problems:\n  " + "\n  ".join(found))
+    story.add_ruby(stories, lambda text: ruby.split_markup(ruby.text_markup(reader, text), kanji_readings) if text else None)
+
     info = {
         "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "jlpt_decks_commit": JLPT_DECKS_COMMIT,
@@ -1042,8 +1058,12 @@ def main() -> None:
         "sentence_count": str(len(sentences)),
         "grammar_count": str(len(grammar)),
         "course_lessons": str(len(course_entries)),
+        "stories": str(len(stories)),
     }
-    write_database(OUTPUT, latest_schema(), words, kanji, sentences, grammar, course_entries, info, sentence_levels, sentence_ruby, word_ruby)
+    write_database(
+        OUTPUT, latest_schema(), words, kanji, sentences, grammar, course_entries, info, sentence_levels, sentence_ruby, word_ruby,
+        story.story_rows(stories, resolve_word),
+    )
     write_stamp(OUTPUT, STAMP)
     save_registry(WORD_IDS, registry)
 

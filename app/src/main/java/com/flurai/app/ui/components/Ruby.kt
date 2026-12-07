@@ -1,6 +1,14 @@
 package com.flurai.app.ui.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -82,11 +90,17 @@ fun RubySentence(
     onWord: ((WordEntity) -> Unit)? = null,
     /** True for running text: the first reading starts where the text starts, so the line is not indented. False for a single word, whose readings are centered over their kanji. */
     startAligned: Boolean = true,
+    /** A long press on a word: the word and where its piece is on screen (window coordinates). Null: no long press. */
+    onWordLongPress: ((WordEntity, Rect) -> Unit)? = null,
+    /** The id of a word to highlight (the one being looked up), or null. */
+    highlighted: Int? = null,
+    /** True: a word's kana never break from it across lines (with [tokens]), however many there are. */
+    wholeWords: Boolean = false,
 ) {
     val ruby = MaterialTheme.typography.labelSmall.japanese().copy(fontSize = 10.sp, lineHeight = 11.sp, letterSpacing = 0.sp, textAlign = TextAlign.Center)
     val rubyColor = MaterialTheme.colorScheme.onSurfaceVariant
     val text = parts.joinToString("") { it.text }
-    val cells = remember(parts, tokens) { rubyCells(parts, tokens) }
+    val cells = remember(parts, tokens, wholeWords) { rubyCells(parts, tokens, wholeWords) }
     // The cells are drawn one by one, so a screen reader would read them one kana at a time: describe the sentence once instead.
     FlowRow(
         verticalArrangement = Arrangement.spacedBy(0.dp),
@@ -103,11 +117,27 @@ fun RubySentence(
             rubyRooms(cells.map { RubyRoomCell(it.text, it.ruby, it.tail) }, ruby.fontSize.value / main.fontSize.value, firstAtStart = startAligned)
         }
         cells.forEachIndexed { index, cell ->
-            val tappable = cell.word != null && onWord != null
-            Row(if (tappable) Modifier.clickable { onWord?.invoke(cell.word!!) } else Modifier) {
+            val tappable = cell.word != null && (onWord != null || onWordLongPress != null)
+            var bounds by remember { mutableStateOf(Rect.Zero) }
+            val press = when {
+                !tappable -> Modifier
+                onWordLongPress != null -> Modifier
+                    .onGloballyPositioned { bounds = it.boundsInWindow() }
+                    .combinedClickable(onClick = { onWord?.invoke(cell.word!!) }, onLongClick = { onWordLongPress(cell.word!!, bounds) })
+                else -> Modifier.clickable { onWord?.invoke(cell.word!!) }
+            }
+            val mark = if (highlighted != null && cell.word?.id == highlighted) {
+                Modifier.background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(4.dp))
+            } else {
+                Modifier
+            }
+            Row(mark.then(press)) {
                 if (cell.lead.isNotEmpty()) RubyCell(cell.lead, null, main, ruby, rubyColor, underline = false)
                 RubyCell(cell.text, cell.ruby, main, ruby, rubyColor, underline = tappable, room = rooms[index], atStart = startAligned && index == 0)
-                if (cell.tail.isNotEmpty()) RubyCell(cell.tail, null, main, ruby, rubyColor, underline = false)
+                // the kana of the word itself are underlined with it; a particle or punctuation after it is not
+                val own = cell.tail.take(cell.wordTail)
+                if (own.isNotEmpty()) RubyCell(own, null, main, ruby, rubyColor, underline = tappable)
+                if (cell.tail.length > own.length) RubyCell(cell.tail.drop(own.length), null, main, ruby, rubyColor, underline = false)
             }
         }
     }
@@ -117,7 +147,15 @@ fun RubySentence(
  * One piece of a sentence on screen that never breaks across lines: a word with kanji and its reading (or a
  * katakana word, or one character) and its [tail], the kana and closing punctuation that stay with it.
  */
-internal data class RubyCellData(val text: String, val ruby: String?, val word: WordEntity?, val tail: String = "", val lead: String = "")
+internal data class RubyCellData(
+    val text: String,
+    val ruby: String?,
+    val word: WordEntity?,
+    val tail: String = "",
+    val lead: String = "",
+    /** How many characters at the start of [tail] belong to [word] (kept together with [rubyCells]' wholeWords). */
+    val wordTail: Int = 0,
+)
 
 /** Kana that stay with the kanji before them when a line breaks (okurigana and a particle): at most this many. */
 internal const val KANA_TAIL = 2
@@ -146,7 +184,7 @@ internal fun isKatakana(c: Char) = c in 'ァ'..'ヿ' && c != '・'
  * follow it (投げ|る is one piece), a katakana word is one piece, and closing punctuation sticks to the piece
  * before it, so a lone 。 never lands on a line of its own. With [tokens], kana only join the word they belong to.
  */
-internal fun rubyCells(parts: List<RubyPart>, tokens: List<Token>): List<RubyCellData> {
+internal fun rubyCells(parts: List<RubyPart>, tokens: List<Token>, wholeWords: Boolean = false): List<RubyCellData> {
     // Which word (if any) covers each character, from the tokens.
     val wordAt = HashMap<Int, WordEntity>()
     var offset = 0
@@ -165,6 +203,9 @@ internal fun rubyCells(parts: List<RubyPart>, tokens: List<Token>): List<RubyCel
                 val last = cells.lastOrNull()
                 val tailKana = last?.tail.orEmpty().count { !it.isClosing() }
                 when {
+                    // the rest of a word stays with its start, however long (wholeWords)
+                    wholeWords && word != null && last != null && last.word == word && last.wordTail == last.tail.length && !c.isClosing() ->
+                        cells[cells.lastIndex] = last.copy(tail = last.tail + c, wordTail = last.wordTail + 1)
                     // a katakana word is one piece
                     isKatakana(c) && last != null && last.ruby == null && last.tail.isEmpty() && last.text.all(::isKatakana) && last.word == word ->
                         cells[cells.lastIndex] = RubyCellData(last.text + c, null, last.word)

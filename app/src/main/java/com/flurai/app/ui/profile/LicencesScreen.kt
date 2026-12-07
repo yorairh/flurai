@@ -42,6 +42,14 @@ private val sources = listOf(
         "Sentences from tatoeba.org, including the Tanaka Corpus, by the Tatoeba community.",
     ),
     Source(
+        "Global Storybooks",
+        "The stories in Reading, with their pictures and narration",
+        "Creative Commons Attribution (each story names its license)",
+        "Picture books from globalstorybooks.net (African Storybook and Global Storybooks), translated into Japanese and " +
+            "read aloud by their volunteers. Each story credits its author, illustrator, translator and narrator on its last page. " +
+            "The comprehension questions are written for FluRai.",
+    ),
+    Source(
         "Cure Dolly",
         "The recommended grammar course",
         "Lessons written for FluRai",

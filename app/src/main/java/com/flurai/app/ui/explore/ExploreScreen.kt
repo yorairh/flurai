@@ -47,7 +47,7 @@ fun ExploreScreen(onOpenReading: () -> Unit, onOpenVideos: () -> Unit, onOpenMed
                         Column(Modifier.weight(1f)) {
                             Text("Reading", style = MaterialTheme.typography.titleMedium)
                             Text(
-                                "Read real sentences at your level, tap any word to look it up, then check your understanding.",
+                                "Picture-book stories read aloud, and real sentences at your level. Look up any word, then check your understanding.",
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                         }
