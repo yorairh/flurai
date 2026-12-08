@@ -124,10 +124,11 @@ The pipeline also rewrites `app/src/main/assets/dictionary.db` and its stamp (Gi
 ## 5. Get it to a phone
 
 1. Run the pipeline and the tests. Commit the lesson JSON, `app/src/main/assets/content.db` and `content.db.stamp` together (plus `tools/content/word_ids.tsv` if it changed).
-2. Build with Android Studio's JDK (`CLAUDE.md`): `./gradlew testDebugUnitTest lintDebug assembleRelease`, then `adb install -r` the release APK. Give the app a few seconds on its first start: it copies the new content then.
-3. On the emulator open Learn → Grammar → the lesson: swipe through every page to the Summary, then take the test and answer some questions wrong on purpose to see each `why` and the retry at the end.
-4. Old text still showing? The stamp was not regenerated: re-run the pipeline.
-5. Phone testing and releases follow `CLAUDE.md` ("Workflow and releases"): a `test-<slug>` pre-release, and for a release `versionCode`/`versionName` and `docs/releases/<version>.md`. Only a change to a content table (a new column) needs a `ContentDatabase.version` bump: run `./gradlew kspDebugKotlin` **before** the pipeline and delete the previous schema file.
+2. Build with Android Studio's JDK (`CLAUDE.md`): `./gradlew testDebugUnitTest lintDebug assembleRelease`.
+3. **Send the test build first.** As soon as the build passes, push and publish the release APK as a `test-<slug>` pre-release (`CLAUDE.md`, "Workflow and releases"; if the branch already has one, replace its APK with `gh release upload test-<slug> <apk> --clobber`), and give the user the link. The user then tests on the phone while you check on the emulator.
+4. Then `adb install -r` the release APK on the emulator. Give the app a few seconds on its first start: it copies the new content then. Open Learn → Grammar → the lesson: swipe through every page to the Summary, then take the test and answer some questions wrong on purpose to see each `why` and the retry at the end. If you find a problem, fix it, push, replace the APK in the same pre-release (`--clobber`), and tell the user what changed.
+5. Old text still showing? The stamp was not regenerated: re-run the pipeline.
+6. For a release, see `CLAUDE.md` ("Workflow and releases"): `versionCode`/`versionName` and `docs/releases/<version>.md`. Only a change to a content table (a new column) needs a `ContentDatabase.version` bump: run `./gradlew kspDebugKotlin` **before** the pipeline and delete the previous schema file.
 
 ## 6. Looking at the result
 
