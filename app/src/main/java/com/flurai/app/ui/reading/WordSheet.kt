@@ -1,5 +1,6 @@
 package com.flurai.app.ui.reading
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -72,8 +73,10 @@ internal fun WordBubble(word: WordEntity, anchor: Rect, onMore: () -> Unit, onDi
         Surface(
             onClick = onMore,
             shape = RoundedCornerShape(16.dp),
-            color = MaterialTheme.colorScheme.inverseSurface,
-            contentColor = MaterialTheme.colorScheme.inverseOnSurface,
+            // Follows the theme (dark in dark mode); the outline keeps it apart from the page and the pictures.
+            color = MaterialTheme.colorScheme.surfaceContainerHighest,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             shadowElevation = 6.dp,
             modifier = Modifier.widthIn(max = 280.dp),
         ) {
