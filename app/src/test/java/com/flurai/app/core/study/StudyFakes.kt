@@ -79,8 +79,6 @@ class FakeContentDao : ContentDao {
     override suspend fun courseQuestions(lessonId: Int) = emptyList<com.flurai.app.core.content.CourseQuestionEntity>()
     override suspend fun courseQuestionsOf(lessonIds: List<Int>) = emptyList<com.flurai.app.core.content.CourseQuestionEntity>()
     override suspend fun courseQuestionKeys() = emptyList<com.flurai.app.core.content.CourseQuestionKey>()
-    override suspend fun stories() = emptyList<com.flurai.app.core.content.StoryEntity>()
-    override suspend fun story(id: Int): com.flurai.app.core.content.StoryEntity? = null
     override suspend fun allWords(): List<WordEntity> = throw NotImplementedError()
     override suspend fun kanjiLevels(): List<KanjiLevel> = throw NotImplementedError()
     override suspend fun words(ids: List<Int>): List<WordEntity> = throw NotImplementedError()

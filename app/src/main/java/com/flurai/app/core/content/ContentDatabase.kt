@@ -16,10 +16,9 @@ import kotlinx.coroutines.flow.Flow
         GrammarExampleEntity::class,
         CourseLessonEntity::class,
         CourseQuestionEntity::class,
-        StoryEntity::class,
         ContentInfoEntity::class,
     ],
-    version = 30,
+    version = 31,
     exportSchema = true,
 )
 abstract class ContentDatabase : RoomDatabase() {
@@ -173,12 +172,6 @@ interface ContentDao {
 
     @Query("SELECT lesson_id AS lessonId, id FROM course_question")
     suspend fun courseQuestionKeys(): List<CourseQuestionKey>
-
-    @Query("SELECT * FROM story ORDER BY jlpt DESC, id")
-    suspend fun stories(): List<StoryEntity>
-
-    @Query("SELECT * FROM story WHERE id = :id")
-    suspend fun story(id: Int): StoryEntity?
 
     @Query("SELECT * FROM content_info")
     fun info(): Flow<List<ContentInfoEntity>>

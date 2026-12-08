@@ -15,7 +15,7 @@ class StoryMediaException(message: String, cause: Throwable? = null) : Exception
 /** A story's media zip as it arrives: its bytes and their [length] (-1 when unknown). */
 class MediaDownload(val stream: InputStream, val length: Long)
 
-/** Where story media zips come from: the `stories-media` GitHub release in the app, a map in tests. */
+/** Where story media zips come from: the `media` release of flurai-stories in the app, a map in tests. */
 fun interface StoryMediaSource {
     /** Opens [story]'s zip; throws IOException when it cannot be reached, [StoryMediaException] when it is not there. */
     fun open(story: Story): MediaDownload
@@ -117,7 +117,7 @@ class StoryMediaStore(private val root: File, private val source: StoryMediaSour
     }
 }
 
-/** Story media from the permanent `stories-media` pre-release of the FluRai repository (one NNNN.zip per story). */
+/** Story media from the permanent `media` pre-release of yorairh/flurai-stories (one NNNN.zip per story). */
 class GitHubStoryMedia(private val base: String = BASE) : StoryMediaSource {
     override fun open(story: Story): MediaDownload {
         val connection = URL("$base/${story.folder}.zip").openConnection() as HttpURLConnection
@@ -145,6 +145,6 @@ class GitHubStoryMedia(private val base: String = BASE) : StoryMediaSource {
     }
 
     companion object {
-        const val BASE = "https://github.com/yorairh/flurai/releases/download/stories-media"
+        const val BASE = "https://github.com/yorairh/flurai-stories/releases/download/media"
     }
 }

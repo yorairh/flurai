@@ -1,4 +1,5 @@
-"""Checks on Reading's stories: the rules in story.py, every story file in tools/content/stories, and the built database."""
+"""Checks on Reading's stories: the rules in story.py, and, when flurai-stories is checked out next to this repository,
+every story file there and the catalog the pipeline built."""
 
 from __future__ import annotations
 
@@ -104,22 +105,51 @@ class RulesTest(unittest.TestCase):
         found = story.problems([good_story()], resolve, Path(__file__).parent / "no-such-folder")
         self.assertTrue(any("missing" in p for p in found), found)
 
-    def test_the_cover_must_be_in_the_app(self):
-        with tempfile.TemporaryDirectory() as media:
-            make_media(Path(media))
-            found = story.problems([good_story()], resolve, Path(media), Path(media) / "no-covers")
-        self.assertTrue(any("cover 0087.jpg" in p for p in found), found)
-
-    def test_rows_carry_word_ids_and_ruby(self):
+    def test_the_catalog_carries_word_ids_and_ruby(self):
         entry = good_story()
         story.add_ruby([entry], lambda text: "{本|ほん}" + text[1:] if text.startswith("本") else None)
         with tempfile.TemporaryDirectory() as media:
             make_media(Path(media))
-            (row,) = story.story_rows([entry], resolve, Path(media))
-        pages = json.loads(row[6])
-        self.assertEqual([609, None, 689, None], [s.get("word") for s in pages[0]["segments"]])
-        self.assertEqual("{本|ほん}が読みたい。", pages[0]["ruby"])
-        self.assertEqual("{本|ほん}", row[3])
+            built = story.catalog([entry], resolve, Path(media))
+        self.assertEqual(story.CATALOG_FORMAT, built["format"])
+        (item,) = built["stories"]
+        self.assertEqual([609, None, 689, None], [s.get("word") for s in item["pages"][0]["segments"]])
+        self.assertEqual("{本|ほん}が読みたい。", item["pages"][0]["ruby"])
+        self.assertEqual("{本|ほん}", item["titleRuby"])
+        self.assertEqual(entry["source"], item["sourceUrl"])
+        self.assertNotIn("minVersion", item)
+        self.assertEqual({609, 689}, story.word_ids(item) & {609, 689})
+
+    def test_the_catalog_text_is_the_same_on_every_build(self):
+        with tempfile.TemporaryDirectory() as media:
+            make_media(Path(media))
+            first = story.dump_catalog(story.catalog([good_story()], resolve, Path(media), {87: 70}))
+            again = story.dump_catalog(story.catalog([good_story()], resolve, Path(media), {87: 70}))
+        self.assertEqual(first, again)
+        self.assertEqual(70, json.loads(first)["stories"][0]["minVersion"])
+
+
+class MinVersionTest(unittest.TestCase):
+    versions = [(67, {1, 2}), (68, {1, 2, 3}), (69, {1, 3}), (70, {1, 2, 3, 4})]
+
+    def test_words_every_version_knows_need_only_the_first_catalog_version(self):
+        self.assertEqual(67, story.min_version({1}, self.versions))
+
+    def test_a_word_added_later_needs_that_version(self):
+        self.assertEqual(68, story.min_version({3}, [(67, {1}), (68, {1, 3}), (69, {1, 3})]))
+
+    def test_a_word_missing_in_between_needs_the_version_after_the_gap(self):
+        self.assertEqual(70, story.min_version({2}, self.versions))
+
+    def test_a_word_only_the_next_release_knows(self):
+        self.assertEqual(70, story.min_version({4}, self.versions))
+
+    def test_never_below_the_floor(self):
+        self.assertEqual(67, story.min_version({1}, [(60, {1}), (67, {1})]))
+
+    def test_the_next_release_must_know_every_word(self):
+        with self.assertRaises(ValueError):
+            story.min_version({5}, self.versions)
 
 
 def make_media(root: Path) -> None:
@@ -146,12 +176,12 @@ class MediaZipTest(unittest.TestCase):
             (Path(media) / "0087" / "01.jpg").touch()  # a newer file time must not change the zip
             self.assertEqual(first, story.media_zip(good_story(), Path(media) / "0087"))
 
-    def test_rows_carry_the_size_and_hash_of_the_zip(self):
+    def test_the_catalog_carries_the_size_and_hash_of_the_zip(self):
         with tempfile.TemporaryDirectory() as media:
             make_media(Path(media))
             packed = story.media_zip(good_story(), Path(media) / "0087")
-            (row,) = story.story_rows([good_story()], resolve, Path(media))
-        self.assertEqual((len(packed), hashlib.sha256(packed).hexdigest()), row[11:13])
+            (item,) = story.catalog([good_story()], resolve, Path(media))["stories"]
+        self.assertEqual((len(packed), hashlib.sha256(packed).hexdigest()), (item["mediaSize"], item["mediaSha256"]))
 
 
 class Word:
@@ -181,51 +211,71 @@ class ResolverTest(unittest.TestCase):
         self.assertIsNone(story.resolver(self.words, self.jmdict)("ぬぬぬ"))
 
 
-class ShippedStoriesTest(unittest.TestCase):
+class NothingInTheAppTest(unittest.TestCase):
+    """Stories live in flurai-stories and reach the app as a download: nothing of them is in the APK."""
+
+    def test_no_story_files_in_the_app(self):
+        assets = bc.OUTPUT.parent
+        for name in ("stories", "story_covers", "stories.json"):
+            self.assertFalse((assets / name).exists(), f"assets/{name}")
+        self.assertFalse((Path(__file__).parent / "stories").exists(), "story files belong in flurai-stories")
+
+    @unittest.skipUnless(bc.OUTPUT.exists(), "content not built")
+    def test_stories_are_not_in_content_db(self):
+        db = sqlite3.connect(bc.OUTPUT)
+        tables = db.execute("SELECT count(*) FROM sqlite_master WHERE name = 'story'").fetchone()[0]
+        db.close()
+        self.assertEqual(0, tables)
+
+
+@unittest.skipUnless(story.STORIES.is_dir(), "flurai-stories is not checked out")
+class StoryFilesTest(unittest.TestCase):
     """The story files themselves (their words are checked against the dictionary by the pipeline)."""
 
     def test_every_story_follows_the_rules_but_the_dictionary(self):
-        stories = story.load(bc.STORY_DIR)
+        stories = story.load(story.STORIES)
         self.assertTrue(stories)
-        found = story.problems(stories, lambda form: 1, bc.STORY_MEDIA, bc.STORY_COVERS)
+        found = story.problems(stories, lambda form: 1, story.MEDIA)
         self.assertEqual([], found)
 
-    def test_no_story_media_in_the_app(self):
-        """Pictures and narration are downloaded, so they must never be in the APK again (only the covers are)."""
-        self.assertFalse(bc.OUTPUT.with_name("stories").exists())
 
+@unittest.skipUnless(story.CATALOG.exists() and bc.OUTPUT.exists(), "content or catalog not built")
+class BuiltCatalogTest(unittest.TestCase):
+    """flurai-stories' catalog.json, as the pipeline wrote it."""
 
-@unittest.skipUnless(bc.OUTPUT.exists(), "content.db not built")
-class BuiltDatabaseTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.db = sqlite3.connect(bc.OUTPUT)
+        cls.catalog = json.loads(story.CATALOG.read_text(encoding="utf-8"))
+        db = sqlite3.connect(bc.OUTPUT)
+        cls.words = {row[0] for row in db.execute("SELECT id FROM word")}
+        db.close()
+        dictionary = bc.OUTPUT.with_name("dictionary.db")
+        cls.entries = set()
+        if dictionary.stat().st_size > 1_000_000:  # not a Git LFS pointer
+            db = sqlite3.connect(dictionary)
+            cls.entries = {row[0] for row in db.execute("SELECT id FROM entry")}
+            db.close()
 
-    @classmethod
-    def tearDownClass(cls):
-        cls.db.close()
-
-    def test_every_story_file_is_in_the_database(self):
-        ids = {row[0] for row in self.db.execute("SELECT id FROM story")}
-        self.assertEqual({s["id"] for s in story.load(bc.STORY_DIR)}, ids)
+    def test_every_story_file_is_in_the_catalog(self):
+        self.assertEqual(story.CATALOG_FORMAT, self.catalog["format"])
+        self.assertEqual(sorted(s["id"] for s in story.load(story.STORIES)), [s["id"] for s in self.catalog["stories"]])
 
     def test_the_media_hash_matches_the_media_folder(self):
-        stored = {row[0]: (row[1], row[2]) for row in self.db.execute("SELECT id, media_size, media_sha256 FROM story")}
-        for s in story.load(bc.STORY_DIR):
-            packed = story.media_zip(s, bc.STORY_MEDIA / f"{s['id']:04d}")
+        stored = {s["id"]: (s["mediaSize"], s["mediaSha256"]) for s in self.catalog["stories"]}
+        for s in story.load(story.STORIES):
+            packed = story.media_zip(s, story.MEDIA / f"{s['id']:04d}")
             self.assertEqual((len(packed), hashlib.sha256(packed).hexdigest()), stored[s["id"]],
                              f"story {s['id']}: media changed since the build; re-run the pipeline and publish_story.py")
 
     def test_pages_link_words_that_exist_and_carry_furigana(self):
-        words = {row[0] for row in self.db.execute("SELECT id FROM word")}
-        for story_id, pages in self.db.execute("SELECT id, pages FROM story"):
-            for page in json.loads(pages):
+        for item in self.catalog["stories"]:
+            for page in item["pages"]:
                 linked = [s["word"] for s in page["segments"] if s.get("word") is not None]
-                self.assertTrue(linked, f"story {story_id}: a page without words")
-                # a built-in word must exist; dictionary words (>= 1,000,000) live in dictionary.db
-                self.assertTrue(all(w in words or w >= 1_000_000 for w in linked), f"story {story_id}: {linked}")
+                self.assertTrue(linked, f"story {item['id']}: a page without words")
+                known = [w in self.words or (w >= 1_000_000 and (not self.entries or w in self.entries)) for w in linked]
+                self.assertTrue(all(known), f"story {item['id']}: {linked}")
                 if any("一" <= c <= "鿿" for c in page["text"]):
-                    self.assertIn("{", page.get("ruby") or "", f"story {story_id}: no furigana on {page['text']}")
+                    self.assertIn("{", page.get("ruby") or "", f"story {item['id']}: no furigana on {page['text']}")
 
 
 if __name__ == "__main__":

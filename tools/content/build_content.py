@@ -43,14 +43,11 @@ CACHE = HERE / ".cache"
 WORD_IDS = HERE / "word_ids.tsv"
 GRAMMAR = HERE / "grammar.json"
 COURSE_DIR = HERE / "course"
-STORY_DIR = HERE / "stories"
 WORD_IDS_HEADER = "guid\tword_id"
 SCHEMA_DIR = ROOT / "app" / "schemas" / "com.flurai.app.core.content.ContentDatabase"
 OUTPUT = ROOT / "app" / "src" / "main" / "assets" / "content.db"
 # Read by the app (ContentCopy.kt): a new stamp makes installed apps copy content.db again.
 STAMP = OUTPUT.with_name("content.db.stamp")
-STORY_MEDIA = STORY_DIR / "media"
-STORY_COVERS = OUTPUT.with_name("story_covers")
 DICT_SCHEMA_DIR = ROOT / "app" / "schemas" / "com.flurai.app.core.dictionary.DictionaryDatabase"
 DICT_OUTPUT = OUTPUT.with_name("dictionary.db")
 DICT_STAMP = OUTPUT.with_name("dictionary.db.stamp")
@@ -910,7 +907,6 @@ def write_database(
     sentence_levels: dict[int, int | None] | None = None,
     sentence_ruby: dict[int, str | None] | None = None,
     word_ruby: dict[int, str | None] | None = None,
-    story_rows: list[tuple] = (),
 ) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
@@ -962,11 +958,6 @@ def write_database(
         "INSERT INTO course_question (lesson_id, id, type, instruction, prompt, hint, options, answer, note, ruby, en, alt, data)"
         " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         course.question_rows(course_entries),
-    )
-    db.executemany(
-        "INSERT INTO story (id, title, title_en, title_ruby, jlpt, cover, pages, questions, credits, license, source_url,"
-        " media_size, media_sha256) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        story_rows,
     )
     db.executemany("INSERT INTO content_info (key, value) VALUES (?, ?)", sorted(info.items()))
     db.commit()
@@ -1042,12 +1033,17 @@ def main() -> None:
         sys.exit("The grammar course has problems:\n  " + "\n  ".join(found))
     course.add_ruby(course_entries, lambda text: ruby.split_markup(ruby.text_markup(reader, text), kanji_readings) if text else None)
 
-    stories = story.load(STORY_DIR)
-    resolve_word = story.resolver(words, jmdict["words"])
-    found = story.problems(stories, resolve_word, STORY_MEDIA, STORY_COVERS)
-    if found:
-        sys.exit("The stories have problems:\n  " + "\n  ".join(found))
-    story.add_ruby(stories, lambda text: ruby.split_markup(ruby.text_markup(reader, text), kanji_readings) if text else None)
+    # The stories are not in content.db: they are checked against these words and written to the flurai-stories
+    # checkout as its catalog.json, which publish_story.py publishes (see story.py).
+    stories = story.load(story.STORIES) if story.STORIES.is_dir() else None
+    if stories is None:
+        print(f"  no flurai-stories checkout at {story.REPO}: stories skipped")
+    else:
+        resolve_word = story.resolver(words, jmdict["words"])
+        found = story.problems(stories, resolve_word, story.MEDIA)
+        if found:
+            sys.exit("The stories have problems:\n  " + "\n  ".join(found))
+        story.add_ruby(stories, lambda text: ruby.split_markup(ruby.text_markup(reader, text), kanji_readings) if text else None)
 
     info = {
         "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
@@ -1059,12 +1055,12 @@ def main() -> None:
         "sentence_count": str(len(sentences)),
         "grammar_count": str(len(grammar)),
         "course_lessons": str(len(course_entries)),
-        "stories": str(len(stories)),
     }
     write_database(
         OUTPUT, latest_schema(), words, kanji, sentences, grammar, course_entries, info, sentence_levels, sentence_ruby, word_ruby,
-        story.story_rows(stories, resolve_word, STORY_MEDIA),
     )
+    if stories is not None:
+        story.CATALOG.write_bytes(story.dump_catalog(story.catalog(stories, resolve_word, story.MEDIA)).encode("utf-8"))
     write_stamp(OUTPUT, STAMP)
     save_registry(WORD_IDS, registry)
 

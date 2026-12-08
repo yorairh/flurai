@@ -67,6 +67,7 @@ import com.flurai.app.core.story.DownloadState
 import com.flurai.app.core.story.Story
 import com.flurai.app.core.story.StoryDownloads
 import com.flurai.app.core.story.StoryRepository
+import com.flurai.app.core.story.coverModel
 import com.flurai.app.ui.components.BackTopAppBar
 import com.flurai.app.ui.components.FuriganaText
 import com.flurai.app.ui.components.RubySentence
@@ -78,9 +79,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-/** The story's cover picture, the only one in the app's assets (the others are downloaded with the narration). */
-private val Story.coverAsset get() = "file:///android_asset/story_covers/$folder.jpg"
-
 /** "0.7 MB", the size of a story's download. */
 internal fun downloadSize(bytes: Long): String = "%.1f MB".format(java.util.Locale.US, bytes / 1_000_000.0)
 
@@ -89,20 +87,39 @@ private fun levelText(jlpt: Int) = "N$jlpt"
 // -- the Stories tab ---------------------------------------------------------------------------------
 
 @HiltViewModel
-class StoriesViewModel @Inject constructor(repository: StoryRepository, private val downloads: StoryDownloads) : ViewModel() {
-    private val _stories = MutableStateFlow<List<Story>?>(null)
-    val stories: StateFlow<List<Story>?> = _stories
+class StoriesViewModel @Inject constructor(private val repository: StoryRepository, private val downloads: StoryDownloads) : ViewModel() {
+    /** The published stories (null until the saved catalog is read); a newly fetched catalog replaces the list while the tab is open. */
+    val stories: StateFlow<List<Story>?> = repository.stories
     val states: StateFlow<Map<Int, DownloadState>> = downloads.states
 
     /** The story to open as soon as its download is done (tapping a story that is not downloaded yet). */
     private val _opening = MutableStateFlow<Int?>(null)
     val opening: StateFlow<Int?> = _opening
 
+    /** Whether the catalog is being fetched: with no stories yet, the tab waits for it instead of saying it is offline. */
+    private val _fetching = MutableStateFlow(true)
+    val fetching: StateFlow<Boolean> = _fetching
+
     init {
+        fetch(force = false)
         viewModelScope.launch {
-            val list = repository.stories()
-            _stories.value = list
-            downloads.refresh(list)
+            stories.collect { list -> if (list != null) downloads.refresh(list) }
+        }
+    }
+
+    /** Fetches the catalog again ("Try again" when the first fetch failed). */
+    fun retry() {
+        if (!_fetching.value) fetch(force = true)
+    }
+
+    private fun fetch(force: Boolean) {
+        _fetching.value = true
+        viewModelScope.launch {
+            try {
+                repository.refresh(force)
+            } finally {
+                _fetching.value = false
+            }
         }
     }
 
@@ -124,6 +141,7 @@ internal fun StoriesTab(onOpenStory: (Int) -> Unit, viewModel: StoriesViewModel 
     val stories by viewModel.stories.collectAsStateWithLifecycle()
     val states by viewModel.states.collectAsStateWithLifecycle()
     val opening by viewModel.opening.collectAsStateWithLifecycle()
+    val fetching by viewModel.fetching.collectAsStateWithLifecycle()
     LaunchedEffect(opening, states) {
         val id = opening ?: return@LaunchedEffect
         when (states[id]) {
@@ -136,12 +154,29 @@ internal fun StoriesTab(onOpenStory: (Int) -> Unit, viewModel: StoriesViewModel 
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        when (val list = stories) {
-            null -> CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
+        val list = stories
+        when {
+            list.isNullOrEmpty() && fetching -> CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
+            list.isNullOrEmpty() -> NoStories(onRetry = viewModel::retry)
             else -> list.forEach { story ->
                 StoryCard(story, states[story.id] ?: DownloadState.NotDownloaded) { viewModel.open(story, onOpenStory) }
             }
         }
+    }
+}
+
+/** The Stories tab before the story list could be fetched even once (the app carries no story). */
+@Composable
+private fun NoStories(onRetry: () -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Couldn't load the stories", style = MaterialTheme.typography.titleMedium)
+        Text(
+            "Stories come from the internet. Check your connection; once loaded, the list stays on your phone.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        TextButton(onClick = onRetry) { Text("Try again") }
     }
 }
 
@@ -154,7 +189,7 @@ private fun StoryCard(story: Story, media: DownloadState, onClick: () -> Unit) {
     ) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             AsyncImage(
-                model = story.coverAsset,
+                model = coverModel(story),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.size(88.dp).clip(RoundedCornerShape(12.dp)),

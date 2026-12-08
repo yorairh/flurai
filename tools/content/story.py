@@ -1,11 +1,13 @@
-"""Reading's stories: loading, checking and turning tools/content/stories/*.json into database rows.
+"""Reading's stories: loading, checking and turning the story files into the story catalog.
 
-One file per story, named NNNN-slug.json after its Global Storybooks number (fetch_story.py writes the draft and
-puts the pictures and narration in tools/content/stories/media/NNNN/, and the cover picture in the app's
-assets/story_covers/NNNN.jpg). The pictures and narration are not in the app: `media_zip` packs them into NNNN.zip,
-which publish_story.py uploads to the `stories-media` GitHub release, and the app downloads it and checks it against
-the story's `media_size`/`media_sha256`. The pipeline fails on any problem found by
-`problems`, so a broken story never reaches the app. Stdlib only.
+The stories live in their own repository, yorairh/flurai-stories, checked out next to this one (`REPO`, or the folder
+in the FLURAI_STORIES environment variable): one file per story in stories/NNNN-slug.json, named after its Global
+Storybooks number, and its pictures and narration in media/NNNN/ (fetch_story.py writes the draft and the media; 01 is
+the cover and title). Nothing of a story is in the app. The pipeline checks the stories against the words it builds and
+writes the `catalog` (catalog.json in that repository); publish_story.py uploads it, with every story's media packed
+by `media_zip` into NNNN.zip and its cover NNNN.jpg, to the `media` release of flurai-stories, where the app reads the
+catalog and downloads a story's media, checking them against the story's `mediaSize`/`mediaSha256`. The pipeline fails
+on any problem found by `problems`, so a broken story is never published. Stdlib only.
 
 A story has a `cover` and `pages`, each with a picture, a narration file, the Japanese `text`, its English `en` and
 `words`: the text split into segments, each a plain string (particles, punctuation) or [surface, dictionary form]
@@ -19,9 +21,19 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
 import re
 import zipfile
 from pathlib import Path
+
+# The flurai-stories checkout: next to this repository unless FLURAI_STORIES names another folder.
+REPO = Path(os.environ.get("FLURAI_STORIES") or Path(__file__).resolve().parents[3] / "flurai-stories")
+STORIES = REPO / "stories"
+MEDIA = REPO / "media"
+CATALOG = REPO / "catalog.json"  # the built catalog, without minVersion
+GITHUB = "yorairh/flurai-stories"
+RELEASE = "media"  # the release the app reads; never delete it
+RELEASE_URL = f"https://github.com/{GITHUB}/releases/download/{RELEASE}"
 
 LICENSES = ("CC BY 3.0", "CC BY 4.0", "CC BY NC 3.0", "CC BY NC 4.0")
 CREDIT_KEYS = ("text", "illustration", "translation", "narration")
@@ -124,9 +136,9 @@ def _question_problems(name: str, q: dict) -> list[str]:
     return out
 
 
-def problems(stories: list[dict], resolve, media: Path | None = None, covers: Path | None = None) -> list[str]:
+def problems(stories: list[dict], resolve, media: Path | None = None) -> list[str]:
     """Everything wrong with [stories]; `resolve(dictionary form)` gives a word id or None. With [media], the
-    pictures and narration must be in media/<NNNN>/; with [covers], the cover picture must be covers/<NNNN>.jpg."""
+    pictures and narration (the cover's too) must be in media/<NNNN>/."""
     out = []
     ids = [s.get("id") for s in stories]
     for story in stories:
@@ -150,8 +162,6 @@ def problems(stories: list[dict], resolve, media: Path | None = None, covers: Pa
             if not _text(credits.get(key)):
                 out.append(f"{name}: credits need {key}")
         folder = media / f"{story['id']:04d}" if media is not None else None
-        if covers is not None and not (covers / f"{story['id']:04d}.jpg").is_file():
-            out.append(f"{name}: its cover {story['id']:04d}.jpg is missing from {covers} (run fetch_story.py)")
         out += _media_problems(f"{name} cover", story.get("cover") or {}, folder)
         pages = story.get("pages")
         if not isinstance(pages, list) or not pages:
@@ -230,20 +240,74 @@ def _question_row(q: dict) -> dict:
     return row
 
 
-def story_rows(stories: list[dict], resolve, media: Path) -> list[tuple]:
-    """Rows for story: id, title, title_en, title_ruby, jlpt, cover, pages, questions, credits, license, source_url,
-    media_size, media_sha256. cover, pages, questions and credits are JSON; the last two describe the story's zip
-    (`media_zip` of media/<NNNN>/), which the app downloads and checks."""
-    dump = lambda value: json.dumps(value, ensure_ascii=False)  # noqa: E731
-    rows = []
-    for s in stories:
-        packed = media_zip(s, media / f"{s['id']:04d}")
-        rows.append((
-            s["id"], s["title"], s["titleEn"], s.get("_titleRuby"), s["jlpt"], dump(s["cover"]),
-            dump([_page_row(p, resolve) for p in s["pages"]]), dump([_question_row(q) for q in s["questions"]]),
-            dump(s["credits"]), s["license"], s["source"], len(packed), hashlib.sha256(packed).hexdigest(),
-        ))
-    return rows
+CATALOG_FORMAT = 1
+"""The catalog format this pipeline writes. An app ignores a catalog of a higher format than it reads."""
+
+CATALOG_FIRST_VERSION = 67
+"""The first app version (versionCode) that reads the story catalog: no story asks for an older one."""
+
+FEATURE_VERSIONS: dict[str, int] = {}
+"""A story feature added after CATALOG_FIRST_VERSION -> the first app version that draws it. A story that uses one
+gets that version as its lowest `minVersion` (see `story_features`). Empty while every story uses format 1 only."""
+
+
+def story_features(s: dict) -> set[str]:
+    """The features of FEATURE_VERSIONS that story [s] uses (none yet)."""
+    return set()
+
+
+def catalog_story(s: dict, resolve, media: Path) -> dict:
+    """One story of the catalog, in the shape of the app's Story: its pages with their words resolved to word ids,
+    its questions, and the size and SHA-256 of its media zip (`media_zip` of media/<NNNN>/), which the app downloads
+    and checks."""
+    packed = media_zip(s, media / f"{s['id']:04d}")
+    entry = {
+        "id": s["id"], "title": s["title"], "titleEn": s["titleEn"], "jlpt": s["jlpt"], "cover": s["cover"],
+        "pages": [_page_row(p, resolve) for p in s["pages"]], "questions": [_question_row(q) for q in s["questions"]],
+        "credits": s["credits"], "license": s["license"], "sourceUrl": s["source"],
+        "mediaSize": len(packed), "mediaSha256": hashlib.sha256(packed).hexdigest(),
+    }
+    if s.get("_titleRuby"):
+        entry["titleRuby"] = s["_titleRuby"]
+    return entry
+
+
+def catalog(stories: list[dict], resolve, media: Path, min_versions: dict[int, int] | None = None) -> dict:
+    """The story catalog the app reads (stories.json on the `media` release of flurai-stories), sorted by id.
+    [min_versions] gives each story's `minVersion`, the oldest app that knows all its words; the pipeline's copy
+    (catalog.json) has none, and publish_story.py works them out when it publishes."""
+    out = []
+    for s in sorted(stories, key=lambda s: s["id"]):
+        entry = catalog_story(s, resolve, media)
+        if min_versions and s["id"] in min_versions:
+            entry["minVersion"] = min_versions[s["id"]]
+        out.append(entry)
+    return {"format": CATALOG_FORMAT, "stories": out}
+
+
+def dump_catalog(value: dict) -> str:
+    """The catalog as text: the same bytes for the same catalog."""
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, indent=1) + "\n"
+
+
+def word_ids(entry: dict) -> set[int]:
+    """Every word id a catalog story links to."""
+    return {seg["word"] for page in entry["pages"] for seg in page["segments"] if seg.get("word") is not None}
+
+
+def min_version(ids: set[int], versions: list[tuple[int, set[int]]], floor: int = CATALOG_FIRST_VERSION) -> int:
+    """The oldest app version from which every later one knows all of [ids]. [versions] is (versionCode, the word
+    ids of that version's content.db and dictionary.db), the last being the version still to be released; it must
+    know them all. Never below [floor]."""
+    ordered = sorted(versions)
+    if not ordered or not ids <= ordered[-1][1]:
+        raise ValueError("the newest version does not know every word of the story")
+    lowest = ordered[-1][0]
+    for code, known in reversed(ordered[:-1]):
+        if not ids <= known:
+            break
+        lowest = code
+    return max(lowest, floor)
 
 
 def resolver(words, jmdict_words):

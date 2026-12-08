@@ -58,6 +58,18 @@ object AppModule {
             com.flurai.app.core.story.GitHubStoryMedia(),
         )
 
+    /** The stories to list: the catalog published on the media release of flurai-stories. */
+    @Provides
+    @Singleton
+    fun storyCatalogs(@ApplicationContext context: Context): com.flurai.app.core.story.StoryCatalogStore =
+        com.flurai.app.core.story.StoryCatalogStore(
+            folder = java.io.File(context.filesDir, "stories"),
+            source = com.flurai.app.core.story.GitHubStoryCatalog(preview = com.flurai.app.BuildConfig.STORIES_PREVIEW),
+            versionCode = com.flurai.app.BuildConfig.VERSION_CODE,
+            // A preview build fetches every time Stories opens, so a story being tested shows at once.
+            refreshMillis = if (com.flurai.app.BuildConfig.STORIES_PREVIEW) 0 else com.flurai.app.core.story.StoryCatalogStore.REFRESH_MILLIS,
+        )
+
     @Provides
     @Singleton
     fun preferences(@ApplicationContext context: Context): DataStore<Preferences> =

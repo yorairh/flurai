@@ -4,9 +4,8 @@
 
 Downloads the Japanese and English text (GitHub: global-asp/global-asp ja/, global-asp/asp-source en/), the
 pictures (global-asp/gsn-imagebank) and the Japanese narration (globalstorybooks.net), keeps them in .cache,
-puts the media in tools/content/stories/media/<id>/ and the cover picture in the app's
-assets/story_covers/<id>.jpg, and writes a draft tools/content/stories/<id>-<slug>.json
-(unless one exists) with the pages, their English and the credits. Finish the draft by hand: split every page into
+puts the media in the flurai-stories checkout (story.REPO) under media/<id>/, and writes a draft
+stories/<id>-<slug>.json there (unless one exists) with the pages, their English and the credits. Finish the draft by hand: split every page into
 `words`, set `jlpt` and write the `questions` (see story.py). File 01 of the pictures and audio is the cover/title;
 02 onwards are the pages in order. Stdlib only.
 """
@@ -21,10 +20,12 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import story as story_files  # noqa: E402
+
 CACHE = HERE / ".cache" / "stories"
-STORIES = HERE / "stories"
-MEDIA = STORIES / "media"
-COVERS = HERE.parent.parent / "app" / "src" / "main" / "assets" / "story_covers"
+STORIES = story_files.STORIES
+MEDIA = story_files.MEDIA
 API = "https://api.github.com/repos/global-asp/{repo}/contents/{path}"
 RAW = "https://raw.githubusercontent.com/global-asp/{repo}/master/{path}"
 IMAGE = "https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/{id}/{n:02d}.jpg"
@@ -74,15 +75,13 @@ def parse_markdown(text: str) -> tuple[str, list[str], dict[str, str]]:
 
 
 def media(story: str, count: int) -> None:
-    """Copies pictures and narration 01..count to stories/media/<story>/ (they reach the app as a download, see
-    publish_story.py), and the cover picture 01.jpg to the app's assets/story_covers/<story>.jpg."""
+    """Copies pictures and narration 01..count to flurai-stories' media/<story>/ (they reach the app as a download,
+    see publish_story.py); 01.jpg is also the cover."""
     target = MEDIA / story
     target.mkdir(parents=True, exist_ok=True)
     for n in range(1, count + 1):
         (target / f"{n:02d}.jpg").write_bytes(download(IMAGE.format(id=story, n=n), f"{story}/{n:02d}.jpg"))
         (target / f"{n:02d}.mp3").write_bytes(download(AUDIO.format(id=story, n=n), f"{story}/{n:02d}.mp3"))
-    COVERS.mkdir(parents=True, exist_ok=True)
-    (COVERS / f"{story}.jpg").write_bytes((target / "01.jpg").read_bytes())
 
 
 def main(story: str) -> None:

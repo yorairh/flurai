@@ -1,7 +1,5 @@
 package com.flurai.app.core.story
 
-import com.flurai.app.core.content.ContentDao
-import com.flurai.app.core.content.StoryEntity
 import com.flurai.app.core.content.WordEntity
 import com.flurai.app.core.dictionary.WordSource
 import com.flurai.app.core.quiz.Question
@@ -12,17 +10,22 @@ import javax.inject.Singleton
 import kotlin.random.Random
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.intOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 
 /**
- * A short story of Reading's Stories tab, as the content pipeline stores it (tools/content/story.py). Its pictures
- * and narration are downloaded on demand as one zip of [mediaSize] bytes with SHA-256 [mediaSha256]
- * ([StoryMediaStore]); only the cover picture is in the app (assets/story_covers/[folder].jpg).
+ * A short story of Reading's Stories tab, as the story catalog holds it (tools/content/story.py, published on the
+ * `media` release of yorairh/flurai-stories, see [StoryCatalogStore]; the app carries no story). Its pictures and
+ * narration are downloaded on demand as one zip of [mediaSize] bytes with SHA-256 [mediaSha256] ([StoryMediaStore]).
+ * [minVersion] is the oldest app version (versionCode) that knows all its words.
  */
+@Serializable
 data class Story(
     val id: Int,
     val title: String,
     val titleEn: String,
-    val titleRuby: String?,
+    val titleRuby: String? = null,
     val jlpt: Int,
     val cover: StoryMedia,
     val pages: List<StoryPage>,
@@ -32,6 +35,7 @@ data class Story(
     val sourceUrl: String,
     val mediaSize: Long,
     val mediaSha256: String,
+    val minVersion: Int = 0,
 ) {
     /** The story's number as its files are named, e.g. "0087". */
     val folder: String get() = id.toString().padStart(4, '0')
@@ -77,23 +81,26 @@ data class StoryQuestion(
 @Serializable
 data class StoryCredits(val text: String, val illustration: String, val translation: String, val narration: String)
 
+/** Every story of a catalog file; [format] is the catalog's layout ([CATALOG_FORMAT] is the one this app reads). */
+@Serializable
+data class StoryCatalog(val format: Int, val stories: List<Story>)
+
+/** The catalog layout this app reads. A catalog of a higher format is ignored (an older app keeps what it has). */
+const val CATALOG_FORMAT = 1
+
 private val json = Json { ignoreUnknownKeys = true }
 
-fun parseStory(entity: StoryEntity): Story = Story(
-    id = entity.id,
-    title = entity.title,
-    titleEn = entity.titleEn,
-    titleRuby = entity.titleRuby,
-    jlpt = entity.jlpt,
-    cover = json.decodeFromString(entity.cover),
-    pages = json.decodeFromString(entity.pages),
-    questions = json.decodeFromString(entity.questions),
-    credits = json.decodeFromString(entity.credits),
-    license = entity.license,
-    sourceUrl = entity.sourceUrl,
-    mediaSize = entity.mediaSize,
-    mediaSha256 = entity.mediaSha256,
-)
+/** The catalog in [text], or null when it is broken or of a format this app does not read. */
+fun parseCatalog(text: String): StoryCatalog? = runCatching {
+    val format = json.parseToJsonElement(text).jsonObject["format"]?.jsonPrimitive?.intOrNull
+    if (format == null || format > CATALOG_FORMAT) null else json.decodeFromString<StoryCatalog>(text)
+}.getOrNull()
+
+/** The stories of [catalog] that this app version ([versionCode]) can show: easiest level first, then by id. */
+fun listedStories(catalog: StoryCatalog?, versionCode: Int): List<Story> =
+    catalog?.stories.orEmpty()
+        .filter { it.minVersion <= versionCode }
+        .sortedWith(compareByDescending<Story> { it.jlpt }.thenBy { it.id })
 
 /** A page's text as tokens for tap and long-press look-up: a segment with a word id becomes that word when it is in [words]. */
 fun pageTokens(page: StoryPage, words: Map<Int, WordEntity>): List<Token> =
@@ -119,15 +126,25 @@ fun storyQuestions(story: Story, random: Random = Random.Default): List<Question
     )
 }
 
-/** The stories of the content database, with the words their pages link to. */
+/** The stories of the catalogs ([StoryCatalogStore]), with the words their pages link to. */
 @Singleton
 class StoryRepository @Inject constructor(
-    private val content: ContentDao,
+    private val catalogs: StoryCatalogStore,
     private val words: WordSource,
 ) {
-    suspend fun stories(): List<Story> = content.stories().map(::parseStory)
+    /** The stories to list; null until the catalogs on the phone are read. */
+    val stories = catalogs.stories
 
-    suspend fun story(id: Int): Story? = content.story(id)?.let(::parseStory)
+    /**
+     * Reads the saved catalog (once), then fetches the published one when it is time, or now with [force]
+     * ([StoryCatalogStore.refresh]).
+     */
+    suspend fun refresh(force: Boolean = false) {
+        catalogs.load()
+        catalogs.refresh(force)
+    }
+
+    suspend fun story(id: Int): Story? = catalogs.load().firstOrNull { it.id == id }
 
     /** The words [story] links to, by id (built-in and dictionary words alike). */
     suspend fun words(story: Story): Map<Int, WordEntity> = words.words(story.wordIds).associateBy { it.id }
