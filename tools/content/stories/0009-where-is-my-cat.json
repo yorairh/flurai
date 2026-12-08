@@ -1,0 +1,137 @@
+{
+  "id": 9,
+  "title": "わたしのネコちゃんはどこ？",
+  "titleEn": "Where is my cat?",
+  "jlpt": 5,
+  "source": "https://global-asp.github.io/storybooks-japan/stories/ja/0009",
+  "license": "CC BY NC 3.0",
+  "credits": {
+    "text": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustration": "Bronwen Heath, Ingrid Schechter",
+    "translation": "dohliam",
+    "narration": "Yumi Okano"
+  },
+  "cover": {"image": "01.jpg", "audio": "01.mp3"},
+  "pages": [
+    {
+      "image": "02.jpg", "audio": "02.mp3",
+      "text": "わたしのネコちゃんはどこ？",
+      "en": "Where is my cat?",
+      "words": [["わたし", "わたし"], "の", ["ネコちゃん", "猫"], "は", ["どこ", "どこ"], "？"]
+    },
+    {
+      "image": "03.jpg", "audio": "03.mp3",
+      "text": "ベッドの下にいるの？",
+      "en": "Is it under the bed?",
+      "words": [["ベッド", "ベッド"], "の", ["下", "下"], "に", ["いる", "いる"], "の？"]
+    },
+    {
+      "image": "04.jpg", "audio": "04.mp3",
+      "text": "とだなの上にいるの？",
+      "en": "Is it on top of the cupboard?",
+      "words": [["とだな", "戸棚"], "の", ["上", "上"], "に", ["いる", "いる"], "の？"]
+    },
+    {
+      "image": "05.jpg", "audio": "05.mp3",
+      "text": "ソファーの後ろにいるの？",
+      "en": "Is it behind the couch?",
+      "words": [["ソファー", "ソファー"], "の", ["後ろ", "後ろ"], "に", ["いる", "いる"], "の？"]
+    },
+    {
+      "image": "06.jpg", "audio": "06.mp3",
+      "text": "ごみ箱のとなりにいるの？",
+      "en": "Is it next to the bin?",
+      "words": [["ごみ箱", "ごみ箱"], "の", ["となり", "隣"], "に", ["いる", "いる"], "の？"]
+    },
+    {
+      "image": "07.jpg", "audio": "07.mp3",
+      "text": "かごの中にいるの？",
+      "en": "Is it inside the basket?",
+      "words": [["かご", "籠"], "の", ["中", "中"], "に", ["いる", "いる"], "の？"]
+    },
+    {
+      "image": "08.jpg", "audio": "08.mp3",
+      "text": "家の外にいるの？",
+      "en": "Is it outside the house?",
+      "words": [["家", "家"], "の", ["外", "外"], "に", ["いる", "いる"], "の？"]
+    },
+    {
+      "image": "09.jpg", "audio": "09.mp3",
+      "text": "ここにいた！",
+      "en": "Here it is!",
+      "words": [["ここ", "ここ"], "に", ["いた", "いる"], "！"]
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "prompt": "この子は何を探していますか。",
+      "promptEn": "What is this child looking for?",
+      "options": ["ネコ", "犬", "本"],
+      "optionsEn": ["a cat", "a dog", "a book"],
+      "answer": 0,
+      "why": {
+        "犬": "There is no dog in the story. The first page asks わたしのネコちゃんはどこ: \"where is my cat?\"",
+        "本": "There is no book in this story. The first page asks わたしのネコちゃんはどこ: \"where is my cat?\""
+      }
+    },
+    {
+      "id": 2,
+      "prompt": "はじめに、どこを見ましたか。",
+      "promptEn": "Where did the child look first?",
+      "options": ["ベッドの下", "ソファーの後ろ", "家の外"],
+      "optionsEn": ["under the bed", "behind the couch", "outside the house"],
+      "answer": 0,
+      "why": {
+        "ソファーの後ろ": "That came later. The first place is ベッドの下にいるの: \"is it under the bed?\"",
+        "家の外": "That was the last place the child looked. The first is ベッドの下にいるの: \"is it under the bed?\""
+      }
+    },
+    {
+      "id": 3,
+      "prompt": "とだなのどこを見ましたか。",
+      "promptEn": "Where on the cupboard did the child look?",
+      "options": ["上", "下", "中"],
+      "optionsEn": ["on top", "under it", "inside it"],
+      "answer": 0,
+      "why": {
+        "下": "Under was the bed. The page says とだなの上にいるの: \"is it on top of the cupboard?\"",
+        "中": "Inside was the basket. The page says とだなの上にいるの: \"is it on top of the cupboard?\""
+      }
+    },
+    {
+      "id": 4,
+      "prompt": "ソファーのどこを見ましたか。",
+      "promptEn": "Where by the couch did the child look?",
+      "options": ["後ろ", "上", "となり"],
+      "optionsEn": ["behind it", "on top of it", "next to it"],
+      "answer": 0,
+      "why": {
+        "上": "On top was the cupboard. The page says ソファーの後ろにいるの: \"is it behind the couch?\"",
+        "となり": "Next to was the bin. The page says ソファーの後ろにいるの: \"is it behind the couch?\""
+      }
+    },
+    {
+      "id": 5,
+      "prompt": "かごの中を見ましたか。",
+      "promptEn": "Did the child look inside the basket?",
+      "options": ["はい、見ました", "いいえ、見ませんでした"],
+      "optionsEn": ["yes, they did", "no, they didn't"],
+      "answer": 0,
+      "why": {
+        "いいえ、見ませんでした": "The child did. One page asks かごの中にいるの: \"is it inside the basket?\""
+      }
+    },
+    {
+      "id": 6,
+      "prompt": "さいごに、ネコはいましたか。",
+      "promptEn": "In the end, was the cat there?",
+      "options": ["はい、いました", "いいえ、いませんでした"],
+      "optionsEn": ["yes, it was", "no, it wasn't"],
+      "answer": 0,
+      "why": {
+        "いいえ、いませんでした": "The last page says ここにいた: \"here it is!\""
+      }
+    }
+  ]
+}
