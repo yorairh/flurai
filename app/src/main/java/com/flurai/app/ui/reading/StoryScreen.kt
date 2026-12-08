@@ -91,20 +91,10 @@ internal fun StoriesTab(onOpenStory: (Int) -> Unit, viewModel: StoriesViewModel 
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(
-            "Short picture books, read aloud. Long-press a word to see what it means.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
         when (val list = stories) {
             null -> CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
             else -> list.forEach { story -> StoryCard(story) { onOpenStory(story.id) } }
         }
-        Text(
-            "Stories come from Global Storybooks (Creative Commons).",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
 
