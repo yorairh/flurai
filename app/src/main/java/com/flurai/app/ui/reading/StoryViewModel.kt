@@ -15,7 +15,9 @@ import com.flurai.app.core.reading.Token
 import com.flurai.app.core.reading.parseRuby
 import com.flurai.app.core.reading.rubyPartsOf
 import com.flurai.app.core.story.Story
+import com.flurai.app.core.story.DownloadState
 import com.flurai.app.core.story.StoryAudio
+import com.flurai.app.core.story.StoryDownloads
 import com.flurai.app.core.story.StoryRepository
 import com.flurai.app.core.story.pageTokens
 import com.flurai.app.core.study.ItemRef
@@ -50,7 +52,11 @@ data class StoryUiState(
     /** The word of the full word sheet. */
     val selected: WordEntity? = null,
     val addedWordIds: Set<Int> = emptySet(),
-)
+    /** Whether the story's pictures and narration are on the phone; without them the reader shows the text only. */
+    val media: DownloadState = DownloadState.NotDownloaded,
+) {
+    val mediaReady: Boolean get() = media == DownloadState.Downloaded
+}
 
 @HiltViewModel
 class StoryViewModel @Inject constructor(
@@ -60,6 +66,7 @@ class StoryViewModel @Inject constructor(
     private val settings: SettingsRepository,
     private val study: StudyRepository,
     private val audio: StoryAudio,
+    private val downloads: StoryDownloads,
     activity: StudyActivityRepository,
 ) : ViewModel() {
     private val id = savedStateHandle.toRoute<StoryRoute>().id
@@ -84,7 +91,34 @@ class StoryViewModel @Inject constructor(
                 StoryLine(tokens, page.ruby?.let(::parseRuby) ?: rubyPartsOf(tokens))
             }
             _state.update { it.copy(loading = false, story = story, lines = lines, showFurigana = furigana) }
+            downloads.refresh(listOf(story))
         }
+        viewModelScope.launch {
+            downloads.states.collect { states ->
+                val media = states[id] ?: return@collect
+                _state.update { it.copy(media = media) }
+                if (media != DownloadState.Downloaded) audio.stop()
+            }
+        }
+    }
+
+    /** A picture of the story, from its downloaded media (null until they are on the phone). */
+    fun picture(file: String): java.io.File? {
+        val state = _state.value
+        val story = state.story ?: return null
+        return if (state.mediaReady) downloads.file(story, file) else null
+    }
+
+    /** Downloads the pictures and narration (from the reader's banner, when they are missing). */
+    fun download() {
+        clock.tap()
+        _state.value.story?.let(downloads::start)
+    }
+
+    /** Deletes the downloaded pictures and narration; the story stays in the list and can be downloaded again. */
+    fun deleteDownload() {
+        stopAudio()
+        _state.value.story?.let(downloads::delete)
     }
 
     /** The pager moved to [page] (0 is the cover): a narration of another page stops, unless "Play all" turns pages itself. */
@@ -126,10 +160,11 @@ class StoryViewModel @Inject constructor(
 
     private fun play(page: Int, all: Boolean, onPage: (Int) -> Unit) {
         val story = _state.value.story ?: return
+        if (!_state.value.mediaReady) return
         val file = if (page == 0) story.cover.audio else story.pages.getOrNull(page - 1)?.audio ?: return
         _state.update { it.copy(playing = page, playingAll = all) }
         onPage(page)
-        audio.play(story.folder, file) {
+        audio.play(downloads.file(story, file)) {
             clock.tap()
             if (all && page < lastPage()) play(page + 1, all = true, onPage = onPage)
             else _state.update { it.copy(playing = null, playingAll = false) }

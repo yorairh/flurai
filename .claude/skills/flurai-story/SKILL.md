@@ -1,13 +1,13 @@
 ---
 name: flurai-story
-description: How to add, fix or extend a story in FluRai's Reading → Stories tab (tools/content/stories/NNNN-slug.json, picture books from Global Storybooks with pictures, recorded narration, furigana, English, long-press word lookup and a comprehension check). Use whenever the user wants a new story ("add a story", "add 0123", "another N5 story", "more stories for N4"), wants to change a story's pages, word splits, furigana, English or questions, or reports a bug in a story (wrong word in the bubble, wrong reading, wrong answer, missing picture or audio). Covers choosing a story, fetching it, finishing the draft by hand, the question rules, the checks, and getting it to a phone.
+description: How to add, fix or extend a story in FluRai's Reading → Stories tab (tools/content/stories/NNNN-slug.json, picture books from Global Storybooks with pictures, recorded narration, furigana, English, long-press word lookup and a comprehension check). Use whenever the user wants a new story ("add a story", "add 0123", "another N5 story", "more stories for N4"), wants to change a story's pages, word splits, furigana, English or questions, or reports a bug in a story (wrong word in the bubble, wrong reading, wrong answer, missing picture or audio, a story that will not download). Covers choosing a story, fetching it, finishing the draft by hand, the question rules, the checks, publishing its pictures and narration for download, and getting it to a phone.
 ---
 
 # Adding a FluRai story
 
-One JSON file per story in `tools/content/stories/NNNN-slug.json`, where NNNN is the Global Storybooks number. The pictures and narration live in `app/src/main/assets/stories/NNNN/`. `tools/content/story.py` checks the stories, and the pipeline writes them to the `story` table of `content.db`. `CLAUDE.md` has the short version under "Stories"; this skill is the working procedure. Copy from `0087-i-like-to-read.json` (本を読むのが好き！, N5, 8 pages), the first story, built this way.
+One JSON file per story in `tools/content/stories/NNNN-slug.json`, where NNNN is the Global Storybooks number. The pictures and narration live in `tools/content/stories/media/NNNN/` and are **not in the app**: the pipeline packs them into a zip, `publish_story.py` uploads it to the permanent `stories-media` GitHub release, and the app downloads it when the learner taps the story. Only the cover is in the app, as `app/src/main/assets/story_covers/NNNN.jpg`. `tools/content/story.py` checks the stories, and the pipeline writes them to the `story` table of `content.db`. `CLAUDE.md` has the short version under "Stories"; this skill is the working procedure. Copy from `0087-i-like-to-read.json` (本を読むのが好き！, N5, 8 pages), the first story, built this way.
 
-**A story is content only.** Add the JSON and the media, run the pipeline, and build. There is no Kotlin change and no `ContentDatabase.version` bump. The app shows every row of the `story` table, sorted from easiest to hardest level and then by id.
+**A story is content only.** Add the JSON and the media, run the pipeline, publish the media, and build. There is no Kotlin change and no `ContentDatabase.version` bump. The app shows every row of the `story` table, sorted from easiest to hardest level and then by id.
 
 ## 1. Choose a story
 
@@ -26,13 +26,13 @@ Global Storybooks levels run 1–5. Their level 1–2 stories suit N5, and level
 python -X utf8 tools/content/fetch_story.py 0123
 ```
 
-This downloads the Japanese and English Markdown, the pictures and the MP3s (cached in `tools/content/.cache/stories`). It copies the media to `app/src/main/assets/stories/0123/` and writes a draft `tools/content/stories/0123-<english-slug>.json` (it never overwrites one that exists). **File 01 is the cover and title (picture and audio); 02 onwards are the pages in order.** Open a few pictures and listen to an MP3 or two to confirm they line up with the text. If the English and Japanese page counts differ, the script stops; compare the two Markdown files by hand.
+This downloads the Japanese and English Markdown, the pictures and the MP3s (cached in `tools/content/.cache/stories`). It puts the media in `tools/content/stories/media/0123/`, copies the cover to `app/src/main/assets/story_covers/0123.jpg`, and writes a draft `tools/content/stories/0123-<english-slug>.json` (it never overwrites one that exists). **File 01 is the cover and title (picture and audio); 02 onwards are the pages in order.** Open a few pictures and listen to an MP3 or two to confirm they line up with the text. If the English and Japanese page counts differ, the script stops; compare the two Markdown files by hand.
 
 ## 3. Finish the draft by hand
 
 The draft has the pages, their English and the credits. You still need to:
 
-- **`jlpt`**: the draft says 5. Set the real level: the hardest common word and grammar on the pages (most N5 stories have one or two N4 words, like あげる in 0087; that is fine). After the build, list the level of every word (snippet in 6). A story full of words above its level belongs at the higher level.
+- **`jlpt`**: the draft says 5. Set the real level: the hardest common word and grammar on the pages (most N5 stories have one or two N4 words, like あげる in 0087; that is fine). After the build, list the level of every word (snippet in 8). A story full of words above its level belongs at the higher level.
 - **`credits`**: the draft fills `text`, `illustration` and `translation` from the Markdown, and puts "Global Storybooks" as the narrator. Replace that with the narrator's name from the story's page on globalstorybooks.net (Japanese) when it is given. `license` must be one of `CC BY 3.0`, `CC BY 4.0`, `CC BY NC 3.0` or `CC BY NC 4.0`, written with spaces, not dashes.
 - **`en`**: check that each page's English matches its Japanese. Global Storybooks translated the English into Japanese, so the two sometimes differ ("I like to read." for 本が読みたいな。). Keep the original English unless it is plainly wrong for the Japanese.
 - **`words`** for every page. Split `text` into segments that join back to exactly `text`, punctuation and spaces included:
@@ -71,7 +71,7 @@ python -X utf8 tools/content/build_content.py         # rebuilds content.db and 
 python -X utf8 -m unittest discover tools/content     # incl. test_story.py and the stamp check
 ```
 
-The build stops with "The stories have problems:" and lists every problem: segments that don't spell the text, a form that doesn't resolve, a missing `en`, a missing `why`, a bad answer index, an `optionsEn` length that doesn't match, missing media, or a wrong file name prefix. Fix them and run it again. Run it in the background; it takes minutes.
+The build stops with "The stories have problems:" and lists every problem: segments that don't spell the text, a form that doesn't resolve, a missing `en`, a missing `why`, a bad answer index, an `optionsEn` length that doesn't match, missing media or cover, or a wrong file name prefix. Fix them and run it again. Run it in the background; it takes minutes.
 
 The pipeline also rewrites `app/src/main/assets/dictionary.db` and its stamp (Git LFS). A story doesn't change the dictionary, so restore them afterwards:
 
@@ -79,20 +79,31 @@ The pipeline also rewrites `app/src/main/assets/dictionary.db` and its stamp (Gi
 git checkout -- app/src/main/assets/dictionary.db app/src/main/assets/dictionary.db.stamp
 ```
 
-## 6. Send the test build first
+## 6. Publish the media
 
-As soon as the build and the checks pass, get the story to the user's phone. Do this **before** the emulator check, so the user can test it while the emulator runs:
+The app downloads a story's pictures and narration from the `stories-media` GitHub release and checks them against the size and SHA-256 that the pipeline stored in `content.db`. So after every build that adds a story or changes its media, publish them:
+
+```bash
+python -X utf8 tools/content/publish_story.py 0123      # uploads 0123.zip (replaces an older one)
+python -X utf8 tools/content/publish_story.py --check    # every story of content.db is published and matches
+```
+
+Do this before the test build: an unpublished story shows "This story isn't available to download yet", and a stale zip fails as "damaged". The zip is the same bytes on every build, so publishing again changes nothing unless the media changed. **Never delete the `stories-media` release.**
+
+## 7. Send the test build first
+
+As soon as the build, the checks and the publishing are done, get the story to the user's phone. Do this **before** the emulator check, so the user can test it while the emulator runs:
 
 1. Commit together:
    - the story JSON
-   - `app/src/main/assets/stories/NNNN/`
+   - `tools/content/stories/media/NNNN/` and `app/src/main/assets/story_covers/NNNN.jpg`
    - `app/src/main/assets/content.db` and `content.db.stamp`
    - `tools/content/word_ids.tsv`, if it changed
 2. Run `./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease` with Android Studio's JDK.
 3. Push, and send the release APK through a `test-<slug>` pre-release (`CLAUDE.md`, "Workflow and releases"). If the branch already has one, replace its APK with `gh release upload test-<slug> <apk> --clobber`. Give the user the link right away, with what to check (the voice above all, since the emulator has no sound).
 4. If the app still shows the old story list, the stamp was not regenerated: re-run the pipeline.
 
-## 7. Look at the result (while the user tests)
+## 8. Look at the result (while the user tests)
 
 The level of every word in a story, from the built db (here 87):
 
@@ -110,7 +121,9 @@ EOF
 Then check the furigana of each page in the `ruby` field: one reading per kanji (`{四|よん}{回|かい}`), none over okurigana, and numbers and counters read correctly. Fix them with `readings`.
 
 On the emulator (`CLAUDE.md`, "Running the app"), install the debug APK and open Explore → Reading → Stories:
-- the card shows the cover, both titles, the level and the page count
+- the card shows the cover, both titles, the level, the page count and "Download · x MB"
+- tapping it shows the progress, then opens the story (this downloads from the real release)
+- with the network off (`adb shell svc wifi disable; adb shell svc data disable`), another story's download fails with a message and "Try again" works once it is back on; the reader's ⋮ → Delete download returns the card to "Download"
 - every page's picture and text match
 - long-press a few words, inflected ones too: the bubble shows the right dictionary word
 - the Furigana and English toggles work

@@ -1,7 +1,10 @@
 """Reading's stories: loading, checking and turning tools/content/stories/*.json into database rows.
 
 One file per story, named NNNN-slug.json after its Global Storybooks number (fetch_story.py writes the draft and
-copies the pictures and narration to app/src/main/assets/stories/NNNN/). The pipeline fails on any problem found by
+puts the pictures and narration in tools/content/stories/media/NNNN/, and the cover picture in the app's
+assets/story_covers/NNNN.jpg). The pictures and narration are not in the app: `media_zip` packs them into NNNN.zip,
+which publish_story.py uploads to the `stories-media` GitHub release, and the app downloads it and checks it against
+the story's `media_size`/`media_sha256`. The pipeline fails on any problem found by
 `problems`, so a broken story never reaches the app. Stdlib only.
 
 A story has a `cover` and `pages`, each with a picture, a narration file, the Japanese `text`, its English `en` and
@@ -13,8 +16,11 @@ their English (`promptEn`, `optionsEn`) and a `why` for every wrong option; thei
 
 from __future__ import annotations
 
+import hashlib
+import io
 import json
 import re
+import zipfile
 from pathlib import Path
 
 LICENSES = ("CC BY 3.0", "CC BY 4.0", "CC BY NC 3.0", "CC BY NC 4.0")
@@ -49,6 +55,24 @@ def _media_problems(name: str, item: dict, folder: Path | None) -> list[str]:
         elif folder is not None and not (folder / file).is_file():
             out.append(f"{name}: {key} {file} is missing from {folder} (run fetch_story.py)")
     return out
+
+
+def media_files(story: dict) -> list[str]:
+    """The picture and narration files of [story] (cover and pages), each once, sorted."""
+    items = [story.get("cover") or {}] + list(story.get("pages") or [])
+    return sorted({item[key] for item in items for key in ("image", "audio") if _text(item.get(key))})
+
+
+def media_zip(story: dict, folder: Path) -> bytes:
+    """The story's pictures and narration as one zip, byte for byte the same on every build: sorted names, fixed
+    times, stored (JPEG and MP3 are compressed already)."""
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_STORED) as archive:
+        for name in media_files(story):
+            info = zipfile.ZipInfo(name, date_time=(2020, 1, 1, 0, 0, 0))
+            info.external_attr = 0o644 << 16
+            archive.writestr(info, (folder / name).read_bytes())
+    return out.getvalue()
 
 
 def _page_problems(name: str, page: dict, resolve) -> list[str]:
@@ -100,9 +124,9 @@ def _question_problems(name: str, q: dict) -> list[str]:
     return out
 
 
-def problems(stories: list[dict], resolve, assets: Path | None = None) -> list[str]:
-    """Everything wrong with [stories]; `resolve(dictionary form)` gives a word id or None. With [assets], the
-    pictures and narration must be in assets/<NNNN>/."""
+def problems(stories: list[dict], resolve, media: Path | None = None, covers: Path | None = None) -> list[str]:
+    """Everything wrong with [stories]; `resolve(dictionary form)` gives a word id or None. With [media], the
+    pictures and narration must be in media/<NNNN>/; with [covers], the cover picture must be covers/<NNNN>.jpg."""
     out = []
     ids = [s.get("id") for s in stories]
     for story in stories:
@@ -125,7 +149,9 @@ def problems(stories: list[dict], resolve, assets: Path | None = None) -> list[s
         for key in CREDIT_KEYS:
             if not _text(credits.get(key)):
                 out.append(f"{name}: credits need {key}")
-        folder = assets / f"{story['id']:04d}" if assets is not None else None
+        folder = media / f"{story['id']:04d}" if media is not None else None
+        if covers is not None and not (covers / f"{story['id']:04d}.jpg").is_file():
+            out.append(f"{name}: its cover {story['id']:04d}.jpg is missing from {covers} (run fetch_story.py)")
         out += _media_problems(f"{name} cover", story.get("cover") or {}, folder)
         pages = story.get("pages")
         if not isinstance(pages, list) or not pages:
@@ -204,18 +230,20 @@ def _question_row(q: dict) -> dict:
     return row
 
 
-def story_rows(stories: list[dict], resolve) -> list[tuple]:
-    """Rows for story: id, title, title_en, title_ruby, jlpt, cover, pages, questions, credits, license, source_url.
-    cover, pages, questions and credits are JSON."""
+def story_rows(stories: list[dict], resolve, media: Path) -> list[tuple]:
+    """Rows for story: id, title, title_en, title_ruby, jlpt, cover, pages, questions, credits, license, source_url,
+    media_size, media_sha256. cover, pages, questions and credits are JSON; the last two describe the story's zip
+    (`media_zip` of media/<NNNN>/), which the app downloads and checks."""
     dump = lambda value: json.dumps(value, ensure_ascii=False)  # noqa: E731
-    return [
-        (
+    rows = []
+    for s in stories:
+        packed = media_zip(s, media / f"{s['id']:04d}")
+        rows.append((
             s["id"], s["title"], s["titleEn"], s.get("_titleRuby"), s["jlpt"], dump(s["cover"]),
             dump([_page_row(p, resolve) for p in s["pages"]]), dump([_question_row(q) for q in s["questions"]]),
-            dump(s["credits"]), s["license"], s["source"],
-        )
-        for s in stories
-    ]
+            dump(s["credits"]), s["license"], s["source"], len(packed), hashlib.sha256(packed).hexdigest(),
+        ))
+    return rows
 
 
 def resolver(words, jmdict_words):

@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import hashlib
+import io
 import json
 import sqlite3
 import sys
+import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -96,18 +100,58 @@ class RulesTest(unittest.TestCase):
     def test_the_file_name_starts_with_the_id(self):
         self.assertProblem("file name", good_story(_file="87-books.json"))
 
-    def test_media_must_be_in_the_assets(self):
+    def test_media_must_be_in_the_media_folder(self):
         found = story.problems([good_story()], resolve, Path(__file__).parent / "no-such-folder")
         self.assertTrue(any("missing" in p for p in found), found)
+
+    def test_the_cover_must_be_in_the_app(self):
+        with tempfile.TemporaryDirectory() as media:
+            make_media(Path(media))
+            found = story.problems([good_story()], resolve, Path(media), Path(media) / "no-covers")
+        self.assertTrue(any("cover 0087.jpg" in p for p in found), found)
 
     def test_rows_carry_word_ids_and_ruby(self):
         entry = good_story()
         story.add_ruby([entry], lambda text: "{本|ほん}" + text[1:] if text.startswith("本") else None)
-        (row,) = story.story_rows([entry], resolve)
+        with tempfile.TemporaryDirectory() as media:
+            make_media(Path(media))
+            (row,) = story.story_rows([entry], resolve, Path(media))
         pages = json.loads(row[6])
         self.assertEqual([609, None, 689, None], [s.get("word") for s in pages[0]["segments"]])
         self.assertEqual("{本|ほん}が読みたい。", pages[0]["ruby"])
         self.assertEqual("{本|ほん}", row[3])
+
+
+def make_media(root: Path) -> None:
+    """The media of good_story() in root/0087/."""
+    folder = root / "0087"
+    folder.mkdir()
+    for name in ("01.jpg", "01.mp3", "02.jpg", "02.mp3"):
+        (folder / name).write_bytes(name.encode() * 10)
+
+
+class MediaZipTest(unittest.TestCase):
+    def test_the_zip_holds_every_media_file_once(self):
+        with tempfile.TemporaryDirectory() as media:
+            make_media(Path(media))
+            packed = story.media_zip(good_story(), Path(media) / "0087")
+        with zipfile.ZipFile(io.BytesIO(packed)) as archive:
+            self.assertEqual(["01.jpg", "01.mp3", "02.jpg", "02.mp3"], archive.namelist())
+            self.assertEqual(b"02.mp3" * 10, archive.read("02.mp3"))
+
+    def test_the_zip_is_the_same_on_every_build(self):
+        with tempfile.TemporaryDirectory() as media:
+            make_media(Path(media))
+            first = story.media_zip(good_story(), Path(media) / "0087")
+            (Path(media) / "0087" / "01.jpg").touch()  # a newer file time must not change the zip
+            self.assertEqual(first, story.media_zip(good_story(), Path(media) / "0087"))
+
+    def test_rows_carry_the_size_and_hash_of_the_zip(self):
+        with tempfile.TemporaryDirectory() as media:
+            make_media(Path(media))
+            packed = story.media_zip(good_story(), Path(media) / "0087")
+            (row,) = story.story_rows([good_story()], resolve, Path(media))
+        self.assertEqual((len(packed), hashlib.sha256(packed).hexdigest()), row[11:13])
 
 
 class Word:
@@ -143,8 +187,12 @@ class ShippedStoriesTest(unittest.TestCase):
     def test_every_story_follows_the_rules_but_the_dictionary(self):
         stories = story.load(bc.STORY_DIR)
         self.assertTrue(stories)
-        found = story.problems(stories, lambda form: 1, bc.STORY_ASSETS)
+        found = story.problems(stories, lambda form: 1, bc.STORY_MEDIA, bc.STORY_COVERS)
         self.assertEqual([], found)
+
+    def test_no_story_media_in_the_app(self):
+        """Pictures and narration are downloaded, so they must never be in the APK again (only the covers are)."""
+        self.assertFalse(bc.OUTPUT.with_name("stories").exists())
 
 
 @unittest.skipUnless(bc.OUTPUT.exists(), "content.db not built")
@@ -160,6 +208,13 @@ class BuiltDatabaseTest(unittest.TestCase):
     def test_every_story_file_is_in_the_database(self):
         ids = {row[0] for row in self.db.execute("SELECT id FROM story")}
         self.assertEqual({s["id"] for s in story.load(bc.STORY_DIR)}, ids)
+
+    def test_the_media_hash_matches_the_media_folder(self):
+        stored = {row[0]: (row[1], row[2]) for row in self.db.execute("SELECT id, media_size, media_sha256 FROM story")}
+        for s in story.load(bc.STORY_DIR):
+            packed = story.media_zip(s, bc.STORY_MEDIA / f"{s['id']:04d}")
+            self.assertEqual((len(packed), hashlib.sha256(packed).hexdigest()), stored[s["id"]],
+                             f"story {s['id']}: media changed since the build; re-run the pipeline and publish_story.py")
 
     def test_pages_link_words_that_exist_and_carry_furigana(self):
         words = {row[0] for row in self.db.execute("SELECT id FROM word")}

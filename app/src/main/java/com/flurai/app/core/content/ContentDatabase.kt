@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.Flow
         StoryEntity::class,
         ContentInfoEntity::class,
     ],
-    version = 29,
+    version = 30,
     exportSchema = true,
 )
 abstract class ContentDatabase : RoomDatabase() {

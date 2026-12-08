@@ -49,6 +49,15 @@ object AppModule {
     @Singleton
     fun firebaseAuth(): FirebaseAuth = FirebaseAuth.getInstance()
 
+    /** Story pictures and narration, downloaded on demand into the app's files (not its cache: they must stay). */
+    @Provides
+    @Singleton
+    fun storyMedia(@ApplicationContext context: Context): com.flurai.app.core.story.StoryMediaStore =
+        com.flurai.app.core.story.StoryMediaStore(
+            java.io.File(context.filesDir, "stories"),
+            com.flurai.app.core.story.GitHubStoryMedia(),
+        )
+
     @Provides
     @Singleton
     fun preferences(@ApplicationContext context: Context): DataStore<Preferences> =

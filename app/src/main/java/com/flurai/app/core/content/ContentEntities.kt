@@ -168,10 +168,11 @@ data class CourseQuestionEntity(
 
 /**
  * A short story of Reading's Stories tab (built by the pipeline from tools/content/stories/). [cover] is a JSON object
- * (`image`, `audio`, files in assets/stories/NNNN/); [pages] a JSON array of pages (`image`, `audio`, `text`, `en`,
+ * (`image`, `audio`: files of the story's downloaded media, see `core/story/StoryMedia.kt`); [pages] a JSON array of pages (`image`, `audio`, `text`, `en`,
  * `ruby`, `segments`: `text` and, for a word, its `word` id); [questions] a JSON array of choice questions (`id`,
  * `prompt`, `promptEn`, `options`, `optionsEn`, `answer`, `why`, `ruby` keyed by text); [credits] a JSON object
- * (`text`, `illustration`, `translation`, `narration`). Read by `core/story/Story.kt`.
+ * (`text`, `illustration`, `translation`, `narration`). [mediaSize] and [mediaSha256] describe the zip of its pictures
+ * and narration in the `stories-media` GitHub release. Read by `core/story/Story.kt`.
  */
 @Entity(tableName = "story")
 data class StoryEntity(
@@ -186,6 +187,8 @@ data class StoryEntity(
     val credits: String,
     val license: String,
     @ColumnInfo(name = "source_url") val sourceUrl: String,
+    @ColumnInfo(name = "media_size") val mediaSize: Long,
+    @ColumnInfo(name = "media_sha256") val mediaSha256: String,
 )
 
 /** Build metadata: data versions, build date, row counts. */

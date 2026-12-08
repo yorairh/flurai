@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "database": {
-    "version": 29,
-    "identityHash": "9e0bc3c1e0f58919a4978e2661b8fa3a",
+    "version": 30,
+    "identityHash": "a944428c0085b162cf6fc5cf08d86a9d",
     "entities": [
       {
         "tableName": "word",
@@ -543,7 +543,7 @@
       },
       {
         "tableName": "story",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `title` TEXT NOT NULL, `title_en` TEXT NOT NULL, `title_ruby` TEXT, `jlpt` INTEGER NOT NULL, `cover` TEXT NOT NULL, `pages` TEXT NOT NULL, `questions` TEXT NOT NULL, `credits` TEXT NOT NULL, `license` TEXT NOT NULL, `source_url` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `title` TEXT NOT NULL, `title_en` TEXT NOT NULL, `title_ruby` TEXT, `jlpt` INTEGER NOT NULL, `cover` TEXT NOT NULL, `pages` TEXT NOT NULL, `questions` TEXT NOT NULL, `credits` TEXT NOT NULL, `license` TEXT NOT NULL, `source_url` TEXT NOT NULL, `media_size` INTEGER NOT NULL, `media_sha256` TEXT NOT NULL, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -609,6 +609,18 @@
             "columnName": "source_url",
             "affinity": "TEXT",
             "notNull": true
+          },
+          {
+            "fieldPath": "mediaSize",
+            "columnName": "media_size",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mediaSha256",
+            "columnName": "media_sha256",
+            "affinity": "TEXT",
+            "notNull": true
           }
         ],
         "primaryKey": {
@@ -645,7 +657,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '9e0bc3c1e0f58919a4978e2661b8fa3a')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'a944428c0085b162cf6fc5cf08d86a9d')"
     ]
   }
 }

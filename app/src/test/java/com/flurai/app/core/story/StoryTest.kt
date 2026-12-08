@@ -26,6 +26,8 @@ class StoryTest {
         credits = """{"text":"Letta Machoga","illustration":"Wiehan de Jager","translation":"Tetsuya Okabe","narration":"Yumi Okano"}""",
         license = "CC BY 3.0",
         sourceUrl = "https://global-asp.github.io/storybooks-japan/stories/ja/0087",
+        mediaSize = 1234,
+        mediaSha256 = "abc123",
     )
 
     private fun word(id: Int, expression: String) = WordEntity(id, expression, expression, null, "m", 5, null, null, null, null)
@@ -38,6 +40,9 @@ class StoryTest {
         assertEquals(1, story.pages.size)
         assertEquals("{本|ほん}が{読|よ}みたいな。", story.pages[0].ruby)
         assertEquals(setOf(609, 689), story.wordIds)
+        assertEquals(1234L, story.mediaSize)
+        assertEquals("abc123", story.mediaSha256)
+        assertEquals(setOf("01.jpg", "01.mp3", "02.jpg", "02.mp3"), story.mediaFiles)
         assertEquals("Yumi Okano", story.credits.narration)
     }
 

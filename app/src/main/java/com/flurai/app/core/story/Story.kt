@@ -15,7 +15,8 @@ import kotlinx.serialization.json.Json
 
 /**
  * A short story of Reading's Stories tab, as the content pipeline stores it (tools/content/story.py). Its pictures
- * and narration are files in assets/stories/[folder]/.
+ * and narration are downloaded on demand as one zip of [mediaSize] bytes with SHA-256 [mediaSha256]
+ * ([StoryMediaStore]); only the cover picture is in the app (assets/story_covers/[folder].jpg).
  */
 data class Story(
     val id: Int,
@@ -29,9 +30,14 @@ data class Story(
     val credits: StoryCredits,
     val license: String,
     val sourceUrl: String,
+    val mediaSize: Long,
+    val mediaSha256: String,
 ) {
-    /** The folder of the story's files under assets/stories/, e.g. "0087". */
+    /** The story's number as its files are named, e.g. "0087". */
     val folder: String get() = id.toString().padStart(4, '0')
+
+    /** The picture and narration files of the cover and pages, each once. */
+    val mediaFiles: Set<String> get() = (listOf(cover.image, cover.audio) + pages.flatMap { listOf(it.image, it.audio) }).toSet()
 
     /** Every word id the story's pages link to. */
     val wordIds: Set<Int> get() = pages.flatMap { page -> page.segments.mapNotNull { it.word } }.toSet()
@@ -85,6 +91,8 @@ fun parseStory(entity: StoryEntity): Story = Story(
     credits = json.decodeFromString(entity.credits),
     license = entity.license,
     sourceUrl = entity.sourceUrl,
+    mediaSize = entity.mediaSize,
+    mediaSha256 = entity.mediaSha256,
 )
 
 /** A page's text as tokens for tap and long-press look-up: a segment with a word id becomes that word when it is in [words]. */

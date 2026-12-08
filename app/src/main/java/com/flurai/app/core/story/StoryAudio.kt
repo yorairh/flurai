@@ -1,27 +1,24 @@
 package com.flurai.app.core.story
 
-import android.content.Context
 import android.media.MediaPlayer
-import dagger.hilt.android.qualifiers.ApplicationContext
+import java.io.File
 import javax.inject.Inject
 
 /**
- * Plays a story's recorded narration: one MP3 per page in assets/stories/<folder>/. One clip at a time; a new
+ * Plays a story's recorded narration: one downloaded MP3 per page ([StoryMediaStore]). One clip at a time; a new
  * [play] stops the one playing. [onDone] runs when a clip ends by itself (not when it is stopped).
  */
-class StoryAudio @Inject constructor(@param:ApplicationContext private val context: Context) {
+class StoryAudio @Inject constructor() {
     private var player: MediaPlayer? = null
 
-    fun play(folder: String, file: String, onDone: () -> Unit = {}) {
+    fun play(file: File, onDone: () -> Unit = {}) {
         stop()
         val created = runCatching {
-            context.assets.openFd("stories/$folder/$file").use { fd ->
-                MediaPlayer().apply {
-                    setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
-                    setOnCompletionListener { stop(); onDone() }
-                    prepare()
-                    start()
-                }
+            MediaPlayer().apply {
+                setDataSource(file.path)
+                setOnCompletionListener { stop(); onDone() }
+                prepare()
+                start()
             }
         }.getOrNull()
         player = created

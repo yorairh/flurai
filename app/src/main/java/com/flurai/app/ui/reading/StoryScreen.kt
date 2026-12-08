@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,13 +23,20 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -37,6 +45,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -53,7 +63,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import coil3.compose.AsyncImage
 import com.flurai.app.core.reading.RubyPart
+import com.flurai.app.core.story.DownloadState
 import com.flurai.app.core.story.Story
+import com.flurai.app.core.story.StoryDownloads
 import com.flurai.app.core.story.StoryRepository
 import com.flurai.app.ui.components.BackTopAppBar
 import com.flurai.app.ui.components.FuriganaText
@@ -66,20 +78,43 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-/** A picture of a story, from the app's assets. */
-private fun Story.picture(file: String) = "file:///android_asset/stories/$folder/$file"
+/** The story's cover picture, the only one in the app's assets (the others are downloaded with the narration). */
+private val Story.coverAsset get() = "file:///android_asset/story_covers/$folder.jpg"
+
+/** "0.7 MB", the size of a story's download. */
+internal fun downloadSize(bytes: Long): String = "%.1f MB".format(java.util.Locale.US, bytes / 1_000_000.0)
 
 private fun levelText(jlpt: Int) = "N$jlpt"
 
 // -- the Stories tab ---------------------------------------------------------------------------------
 
 @HiltViewModel
-class StoriesViewModel @Inject constructor(repository: StoryRepository) : ViewModel() {
+class StoriesViewModel @Inject constructor(repository: StoryRepository, private val downloads: StoryDownloads) : ViewModel() {
     private val _stories = MutableStateFlow<List<Story>?>(null)
     val stories: StateFlow<List<Story>?> = _stories
+    val states: StateFlow<Map<Int, DownloadState>> = downloads.states
+
+    /** The story to open as soon as its download is done (tapping a story that is not downloaded yet). */
+    private val _opening = MutableStateFlow<Int?>(null)
+    val opening: StateFlow<Int?> = _opening
 
     init {
-        viewModelScope.launch { _stories.value = repository.stories() }
+        viewModelScope.launch {
+            val list = repository.stories()
+            _stories.value = list
+            downloads.refresh(list)
+        }
+    }
+
+    /** Opens [story] now when it is downloaded; otherwise downloads it and opens it when that is done. */
+    fun open(story: Story, navigate: (Int) -> Unit) {
+        if (states.value[story.id] == DownloadState.Downloaded) return navigate(story.id)
+        _opening.value = story.id
+        downloads.start(story)
+    }
+
+    fun opened() {
+        _opening.value = null
     }
 }
 
@@ -87,19 +122,31 @@ class StoriesViewModel @Inject constructor(repository: StoryRepository) : ViewMo
 @Composable
 internal fun StoriesTab(onOpenStory: (Int) -> Unit, viewModel: StoriesViewModel = hiltViewModel()) {
     val stories by viewModel.stories.collectAsStateWithLifecycle()
+    val states by viewModel.states.collectAsStateWithLifecycle()
+    val opening by viewModel.opening.collectAsStateWithLifecycle()
+    LaunchedEffect(opening, states) {
+        val id = opening ?: return@LaunchedEffect
+        when (states[id]) {
+            DownloadState.Downloaded -> { viewModel.opened(); onOpenStory(id) }
+            is DownloadState.Failed -> viewModel.opened()
+            else -> Unit
+        }
+    }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         when (val list = stories) {
             null -> CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
-            else -> list.forEach { story -> StoryCard(story) { onOpenStory(story.id) } }
+            else -> list.forEach { story ->
+                StoryCard(story, states[story.id] ?: DownloadState.NotDownloaded) { viewModel.open(story, onOpenStory) }
+            }
         }
     }
 }
 
 @Composable
-private fun StoryCard(story: Story, onClick: () -> Unit) {
+private fun StoryCard(story: Story, media: DownloadState, onClick: () -> Unit) {
     Card(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
@@ -107,7 +154,7 @@ private fun StoryCard(story: Story, onClick: () -> Unit) {
     ) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             AsyncImage(
-                model = story.picture(story.cover.image),
+                model = story.coverAsset,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.size(88.dp).clip(RoundedCornerShape(12.dp)),
@@ -120,7 +167,27 @@ private fun StoryCard(story: Story, onClick: () -> Unit) {
                     LevelTag(story.jlpt)
                     Text("${story.pages.size} pages", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+                DownloadLine(story, media, onDownload = onClick)
             }
+        }
+    }
+}
+
+/** Under a story's card or on the reader: download its pictures and narration, the progress, or what went wrong. */
+@Composable
+private fun DownloadLine(story: Story, media: DownloadState, onDownload: () -> Unit) {
+    when (media) {
+        DownloadState.Downloaded -> Unit
+        is DownloadState.Downloading -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("Downloading…", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            LinearProgressIndicator(progress = { media.progress }, modifier = Modifier.fillMaxWidth())
+        }
+        is DownloadState.Failed -> Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(media.message, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            TextButton(onClick = onDownload, contentPadding = PaddingValues(0.dp)) { Text("Try again") }
+        }
+        DownloadState.NotDownloaded -> TextButton(onClick = onDownload, contentPadding = PaddingValues(0.dp)) {
+            Text("Download · ${downloadSize(story.mediaSize)}")
         }
     }
 }
@@ -154,7 +221,11 @@ fun StoryScreen(
     StudyClockEffects(onResume = viewModel.clock::resume, onPause = { viewModel.clock.pause(); viewModel.stopAudio() })
     val story = state.story
     Column(Modifier.fillMaxSize()) {
-        BackTopAppBar(title = { Text(story?.titleEn ?: "Story") }, onBack = onBack)
+        BackTopAppBar(
+            title = { Text(story?.titleEn ?: "Story") },
+            onBack = onBack,
+            actions = { if (state.mediaReady) DeleteDownloadMenu(onDelete = { viewModel.deleteDownload(); onBack() }) },
+        )
         when {
             state.loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             story == null -> Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) { Text("This story is not available.") }
@@ -172,6 +243,21 @@ fun StoryScreen(
             onDetails = { viewModel.select(null); onOpenWord(word.id) },
             onDismiss = { viewModel.select(null) },
         )
+    }
+}
+
+@Composable
+private fun DeleteDownloadMenu(onDelete: () -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { open = true }) { Icon(Icons.Filled.MoreVert, contentDescription = "More about this story") }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(
+                text = { Text("Delete download") },
+                leadingIcon = { Icon(Icons.Filled.Delete, contentDescription = null) },
+                onClick = { open = false; onDelete() },
+            )
+        }
     }
 }
 
@@ -196,7 +282,7 @@ private fun ColumnScope.Reader(
         FilterChip(selected = state.showFurigana, onClick = viewModel::toggleFurigana, label = { Text("Furigana") })
         FilterChip(selected = state.showEnglish, onClick = viewModel::toggleEnglish, label = { Text("English") })
         Spacer(Modifier.weight(1f))
-        FilledTonalButton(onClick = {
+        if (state.mediaReady) FilledTonalButton(onClick = {
             viewModel.playAll(pager.currentPage.coerceAtMost(pages)) { page -> scope.launch { pager.animateScrollToPage(page) } }
         }) {
             Icon(if (state.playingAll) Icons.Filled.Close else Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -204,9 +290,21 @@ private fun ColumnScope.Reader(
             Text(if (state.playingAll) "Stop" else "Play all")
         }
     }
+    if (!state.mediaReady) {
+        Surface(
+            color = MaterialTheme.colorScheme.secondaryContainer,
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+        ) {
+            Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                Text("The pictures and narration aren't on your phone.", style = MaterialTheme.typography.bodyMedium)
+                DownloadLine(story, state.media, onDownload = viewModel::download)
+            }
+        }
+    }
     HorizontalPager(state = pager, modifier = Modifier.weight(1f).fillMaxWidth()) { page ->
         when (page) {
-            0 -> CoverPage(story, state, onPlay = { viewModel.playPage(0) }, onStart = { scope.launch { pager.animateScrollToPage(1) } })
+            0 -> CoverPage(story, state, viewModel, onPlay = { viewModel.playPage(0) }, onStart = { scope.launch { pager.animateScrollToPage(1) } })
             pages + 1 -> EndPage(
                 story,
                 onCheck = { onCheck(story.id, story.jlpt) },
@@ -219,20 +317,20 @@ private fun ColumnScope.Reader(
 }
 
 @Composable
-private fun CoverPage(story: Story, state: StoryUiState, onPlay: () -> Unit, onStart: () -> Unit) {
+private fun CoverPage(story: Story, state: StoryUiState, viewModel: StoryViewModel, onPlay: () -> Unit, onStart: () -> Unit) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Picture(story, story.cover.image)
+        Picture(viewModel.picture(story.cover.image))
         FuriganaText(story.title, story.titleRuby, MaterialTheme.typography.headlineMedium.japanese(), show = state.showFurigana, centered = true)
         Text(story.titleEn, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             LevelTag(story.jlpt)
             Text("${story.pages.size} pages", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        ListenButton(playing = state.playing == 0, onClick = onPlay)
+        if (state.mediaReady) ListenButton(playing = state.playing == 0, onClick = onPlay)
         Button(onClick = onStart) { Text("Start reading") }
         Text("Or swipe to turn the page.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
@@ -249,7 +347,7 @@ private fun StoryPageView(story: Story, page: Int, state: StoryUiState, viewMode
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Picture(story, content.image)
+        Picture(viewModel.picture(content.image))
         RubySentence(
             parts,
             MaterialTheme.typography.headlineSmall.japanese(),
@@ -262,7 +360,7 @@ private fun StoryPageView(story: Story, page: Int, state: StoryUiState, viewMode
         if (state.showEnglish) {
             Text(content.en, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        ListenButton(playing = state.playing == page, onClick = { viewModel.playPage(page) })
+        if (state.mediaReady) ListenButton(playing = state.playing == page, onClick = { viewModel.playPage(page) })
     }
 }
 
@@ -309,9 +407,10 @@ private fun Credit(label: String, value: String) {
 }
 
 @Composable
-private fun Picture(story: Story, file: String) {
+private fun Picture(file: java.io.File?) {
+    if (file == null) return
     AsyncImage(
-        model = story.picture(file),
+        model = file,
         contentDescription = null,
         contentScale = ContentScale.Fit,
         modifier = Modifier.fillMaxWidth().heightIn(max = 230.dp).clip(RoundedCornerShape(16.dp)),
