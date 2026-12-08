@@ -1,0 +1,138 @@
+{
+  "id": 3,
+  "title": "学校の制服",
+  "titleEn": "School clothes",
+  "jlpt": 5,
+  "source": "https://global-asp.github.io/storybooks-japan/stories/ja/0003",
+  "license": "CC BY NC 3.0",
+  "credits": {
+    "text": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustration": "Mlungisi Dlamini, Ingrid Schechter",
+    "translation": "Hiroshi Tada",
+    "narration": "Yumi Okano"
+  },
+  "cover": {"image": "01.jpg", "audio": "01.mp3"},
+  "pages": [
+    {
+      "image": "02.jpg", "audio": "02.mp3",
+      "text": "この服は長い。",
+      "en": "This dress is long.",
+      "words": [["この", "この"], ["服", "服"], "は", ["長い", "長い"], "。"]
+    },
+    {
+      "image": "03.jpg", "audio": "03.mp3",
+      "text": "このジャージは大きい。",
+      "en": "This jersey is big.",
+      "words": [["この", "この"], ["ジャージ", "ジャージ"], "は", ["大きい", "大きい"], "。"]
+    },
+    {
+      "image": "04.jpg", "audio": "04.mp3",
+      "text": "このバックは大きい。",
+      "en": "This bag is big.",
+      "words": [["この", "この"], ["バック", "バッグ"], "は", ["大きい", "大きい"], "。"]
+    },
+    {
+      "image": "05.jpg", "audio": "05.mp3",
+      "text": "このベルトは……",
+      "en": "This belt is...",
+      "words": [["この", "この"], ["ベルト", "ベルト"], "は……"]
+    },
+    {
+      "image": "06.jpg", "audio": "06.mp3",
+      "text": "この帽子は小さい。",
+      "en": "This hat is small.",
+      "words": [["この", "この"], ["帽子", "帽子"], "は", ["小さい", "小さい"], "。"]
+    },
+    {
+      "image": "07.jpg", "audio": "07.mp3",
+      "text": "この靴下は短い。",
+      "en": "The socks are short.",
+      "words": [["この", "この"], ["靴下", "靴下"], "は", ["短い", "短い"], "。"]
+    },
+    {
+      "image": "08.jpg", "audio": "08.mp3",
+      "text": "でもこの靴は新しい。",
+      "en": "But these shoes are new.",
+      "words": [["でも", "でも"], ["この", "この"], ["靴", "靴"], "は", ["新しい", "新しい"], "。"]
+    },
+    {
+      "image": "09.jpg", "audio": "09.mp3",
+      "text": "……ぴったりだ。",
+      "en": "... they fit well.",
+      "words": ["……", ["ぴったり", "ぴったり"], "だ。"]
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "prompt": "服はどうですか。",
+      "promptEn": "How is the dress?",
+      "options": ["長いです", "短いです", "小さいです"],
+      "optionsEn": ["it is long", "it is short", "it is small"],
+      "answer": 0,
+      "why": {
+        "短いです": "Short were the socks. The page says この服は長い: \"this dress is long.\"",
+        "小さいです": "Small was the hat. The page says この服は長い: \"this dress is long.\""
+      }
+    },
+    {
+      "id": 2,
+      "prompt": "ジャージはどうですか。",
+      "promptEn": "How is the jersey?",
+      "options": ["大きいです", "小さいです", "新しいです"],
+      "optionsEn": ["it is big", "it is small", "it is new"],
+      "answer": 0,
+      "why": {
+        "小さいです": "Small was the hat. The page says このジャージは大きい: \"this jersey is big.\"",
+        "新しいです": "New were the shoes. The page says このジャージは大きい: \"this jersey is big.\""
+      }
+    },
+    {
+      "id": 3,
+      "prompt": "帽子は大きいですか。",
+      "promptEn": "Is the hat big?",
+      "options": ["いいえ、小さいです", "はい、大きいです"],
+      "optionsEn": ["no, it is small", "yes, it is big"],
+      "answer": 0,
+      "why": {
+        "はい、大きいです": "Big were the jersey and the bag. The page says この帽子は小さい: \"this hat is small.\""
+      }
+    },
+    {
+      "id": 4,
+      "prompt": "靴下はどうですか。",
+      "promptEn": "How are the socks?",
+      "options": ["短いです", "長いです", "大きいです"],
+      "optionsEn": ["they are short", "they are long", "they are big"],
+      "answer": 0,
+      "why": {
+        "長いです": "Long was the dress. The page says この靴下は短い: \"the socks are short.\"",
+        "大きいです": "Big were the jersey and the bag. The page says この靴下は短い: \"the socks are short.\""
+      }
+    },
+    {
+      "id": 5,
+      "prompt": "新しいのは何ですか。",
+      "promptEn": "What is new?",
+      "options": ["靴", "服", "帽子"],
+      "optionsEn": ["the shoes", "the dress", "the hat"],
+      "answer": 0,
+      "why": {
+        "服": "The dress is long, not new. The page says でもこの靴は新しい: \"but these shoes are new.\"",
+        "帽子": "The hat is small, not new. The page says でもこの靴は新しい: \"but these shoes are new.\""
+      }
+    },
+    {
+      "id": 6,
+      "prompt": "さいごに、靴はどうですか。",
+      "promptEn": "In the end, how are the shoes?",
+      "options": ["ぴったりです", "大きいです", "小さいです"],
+      "optionsEn": ["they fit well", "they are big", "they are small"],
+      "answer": 0,
+      "why": {
+        "大きいです": "The last page says ぴったりだ: \"they fit well.\"",
+        "小さいです": "The last page says ぴったりだ: \"they fit well.\""
+      }
+    }
+  ]
+}
