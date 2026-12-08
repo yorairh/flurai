@@ -104,7 +104,8 @@ def main(story: str) -> None:
         "titleEn": title_en,
         "jlpt": 5,
         "source": SITE.format(id=story),
-        "license": ja_meta.get("license", "").strip("[]").replace("-", " "),
+        # The Markdown gives no version; the story pages say 3.0 ("表示-非営利 3.0 非移植"). Check it there.
+        "license": ja_meta.get("license", "").strip("[]").replace("-", " ") + " 3.0",
         "credits": {
             "text": ja_meta.get("text", ""),
             "illustration": ja_meta.get("illustration", ""),
@@ -119,7 +120,7 @@ def main(story: str) -> None:
         "questions": [],
     }
     draft.write_text(json.dumps(entry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {draft.relative_to(HERE)}: split the pages into words and add questions")
+    print(f"wrote {draft}: split the pages into words and add questions")
 
 
 if __name__ == "__main__":
