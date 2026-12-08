@@ -1,13 +1,13 @@
 ---
 name: flurai-story
-description: How to add, fix or extend a story in FluRai's Reading → Stories tab (stories/NNNN-slug.json in the flurai-stories repository, picture books from Global Storybooks with pictures, recorded narration, furigana, English, long-press word lookup and a comprehension check). Use whenever the user wants a new story ("add a story", "add 0123", "another N5 story", "more stories for N4"), wants to change a story's pages, word splits, furigana, English or questions, or reports a bug in a story (wrong word in the bubble, wrong reading, wrong answer, missing picture or audio, a story that will not download). Covers choosing a story, fetching it, finishing the draft by hand, the question rules, the checks, publishing it (preview, then live, with no new APK), and getting it to a phone.
+description: How to add, fix or extend a story in FluRai's Reading → Stories tab (stories/NNNN-slug.json in the flurai-stories repository, picture books from Global Storybooks with pictures, recorded narration, furigana, English, long-press word lookup and a comprehension check). Use whenever the user wants a new story ("add a story", "add 0123", "another N5 story", "more stories for N4"), wants to change a story's pages, word splits, furigana, English or questions, or reports a bug in a story (wrong word in the bubble, wrong reading, wrong answer, missing picture or audio, a story that will not download). Covers choosing a story, fetching it, finishing the draft by hand, the question rules, the checks, publishing it (preview, then live at once, with no new APK), and checking it.
 ---
 
 # Adding a FluRai story
 
-The stories live in their own repository, **`yorairh/flurai-stories`**, checked out next to this one as `../flurai-stories` (clone it there if it is missing; `FLURAI_STORIES` names another folder). One JSON file per story in `stories/NNNN-slug.json`, where NNNN is the Global Storybooks number, and its pictures and narration in `media/NNNN/` (01.jpg is also the cover). **Nothing of a story is in the app.** The tools stay in this repository: `tools/content/story.py` checks the stories, the pipeline writes them into the story catalog `catalog.json` of flurai-stories, and `publish_story.py` uploads each story's media as a zip and its cover to the permanent `media` release of flurai-stories, then the catalog. The app reads the catalog from there and downloads a story's media when the learner taps it, so **installed apps pick up a new story without an update**: first in a preview catalog that only test builds read, then, once the user approves, live for everyone. `CLAUDE.md` has the short version under "Stories"; this skill is the working procedure. Copy from `0087-i-like-to-read.json` (本を読むのが好き！, N5, 8 pages), the first story, built this way.
+The stories live in their own repository, **`yorairh/flurai-stories`**, checked out next to this one as `../flurai-stories` (clone it there if it is missing; `FLURAI_STORIES` names another folder). One JSON file per story in `stories/NNNN-slug.json`, where NNNN is the Global Storybooks number, and its pictures and narration in `media/NNNN/` (01.jpg is also the cover). **Nothing of a story is in the app.** The tools stay in this repository: `tools/content/story.py` checks the stories, the pipeline writes them into the story catalog `catalog.json` of flurai-stories, and `publish_story.py` uploads each story's media as a zip and its cover to the permanent `media` release of flurai-stories, then the catalog. The app reads the catalog from there and downloads a story's media when the learner taps it, so **installed apps pick up a new story without an update**: first in a preview catalog that only test builds read, then live for everyone. **The user wants every new story made live as soon as it passes the checks**, without waiting for approval; they say so when something needs fixing. `CLAUDE.md` has the short version under "Stories"; this skill is the working procedure. Copy from `0087-i-like-to-read.json` (本を読むのが好き！, N5, 8 pages), the first story, built this way.
 
-**A story is content only.** Add the JSON and the media, run the pipeline, publish to the preview, test, then go live. There is no Kotlin change, no `ContentDatabase.version` bump and no app release. The app shows every story of the published catalog that its version can read (`minVersion`), one level at a time (the same level chips as Sentences), by id within a level. A level with no stories says which levels have some.
+**A story is content only.** Add the JSON and the media, run the pipeline, publish to the preview, go live, then look at it on the emulator. There is no Kotlin change, no `ContentDatabase.version` bump and no app release. The app shows every story of the published catalog that its version can read (`minVersion`), one level at a time (the same level chips as Sentences), by id within a level. A level with no stories says which levels have some.
 
 ## 1. Choose a story
 
@@ -88,16 +88,17 @@ python -X utf8 tools/content/publish_story.py --check    # zips, covers and the 
 
 This uploads the story's media zip and cover (replacing older ones), then the whole catalog as `stories-preview.json`, and prints each story's `minVersion`: the oldest app version that knows all its words (it reads every released version's databases from the `v*` tags, so the first run downloads them through Git LFS). A story that needs a newer app than the one people have (a word the dictionary gained since) stays hidden for them until they update; say so to the user. **Only debug and test builds read the preview**; released apps read `stories.json`, which this does not touch. The zip is the same bytes on every build, so publishing again changes nothing unless the media changed. **Never delete the `media` release of flurai-stories.**
 
-## 7. Get it to the user's phone first
+## 7. Go live
 
-As soon as the build, the checks and the preview are done, get the story to the user's phone, **before** the emulator check:
+As soon as the build, the checks and the preview are done:
 
 1. In flurai-stories, commit together the story JSON, `media/NNNN/` and `catalog.json`, and push (to `main`: the release, not the branch, is what apps read). In this repository there is nothing to commit, unless `tools/content/word_ids.tsv` changed.
-2. The user needs a **preview build** (one that reads `stories-preview.json`). If they already have one installed (a test APK built with `-PstoriesPreview`), nothing else is needed: the story shows the next time they open Stories (a preview build fetches the catalog every time; released apps at most once an hour). Otherwise run `./gradlew testDebugUnitTest lintDebug assembleRelease -PstoriesPreview` with Android Studio's JDK and send the release APK through a `test-<slug>` pre-release (`CLAUDE.md`, "Workflow and releases"; replace an existing one's APK with `gh release upload test-<slug> <apk> --clobber`).
-3. Tell the user what to check (the voice above all, since the emulator has no sound).
-4. **After the user approves:** `python -X utf8 tools/content/publish_story.py --live` copies the preview to `stories.json`, and every installed app shows the story. Never go live without the user's approval.
+2. Make it live: `python -X utf8 tools/content/publish_story.py --live` copies the preview to `stories.json`, and every installed app shows the story (released apps fetch the catalog at most once an hour), then `--check`. Don't ask first: the user has said to always go live and to tell you what to fix afterwards. No test APK is needed.
+3. Tell the user the story is live and what to listen for on the phone (the voice above all, since the emulator has no sound).
 
-## 8. Look at the result (while the user tests)
+A fix to a live story goes the same way: fix, rebuild, publish, `--live`, commit and push.
+
+## 8. Look at the result
 
 The level of every word in a story, from the built catalog (here 87):
 
@@ -125,7 +126,7 @@ On the emulator (`CLAUDE.md`, "Running the app"), install the debug APK (debug b
 - Play all turns the pages (the emulator has no sound, so the user checks the voice on a phone)
 - the check: answer some questions wrong to see each `why`, then the result screen
 
-Check both light and dark mode. If you find a problem in the story, fix it, rebuild, publish it to the preview again, commit and push in flurai-stories, and tell the user what changed (their preview build picks it up; no new APK unless the app changed).
+Check both light and dark mode. If you find a problem in the story, fix it, rebuild, publish it and go live again, commit and push in flurai-stories, and tell the user what changed (no new APK unless the app changed).
 
 Credits are already handled: the end page of every story shows its credits and license, and Me → Data sources & licenses lists Global Storybooks. A story from **another source** needs more than this skill covers:
 - a change to `fetch_story.py`
