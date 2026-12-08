@@ -70,6 +70,17 @@ class StoryTest {
     }
 
     @Test
+    fun theShelfShowsOneLevelAndNamesTheLevelsThatHaveStories() {
+        val listed = listedStories(catalogOf(story(5, jlpt = 4), story(9), story(3), story(7, jlpt = 2)), versionCode = 67)
+        val n5 = storyShelf(listed, 5)
+        assertEquals(listOf(3, 9), n5.stories.map { it.id })
+        assertEquals(listOf(5, 4, 2), n5.levels)
+        val n3 = storyShelf(listed, 3)
+        assertEquals(emptyList<Int>(), n3.stories.map { it.id })
+        assertEquals(listOf(5, 4, 2), n3.levels)
+    }
+
+    @Test
     fun aPageBecomesTokensOfItsWords() {
         val story = parsed
         val tokens = pageTokens(story.pages[0], mapOf(609 to word(609, "本"), 689 to word(689, "読む")))

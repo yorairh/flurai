@@ -95,7 +95,7 @@ fun ReadingScreen(
             Tab(selected = tab == 2, onClick = { tab = 2 }, text = { Text("More to read") })
         }
         if (tab == 0) {
-            StoriesTab(onOpenStory)
+            StoriesTab(state.jlpt, viewModel::chooseLevel, onOpenStory)
         } else if (tab == 1) {
             MissingVoiceBanner(viewModel.speaker)
             Column(

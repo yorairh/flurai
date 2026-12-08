@@ -102,6 +102,14 @@ fun listedStories(catalog: StoryCatalog?, versionCode: Int): List<Story> =
         .filter { it.minVersion <= versionCode }
         .sortedWith(compareByDescending<Story> { it.jlpt }.thenBy { it.id })
 
+/** The stories of one level, as the Stories tab shows them, and the levels that have any (easiest first). */
+data class StoryShelf(val stories: List<Story>, val levels: List<Int>)
+
+fun storyShelf(stories: List<Story>, jlpt: Int): StoryShelf = StoryShelf(
+    stories = stories.filter { it.jlpt == jlpt },
+    levels = stories.map { it.jlpt }.distinct().sortedDescending(),
+)
+
 /** A page's text as tokens for tap and long-press look-up: a segment with a word id becomes that word when it is in [words]. */
 fun pageTokens(page: StoryPage, words: Map<Int, WordEntity>): List<Token> =
     page.segments.map { segment -> Token(segment.text, segment.word?.let(words::get)) }

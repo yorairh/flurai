@@ -63,11 +63,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import coil3.compose.AsyncImage
 import com.flurai.app.core.reading.RubyPart
+import com.flurai.app.core.story.storyShelf
 import com.flurai.app.core.story.DownloadState
 import com.flurai.app.core.story.Story
 import com.flurai.app.core.story.StoryDownloads
 import com.flurai.app.core.story.StoryRepository
 import com.flurai.app.core.story.coverModel
+import com.flurai.app.ui.components.LevelChips
 import com.flurai.app.ui.components.BackTopAppBar
 import com.flurai.app.ui.components.FuriganaText
 import com.flurai.app.ui.components.RubySentence
@@ -137,7 +139,12 @@ class StoriesViewModel @Inject constructor(private val repository: StoryReposito
 
 /** Reading's Stories tab: a card per story (its cover, title, level and length). */
 @Composable
-internal fun StoriesTab(onOpenStory: (Int) -> Unit, viewModel: StoriesViewModel = hiltViewModel()) {
+internal fun StoriesTab(
+    jlpt: Int,
+    onChooseLevel: (Int) -> Unit,
+    onOpenStory: (Int) -> Unit,
+    viewModel: StoriesViewModel = hiltViewModel(),
+) {
     val stories by viewModel.stories.collectAsStateWithLifecycle()
     val states by viewModel.states.collectAsStateWithLifecycle()
     val opening by viewModel.opening.collectAsStateWithLifecycle()
@@ -158,10 +165,32 @@ internal fun StoriesTab(onOpenStory: (Int) -> Unit, viewModel: StoriesViewModel 
         when {
             list.isNullOrEmpty() && fetching -> CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
             list.isNullOrEmpty() -> NoStories(onRetry = viewModel::retry)
-            else -> list.forEach { story ->
-                StoryCard(story, states[story.id] ?: DownloadState.NotDownloaded) { viewModel.open(story, onOpenStory) }
+            else -> {
+                val shelf = storyShelf(list, jlpt)
+                LevelChips(jlpt, onChooseLevel)
+                if (shelf.stories.isEmpty()) {
+                    NoStoriesAtLevel(jlpt, shelf.levels)
+                }
+                shelf.stories.forEach { story ->
+                    StoryCard(story, states[story.id] ?: DownloadState.NotDownloaded) { viewModel.open(story, onOpenStory) }
+                }
             }
         }
+    }
+}
+
+/** A level without stories (yet): says which levels have some. */
+@Composable
+private fun NoStoriesAtLevel(jlpt: Int, levels: List<Int>) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("No N$jlpt stories yet", style = MaterialTheme.typography.titleMedium)
+        Text(
+            "New stories are added from time to time. For now there are stories for " +
+                levels.joinToString(" and ") { "N$it" } + ".",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 
