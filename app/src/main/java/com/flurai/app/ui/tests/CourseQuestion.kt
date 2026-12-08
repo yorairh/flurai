@@ -342,13 +342,12 @@ private fun ChoiceQuestion(question: Question, onChoose: (Int) -> Unit) {
     }
 }
 
-/** A story question: the Japanese prompt and options, each with its English under it. */
+/** A story question: the Japanese prompt and options only (the English shows after answering). */
 @Composable
 private fun StoryChoiceQuestion(question: Question, onChoose: (Int) -> Unit) {
     Panel {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Prompt(question.prompt, question)
-            question.translation?.let { English(it, MaterialTheme.typography.titleMedium) }
         }
     }
     Spacer(Modifier.height(20.dp))
@@ -357,7 +356,6 @@ private fun StoryChoiceQuestion(question: Question, onChoose: (Int) -> Unit) {
             OutlinedButton(onClick = { onChoose(index) }, modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(vertical = 6.dp)) {
                     QText(option, question, MaterialTheme.typography.titleMedium.japanese(), centered = true)
-                    question.optionsEn.getOrNull(index)?.takeIf { it.isNotBlank() }?.let { English(it, MaterialTheme.typography.bodyMedium) }
                 }
             }
         }

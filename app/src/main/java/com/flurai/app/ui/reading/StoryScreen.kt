@@ -288,7 +288,7 @@ private fun EndPage(story: Story, onCheck: () -> Unit, onAgain: () -> Unit) {
         Spacer(Modifier.height(8.dp))
         Button(onClick = onCheck, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text("Check your understanding") }
         Text(
-            "${story.questions.size} questions about the story, in Japanese with English.",
+            "${story.questions.size} questions about the story, in Japanese.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -324,7 +324,7 @@ private fun Picture(story: Story, file: String) {
         model = story.picture(file),
         contentDescription = null,
         contentScale = ContentScale.Fit,
-        modifier = Modifier.fillMaxWidth().heightIn(max = 300.dp).clip(RoundedCornerShape(16.dp)),
+        modifier = Modifier.fillMaxWidth().heightIn(max = 230.dp).clip(RoundedCornerShape(16.dp)),
     )
 }
 
