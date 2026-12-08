@@ -102,7 +102,7 @@ fun QuizScreen(
             state.error != null -> Message(state.error.orEmpty(), onBack)
             state.loading -> LoadingBox()
             result != null -> ResultView(result, viewModel, onBack, onTakeCheckpoint, { onRetry(viewModel.kind.encode()) }, onOpenLesson)
-            question != null && question.kind.isCourse ->
+            question != null && question.kind.usesCourseView ->
                 CourseQuestionView(state, question, viewModel::choose, viewModel::arrange, viewModel::buildTrain, viewModel::next, viewModel::speak)
             question != null -> QuestionView(state, question, viewModel::choose, viewModel::next, viewModel::replay)
         }

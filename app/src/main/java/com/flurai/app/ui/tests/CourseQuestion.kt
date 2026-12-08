@@ -36,7 +36,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.flurai.app.core.course.PieceKind
 import com.flurai.app.core.course.Sentence
@@ -317,6 +319,7 @@ private fun UnmaskQuestion(question: Question, onChoose: (Int) -> Unit) {
 
 @Composable
 private fun ChoiceQuestion(question: Question, onChoose: (Int) -> Unit) {
+    if (question.kind == QuestionKind.StoryChoice) return StoryChoiceQuestion(question, onChoose)
     if (question.prompt.isNotBlank()) {
         Panel { Prompt(question.prompt, question) }
         Spacer(Modifier.height(20.dp))
@@ -337,6 +340,31 @@ private fun ChoiceQuestion(question: Question, onChoose: (Int) -> Unit) {
             }
         }
     }
+}
+
+/** A story question: the Japanese prompt and options only (the English shows after answering). */
+@Composable
+private fun StoryChoiceQuestion(question: Question, onChoose: (Int) -> Unit) {
+    Panel {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Prompt(question.prompt, question)
+        }
+    }
+    Spacer(Modifier.height(20.dp))
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        question.options.forEachIndexed { index, option ->
+            OutlinedButton(onClick = { onChoose(index) }, modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(vertical = 6.dp)) {
+                    QText(option, question, MaterialTheme.typography.titleMedium.japanese(), centered = true)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun English(text: String, style: TextStyle) {
+    Text(text, style = style, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
 }
 
 /** Short options (a particle, an ending) as big tiles side by side. */
@@ -443,7 +471,9 @@ private fun AnswerPanel(state: QuizRunState, question: Question, right: Boolean,
                     // the question itself, so the answer makes sense on its own ("Which two parts…?")
                     question.instruction?.let { QText(it, question, MaterialTheme.typography.bodyMedium.japanese(), color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     if (question.prompt.isNotBlank()) QText(question.prompt, question, MaterialTheme.typography.titleLarge.japanese())
+                    if (question.kind == QuestionKind.StoryChoice) question.translation?.let { English(it, MaterialTheme.typography.bodyMedium) }
                     QText(question.correctOption, question, MaterialTheme.typography.headlineSmall.japanese().copy(fontWeight = FontWeight.Bold))
+                    if (question.kind == QuestionKind.StoryChoice) question.optionsEn.getOrNull(question.answer)?.let { English(it, MaterialTheme.typography.bodyLarge) }
                 }
             }
             if (!right) {
@@ -455,7 +485,7 @@ private fun AnswerPanel(state: QuizRunState, question: Question, right: Boolean,
                     }
                 }
             }
-            question.translation?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            if (question.kind != QuestionKind.StoryChoice) question.translation?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
     }
 }

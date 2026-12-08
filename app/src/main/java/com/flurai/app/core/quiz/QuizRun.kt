@@ -10,6 +10,7 @@ import com.flurai.app.core.model.JlptLevel
 import com.flurai.app.core.profile.StudyProfile
 import com.flurai.app.core.profile.StudyProfileRepository
 import com.flurai.app.core.reading.ReadingRepository
+import com.flurai.app.core.story.StoryRepository
 import com.flurai.app.core.study.ItemRef
 import com.flurai.app.core.study.ItemType
 import com.flurai.app.core.study.StudyRepository
@@ -46,6 +47,9 @@ sealed class QuizKind(
     /** "What does this sentence mean?" over Tatoeba sentences of one level. */
     data class Reading(override val jlpt: Int) : QuizKind(TestType.Reading)
 
+    /** The comprehension check after a story of Reading's Stories tab; saved as a reading result of the story's level. */
+    data class Story(val storyId: Int, override val jlpt: Int) : QuizKind(TestType.Reading)
+
     /** The test after one course lesson (its hand-written questions). */
     data class CourseLesson(val lessonId: Int) : QuizKind(TestType.Course)
 
@@ -69,6 +73,7 @@ sealed class QuizKind(
         Listening -> "listening"
         is Grammar -> "grammar-$jlpt-$pointId"
         is Reading -> "reading-$jlpt"
+        is Story -> "story-$storyId-$jlpt"
         is CourseLesson -> "course-$lessonId"
         is CourseReview -> "courseself-$count"
         is CourseCheckup -> "coursecheck-$lastLessonId"
@@ -83,6 +88,7 @@ sealed class QuizKind(
             Listening -> "Listening quiz"
             is Grammar -> "N$jlpt grammar"
             is Reading -> "N$jlpt reading"
+            is Story -> "Story check"
             is CourseLesson -> "Lesson test"
             is CourseReview -> "Test yourself"
             is CourseCheckup -> "Checkup"
@@ -99,6 +105,7 @@ sealed class QuizKind(
     fun passed(correct: Int, total: Int): Boolean? = when (this) {
         is Checkpoint -> total > 0 && correct.toDouble() / total >= CHECKPOINT_PASS_FRACTION
         is CourseLesson, is CourseCheckup -> total > 0 && correct.toDouble() / total >= COURSE_PASS_FRACTION
+        is Story -> total > 0 && correct.toDouble() / total >= STORY_PASS_FRACTION
         else -> null
     }
 
@@ -112,6 +119,8 @@ sealed class QuizKind(
     fun resultMessage(passed: Boolean, total: Int, resultTitle: String): String {
         val name = if (this is CourseCheckup) "checkup" else "lesson"
         return when {
+            this is Story && passed -> "Well read! You understood the story."
+            this is Story -> "Not yet. Read the story again, then try once more."
             isCourseGraded && passed -> "${name.replaceFirstChar { it.uppercase() }} passed!"
             isCourseGraded -> "Not yet: ${kotlin.math.ceil(total * COURSE_PASS_FRACTION).toInt()} right out of $total passes the $name. Look over what you missed, then try again."
             passed -> "Passed! You know ${resultTitle.substringBefore(' ')} well."
@@ -130,6 +139,7 @@ sealed class QuizKind(
             value.startsWith("checkpoint-") -> Checkpoint(value.removePrefix("checkpoint-").toInt())
             value.startsWith("grammar-") -> value.removePrefix("grammar-").split("-").let { Grammar(it[0].toInt(), it[1].toInt()) }
             value.startsWith("reading-") -> Reading(value.removePrefix("reading-").toInt())
+            value.startsWith("story-") -> value.removePrefix("story-").split("-").let { Story(it[0].toInt(), it[1].toInt()) }
             value.startsWith("coursecheck-") -> CourseCheckup(value.removePrefix("coursecheck-").toInt())
             value.startsWith("courseself-") -> CourseReview(value.removePrefix("courseself-").toInt())
             value.startsWith("course-") -> CourseLesson(value.removePrefix("course-").toInt())
@@ -168,6 +178,7 @@ class RepositoryQuizBackend @Inject constructor(
     private val grammar: GrammarRepository,
     private val course: CourseRepository,
     private val reading: ReadingRepository,
+    private val stories: StoryRepository,
     private val study: StudyRepository,
     private val profiles: StudyProfileRepository,
 ) : QuizBackend {
@@ -182,6 +193,7 @@ class RepositoryQuizBackend @Inject constructor(
         QuizKind.Quick -> quizzes.quick(uid, profileLevel)
         QuizKind.Listening -> quizzes.listening(uid, profileLevel)
         is QuizKind.Reading -> reading.questions(kind.jlpt)
+        is QuizKind.Story -> stories.questions(kind.storyId)
         is QuizKind.Grammar -> grammar.practice(uid, kind.jlpt, kind.pointId.takeIf { it != 0 }, learnedOnly = true)
         is QuizKind.CourseLesson -> course.lessonTest(uid, kind.lessonId)
         is QuizKind.CourseReview -> course.selfTest(uid, kind.count)

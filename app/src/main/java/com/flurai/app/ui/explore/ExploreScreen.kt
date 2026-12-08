@@ -25,7 +25,7 @@ import com.flurai.app.ui.theme.japanese
 private val exploreFeatures = emptyList<PlannedFeature>()
 
 @Composable
-fun ExploreScreen(onOpenVideos: () -> Unit, onOpenMedia: () -> Unit) {
+fun ExploreScreen(onOpenReading: () -> Unit, onOpenVideos: () -> Unit, onOpenMedia: () -> Unit) {
     TabScreen(
         titleJapanese = "探す",
         title = "Explore",
@@ -33,6 +33,27 @@ fun ExploreScreen(onOpenVideos: () -> Unit, onOpenMedia: () -> Unit) {
         features = exploreFeatures,
         header = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Card(
+                    onClick = onOpenReading,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary,
+                    ),
+                ) {
+                    Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text("読解", style = MaterialTheme.typography.headlineSmall.japanese(), color = MaterialTheme.colorScheme.secondaryContainer)
+                        Spacer(Modifier.width(16.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("Reading", style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                "Picture-book stories read aloud, and real sentences at your level. Look up any word, then check your understanding.",
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
+                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                    }
+                }
                 Card(
                     onClick = onOpenMedia,
                     modifier = Modifier.fillMaxWidth(),

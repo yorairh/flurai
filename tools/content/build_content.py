@@ -37,6 +37,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import ruby  # noqa: E402  (furigana markup for sentences, see ruby.py)
 import course  # noqa: E402  (the grammar course, see course.py)
+import story  # noqa: E402  (Reading's stories, see story.py)
 ROOT = HERE.parent.parent
 CACHE = HERE / ".cache"
 WORD_IDS = HERE / "word_ids.tsv"
@@ -1032,6 +1033,18 @@ def main() -> None:
         sys.exit("The grammar course has problems:\n  " + "\n  ".join(found))
     course.add_ruby(course_entries, lambda text: ruby.split_markup(ruby.text_markup(reader, text), kanji_readings) if text else None)
 
+    # The stories are not in content.db: they are checked against these words and written to the flurai-stories
+    # checkout as its catalog.json, which publish_story.py publishes (see story.py).
+    stories = story.load(story.STORIES) if story.STORIES.is_dir() else None
+    if stories is None:
+        print(f"  no flurai-stories checkout at {story.REPO}: stories skipped")
+    else:
+        resolve_word = story.resolver(words, jmdict["words"])
+        found = story.problems(stories, resolve_word, story.MEDIA)
+        if found:
+            sys.exit("The stories have problems:\n  " + "\n  ".join(found))
+        story.add_ruby(stories, lambda text: ruby.split_markup(ruby.text_markup(reader, text), kanji_readings) if text else None)
+
     info = {
         "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "jlpt_decks_commit": JLPT_DECKS_COMMIT,
@@ -1043,7 +1056,11 @@ def main() -> None:
         "grammar_count": str(len(grammar)),
         "course_lessons": str(len(course_entries)),
     }
-    write_database(OUTPUT, latest_schema(), words, kanji, sentences, grammar, course_entries, info, sentence_levels, sentence_ruby, word_ruby)
+    write_database(
+        OUTPUT, latest_schema(), words, kanji, sentences, grammar, course_entries, info, sentence_levels, sentence_ruby, word_ruby,
+    )
+    if stories is not None:
+        story.CATALOG.write_bytes(story.dump_catalog(story.catalog(stories, resolve_word, story.MEDIA)).encode("utf-8"))
     write_stamp(OUTPUT, STAMP)
     save_registry(WORD_IDS, registry)
 
