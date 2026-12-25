@@ -96,6 +96,8 @@ fun RubySentence(
     highlighted: Int? = null,
     /** True: a word's kana never break from it across lines (with [tokens]), however many there are. */
     wholeWords: Boolean = false,
+    /** A long press on one kanji (not for text whose words are pressed). Null: no long press. */
+    onKanji: ((String) -> Unit)? = null,
 ) {
     val ruby = MaterialTheme.typography.labelSmall.japanese().copy(fontSize = 10.sp, lineHeight = 11.sp, letterSpacing = 0.sp, textAlign = TextAlign.Center)
     val rubyColor = MaterialTheme.colorScheme.onSurfaceVariant
@@ -110,12 +112,16 @@ fun RubySentence(
             if (onWord != null) {
                 customActions = cells.mapNotNull { c -> c.word?.let { w -> CustomAccessibilityAction("Look up ${c.text}") { onWord(w); true } } }
                     .distinctBy { it.label }
+            } else if (onKanji != null) {
+                customActions = kanjiActions(text, onKanji)
             }
         },
     ) {
         val rooms = remember(cells, main.fontSize) {
             rubyRooms(cells.map { RubyRoomCell(it.text, it.ruby, it.tail) }, ruby.fontSize.value / main.fontSize.value, firstAtStart = startAligned)
         }
+        // where each cell begins in the text: the cells hold every character of it, in order
+        val starts = remember(cells) { cells.runningFold(0) { at, c -> at + c.lead.length + c.text.length + c.tail.length } }
         cells.forEachIndexed { index, cell ->
             val tappable = cell.word != null && (onWord != null || onWordLongPress != null)
             var bounds by remember { mutableStateOf(Rect.Zero) }
@@ -133,7 +139,7 @@ fun RubySentence(
             }
             Row(mark.then(press)) {
                 if (cell.lead.isNotEmpty()) RubyCell(cell.lead, null, main, ruby, rubyColor, underline = false)
-                RubyCell(cell.text, cell.ruby, main, ruby, rubyColor, underline = tappable, room = rooms[index], atStart = startAligned && index == 0)
+                RubyCell(cell.text, cell.ruby, main, ruby, rubyColor, underline = tappable, room = rooms[index], atStart = startAligned && index == 0, onKanji = onKanji, whole = text, start = starts[index] + cell.lead.length)
                 // the kana of the word itself are underlined with it; a particle or punctuation after it is not
                 val own = cell.tail.take(cell.wordTail)
                 if (own.isNotEmpty()) RubyCell(own, null, main, ruby, rubyColor, underline = tappable)
@@ -379,12 +385,18 @@ private fun RubyCell(
     underline: Boolean,
     room: RubyRoom = RubyRoom.NONE,
     atStart: Boolean = false,
+    onKanji: ((String) -> Unit)? = null,
+    whole: String = text,
+    start: Int = 0,
 ) {
     val px = with(LocalDensity.current) { main.fontSize.toPx() }
     RubyStack(reading, ruby, rubyColor, room.left * px, room.right * px, atStart = atStart) {
-        Text(
+        KanjiPressText(
             text,
             style = main.copy(lineHeight = tightLineHeight(main)),
+            onKanji = onKanji,
+            whole = whole,
+            start = start,
             textDecoration = if (underline) TextDecoration.Underline else null,
             maxLines = 1,
             softWrap = false,
@@ -410,16 +422,23 @@ class FuriganaViewModel @Inject constructor(
 /**
  * An example sentence for reading, with furigana over its kanji unless the learner turned furigana off. [ruby] is the
  * markup from the database; without it the sentence is read with the app's own word list. [style] is the Japanese
- * text style (already `.japanese()`).
+ * text style (already `.japanese()`). [onKanji] is called with the kanji the learner long-presses.
  */
 @Composable
-fun ExampleSentence(japanese: String, ruby: String?, style: TextStyle, modifier: Modifier = Modifier, viewModel: FuriganaViewModel = hiltViewModel()) {
+fun ExampleSentence(
+    japanese: String,
+    ruby: String?,
+    style: TextStyle,
+    modifier: Modifier = Modifier,
+    onKanji: ((String) -> Unit)? = null,
+    viewModel: FuriganaViewModel = hiltViewModel(),
+) {
     val show = LocalFurigana.current
-    if (!show) return Text(japanese, style = style, modifier = modifier)
-    if (ruby != null) return Box(modifier) { RubySentence(parseRuby(ruby), style) }
+    if (!show) return KanjiPressText(japanese, style, onKanji, modifier)
+    if (ruby != null) return Box(modifier) { RubySentence(parseRuby(ruby), style, onKanji = onKanji) }
     val tokens: State<List<Token>?> = produceState<List<Token>?>(null, japanese) { value = viewModel.tokens(japanese) }
     val loaded = tokens.value
-    if (loaded != null) Box(modifier) { RubySentence(rubyPartsOf(loaded), style) } else Text(japanese, style = style, modifier = modifier)
+    if (loaded != null) Box(modifier) { RubySentence(rubyPartsOf(loaded), style, onKanji = onKanji) } else KanjiPressText(japanese, style, onKanji, modifier)
 }
 
 
@@ -622,12 +641,12 @@ fun boldText(text: String): AnnotatedString = buildAnnotatedString {
 fun wordHasRuby(word: WordEntity): Boolean =
     LocalFurigana.current && word.reading != word.expression && word.expression.any(::isKanji)
 
-/** A word's spelling; with furigana on, the reading sits over its kanji. Where it returns [wordHasRuby], the reading line is left out. */
+/** A word's spelling; with furigana on, the reading sits over its kanji. Where it returns [wordHasRuby], the reading line is left out. [onKanji] is called with the kanji the learner long-presses. */
 @Composable
-fun WordExpression(word: WordEntity, style: TextStyle, modifier: Modifier = Modifier) {
+fun WordExpression(word: WordEntity, style: TextStyle, modifier: Modifier = Modifier, onKanji: ((String) -> Unit)? = null) {
     if (wordHasRuby(word)) {
-        Box(modifier) { RubySentence(remember(word.id, word.reading, word.ruby) { word.ruby?.let(::parseRuby) ?: rubyParts(word.expression, word.reading) }, style, startAligned = false) }
+        Box(modifier) { RubySentence(remember(word.id, word.reading, word.ruby) { word.ruby?.let(::parseRuby) ?: rubyParts(word.expression, word.reading) }, style, startAligned = false, onKanji = onKanji) }
     } else {
-        Text(word.expression, style = style, modifier = modifier)
+        KanjiPressText(word.expression, style, onKanji, modifier)
     }
 }

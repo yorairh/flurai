@@ -1,6 +1,8 @@
 package com.flurai.app.ui.study
 
+import com.flurai.app.ui.components.KanjiPressText
 import com.flurai.app.ui.components.WordExpression
+import com.flurai.app.ui.library.KanjiSheetHost
 import com.flurai.app.ui.components.wordHasRuby
 import com.flurai.app.ui.components.StudyClockEffects
 import androidx.compose.foundation.layout.size
@@ -76,7 +78,7 @@ private val ReviewGreen = Color(0xFF3C9A4E)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ReviewScreen(onBack: () -> Unit, onChooseDecks: () -> Unit = {}, viewModel: ReviewViewModel = hiltViewModel()) {
+fun ReviewScreen(onBack: () -> Unit, onChooseDecks: () -> Unit = {}, onOpenWord: (Int) -> Unit = {}, viewModel: ReviewViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val finishedDeck by viewModel.finished.collectAsStateWithLifecycle()
     finishedDeck?.takeIf { state.finished }?.let { deck ->
@@ -90,6 +92,8 @@ fun ReviewScreen(onBack: () -> Unit, onChooseDecks: () -> Unit = {}, viewModel: 
     }
     val speech by viewModel.speaker.status.collectAsStateWithLifecycle()
     var menuOpen by remember { mutableStateOf(false) }
+    // the kanji looked up from the card (a long press, once the answer is shown)
+    var openKanji by remember { mutableStateOf<String?>(null) }
     StudyClockEffects(onResume = { viewModel.refresh(); viewModel.onResume() }, onPause = viewModel::onPause)
 
     Column(Modifier.fillMaxSize()) {
@@ -128,13 +132,14 @@ fun ReviewScreen(onBack: () -> Unit, onChooseDecks: () -> Unit = {}, viewModel: 
             )
             current != null -> {
                 Box(Modifier.weight(1f)) {
-                    CardBody(current, state.revealed, onSpeak = viewModel::speakCurrent, onSpeakExample = viewModel::speakExample)
+                    CardBody(current, state.revealed, onSpeak = viewModel::speakCurrent, onSpeakExample = viewModel::speakExample, onKanji = { openKanji = it })
                 }
                 AnswerBar(state.revealed, state.intervals, onReveal = viewModel::reveal, onAnswer = viewModel::answer)
             }
             else -> Box(Modifier.fillMaxSize()) // saving an answer
         }
     }
+    openKanji?.let { KanjiSheetHost(it, onOpenWord = { id -> openKanji = null; onOpenWord(id) }, onDismiss = { openKanji = null }) }
 }
 
 @Composable
@@ -172,7 +177,7 @@ private fun MissingVoiceBanner(viewModel: ReviewViewModel) {
 }
 
 @Composable
-private fun CardBody(card: CurrentCard, revealed: Boolean, onSpeak: () -> Unit, onSpeakExample: (Boolean) -> Unit) {
+private fun CardBody(card: CurrentCard, revealed: Boolean, onSpeak: () -> Unit, onSpeakExample: (Boolean) -> Unit, onKanji: (String) -> Unit) {
     Column(
         Modifier
             .fillMaxSize()
@@ -195,9 +200,10 @@ private fun CardBody(card: CurrentCard, revealed: Boolean, onSpeak: () -> Unit, 
                     Text(content.kana.romaji, style = MaterialTheme.typography.displayMedium)
                     SpeakButton(onSpeak)
                     content.example?.let { word ->
-                        Text(
+                        KanjiPressText(
                             "As in ${word.expression}" + if (word.reading != word.expression) "（${word.reading}）" else "",
                             style = MaterialTheme.typography.titleMedium.japanese(),
+                            onKanji = onKanji,
                         )
                         Text(firstGloss(word.meanings), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -210,24 +216,26 @@ private fun CardBody(card: CurrentCard, revealed: Boolean, onSpeak: () -> Unit, 
                 }
                 if (revealed) {
                     HorizontalDivider()
-                    WordAnswer(content, showExpression = true, onSpeak = onSpeak, onSpeakExample = onSpeakExample, showMeaning = true)
+                    WordAnswer(content, showExpression = true, onSpeak = onSpeak, onSpeakExample = onSpeakExample, onKanji = onKanji, showMeaning = true)
                 }
             } else if (card.item.kind == CardKind.Recognition) {
-                Text(
+                KanjiPressText(
                     content.word.expression,
                     style = MaterialTheme.typography.displayLarge.japanese().copy(fontSize = 56.sp),
+                    // looking a kanji up gives the answer away, so only after it is shown
+                    onKanji = if (revealed) onKanji else null,
                     textAlign = TextAlign.Center,
                 )
                 if (revealed) {
                     HorizontalDivider()
-                    WordAnswer(content, showExpression = false, onSpeak = onSpeak, onSpeakExample = onSpeakExample)
+                    WordAnswer(content, showExpression = false, onSpeak = onSpeak, onSpeakExample = onSpeakExample, onKanji = onKanji)
                 }
             } else {
                 Text("How do you say…", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(content.word.meanings, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
                 if (revealed) {
                     HorizontalDivider()
-                    WordAnswer(content, showExpression = true, onSpeak = onSpeak, onSpeakExample = onSpeakExample)
+                    WordAnswer(content, showExpression = true, onSpeak = onSpeak, onSpeakExample = onSpeakExample, onKanji = onKanji)
                 }
             }
         }
@@ -235,10 +243,10 @@ private fun CardBody(card: CurrentCard, revealed: Boolean, onSpeak: () -> Unit, 
 }
 
 @Composable
-private fun WordAnswer(content: CardContent.Word, showExpression: Boolean, onSpeak: () -> Unit, onSpeakExample: (Boolean) -> Unit, showMeaning: Boolean = false) {
+private fun WordAnswer(content: CardContent.Word, showExpression: Boolean, onSpeak: () -> Unit, onSpeakExample: (Boolean) -> Unit, onKanji: (String) -> Unit, showMeaning: Boolean = false) {
     val word = content.word
     if (showExpression) {
-        WordExpression(word, MaterialTheme.typography.displayMedium.japanese())
+        WordExpression(word, MaterialTheme.typography.displayMedium.japanese(), onKanji = onKanji)
     }
     if (word.reading != word.expression && !(showExpression && wordHasRuby(word))) {
         Text(word.reading, style = MaterialTheme.typography.headlineSmall.japanese(), color = MaterialTheme.colorScheme.secondary)
@@ -254,7 +262,7 @@ private fun WordAnswer(content: CardContent.Word, showExpression: Boolean, onSpe
         ) {
             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    ExampleSentence(example.japanese, example.ruby, MaterialTheme.typography.titleMedium.japanese())
+                    ExampleSentence(example.japanese, example.ruby, MaterialTheme.typography.titleMedium.japanese(), onKanji = onKanji)
                     Text(example.english, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Spacer(Modifier.width(8.dp))

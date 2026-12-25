@@ -1,6 +1,7 @@
 package com.flurai.app.core.reading
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class FuriganaTest {
@@ -64,5 +65,21 @@ class FuriganaTest {
         for ((s, r) in listOf("大人" to "おとな", "一人" to "ひとり", "引っ越す" to "ひっこす", "食べる" to "たべる", "お金" to "おかね")) {
             assertEquals(s, rubyParts(s, r).joinToString("") { it.text })
         }
+    }
+
+    @Test
+    fun aPressedCharacterGivesItsOwnKanji() {
+        assertEquals("物", kanjiAt("食べ物", 2))
+        assertNull(kanjiAt("食べ物", 1))
+        assertNull(kanjiAt("コーヒー", 0))
+        assertNull(kanjiAt("As in 水", 0))
+        assertNull(kanjiAt("水", 5))
+    }
+
+    @Test
+    fun theRepeatMarkGivesTheKanjiItRepeats() {
+        assertEquals("人", kanjiAt("人々", 1))
+        assertNull(kanjiAt("々", 0))
+        assertNull(kanjiAt("あ々", 1))
     }
 }
