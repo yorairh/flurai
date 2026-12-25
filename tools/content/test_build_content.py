@@ -18,6 +18,22 @@ def word(expression, reading, **kw):
     return bc.Word(expression=expression, reading=reading, **{**defaults, **kw})
 
 
+class KanjiLevelTest(unittest.TestCase):
+    def entry(self, literal, old=None, frequency=None):
+        return {"literal": literal, "misc": {"strokeCounts": [4], "jlptLevel": old, "frequency": frequency},
+                "readingMeaning": {"groups": [{"readings": [{"type": "ja_on", "value": "ブン"}],
+                                               "meanings": [{"lang": "en", "value": "part"}]}]}}
+
+    def test_kanji_of_the_words_get_a_level_when_the_list_has_none(self):
+        dic = {"characters": [self.entry("食", 3), self.entry("分", 4, 24), self.entry("別", 3, 214), self.entry("的", 2, 105),
+                              self.entry("畑", 2, 1176), self.entry("里", 1, 1096), self.entry("誰", None, 1933),
+                              self.entry("矩", 1)]}
+        words = [word(w, "x") for w in ("分", "別", "的", "畑", "里", "誰", "食")]
+        built = bc.build_kanji({"食": {"jlpt_new": 5}, "分": {"jlpt_new": None}}, dic, words)
+        self.assertEqual({"食": 5, "分": 5, "別": 4, "的": 3, "畑": 2, "里": 1, "誰": 1}, {k.literal: k.jlpt for k in built})
+        self.assertEqual({("part", "ブン")}, {(k.meanings, k.onyomi) for k in built})
+
+
 class ParseCsvTest(unittest.TestCase):
     def test_forms_notes_and_genki_lessons(self):
         text = CSV_HEADER + (
@@ -294,6 +310,16 @@ class BuiltDatabaseTest(unittest.TestCase):
             self.assertGreaterEqual(words.get(jlpt, 0), minimum, f"N{jlpt} words")
         for jlpt, minimum in {5: 70, 4: 150, 3: 350, 2: 350, 1: 1100}.items():
             self.assertGreaterEqual(kanji.get(jlpt, 0), minimum, f"N{jlpt} kanji")
+
+    def test_every_kanji_of_a_word_has_a_row(self):
+        rows = {literal: jlpt for literal, jlpt in self.db.execute("SELECT literal, jlpt FROM kanji")}
+        used = {c for (expression,) in self.db.execute("SELECT expression FROM word") for c in expression if bc.is_kanji(c)}
+        self.assertEqual(set(), used - set(rows) - {"々"})  # 々 repeats the kanji before it: not a kanji of its own
+        self.assertEqual({"分": 5, "可": 3, "身": 3, "的": 3, "誰": 1}, {c: rows[c] for c in "分可身的誰"})
+        blank = self.db.execute(
+            "SELECT group_concat(literal) FROM kanji WHERE meanings = '' OR (onyomi = '' AND kunyomi = '') OR jlpt NOT BETWEEN 1 AND 5"
+        ).fetchone()[0]
+        self.assertIsNone(blank)
 
     def test_rows_are_complete(self):
         blank = self.db.execute(

@@ -4,7 +4,8 @@ Sources (see SOURCES below and the in-app Licences screen):
   * JLPT vocabulary lists N5-N1: jamsinclair/open-anki-jlpt-decks (MIT; word lists by Jonathan Waller, CC BY)
   * JMdict (part of speech, entry ids) and KANJIDIC2 (kanji readings and meanings), via
     scriptin/jmdict-simplified (EDRDG licence, CC BY-SA 4.0)
-  * JLPT kanji levels: davidluzgouveia/kanji-data (MIT; levels by Jonathan Waller)
+  * JLPT kanji levels: davidluzgouveia/kanji-data (MIT; levels by Jonathan Waller);
+    kanji it leaves out get one from `fallback_level`
   * Example sentences: Tatoeba (CC BY 2.0 FR), linked to words through Tatoeba's Japanese index
 
 The table layout comes from Room's exported schema (app/schemas/...ContentDatabase/<version>.json),
@@ -312,13 +313,34 @@ class Kanji:
     frequency: int | None
 
 
-def build_kanji(levels: dict, kanjidic: dict) -> list[Kanji]:
-    """Kanji that have a (new) JLPT level, with readings and meanings from KANJIDIC2."""
+#: An old level 2 kanji at or above this newspaper frequency rank became N3, a rarer one N2.
+N3_FREQUENCY = 700
+
+
+def fallback_level(misc: dict) -> int:
+    """The level of a kanji the level list leaves out, from its KANJIDIC2 facts.
+
+    The list is the pre-2010 JLPT lists carried over to the new levels. It drops a few of their kanji (分, 可, 身, 的),
+    which get the new level that kanji of the same old level have: 4 is N5, 3 is N4, 2 is N3 or N2 (split by
+    frequency, which agrees with the list for about 70% of them), 1 is N1. Kanji the old lists never had (誰, 頃, 俺:
+    mostly outside the Joyo list of the time) are N1, as they are beyond everything the other levels ask for. The level
+    of the words is not used: the word lists include words whose kanji come much later (石鹸 is N5).
+    """
+    old = misc.get("jlptLevel")
+    if old == 2:
+        return 3 if (misc.get("frequency") or 99999) <= N3_FREQUENCY else 2
+    return {4: 5, 3: 4}.get(old, 1)
+
+
+def build_kanji(levels: dict, kanjidic: dict, words: list[Word]) -> list[Kanji]:
+    """Kanji that have a (new) JLPT level, and every other kanji a built-in word is written with (see
+    `fallback_level`), with readings and meanings from KANJIDIC2."""
     jlpt_of = {literal: info["jlpt_new"] for literal, info in levels.items() if info.get("jlpt_new")}
+    in_words = {c for w in words for c in w.expression}
     result = []
     for char in kanjidic["characters"]:
         literal = char["literal"]
-        if literal not in jlpt_of:
+        if literal not in jlpt_of and literal not in in_words:
             continue
         on, kun, meanings = [], [], []
         for group in (char.get("readingMeaning") or {}).get("groups", []):
@@ -332,7 +354,7 @@ def build_kanji(levels: dict, kanjidic: dict) -> list[Kanji]:
         result.append(
             Kanji(
                 literal=literal,
-                jlpt=jlpt_of[literal],
+                jlpt=jlpt_of.get(literal) or fallback_level(misc),
                 meanings="; ".join(meanings),
                 onyomi="、".join(on),
                 kunyomi="、".join(kun),
@@ -990,7 +1012,7 @@ def main() -> None:
 
     print("Kanji")
     kanjidic = read_zipped_json(fetch("kanjidic2-en.json.zip"))
-    kanji = build_kanji(json.loads(fetch("kanji.json").read_text(encoding="utf-8")), kanjidic)
+    kanji = build_kanji(json.loads(fetch("kanji.json").read_text(encoding="utf-8")), kanjidic, words)
 
     print("Example sentences")
     indexed = parse_indices(read_indices(fetch("jpn_indices.tar.bz2")))
