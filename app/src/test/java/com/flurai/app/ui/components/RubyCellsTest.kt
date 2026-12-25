@@ -45,4 +45,13 @@ class RubyCellsTest {
         assertEquals(listOf("忙しそう。"), ruby.map { it.text + it.tail })
         assertEquals("いそが", ruby[0].ruby)
     }
+
+    /** A long press finds a kanji by its place in the whole sentence, so the cells must hold every character in order. */
+    @Test
+    fun cellsHoldEveryCharacterInOrder() {
+        listOf("「{人|ひと}{々|びと}は（{東京|とうきょう}）でコーヒーを{飲|の}んだ。」", "{食|た}べ{物|もの}", "ああ「").forEach { markup ->
+            val parts = parseRuby(markup)
+            assertEquals(parts.joinToString("") { it.text }, rubyCells(parts, emptyList()).joinToString("") { it.lead + it.text + it.tail })
+        }
+    }
 }

@@ -5,6 +5,13 @@ data class RubyPart(val text: String, val ruby: String?)
 
 fun isKanji(c: Char) = c in '一'..'鿿' || c == '々' || c == '〆'
 
+/** The kanji to look up for the character at [index] of [text]: the kanji itself, for 々 the kanji it repeats, null for anything else. */
+fun kanjiAt(text: String, index: Int): String? {
+    var i = index
+    while (text.getOrNull(i) == '々') i--
+    return text.getOrNull(i)?.takeIf { it in '一'..'鿿' }?.toString()
+}
+
 /** Katakana to hiragana, so 'コート' and 'こうと' can be compared. */
 private fun toHiragana(text: String): String =
     text.map { if (it in 'ァ'..'ヶ') it - 0x60 else it }.joinToString("")
