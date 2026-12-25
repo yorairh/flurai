@@ -21,8 +21,8 @@ android {
         targetSdk = 36
         // Bump both in every release PR. versionCode goes up by one each time; 1.0.0 is the first release for friends,
         // after it a fix is 1.0.x and a milestone is 1.N.0.
-        versionCode = 67
-        versionName = "2.4.0"
+        versionCode = 68
+        versionName = "2.5.0"
         // Which story catalog the app reads on the stories-media release (StoryCatalogStore): released apps read
         // stories.json; debug builds and test builds (assembleRelease -PstoriesPreview) read stories-preview.json,
         // where tools/content/publish_story.py puts new stories until they have been tried.
