@@ -83,7 +83,7 @@ fun ExploreScreen(onOpenReading: () -> Unit, onOpenVideos: () -> Unit, onOpenMed
                         Column(Modifier.weight(1f)) {
                             Text("Videos", style = MaterialTheme.typography.titleMedium)
                             Text(
-                                "YouTube channels for your level, and videos on the grammar you miss.",
+                                "Lessons for your level, plus podcasts, easy videos, and children's shows in Japanese.",
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                         }
