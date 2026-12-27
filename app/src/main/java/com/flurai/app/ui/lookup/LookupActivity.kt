@@ -167,7 +167,7 @@ private fun LookupSheet(viewModel: LookupViewModel, onOpenWord: (Int) -> Unit, o
             }
             // One word needs no text to choose from.
             if (pieces.count { it.matches.isNotEmpty() } > 1) {
-                FlowRow(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                FlowRow(verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                     pieces.forEachIndexed { i, piece ->
                         val style = MaterialTheme.typography.titleLarge.japanese()
                         if (piece.matches.isEmpty()) {
