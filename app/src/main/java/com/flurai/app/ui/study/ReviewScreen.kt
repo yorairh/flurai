@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.flurai.app.core.study.CardContent
 import com.flurai.app.core.study.CurrentCard
+import com.flurai.app.core.study.ItemRef
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.flurai.app.core.quiz.firstGloss
 import com.flurai.app.core.speech.JapaneseSpeaker
@@ -78,7 +79,7 @@ private val ReviewGreen = Color(0xFF3C9A4E)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ReviewScreen(onBack: () -> Unit, onChooseDecks: () -> Unit = {}, onOpenWord: (Int) -> Unit = {}, viewModel: ReviewViewModel = hiltViewModel()) {
+fun ReviewScreen(onBack: () -> Unit, onChooseDecks: () -> Unit = {}, onOpenWord: (Int) -> Unit = {}, onEditNote: (ItemRef) -> Unit = {}, viewModel: ReviewViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val finishedDeck by viewModel.finished.collectAsStateWithLifecycle()
     finishedDeck?.takeIf { state.finished }?.let { deck ->
@@ -90,6 +91,7 @@ fun ReviewScreen(onBack: () -> Unit, onChooseDecks: () -> Unit = {}, onOpenWord:
         )
         return
     }
+    val note by viewModel.note.collectAsStateWithLifecycle()
     val speech by viewModel.speaker.status.collectAsStateWithLifecycle()
     var menuOpen by remember { mutableStateOf(false) }
     // the kanji looked up from the card (a long press, once the answer is shown)
@@ -103,6 +105,7 @@ fun ReviewScreen(onBack: () -> Unit, onChooseDecks: () -> Unit = {}, onOpenWord:
                 IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
             },
             actions = {
+                if (state.canUndo) TextButton(onClick = viewModel::undo) { Text("Undo") }
                 if (state.current != null) {
                     IconButton(onClick = { menuOpen = true }) { Icon(Icons.Filled.MoreVert, contentDescription = "More") }
                     DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
@@ -132,7 +135,9 @@ fun ReviewScreen(onBack: () -> Unit, onChooseDecks: () -> Unit = {}, onOpenWord:
             )
             current != null -> {
                 Box(Modifier.weight(1f)) {
-                    CardBody(current, state.revealed, onSpeak = viewModel::speakCurrent, onSpeakExample = viewModel::speakExample, onKanji = { openKanji = it })
+                    CardBody(current, state.revealed, onSpeak = viewModel::speakCurrent, onSpeakExample = viewModel::speakExample, onKanji = { openKanji = it }) {
+                        OwnNotes(note, onEdit = { onEditNote(current.item.item) }, onSpeak = viewModel::speakOwnExample, onKanji = { openKanji = it })
+                    }
                 }
                 AnswerBar(state.revealed, state.intervals, onReveal = viewModel::reveal, onAnswer = viewModel::answer)
             }
@@ -177,7 +182,7 @@ private fun MissingVoiceBanner(viewModel: ReviewViewModel) {
 }
 
 @Composable
-private fun CardBody(card: CurrentCard, revealed: Boolean, onSpeak: () -> Unit, onSpeakExample: (Boolean) -> Unit, onKanji: (String) -> Unit) {
+private fun CardBody(card: CurrentCard, revealed: Boolean, onSpeak: () -> Unit, onSpeakExample: (Boolean) -> Unit, onKanji: (String) -> Unit, ownNotes: @Composable () -> Unit) {
     Column(
         Modifier
             .fillMaxSize()
@@ -239,6 +244,8 @@ private fun CardBody(card: CurrentCard, revealed: Boolean, onSpeak: () -> Unit, 
                 }
             }
         }
+        // The learner's own notes may give the answer away, so they come with it.
+        if (revealed) ownNotes()
     }
 }
 

@@ -1,4 +1,9 @@
 <resources>
     <color name="splash_background">#FFFBF7F2</color>
     <color name="ic_launcher_background">#FF1F2A44</color>
+    <!-- The widget is drawn by the home screen, outside Compose: the same colors as Theme.kt. -->
+    <color name="widget_background">#FFFBF7F2</color>
+    <color name="widget_text">#FF1B1B1F</color>
+    <color name="widget_label">#FF4A4740</color>
+    <color name="widget_accent">#FFC0392B</color>
 </resources>

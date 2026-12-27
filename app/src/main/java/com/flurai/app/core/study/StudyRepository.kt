@@ -281,6 +281,13 @@ class StudyRepository @Inject constructor(
         return updated
     }
 
+    /** Every card of an item as it is now, to go back to with [undo]. */
+    suspend fun cardsNow(uid: String, item: ItemRef): List<CardEntity> = study.cardsForItem(uid, item.itemType, item.itemId).first()
+
+    /** Takes back what was last done to [item]: its cards become [before] again and the answer given at [answeredAt] is forgotten. */
+    suspend fun undo(uid: String, item: ItemRef, before: List<CardEntity>, kind: CardKind, answeredAt: Instant?) =
+        study.undo(uid, item, before, kind, answeredAt?.toEpochMilli())
+
     suspend fun setSuspended(uid: String, item: ItemRef, suspended: Boolean) =
         study.setSuspended(uid, item.itemType, item.itemId, suspended)
 

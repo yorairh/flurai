@@ -14,9 +14,12 @@ import com.flurai.app.core.study.CustomWordDao
 import com.flurai.app.core.study.CustomWordEntity
 import com.flurai.app.core.study.DeckDao
 import com.flurai.app.core.study.DeckEntity
+import com.flurai.app.core.study.ItemNoteDao
+import com.flurai.app.core.study.ItemNoteEntity
 import com.flurai.app.core.study.ItemType
 import com.flurai.app.core.video.CustomChannelDao
 import com.flurai.app.core.video.CustomChannelEntity
+import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 
 /**
@@ -65,6 +68,10 @@ interface SyncLocal {
     suspend fun customWordsSince(uid: String, since: Long): List<CustomWordEntity>
     suspend fun customWord(uid: String, id: Int): CustomWordEntity?
     suspend fun upsertCustomWord(word: CustomWordEntity)
+
+    suspend fun notesSince(uid: String, since: Long): List<ItemNoteEntity>
+    suspend fun note(uid: String, type: ItemType, id: Int): ItemNoteEntity?
+    suspend fun upsertNote(note: ItemNoteEntity)
 }
 
 /** [SyncLocal] on the user database. */
@@ -77,6 +84,7 @@ class RoomSyncLocal @Inject constructor(
     private val customChannels: CustomChannelDao,
     private val deckDao: DeckDao,
     private val customWords: CustomWordDao,
+    private val notes: ItemNoteDao,
 ) : SyncLocal {
     override suspend fun cardsSince(uid: String, since: Long) = sync.cardsSince(uid, since)
     override suspend fun card(uid: String, type: ItemType, id: Int, kind: CardKind) = sync.card(uid, type, id, kind)
@@ -110,4 +118,8 @@ class RoomSyncLocal @Inject constructor(
     override suspend fun customWordsSince(uid: String, since: Long) = customWords.since(uid, since)
     override suspend fun customWord(uid: String, id: Int) = customWords.get(uid, id)
     override suspend fun upsertCustomWord(word: CustomWordEntity) = customWords.upsert(word)
+
+    override suspend fun notesSince(uid: String, since: Long) = notes.since(uid, since)
+    override suspend fun note(uid: String, type: ItemType, id: Int) = notes.flow(uid, type, id).first()
+    override suspend fun upsertNote(note: ItemNoteEntity) = notes.upsert(note)
 }

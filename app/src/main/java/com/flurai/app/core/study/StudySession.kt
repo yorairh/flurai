@@ -77,6 +77,8 @@ data class SessionState(
     val shown: Int = 0,
     /** Sources of the daily plan whose last new word came up in this session, not yet acknowledged (the "You finished" page). */
     val finishedSources: List<PlanSource> = emptyList(),
+    /** The last answer (or "hide" / "suspend") can be taken back. */
+    val canUndo: Boolean = false,
 )
 
 /**
@@ -108,6 +110,20 @@ class StudySession(
     /** Plan sources that still had words never studied, the last time this was checked. */
     private var openSources: Set<PlanSource> = emptySet()
 
+    /** One thing the learner did to a card, with everything as it was just before. */
+    private class Step(
+        val shown: QueueItem,
+        val cards: List<CardEntity>,
+        val queue: StudyQueue.Snapshot,
+        val openSources: Set<PlanSource>,
+        val finishedSources: List<PlanSource>,
+        /** When it was answered; null when it was hidden or suspended. */
+        val answeredAt: Instant?,
+    )
+
+    /** What [undo] can take back, the latest last. */
+    private val history = ArrayDeque<Step>()
+
     suspend fun start() {
         openSources = repository.openPlanSources(uid, profile, chosen)
         val data = repository.loadSession(uid, profile, source, now())
@@ -126,10 +142,51 @@ class StudySession(
         _state.update { it.copy(current = null) } // ignore double taps while saving
         val at = now()
         clock.tap(reviews = 1)
+        remember(current.item, answeredAt = at)
         val updated = repository.answer(uid, current.item, rating, at, Duration.between(shownAt, at))
         queue?.update(current.item, updated)
         _state.update { it.copy(answeredCount = it.answeredCount + 1) }
         showNext()
+    }
+
+    /**
+     * Takes back the last answer (or "hide" / "suspend"): the card, its schedule and the queue are as they were,
+     * and the card is asked again. Works for the last [MAX_UNDO] steps, also from the finished screen.
+     */
+    suspend fun undo() {
+        val queue = queue ?: return
+        val s = _state.value
+        if (s.loading || (s.current == null && !s.finished)) return // an answer is being saved
+        val step = history.removeLastOrNull() ?: return
+        _state.update { it.copy(current = null, finished = false) }
+        clock.tap()
+        repository.undo(uid, step.shown.item, step.cards, step.shown.kind, step.answeredAt)
+        queue.restore(step.queue)
+        openSources = step.openSources
+        _state.update {
+            it.copy(
+                answeredCount = if (step.answeredAt != null) it.answeredCount - 1 else it.answeredCount,
+                finishedSources = step.finishedSources,
+            )
+        }
+        if (!show(step.shown, now())) showNext()
+    }
+
+    /**
+     * Forgets what could be undone. Called when progress is synced: the cloud then holds the answers, and
+     * would bring back any that were undone after it.
+     */
+    fun forgetUndo() {
+        history.clear()
+        _state.update { it.copy(canUndo = false) }
+    }
+
+    private suspend fun remember(item: QueueItem, answeredAt: Instant?) {
+        val queue = queue ?: return
+        history.addLast(
+            Step(item, repository.cardsNow(uid, item.item), queue.snapshot(), openSources, _state.value.finishedSources, answeredAt),
+        )
+        while (history.size > MAX_UNDO) history.removeFirst()
     }
 
     /** Hide this word until tomorrow. */
@@ -143,6 +200,7 @@ class StudySession(
         val queue = queue ?: return
         _state.update { it.copy(loading = true) }
         val items = repository.loadMore(uid, profile, from, MORE_WORDS)
+        history.clear() // going back past this point would lose the words just added
         queue.addNew(items)
         if (items.isEmpty()) _state.update { it.copy(loading = false, finished = true, noMoreWords = true) } else showNext()
     }
@@ -164,6 +222,8 @@ class StudySession(
 
     private suspend fun removeCurrent(action: suspend (ItemRef) -> Unit) {
         val current = _state.value.current ?: return
+        _state.update { it.copy(current = null) } // ignore double taps while saving
+        remember(current.item, answeredAt = null)
         // A brand-new item has no card yet; it's simply skipped for this session.
         if (current.item is QueueItem.Existing) action(current.item.item)
         queue?.remove(current.item.item)
@@ -189,14 +249,21 @@ class StudySession(
                     comeBackAt = queue.nextLearningDue(), levelsWithWords = levels, noMoreWords = false,
                     deckSession = chosen, deckHasMore = more,
                     finishedSources = (it.finishedSources + justFinished).distinct(),
+                    canUndo = history.isNotEmpty(),
                 )
             }
             return
         }
-        val cardContent = content.contentFor(next.item) ?: run {
+        if (!show(next, at)) {
             queue.remove(next.item) // content missing (e.g. word removed from the lists): skip it
             return showNext()
         }
+    }
+
+    /** Puts [next] on screen, its front side up. False when its content no longer exists. */
+    private suspend fun show(next: QueueItem, at: Instant): Boolean {
+        val queue = queue ?: return false
+        val cardContent = content.contentFor(next.item) ?: return false
         shownAt = at
         clock.start() // also after "learn more" or a learning card coming back on the finished screen
         val existing = (next as? QueueItem.Existing)?.card
@@ -210,12 +277,15 @@ class StudySession(
                 finished = false,
                 comeBackAt = null,
                 shown = it.shown + 1,
+                canUndo = history.isNotEmpty(),
             )
         }
+        return true
     }
 
     private companion object {
         const val MORE_WORDS = 10
+        const val MAX_UNDO = 20
     }
 }
 

@@ -9,6 +9,7 @@ import com.flurai.app.core.study.CardEntity
 import com.flurai.app.core.study.CardKind
 import com.flurai.app.core.study.CustomWordEntity
 import com.flurai.app.core.study.DeckEntity
+import com.flurai.app.core.study.ItemNoteEntity
 import com.flurai.app.core.study.ItemType
 import com.flurai.app.core.study.legacyDeckKey
 import com.flurai.app.core.video.CustomChannelEntity
@@ -32,8 +33,15 @@ internal const val DECK_COLLECTION = "decks"
  */
 internal const val CUSTOM_WORD_COLLECTION = "customWords"
 
+/**
+ * The learner's notes and example sentences, one document per word or kana ([noteId]); the newer `updatedAt`
+ * wins and a cleared note stays as an empty document. Added in 2.7 without a format change: an older FluRai
+ * ignores the collection.
+ */
+internal const val NOTE_COLLECTION = "notes"
+
 /** Every collection of a user's backup (what deleting the cloud copy removes), in the order the pull reads them. */
-internal val CLOUD_COLLECTIONS = ROW_COLLECTIONS + META_COLLECTION + DECK_COLLECTION + CUSTOM_WORD_COLLECTION
+internal val CLOUD_COLLECTIONS = ROW_COLLECTIONS + META_COLLECTION + DECK_COLLECTION + CUSTOM_WORD_COLLECTION + NOTE_COLLECTION
 
 /**
  * The backup format this app reads and writes. A version that changes the format so that older apps
@@ -166,6 +174,20 @@ internal fun customWordFrom(uid: String, d: Map<String, Any?>): CustomWordEntity
     expression = d["expression"] as? String ?: return null, reading = d["reading"] as? String ?: "",
     meaning = d["meaning"] as? String ?: "", ankiGuid = d["ankiGuid"] as? String,
     createdAt = d.long("createdAt") ?: 0, updatedAt = d.long("updatedAt") ?: 0,
+)
+
+// -- the learner's notes ------------------------------------------------------------------------------
+
+internal fun noteId(n: ItemNoteEntity) = "${n.itemType.name}-${n.itemId}"
+
+internal fun noteDoc(n: ItemNoteEntity): Map<String, Any?> = mapOf(
+    "itemType" to n.itemType.name, "itemId" to n.itemId, "note" to n.note, "examples" to n.examples, "updatedAt" to n.updatedAt,
+)
+
+internal fun noteFrom(uid: String, d: Map<String, Any?>): ItemNoteEntity? = ItemNoteEntity(
+    uid = uid, itemType = ItemType.entries.firstOrNull { it.name == d["itemType"] } ?: return null,
+    itemId = d.int("itemId") ?: return null, note = d["note"] as? String ?: "",
+    examples = d["examples"] as? String ?: "", updatedAt = d.long("updatedAt") ?: 0,
 )
 
 internal class DeckDoc(val deck: DeckEntity, val words: List<Int>)

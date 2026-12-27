@@ -59,10 +59,12 @@ import com.flurai.app.core.content.WordEntity
 import com.flurai.app.core.auth.AuthRepository
 import com.flurai.app.core.speech.JapaneseSpeaker
 import com.flurai.app.core.study.CardEntity
+import com.flurai.app.core.study.ItemNote
 import com.flurai.app.core.study.ItemRef
 import com.flurai.app.core.study.ItemType
 import com.flurai.app.core.study.StudyRepository
 import com.flurai.app.ui.WordRoute
+import com.flurai.app.ui.study.OwnNotes
 import com.flurai.app.ui.study.YourCards
 import com.flurai.app.ui.theme.japanese
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -91,8 +93,9 @@ class WordDetailViewModel @Inject constructor(
     val speaker: JapaneseSpeaker,
     private val decks: DeckRepository,
     private val words: com.flurai.app.core.dictionary.WordSource,
+    notes: com.flurai.app.core.study.ItemNoteRepository,
 ) : ViewModel() {
-    private val item = ItemRef(ItemType.Word, savedStateHandle.toRoute<WordRoute>().id)
+    val item = ItemRef(ItemType.Word, savedStateHandle.toRoute<WordRoute>().id)
     private val _detail = MutableStateFlow<WordDetail?>(null)
     val detail: StateFlow<WordDetail?> = _detail.asStateFlow()
 
@@ -109,6 +112,11 @@ class WordDetailViewModel @Inject constructor(
     val inDecks: StateFlow<Set<Long>> = auth.currentUser
         .flatMapLatest { user -> if (user == null) flowOf(emptySet()) else decks.decksWithWord(user.uid, item.itemId).map { it.toSet() } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
+
+    /** What the learner added to the word. */
+    val note: StateFlow<ItemNote> = auth.currentUser
+        .flatMapLatest { user -> if (user == null) flowOf(ItemNote()) else notes.note(user.uid, item) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ItemNote())
 
     init {
         speaker.start()
@@ -144,11 +152,12 @@ class WordDetailViewModel @Inject constructor(
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun WordDetailScreen(onBack: () -> Unit, onOpenWord: (Int) -> Unit = {}, viewModel: WordDetailViewModel = hiltViewModel()) {
+fun WordDetailScreen(onBack: () -> Unit, onOpenWord: (Int) -> Unit = {}, onEditNote: (ItemRef) -> Unit = {}, viewModel: WordDetailViewModel = hiltViewModel()) {
     val detail by viewModel.detail.collectAsStateWithLifecycle()
     val cards by viewModel.cards.collectAsStateWithLifecycle()
     val deckList by viewModel.deckList.collectAsStateWithLifecycle()
     val inDecks by viewModel.inDecks.collectAsStateWithLifecycle()
+    val note by viewModel.note.collectAsStateWithLifecycle()
     var pickingDeck by remember { mutableStateOf(false) }
     var openKanji by remember { mutableStateOf<String?>(null) }
 
@@ -215,6 +224,8 @@ fun WordDetailScreen(onBack: () -> Unit, onOpenWord: (Int) -> Unit = {}, viewMod
             OutlinedButton(onClick = { pickingDeck = true }, modifier = Modifier.fillMaxWidth()) {
                 Text(if (inDecks.isEmpty()) "Add to a deck" else "In ${inDecks.size} of your decks · change")
             }
+
+            OwnNotes(note, onEdit = { onEditNote(viewModel.item) }, onSpeak = viewModel::speakSentence, onKanji = { openKanji = it })
 
             Text("Examples", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
             if (d.sentences.isEmpty()) {

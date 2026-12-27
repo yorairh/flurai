@@ -102,6 +102,13 @@ interface DictionaryDao {
     )
     suspend fun entriesWithForm(text: String): List<DictEntryEntity>
 
+    /** Entries whose usual spelling or reading is one of [texts] (their other spellings are in [forms]). */
+    @Query("SELECT * FROM entry WHERE id IN (SELECT id FROM entry WHERE expression IN (:texts) UNION SELECT id FROM entry WHERE reading IN (:texts))")
+    suspend fun entriesWritten(texts: List<String>): List<DictEntryEntity>
+
+    @Query("SELECT * FROM form WHERE text IN (:texts)")
+    suspend fun forms(texts: List<String>): List<DictFormEntity>
+
     /** Entries that can be written [expression] and read [reading]. */
     @Query(
         """

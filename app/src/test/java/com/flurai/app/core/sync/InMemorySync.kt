@@ -167,6 +167,15 @@ class InMemoryLocal : SyncLocal {
         customWordRows += word
     }
 
+    val noteRows = mutableListOf<com.flurai.app.core.study.ItemNoteEntity>()
+    override suspend fun notesSince(uid: String, since: Long) = noteRows.filter { it.uid == uid }
+    override suspend fun note(uid: String, type: ItemType, id: Int) =
+        noteRows.firstOrNull { it.uid == uid && it.itemType == type && it.itemId == id }
+    override suspend fun upsertNote(note: com.flurai.app.core.study.ItemNoteEntity) {
+        noteRows.removeAll { it.uid == note.uid && it.itemType == note.itemType && it.itemId == note.itemId }
+        noteRows += note
+    }
+
     override suspend fun deleteDeck(uid: String, key: String) {
         deckRows.filter { it.uid == uid && it.key == key }.forEach { deckWords.remove(it.id) }
         deckRows.removeAll { it.uid == uid && it.key == key }

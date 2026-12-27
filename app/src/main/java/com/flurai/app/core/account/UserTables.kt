@@ -30,6 +30,7 @@ object UserTables {
         UserTable("deck", "decks", cloud = "decks"),
         UserTable("deck_word", null, cloud = "decks", ownedBy = "deck"),
         UserTable("custom_word", "your own words", cloud = "customWords"),
+        UserTable("item_note", "your notes and example sentences", cloud = "notes"),
     )
 
     /** The cloud collections that hold a user's backup. */
