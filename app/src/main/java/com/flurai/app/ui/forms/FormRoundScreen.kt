@@ -10,8 +10,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldBuffer
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -26,10 +29,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -38,7 +39,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -64,6 +64,7 @@ import com.flurai.app.ui.components.StudyClockEffects
 import com.flurai.app.ui.components.StudyProgressBar
 import com.flurai.app.ui.theme.japanese
 import com.flurai.app.ui.theme.rememberCourseColors
+import kotlinx.coroutines.flow.drop
 
 /** One round of Word forms: question, typed answer, feedback, and the result. */
 @Composable
@@ -106,14 +107,14 @@ fun FormRoundScreen(onBack: () -> Unit, onOpenGuide: (Form) -> Unit, viewModel: 
 
 @Composable
 private fun QuestionPage(state: FormRoundState, question: FormQuestion, hasCard: Boolean?, viewModel: FormRoundViewModel, onOpenGuide: (Form) -> Unit) {
-    var input by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    val input = rememberTextFieldState()
     val focus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
     val answer = state.answer
     fun check() {
         if (input.text.isBlank()) return
         keyboard?.hide()
-        viewModel.answer(input.text)
+        viewModel.answer(input.text.toString())
     }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp),
@@ -122,21 +123,20 @@ private fun QuestionPage(state: FormRoundState, question: FormQuestion, hasCard:
         if (question.sentence == null) WordPrompt(question) else SentencePrompt(question, state.hinted, answer != null, viewModel::hint)
         if (answer == null) {
             OutlinedTextField(
-                value = input,
-                onValueChange = { new ->
-                    viewModel.typed()
-                    input = asKana(new)
-                },
+                state = input,
+                inputTransformation = TypeInKana,
                 label = { Text("Your answer") },
                 placeholder = { Text("Kana, kanji or romaji") },
                 textStyle = MaterialTheme.typography.titleLarge.japanese(),
-                singleLine = true,
+                lineLimits = TextFieldLineLimits.SingleLine,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { check() }),
+                onKeyboardAction = { check() },
                 modifier = Modifier.fillMaxWidth().focusRequester(focus),
             )
             Button(onClick = ::check, enabled = input.text.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Check") }
             LaunchedEffect(Unit) { focus.requestFocus() }
+            // Typing counts as studying.
+            LaunchedEffect(Unit) { snapshotFlow { input.text.toString() }.drop(1).collect { viewModel.typed() } }
         } else {
             Feedback(answer, onOpenGuide)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -148,13 +148,20 @@ private fun QuestionPage(state: FormRoundState, question: FormQuestion, hasCard:
     }
 }
 
-/** What was typed, with finished romaji before the cursor turned into kana. */
-internal fun asKana(value: TextFieldValue): TextFieldValue {
-    if (!value.selection.collapsed) return value
-    val cursor = value.selection.start
-    val before = Romaji.typed(value.text.substring(0, cursor))
-    if (before == value.text.substring(0, cursor)) return value
-    return TextFieldValue(before + value.text.substring(cursor), TextRange(before.length))
+/**
+ * Turns finished romaji before the cursor into kana as part of the edit itself. Replacing the text after the edit
+ * instead (onValueChange) loses letters when somebody types fast.
+ */
+private object TypeInKana : InputTransformation {
+    override fun TextFieldBuffer.transformInput() {
+        if (!selection.collapsed) return
+        val cursor = selection.start
+        val typed = asCharSequence().substring(0, cursor)
+        val kana = Romaji.typed(typed)
+        if (kana == typed) return
+        replace(0, cursor, kana)
+        selection = TextRange(kana.length)
+    }
 }
 
 @Composable
