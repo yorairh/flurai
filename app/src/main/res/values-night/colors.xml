@@ -1,3 +1,7 @@
 <resources>
     <color name="splash_background">#FF14161C</color>
+    <color name="widget_background">#FF1C1F27</color>
+    <color name="widget_text">#FFE4E2E6</color>
+    <color name="widget_label">#FFC6C5D0</color>
+    <color name="widget_accent">#FFFFB4A8</color>
 </resources>

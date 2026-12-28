@@ -37,6 +37,9 @@ class FakeStudyDao : StudyDao {
         if (key(card) !in cards.value) upsertCard(card)
     }
     override suspend fun insertLog(log: ReviewLogEntity) { logs += log }
+    override suspend fun deleteLog(uid: String, itemType: ItemType, itemId: Int, kind: CardKind, reviewedAt: Long) {
+        logs.removeAll { it.itemType == itemType && it.itemId == itemId && it.kind == kind && it.reviewedAt == reviewedAt }
+    }
     override suspend fun setSuspended(uid: String, itemType: ItemType, itemId: Int, suspended: Boolean) {
         cards.value = cards.value.mapValues { (_, c) -> if (c.itemType == itemType && c.itemId == itemId) c.copy(suspended = suspended) else c }
     }

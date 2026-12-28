@@ -3,7 +3,10 @@ package com.flurai.app.core.account
 import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Transaction
+import androidx.room.Upsert
 import com.flurai.app.core.prefs.UserPreferences
+import com.flurai.app.core.study.ItemNoteEntity
+import com.flurai.app.core.study.joinNotes
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -75,6 +78,18 @@ interface AccountDao {
     @Query("DELETE FROM custom_word WHERE uid = :uid")
     suspend fun dropCustomWords(uid: String)
 
+    @Query("SELECT * FROM item_note WHERE uid = :uid")
+    suspend fun notes(uid: String): List<ItemNoteEntity>
+
+    @Upsert
+    suspend fun upsertNotes(notes: List<ItemNoteEntity>)
+
+    @Query("UPDATE OR IGNORE item_note SET uid = :to WHERE uid = :from")
+    suspend fun moveNotes(from: String, to: String)
+
+    @Query("DELETE FROM item_note WHERE uid = :uid")
+    suspend fun dropNotes(uid: String)
+
     @Query("DELETE FROM review_log WHERE uid = :uid")
     suspend fun dropLogs(uid: String)
 
@@ -88,12 +103,12 @@ interface AccountDao {
     @Transaction
     suspend fun wipe(uid: String) {
         dropCards(uid); dropLogs(uid); dropDays(uid); dropTests(uid); dropGrammar(uid); dropCourse(uid); dropChannels(uid)
-        dropDeckWords(uid); dropDeckRows(uid); dropCustomWords(uid)
+        dropDeckWords(uid); dropDeckRows(uid); dropCustomWords(uid); dropNotes(uid)
     }
 
     /**
      * Everything of [from] becomes [to]'s. Where both have the same card or grammar point, [to]'s
-     * own copy is kept.
+     * own copy is kept; notes on the same word are joined, so nothing the learner wrote is lost.
      */
     @Transaction
     suspend fun move(from: String, to: String) {
@@ -106,6 +121,9 @@ interface AccountDao {
         moveChannels(from, to)
         moveDecks(from, to)
         moveCustomWords(from, to); dropCustomWords(from)
+        val theirs = notes(to).associateBy { it.itemType to it.itemId }
+        upsertNotes(notes(from).mapNotNull { note -> theirs[note.itemType to note.itemId]?.let { joinNotes(it, note) } })
+        moveNotes(from, to); dropNotes(from)
     }
 }
 

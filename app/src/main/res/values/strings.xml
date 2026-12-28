@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">FluRai</string>
+    <!-- Shown by other apps in the menu for selected text and in the share sheet. -->
+    <string name="lookup_label">Look up in FluRai</string>
+    <string name="widget_label">Streak and today\'s cards</string>
+    <string name="widget_description">Your streak, cards to review and new words left today</string>
+    <string name="widget_not_ready">Open FluRai to start studying</string>
 </resources>

@@ -29,8 +29,8 @@ data class SyncStatus(val running: Boolean = false, val lastSyncedAt: Long? = nu
  * phone or a reinstall. Local data stays the source of truth: each sync first pulls what changed
  * remotely and merges it (the newer row wins), then pushes what changed locally.
  *
- * Synced: flashcards, study days, test results, grammar progress, grammar course progress, custom channels and decks, and
- * the profile/settings. Not synced: the review log (nothing reads it) and suspended/buried flags
+ * Synced: flashcards, study days, test results, grammar progress, grammar course progress, custom channels and decks,
+ * the learner's own words and notes, and the profile/settings. Not synced: the review log (nothing reads it) and suspended/buried flags
  * set without a review.
  *
  * The cloud is reached through [SyncCloud] and this phone's database through [SyncLocal], so the
@@ -129,6 +129,7 @@ class SyncEngine internal constructor(
         val grammarIds: Set<Int>,
         val courseIds: Set<Int>,
         val customWordIds: Set<Int>,
+        val noteIds: Set<String>,
     )
 
     private suspend fun pull(uid: String, since: Long, decksAsDocuments: Boolean): Pulled {
@@ -138,6 +139,7 @@ class SyncEngine internal constructor(
         val grammarIds = HashSet<Int>()
         val courseIds = HashSet<Int>()
         val customWordIds = HashSet<Int>()
+        val noteIds = HashSet<String>()
 
         // The downloads are independent: start them together, then merge one by one.
         val downloaded = coroutineScope {
@@ -151,6 +153,7 @@ class SyncEngine internal constructor(
         val metaDocs = downloaded[5]
         val deckDocs = downloaded[6]
         val customWordDocs = downloaded[7]
+        val noteDocs = downloaded[8]
 
         for (doc in cardDocs) {
             max = maxOf(max, doc.updatedAt)
@@ -167,6 +170,14 @@ class SyncEngine internal constructor(
             val mine = local.customWord(uid, remote.id)
             if (mine == null || remote.updatedAt > mine.updatedAt) local.upsertCustomWord(remote)
             if (cloudCovers(remote.updatedAt, mine?.updatedAt)) customWordIds += remote.id
+        }
+        for (doc in noteDocs) {
+            max = maxOf(max, doc.updatedAt)
+            val stored = noteFrom(uid, doc.data) ?: continue
+            val note = if (stored.itemType == ItemType.Word) stored.copy(itemId = resolveWord(stored.itemId)) else stored
+            val mine = local.note(uid, note.itemType, note.itemId)
+            if (mine == null || note.updatedAt > mine.updatedAt) local.upsertNote(note)
+            if (note == stored && cloudCovers(note.updatedAt, mine?.updatedAt)) noteIds += doc.id
         }
         for (doc in dayDocs) {
             max = maxOf(max, doc.updatedAt)
@@ -226,7 +237,7 @@ class SyncEngine internal constructor(
                 }
             }
         }
-        return Pulled(max, cardIds, dayIds, grammarIds, courseIds, customWordIds)
+        return Pulled(max, cardIds, dayIds, grammarIds, courseIds, customWordIds, noteIds)
     }
 
     private suspend fun legacyDeckDocs(uid: String) = local.decks(uid).map { legacyDeckDoc(it, local.deckWordIds(it.id)) }
@@ -308,6 +319,9 @@ class SyncEngine internal constructor(
             .forEach { writes += CloudWrite("grammar", it.grammarId.toString(), grammarDoc(it)) }
         local.courseSince(uid, since).filter { it.lastAt > since && it.lessonId !in pulled.courseIds }
             .forEach { writes += CloudWrite("course", it.lessonId.toString(), courseDoc(it)) }
+
+        local.notesSince(uid, since).filter { it.updatedAt > since && noteId(it) !in pulled.noteIds }
+            .forEach { writes += CloudWrite(NOTE_COLLECTION, noteId(it), noteDoc(it)) }
 
         // Small whole-document items: each is written only when it changed here since it was last uploaded
         // or taken (or on a full push).

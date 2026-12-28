@@ -723,4 +723,49 @@ class SyncEngineTest {
     private companion object {
         const val UID = "u"
     }
+
+    // -- the learner's notes ---------------------------------------------------------------------------------
+
+    private fun note(id: Int, text: String, updatedAt: Long = 5_000) =
+        com.flurai.app.core.study.ItemNoteEntity(UID, ItemType.Word, id, text, """[{"japanese":"猫だ。","english":"A cat."}]""", updatedAt)
+
+    @Test
+    fun notesAreBackedUpAndTheNewerEditWins() {
+        val a = Phone()
+        a.local.noteRows += note(12, "hint")
+        assertTrue(a.sync())
+        val b = Phone()
+        assertTrue(b.sync())
+        assertEquals(a.local.noteRows, b.local.noteRows)
+        assertEquals("猫だ。", b.local.noteRows.single().content().examples.single().japanese)
+
+        runBlocking { b.local.upsertNote(note(12, "better hint", updatedAt = 15_000)) }
+        b.syncLater()
+        a.syncLater()
+        assertEquals("better hint", a.local.noteRows.single().note)
+    }
+
+    @Test
+    fun aClearedNoteIsClearedOnTheOtherPhone() {
+        val a = Phone()
+        a.local.noteRows += note(12, "hint")
+        a.sync()
+        val b = Phone()
+        b.sync()
+
+        runBlocking { a.local.upsertNote(note(12, "", updatedAt = 15_000).copy(examples = "")) }
+        a.syncLater()
+        b.syncLater()
+        assertTrue(b.local.noteRows.single().content().isEmpty)
+    }
+
+    @Test
+    fun aNoteOnADictionaryWordFollowsItToTheBuiltInWord() {
+        val a = Phone()
+        a.local.noteRows += note(1_358_280, "hint")
+        a.sync()
+        val b = Phone(builtInWords = mapOf(1_358_280 to 77))
+        b.sync()
+        assertEquals(listOf(77), b.local.noteRows.map { it.itemId })
+    }
 }

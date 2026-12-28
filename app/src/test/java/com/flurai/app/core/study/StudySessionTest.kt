@@ -359,4 +359,100 @@ class StudySessionTest {
 
         assertEquals(25, credited.sumOf { it.first }) // 20 before leaving + 5 after returning, not the hour away
     }
+
+    // -- undo ----------------------------------------------------------------------------------------
+
+    @Test
+    fun undoingTheFirstAnswerToANewWordMakesItNewAgain() = runTest {
+        val s = session(profile(newPerDay = 2))
+        s.start()
+        assertFalse(s.state.value.canUndo)
+        s.answerCurrent(Rating.Easy) // also unlocks the Production card
+        assertEquals(1, s.currentWord())
+        assertTrue(s.state.value.canUndo)
+
+        s.undo()
+
+        assertEquals(3, s.currentWord())
+        assertFalse(s.state.value.revealed)
+        assertTrue(s.state.value.current!!.isNew)
+        assertEquals(QueueCounts(new = 2, learning = 0, review = 0), s.state.value.counts)
+        assertEquals(0, s.state.value.answeredCount)
+        assertTrue(dao.cards.value.isEmpty())
+        assertTrue(dao.logs.isEmpty()) // it does not use up the day's new words
+        assertFalse(s.state.value.canUndo)
+    }
+
+    @Test
+    fun undoingAReviewRestoresItsScheduleExactly() = runTest {
+        val before = card(1)
+        dao.upsertCard(before)
+        val s = session(profile(newPerDay = 0))
+        s.start()
+        s.answerCurrent(Rating.Again)
+        assertEquals(1, dao.cards.value.values.single { it.kind == CardKind.Recognition }.lapses)
+
+        s.undo()
+
+        assertEquals(listOf(before), dao.cards.value.values.toList())
+        s.answerCurrent(Rating.Good)
+        assertEquals(1, dao.logs.size)
+        assertTrue(s.state.value.finished)
+    }
+
+    @Test
+    fun theLastCardCanBeUndoneFromTheFinishedScreen() = runTest {
+        dao.upsertCard(card(1))
+        val s = session(profile(newPerDay = 0))
+        s.start()
+        s.answerCurrent(Rating.Good)
+        assertTrue(s.state.value.finished)
+
+        s.undo()
+
+        assertFalse(s.state.value.finished)
+        assertEquals(1, s.currentWord())
+    }
+
+    @Test
+    fun severalAnswersAreUndoneOneAfterTheOther() = runTest {
+        val s = session(profile(newPerDay = 3))
+        s.start()
+        repeat(3) { s.answerCurrent() }
+        repeat(3) { s.undo() }
+
+        assertEquals(3, s.currentWord())
+        assertTrue(dao.cards.value.isEmpty())
+        assertEquals(3, s.state.value.counts.new)
+        s.undo() // nothing left: no change
+        assertEquals(3, s.currentWord())
+    }
+
+    @Test
+    fun hidingAndSuspendingCanBeUndone() = runTest {
+        dao.upsertCard(card(1))
+        val s = session(profile(newPerDay = 0))
+        s.start()
+        s.suspendCurrent()
+        assertTrue(dao.cards.value.values.single().suspended)
+        s.undo()
+        assertEquals(card(1), dao.cards.value.values.single())
+
+        s.buryCurrent()
+        s.undo()
+        assertNull(dao.cards.value.values.single().buriedUntil)
+        assertEquals(1, s.currentWord())
+        assertEquals(0, s.state.value.answeredCount)
+    }
+
+    @Test
+    fun answersThatWereSyncedCanNoLongerBeUndone() = runTest {
+        val s = session(profile(newPerDay = 2))
+        s.start()
+        s.answerCurrent()
+        s.forgetUndo()
+        assertFalse(s.state.value.canUndo)
+        s.undo()
+        assertEquals(1, s.currentWord())
+    }
 }

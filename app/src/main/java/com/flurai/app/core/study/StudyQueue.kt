@@ -127,6 +127,24 @@ class StudyQueue(
         items.filter { it !in newItems }.forEach(newItems::addLast)
     }
 
+    /** The queue as it is now, to go back to with [restore] when the learner undoes an answer. */
+    class Snapshot internal constructor(
+        internal val cards: Map<Triple<ItemType, Int, CardKind>, CardEntity>,
+        internal val newItems: List<ItemRef>,
+        internal val recent: List<ItemRef>,
+    )
+
+    fun snapshot() = Snapshot(cards.toMap(), newItems.toList(), recent.toList())
+
+    fun restore(snapshot: Snapshot) {
+        cards.clear()
+        cards.putAll(snapshot.cards)
+        newItems.clear()
+        newItems.addAll(snapshot.newItems)
+        recent.clear()
+        recent.addAll(snapshot.recent)
+    }
+
     /** Removes an item entirely (suspended or buried during the session). */
     fun remove(item: ItemRef) {
         newItems.remove(item)

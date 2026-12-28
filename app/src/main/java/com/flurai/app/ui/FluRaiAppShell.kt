@@ -1,7 +1,10 @@
 package com.flurai.app.ui
 
+import com.flurai.app.AppLink
 import com.flurai.app.IncomingAnkiFile
+import com.flurai.app.IncomingLink
 import com.flurai.app.ui.study.AnkiImportScreen
+import com.flurai.app.ui.study.NoteEditorScreen
 import androidx.compose.runtime.LaunchedEffect
 import com.flurai.app.ui.study.SourceDeckScreen
 import com.flurai.app.ui.study.DeckScreen
@@ -74,6 +77,9 @@ import kotlin.reflect.KClass
 @Serializable object EditProfileRoute
 @Serializable data class LibraryRoute(val deckId: Long = 0)
 @Serializable data class WordRoute(val id: Int)
+
+/** Edit the learner's own note and examples of an item; [itemType] is an ItemType name. */
+@Serializable data class NoteRoute(val itemType: String, val itemId: Int)
 @Serializable object LicencesRoute
 @Serializable object VocabHubRoute
 @Serializable data class DeckRoute(val id: Long)
@@ -126,6 +132,20 @@ fun FluRaiAppShell(user: AuthUser, profile: StudyProfile, onSignOut: () -> Unit)
             }
         }
     }
+    // The widget and the lookup sheet open a screen of the app; Back then leads to Home.
+    LaunchedEffect(navController) {
+        IncomingLink.link.collect { link ->
+            if (link == null) return@collect
+            IncomingLink.link.value = null
+            when (link) {
+                // Already studying: carry on with that session.
+                AppLink.Study -> if (navController.currentDestination?.hasRoute(StudyRoute::class) != true) {
+                    navController.navigate(StudyRoute(StudySource.Auto.encode())) { popUpTo(HomeRoute) }
+                }
+                is AppLink.Word -> navController.navigate(WordRoute(link.id))
+            }
+        }
+    }
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
     // Progress and the word browser are reachable from Home and from Me: the tab you came from stays selected.
@@ -135,6 +155,8 @@ fun FluRaiAppShell(user: AuthUser, profile: StudyProfile, onSignOut: () -> Unit)
         bottomBar = bottomBar@{
             // Reviews get the whole screen.
             if (currentDestination?.hasRoute(StudyRoute::class) == true || currentDestination?.hasRoute(QuizRoute::class) == true) return@bottomBar
+            // Writing a note needs the room above the keyboard.
+            if (currentDestination?.hasRoute(NoteRoute::class) == true) return@bottomBar
             // A course lesson is read like a page: the whole screen, with its test in the top bar.
             if (currentDestination?.hasRoute(CourseLessonRoute::class) == true) return@bottomBar
             NavigationBar {
@@ -303,6 +325,7 @@ fun FluRaiAppShell(user: AuthUser, profile: StudyProfile, onSignOut: () -> Unit)
                     onBack = { navController.popBackStack() },
                     onChooseDecks = { navController.navigate(EditProfileRoute) },
                     onOpenWord = { navController.navigate(WordRoute(it)) },
+                    onEditNote = { navController.navigate(NoteRoute(it.itemType.name, it.itemId)) },
                 )
             }
             screen<ExploreRoute> { ExploreScreen(onOpenReading = { navController.navigate(ReadingRoute) }, onOpenVideos = { navController.navigate(VideosRoute) }, onOpenMedia = { navController.navigate(MediaRoute) }) }
@@ -328,7 +351,14 @@ fun FluRaiAppShell(user: AuthUser, profile: StudyProfile, onSignOut: () -> Unit)
                     onOpenWord = { navController.navigate(WordRoute(it)) },
                 )
             }
-            screen<WordRoute> { WordDetailScreen(onBack = { navController.popBackStack() }, onOpenWord = { navController.navigate(WordRoute(it)) }) }
+            screen<WordRoute> {
+                WordDetailScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenWord = { navController.navigate(WordRoute(it)) },
+                    onEditNote = { navController.navigate(NoteRoute(it.itemType.name, it.itemId)) },
+                )
+            }
+            screen<NoteRoute> { NoteEditorScreen(onBack = { navController.popBackStack() }) }
             screen<SettingsRoute> {
                 SettingsScreen(
                     profile = profile,

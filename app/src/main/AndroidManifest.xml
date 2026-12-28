@@ -53,6 +53,38 @@
                 <data android:mimeType="application/zip" />
             </intent-filter>
         </activity>
+
+        <!-- "Look up in FluRai" for text selected in, or shared from, another app: a sheet over that app. -->
+        <activity
+            android:name=".ui.lookup.LookupActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/lookup_label"
+            android:taskAffinity=""
+            android:theme="@style/Theme.FluRai.Lookup">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".ui.widget.StudyWidget"
+            android:exported="false"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/study_widget_info" />
+        </receiver>
     </application>
 
 </manifest>

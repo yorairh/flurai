@@ -27,7 +27,7 @@ import kotlinx.coroutines.flow.Flow
  * The learner's own data (cards, review history). Separate from the read-only ContentDatabase so
  * a content update never touches progress. Schema changes here need real migrations.
  */
-@Database(entities = [CardEntity::class, ReviewLogEntity::class, StudyDayEntity::class, TestResultEntity::class, GrammarProgressEntity::class, CustomChannelEntity::class, DeckEntity::class, DeckWordEntity::class, CourseProgressEntity::class, CustomWordEntity::class], version = 8, exportSchema = true)
+@Database(entities = [CardEntity::class, ReviewLogEntity::class, StudyDayEntity::class, TestResultEntity::class, GrammarProgressEntity::class, CustomChannelEntity::class, DeckEntity::class, DeckWordEntity::class, CourseProgressEntity::class, CustomWordEntity::class, ItemNoteEntity::class], version = 9, exportSchema = true)
 abstract class UserDatabase : RoomDatabase() {
     abstract fun studyDao(): StudyDao
     abstract fun wordMergeDao(): WordMergeDao
@@ -37,9 +37,21 @@ abstract class UserDatabase : RoomDatabase() {
     abstract fun customChannelDao(): CustomChannelDao
     abstract fun deckDao(): DeckDao
     abstract fun customWordDao(): CustomWordDao
+    abstract fun itemNoteDao(): ItemNoteDao
     abstract fun courseProgressDao(): CourseProgressDao
     abstract fun accountDao(): com.flurai.app.core.account.AccountDao
     abstract fun syncDao(): com.flurai.app.core.sync.SyncDao
+}
+
+/** 8 → 9: the learner's own notes and example sentences ([ItemNoteEntity]). */
+val MIGRATION_8_9 = object : Migration(8, 9) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS `item_note` (`uid` TEXT NOT NULL, `item_type` TEXT NOT NULL, `item_id` INTEGER NOT NULL, " +
+                "`note` TEXT NOT NULL, `examples` TEXT NOT NULL, `updated_at` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`uid`, `item_type`, `item_id`))",
+        )
+    }
 }
 
 /**
@@ -235,6 +247,20 @@ interface StudyDao {
     /** Forget an item: its cards go, so it's introduced again as new. Review history is kept. */
     @Query("DELETE FROM card WHERE uid = :uid AND item_type = :itemType AND item_id = :itemId")
     suspend fun resetItem(uid: String, itemType: ItemType, itemId: Int)
+
+    @Query("DELETE FROM review_log WHERE uid = :uid AND item_type = :itemType AND item_id = :itemId AND kind = :kind AND reviewed_at = :reviewedAt")
+    suspend fun deleteLog(uid: String, itemType: ItemType, itemId: Int, kind: CardKind, reviewedAt: Long)
+
+    /**
+     * Puts an item's cards back exactly as they were ([before]; cards made since, such as an unlocked Production
+     * card, go) and removes the answer given at [answeredAt] (null: it was hidden or suspended, not answered).
+     */
+    @Transaction
+    suspend fun undo(uid: String, item: ItemRef, before: List<CardEntity>, kind: CardKind, answeredAt: Long?) {
+        resetItem(uid, item.itemType, item.itemId)
+        before.forEach { upsertCard(it) }
+        if (answeredAt != null) deleteLog(uid, item.itemType, item.itemId, kind, answeredAt)
+    }
 }
 
 /** Merging a dictionary word into the built-in word it became (see WordMerger). Covers every user on the phone. */
@@ -250,6 +276,19 @@ interface WordMergeDao {
     /** Word ids at or above [start] that some deck holds. */
     @Query("SELECT DISTINCT word_id FROM deck_word WHERE word_id >= :start")
     suspend fun deckWordIdsFrom(start: Int): List<Int>
+
+    /** Word ids at or above [start] that some learner wrote a note about. */
+    @Query("SELECT DISTINCT item_id FROM item_note WHERE item_type = 'Word' AND item_id >= :start")
+    suspend fun noteWordIdsFrom(start: Int): List<Int>
+
+    @Query("SELECT * FROM item_note WHERE item_type = 'Word' AND item_id = :id")
+    suspend fun wordNotesOfAllUsers(id: Int): List<ItemNoteEntity>
+
+    @Query("DELETE FROM item_note WHERE item_type = 'Word' AND item_id = :id")
+    suspend fun deleteWordNotesOfAllUsers(id: Int)
+
+    @Upsert
+    suspend fun upsertNote(note: ItemNoteEntity)
 
     @Query("SELECT * FROM card WHERE item_type = 'Word' AND item_id = :id")
     suspend fun wordCardsOfAllUsers(id: Int): List<CardEntity>
@@ -271,7 +310,7 @@ interface WordMergeDao {
 
     /**
      * Makes word [from] word [to] everywhere: cards (where both exist, the one with more reviews is kept,
-     * the newer on a tie), review history and deck lists.
+     * the newer on a tie), review history, deck lists and the learner's notes (both are kept, as one).
      */
     @Transaction
     suspend fun mergeWord(from: Int, to: Int) {
@@ -285,5 +324,11 @@ interface WordMergeDao {
         moveWordLogs(from, to)
         moveDeckWord(from, to)
         deleteDeckWord(from)
+        val notes = wordNotesOfAllUsers(to).associateBy { it.uid }
+        for (note in wordNotesOfAllUsers(from)) {
+            val moved = note.copy(itemId = to)
+            upsertNote(notes[note.uid]?.let { joinNotes(it, moved) } ?: moved)
+        }
+        deleteWordNotesOfAllUsers(from)
     }
 }
