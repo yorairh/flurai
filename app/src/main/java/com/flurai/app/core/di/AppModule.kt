@@ -21,6 +21,7 @@ import com.flurai.app.core.study.MIGRATION_5_6
 import com.flurai.app.core.study.MIGRATION_6_7
 import com.flurai.app.core.study.MIGRATION_7_8
 import com.flurai.app.core.study.MIGRATION_8_9
+import com.flurai.app.core.study.MIGRATION_9_10
 import com.flurai.app.core.video.CustomChannelDao
 import com.flurai.app.core.grammar.GrammarProgressDao
 import com.flurai.app.core.study.StudyDao
@@ -112,7 +113,7 @@ object AppModule {
     @Provides
     @Singleton
     fun userDatabase(@ApplicationContext context: Context): UserDatabase =
-        Room.databaseBuilder(context, UserDatabase::class.java, "user.db").addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9).build()
+        Room.databaseBuilder(context, UserDatabase::class.java, "user.db").addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10).build()
 
     @Provides
     fun studyDao(db: UserDatabase): StudyDao = db.studyDao()
@@ -147,6 +148,9 @@ object AppModule {
 
     @Provides
     fun itemNoteDao(db: UserDatabase): com.flurai.app.core.study.ItemNoteDao = db.itemNoteDao()
+
+    @Provides
+    fun formProgressDao(db: UserDatabase): com.flurai.app.core.forms.FormProgressDao = db.formProgressDao()
 
     @Provides
     fun sentenceWords(dao: com.flurai.app.core.study.CustomWordDao): com.flurai.app.core.study.SentenceWords =

@@ -14,6 +14,8 @@ import com.flurai.app.core.study.CustomWordDao
 import com.flurai.app.core.study.CustomWordEntity
 import com.flurai.app.core.study.DeckDao
 import com.flurai.app.core.study.DeckEntity
+import com.flurai.app.core.forms.FormProgressDao
+import com.flurai.app.core.forms.FormProgressEntity
 import com.flurai.app.core.study.ItemNoteDao
 import com.flurai.app.core.study.ItemNoteEntity
 import com.flurai.app.core.study.ItemType
@@ -72,6 +74,10 @@ interface SyncLocal {
     suspend fun notesSince(uid: String, since: Long): List<ItemNoteEntity>
     suspend fun note(uid: String, type: ItemType, id: Int): ItemNoteEntity?
     suspend fun upsertNote(note: ItemNoteEntity)
+
+    suspend fun formsSince(uid: String, since: Long): List<FormProgressEntity>
+    suspend fun form(uid: String, form: String): FormProgressEntity?
+    suspend fun upsertForm(progress: FormProgressEntity)
 }
 
 /** [SyncLocal] on the user database. */
@@ -85,6 +91,7 @@ class RoomSyncLocal @Inject constructor(
     private val deckDao: DeckDao,
     private val customWords: CustomWordDao,
     private val notes: ItemNoteDao,
+    private val forms: FormProgressDao,
 ) : SyncLocal {
     override suspend fun cardsSince(uid: String, since: Long) = sync.cardsSince(uid, since)
     override suspend fun card(uid: String, type: ItemType, id: Int, kind: CardKind) = sync.card(uid, type, id, kind)
@@ -122,4 +129,8 @@ class RoomSyncLocal @Inject constructor(
     override suspend fun notesSince(uid: String, since: Long) = notes.since(uid, since)
     override suspend fun note(uid: String, type: ItemType, id: Int) = notes.flow(uid, type, id).first()
     override suspend fun upsertNote(note: ItemNoteEntity) = notes.upsert(note)
+
+    override suspend fun formsSince(uid: String, since: Long) = forms.since(uid, since)
+    override suspend fun form(uid: String, form: String) = forms.get(uid, form)
+    override suspend fun upsertForm(progress: FormProgressEntity) = forms.upsert(progress)
 }

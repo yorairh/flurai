@@ -2,6 +2,7 @@ package com.flurai.app.core.sync
 
 import com.flurai.app.core.activity.StudyDayEntity
 import com.flurai.app.core.course.CourseProgressEntity
+import com.flurai.app.core.forms.FormProgressEntity
 import com.flurai.app.core.grammar.GrammarProgressEntity
 import com.flurai.app.core.quiz.TestResultEntity
 import com.flurai.app.core.quiz.TestType
@@ -40,8 +41,11 @@ internal const val CUSTOM_WORD_COLLECTION = "customWords"
  */
 internal const val NOTE_COLLECTION = "notes"
 
+/** Progress per word form, one document per form; the newer `lastAt` wins. Added in 2.8 without a format change. */
+internal const val FORM_COLLECTION = "forms"
+
 /** Every collection of a user's backup (what deleting the cloud copy removes), in the order the pull reads them. */
-internal val CLOUD_COLLECTIONS = ROW_COLLECTIONS + META_COLLECTION + DECK_COLLECTION + CUSTOM_WORD_COLLECTION + NOTE_COLLECTION
+internal val CLOUD_COLLECTIONS = ROW_COLLECTIONS + META_COLLECTION + DECK_COLLECTION + CUSTOM_WORD_COLLECTION + NOTE_COLLECTION + FORM_COLLECTION
 
 /**
  * The backup format this app reads and writes. A version that changes the format so that older apps
@@ -188,6 +192,17 @@ internal fun noteFrom(uid: String, d: Map<String, Any?>): ItemNoteEntity? = Item
     uid = uid, itemType = ItemType.entries.firstOrNull { it.name == d["itemType"] } ?: return null,
     itemId = d.int("itemId") ?: return null, note = d["note"] as? String ?: "",
     examples = d["examples"] as? String ?: "", updatedAt = d.long("updatedAt") ?: 0,
+)
+
+// -- word forms ---------------------------------------------------------------------------------------
+
+internal fun formDoc(p: FormProgressEntity): Map<String, Any?> = mapOf(
+    "form" to p.form, "correct" to p.correct, "wrong" to p.wrong, "recent" to p.recent, "lastAt" to p.lastAt,
+)
+
+internal fun formFrom(uid: String, d: Map<String, Any?>): FormProgressEntity? = FormProgressEntity(
+    uid = uid, form = d["form"] as? String ?: return null, correct = d.int("correct") ?: 0, wrong = d.int("wrong") ?: 0,
+    recent = d["recent"] as? String ?: "", lastAt = d.long("lastAt") ?: 0,
 )
 
 internal class DeckDoc(val deck: DeckEntity, val words: List<Int>)

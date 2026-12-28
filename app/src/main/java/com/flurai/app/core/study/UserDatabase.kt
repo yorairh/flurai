@@ -27,7 +27,7 @@ import kotlinx.coroutines.flow.Flow
  * The learner's own data (cards, review history). Separate from the read-only ContentDatabase so
  * a content update never touches progress. Schema changes here need real migrations.
  */
-@Database(entities = [CardEntity::class, ReviewLogEntity::class, StudyDayEntity::class, TestResultEntity::class, GrammarProgressEntity::class, CustomChannelEntity::class, DeckEntity::class, DeckWordEntity::class, CourseProgressEntity::class, CustomWordEntity::class, ItemNoteEntity::class], version = 9, exportSchema = true)
+@Database(entities = [CardEntity::class, ReviewLogEntity::class, StudyDayEntity::class, TestResultEntity::class, GrammarProgressEntity::class, CustomChannelEntity::class, DeckEntity::class, DeckWordEntity::class, CourseProgressEntity::class, CustomWordEntity::class, ItemNoteEntity::class, com.flurai.app.core.forms.FormProgressEntity::class], version = 10, exportSchema = true)
 abstract class UserDatabase : RoomDatabase() {
     abstract fun studyDao(): StudyDao
     abstract fun wordMergeDao(): WordMergeDao
@@ -38,9 +38,20 @@ abstract class UserDatabase : RoomDatabase() {
     abstract fun deckDao(): DeckDao
     abstract fun customWordDao(): CustomWordDao
     abstract fun itemNoteDao(): ItemNoteDao
+    abstract fun formProgressDao(): com.flurai.app.core.forms.FormProgressDao
     abstract fun courseProgressDao(): CourseProgressDao
     abstract fun accountDao(): com.flurai.app.core.account.AccountDao
     abstract fun syncDao(): com.flurai.app.core.sync.SyncDao
+}
+
+/** 9 → 10: progress per word form ([com.flurai.app.core.forms.FormProgressEntity]). */
+val MIGRATION_9_10 = object : Migration(9, 10) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS `form_progress` (`uid` TEXT NOT NULL, `form` TEXT NOT NULL, `correct` INTEGER NOT NULL, " +
+                "`wrong` INTEGER NOT NULL, `recent` TEXT NOT NULL, `last_at` INTEGER NOT NULL, PRIMARY KEY(`uid`, `form`))",
+        )
+    }
 }
 
 /** 8 → 9: the learner's own notes and example sentences ([ItemNoteEntity]). */

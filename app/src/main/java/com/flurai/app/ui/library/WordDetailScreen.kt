@@ -64,6 +64,7 @@ import com.flurai.app.core.study.ItemRef
 import com.flurai.app.core.study.ItemType
 import com.flurai.app.core.study.StudyRepository
 import com.flurai.app.ui.WordRoute
+import com.flurai.app.ui.forms.WordFormsCard
 import com.flurai.app.ui.study.OwnNotes
 import com.flurai.app.ui.study.YourCards
 import com.flurai.app.ui.theme.japanese
@@ -226,6 +227,8 @@ fun WordDetailScreen(onBack: () -> Unit, onOpenWord: (Int) -> Unit = {}, onEditN
             }
 
             OwnNotes(note, onEdit = { onEditNote(viewModel.item) }, onSpeak = viewModel::speakSentence, onKanji = { openKanji = it })
+
+            WordFormsCard(word)
 
             Text("Examples", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
             if (d.sentences.isEmpty()) {

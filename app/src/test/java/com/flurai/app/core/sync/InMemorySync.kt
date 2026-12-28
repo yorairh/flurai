@@ -176,6 +176,14 @@ class InMemoryLocal : SyncLocal {
         noteRows += note
     }
 
+    val formRows = mutableListOf<com.flurai.app.core.forms.FormProgressEntity>()
+    override suspend fun formsSince(uid: String, since: Long) = formRows.filter { it.uid == uid }
+    override suspend fun form(uid: String, form: String) = formRows.firstOrNull { it.uid == uid && it.form == form }
+    override suspend fun upsertForm(progress: com.flurai.app.core.forms.FormProgressEntity) {
+        formRows.removeAll { it.uid == progress.uid && it.form == progress.form }
+        formRows += progress
+    }
+
     override suspend fun deleteDeck(uid: String, key: String) {
         deckRows.filter { it.uid == uid && it.key == key }.forEach { deckWords.remove(it.id) }
         deckRows.removeAll { it.uid == uid && it.key == key }

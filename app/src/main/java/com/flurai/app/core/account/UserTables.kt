@@ -26,6 +26,7 @@ object UserTables {
         UserTable("test_result", "test results", cloud = "tests"),
         UserTable("grammar_progress", "grammar progress", cloud = "grammar"),
         UserTable("course_progress", "grammar course progress", cloud = "course"),
+        UserTable("form_progress", "word forms progress", cloud = "forms"),
         UserTable("custom_channel", "channels you added", cloud = "meta"),
         UserTable("deck", "decks", cloud = "decks"),
         UserTable("deck_word", null, cloud = "decks", ownedBy = "deck"),

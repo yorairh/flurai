@@ -166,6 +166,24 @@ data class CourseQuestionEntity(
     val data: String? = null,
 )
 
+/**
+ * A Tatoeba sentence for the Word forms exercise (tools/content/forms.py): the word [wordId] stands in it as [answer],
+ * in [forms] (ids of core/forms/Form, comma separated). [before] and [after] are the rest of the sentence with furigana
+ * markup like [SentenceEntity.ruby]. [jlpt] is the harder of the word and the text around it.
+ */
+@Entity(tableName = "form_sentence")
+data class FormSentenceEntity(
+    /** Tatoeba's number of the sentence. */
+    @PrimaryKey val id: Int,
+    @ColumnInfo(name = "word_id") val wordId: Int,
+    val jlpt: Int,
+    val forms: String,
+    val before: String,
+    val answer: String,
+    val after: String,
+    val english: String,
+)
+
 /** Build metadata: data versions, build date, row counts. */
 @Entity(tableName = "content_info")
 data class ContentInfoEntity(
