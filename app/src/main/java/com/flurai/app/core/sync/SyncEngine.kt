@@ -30,7 +30,7 @@ data class SyncStatus(val running: Boolean = false, val lastSyncedAt: Long? = nu
  * remotely and merges it (the newer row wins), then pushes what changed locally.
  *
  * Synced: flashcards, study days, test results, grammar progress, grammar course progress, custom channels and decks,
- * the learner's own words and notes, and the profile/settings. Not synced: the review log (nothing reads it) and suspended/buried flags
+ * the learner's own words and notes, word forms progress, and the profile/settings. Not synced: the review log (nothing reads it) and suspended/buried flags
  * set without a review.
  *
  * The cloud is reached through [SyncCloud] and this phone's database through [SyncLocal], so the
@@ -130,6 +130,7 @@ class SyncEngine internal constructor(
         val courseIds: Set<Int>,
         val customWordIds: Set<Int>,
         val noteIds: Set<String>,
+        val formIds: Set<String>,
     )
 
     private suspend fun pull(uid: String, since: Long, decksAsDocuments: Boolean): Pulled {
@@ -140,6 +141,7 @@ class SyncEngine internal constructor(
         val courseIds = HashSet<Int>()
         val customWordIds = HashSet<Int>()
         val noteIds = HashSet<String>()
+        val formIds = HashSet<String>()
 
         // The downloads are independent: start them together, then merge one by one.
         val downloaded = coroutineScope {
@@ -154,6 +156,7 @@ class SyncEngine internal constructor(
         val deckDocs = downloaded[6]
         val customWordDocs = downloaded[7]
         val noteDocs = downloaded[8]
+        val formDocs = downloaded[9]
 
         for (doc in cardDocs) {
             max = maxOf(max, doc.updatedAt)
@@ -178,6 +181,13 @@ class SyncEngine internal constructor(
             val mine = local.note(uid, note.itemType, note.itemId)
             if (mine == null || note.updatedAt > mine.updatedAt) local.upsertNote(note)
             if (note == stored && cloudCovers(note.updatedAt, mine?.updatedAt)) noteIds += doc.id
+        }
+        for (doc in formDocs) {
+            max = maxOf(max, doc.updatedAt)
+            val remote = formFrom(uid, doc.data) ?: continue
+            val mine = local.form(uid, remote.form)
+            if (mine == null || remote.lastAt > mine.lastAt) local.upsertForm(remote)
+            if (cloudCovers(remote.lastAt, mine?.lastAt)) formIds += remote.form
         }
         for (doc in dayDocs) {
             max = maxOf(max, doc.updatedAt)
@@ -237,7 +247,7 @@ class SyncEngine internal constructor(
                 }
             }
         }
-        return Pulled(max, cardIds, dayIds, grammarIds, courseIds, customWordIds, noteIds)
+        return Pulled(max, cardIds, dayIds, grammarIds, courseIds, customWordIds, noteIds, formIds)
     }
 
     private suspend fun legacyDeckDocs(uid: String) = local.decks(uid).map { legacyDeckDoc(it, local.deckWordIds(it.id)) }
@@ -322,6 +332,8 @@ class SyncEngine internal constructor(
 
         local.notesSince(uid, since).filter { it.updatedAt > since && noteId(it) !in pulled.noteIds }
             .forEach { writes += CloudWrite(NOTE_COLLECTION, noteId(it), noteDoc(it)) }
+        local.formsSince(uid, since).filter { it.lastAt > since && it.form !in pulled.formIds }
+            .forEach { writes += CloudWrite(FORM_COLLECTION, it.form, formDoc(it)) }
 
         // Small whole-document items: each is written only when it changed here since it was last uploaded
         // or taken (or on a full push).

@@ -75,6 +75,37 @@ object Romaji {
         return out.toString()
     }
 
+    /**
+     * Text as it is being typed: romaji becomes kana as soon as a syllable is complete ("yond" shows よんd), everything
+     * else stays. An n waits for the next letter, because "na" may follow. [finished]: nothing more is coming, so the end is
+     * converted too. Letters that make no kana are left as they are.
+     */
+    fun typed(text: String, finished: Boolean = false): String {
+        val out = StringBuilder()
+        var i = 0
+        while (i < text.length) {
+            if (!isLetter(text[i])) { out.append(text[i]); i++; continue }
+            var end = i
+            while (end < text.length && (isLetter(text[end]) || text[end] == '\'')) end++
+            val run = text.substring(i, end)
+            i = end
+            val done = finished || end < text.length
+            // The longest start of the run that is whole syllables; what is left waits for more letters.
+            val whole = if (done && toHiragana(run) != null) run.length else (run.length downTo 1).firstOrNull { n ->
+                val start = run.substring(0, n)
+                val next = run.getOrNull(n)?.lowercaseChar()
+                val last = start.last().lowercaseChar()
+                // Stop after a vowel, after n' or after an n that a consonant follows.
+                val stops = last in VOWELS || last == '\'' || (last == 'n' && next != null && next !in VOWELS && next != 'y' && next != 'n' && next != '\'')
+                stops && toHiragana(start) != null
+            } ?: 0
+            out.append(if (whole == 0) "" else toHiragana(run.substring(0, whole))).append(run.substring(whole))
+        }
+        return out.toString()
+    }
+
+    private fun isLetter(c: Char) = c in 'a'..'z' || c in 'A'..'Z' || c in macrons
+
     /** The katakana spelling of hiragana text (on'yomi readings are katakana). */
     fun toKatakana(hiragana: String): String = buildString {
         hiragana.forEach { append(if (it in 'ぁ'..'ゖ') (it + 0x60) else it) }

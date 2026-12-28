@@ -53,6 +53,7 @@ class FakeStudyDao : StudyDao {
 
 /** Content with N5 words 1–3 (word 3 is in Genki lesson 1, so it's taught first) and N4 words 10–11. */
 class FakeContentDao : ContentDao {
+    override suspend fun formSentences(): List<com.flurai.app.core.content.FormSentenceEntity> = emptyList()
     private val levels = mapOf(5 to listOf(3, 1, 2), 4 to listOf(10, 11))
     override suspend fun wordIdsInStudyOrder(jlpt: Int) = levels[jlpt].orEmpty()
     override suspend fun wordLevels() = levels.flatMap { (jlpt, ids) -> ids.map { WordLevel(it, jlpt) } }

@@ -16,9 +16,10 @@ import kotlinx.coroutines.flow.Flow
         GrammarExampleEntity::class,
         CourseLessonEntity::class,
         CourseQuestionEntity::class,
+        FormSentenceEntity::class,
         ContentInfoEntity::class,
     ],
-    version = 31,
+    version = 32,
     exportSchema = true,
 )
 abstract class ContentDatabase : RoomDatabase() {
@@ -172,6 +173,9 @@ interface ContentDao {
 
     @Query("SELECT lesson_id AS lessonId, id FROM course_question")
     suspend fun courseQuestionKeys(): List<CourseQuestionKey>
+
+    @Query("SELECT * FROM form_sentence")
+    suspend fun formSentences(): List<FormSentenceEntity>
 
     @Query("SELECT * FROM content_info")
     fun info(): Flow<List<ContentInfoEntity>>

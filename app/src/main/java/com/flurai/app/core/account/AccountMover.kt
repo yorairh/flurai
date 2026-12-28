@@ -59,6 +59,12 @@ interface AccountDao {
     @Query("DELETE FROM course_progress WHERE uid = :from")
     suspend fun dropCourse(from: String)
 
+    @Query("UPDATE OR IGNORE form_progress SET uid = :to WHERE uid = :from")
+    suspend fun moveForms(from: String, to: String)
+
+    @Query("DELETE FROM form_progress WHERE uid = :from")
+    suspend fun dropForms(from: String)
+
     @Query("UPDATE custom_channel SET uid = :to WHERE uid = :from")
     suspend fun moveChannels(from: String, to: String)
 
@@ -103,7 +109,7 @@ interface AccountDao {
     @Transaction
     suspend fun wipe(uid: String) {
         dropCards(uid); dropLogs(uid); dropDays(uid); dropTests(uid); dropGrammar(uid); dropCourse(uid); dropChannels(uid)
-        dropDeckWords(uid); dropDeckRows(uid); dropCustomWords(uid); dropNotes(uid)
+        dropDeckWords(uid); dropDeckRows(uid); dropCustomWords(uid); dropNotes(uid); dropForms(uid)
     }
 
     /**
@@ -118,6 +124,7 @@ interface AccountDao {
         moveTests(from, to)
         moveGrammar(from, to); dropGrammar(from)
         moveCourse(from, to); dropCourse(from)
+        moveForms(from, to); dropForms(from)
         moveChannels(from, to)
         moveDecks(from, to)
         moveCustomWords(from, to); dropCustomWords(from)

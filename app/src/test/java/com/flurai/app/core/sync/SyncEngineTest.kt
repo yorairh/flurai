@@ -768,4 +768,21 @@ class SyncEngineTest {
         b.sync()
         assertEquals(listOf(77), b.local.noteRows.map { it.itemId })
     }
+
+    // -- word forms --------------------------------------------------------------------------------------------
+
+    @Test
+    fun formProgressIsBackedUpAndTheNewerAnswersWin() {
+        val a = Phone()
+        a.local.formRows += com.flurai.app.core.forms.FormProgressEntity(UID, "past", 1, 0, "12:1", lastAt = 5_000)
+        assertTrue(a.sync())
+        val b = Phone()
+        assertTrue(b.sync())
+        assertEquals(a.local.formRows, b.local.formRows)
+
+        runBlocking { b.local.upsertForm(b.local.formRows.single().copy(wrong = 1, recent = "12:1,13:0", lastAt = 15_000)) }
+        b.syncLater()
+        a.syncLater()
+        assertEquals("12:1,13:0", a.local.formRows.single().recent)
+    }
 }

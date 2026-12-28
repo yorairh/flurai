@@ -39,6 +39,7 @@ sys.path.insert(0, str(HERE))
 import ruby  # noqa: E402  (furigana markup for sentences, see ruby.py)
 import course  # noqa: E402  (the grammar course, see course.py)
 import story  # noqa: E402  (Reading's stories, see story.py)
+import forms  # noqa: E402  (sentences for the Word forms exercise, see forms.py)
 ROOT = HERE.parent.parent
 CACHE = HERE / ".cache"
 WORD_IDS = HERE / "word_ids.tsv"
@@ -931,6 +932,7 @@ def write_database(
     sentence_levels: dict[int, int | None] | None = None,
     sentence_ruby: dict[int, str | None] | None = None,
     word_ruby: dict[int, str | None] | None = None,
+    form_sentences: list[forms.FormSentence] | None = None,
 ) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
@@ -982,6 +984,10 @@ def write_database(
         "INSERT INTO course_question (lesson_id, id, type, instruction, prompt, hint, options, answer, note, ruby, en, alt, data)"
         " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         course.question_rows(course_entries),
+    )
+    db.executemany(
+        "INSERT INTO form_sentence (id, word_id, jlpt, forms, before, answer, after, english) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        [(f.id, f.word_id, f.jlpt, f.forms, f.before_ruby, f.answer, f.after_ruby, f.english) for f in form_sentences or []],
     )
     db.executemany("INSERT INTO content_info (key, value) VALUES (?, ?)", sorted(info.items()))
     db.commit()
@@ -1050,6 +1056,13 @@ def main() -> None:
         for example in point["examples"] + point["extras"]:
             example["ruby"] = ruby.split_markup(ruby.text_markup(reader, example["jp"]), kanji_readings)
 
+    form_sentences = forms.pick(
+        words, indexed, japanese, english, token_matches,
+        lambda text, tokens: grade_sentence(text, tokens, levels),
+        lambda sid, text: ruby.split_markup(ruby.sentence_markup(reader, text, tokens_by_id.get(sid, [])), kanji_readings),
+        ruby.parse, ruby.markup,
+    )
+
     course_entries = course.load(COURSE_DIR)
     easy_kanji = {c for w in words if w.jlpt >= 4 for c in w.expression if "一" <= c <= "鿿" or c == "々"}
     found = course.problems(course_entries, {g["id"] for g in grammar}, easy_kanji)
@@ -1079,9 +1092,10 @@ def main() -> None:
         "sentence_count": str(len(sentences)),
         "grammar_count": str(len(grammar)),
         "course_lessons": str(len(course_entries)),
+        "form_sentences": str(len(form_sentences)),
     }
     write_database(
-        OUTPUT, latest_schema(), words, kanji, sentences, grammar, course_entries, info, sentence_levels, sentence_ruby, word_ruby,
+        OUTPUT, latest_schema(), words, kanji, sentences, grammar, course_entries, info, sentence_levels, sentence_ruby, word_ruby, form_sentences,
     )
     if stories is not None:
         story.CATALOG.write_bytes(story.dump_catalog(story.catalog(stories, resolve_word, story.MEDIA)).encode("utf-8"))
@@ -1123,6 +1137,8 @@ def main() -> None:
     print(f"  grammar: {sum(1 for g in grammar if g['extras'])}/{len(grammar)} points have extra practice sentences")
     print(f"  furigana: {sum(1 for v in sentence_ruby.values() if v)}/{len(sentence_ruby)} sentences, "
           f"{sum(1 for g in grammar for e in g['examples'] + g['extras'] if e.get('ruby'))} grammar examples")
+    print(f"  word forms: {len(form_sentences)} sentences for {len({f.word_id for f in form_sentences})} words, "
+          f"{len({f.forms for f in form_sentences})} forms and combinations")
     print(f"  course: {len(course_entries)} entries, {sum(len(e.get('questions', [])) for e in course_entries)} questions")
     print(f"  {len(sentences)} sentences; {with_examples}/{len(words)} words have examples;"
           f" {sum(w.jmdict_id is not None for w in words)} matched in JMdict")

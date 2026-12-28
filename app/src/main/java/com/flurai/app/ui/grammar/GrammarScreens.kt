@@ -47,13 +47,15 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.flurai.app.core.content.GrammarPointEntity
+import com.flurai.app.core.forms.Form
 import com.flurai.app.core.grammar.GrammarStatus
+import com.flurai.app.ui.forms.FormsTab
 import com.flurai.app.ui.components.SectionHeader
 import com.flurai.app.ui.theme.japanese
 
 /**
- * Grammar has two parts: the recommended course (opens first) and the reference, the level-by-level
- * lessons.
+ * Grammar has three parts: the recommended course (opens first), Word forms (typing verbs and adjectives in the
+ * form asked for) and the reference, the level-by-level lessons.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -65,15 +67,22 @@ fun GrammarListScreen(
     onSelfTest: (count: Int) -> Unit,
     onCheckup: (lastLessonId: Int) -> Unit,
     onMistakes: () -> Unit,
+    onStartForms: () -> Unit,
+    onOpenFormGuide: (Form) -> Unit,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     Column(Modifier.fillMaxSize()) {
         BackTopAppBar(title = { Text("Grammar") }, onBack = onBack)
         PrimaryTabRow(selectedTabIndex = tab) {
             Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Course") })
-            Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Reference") })
+            Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Word forms") })
+            Tab(selected = tab == 2, onClick = { tab = 2 }, text = { Text("Reference") })
         }
-        if (tab == 0) CourseTab(onOpenLesson, onSelfTest, onCheckup, onMistakes) else ReferenceTab(onOpenPoint, onPractice)
+        when (tab) {
+            0 -> CourseTab(onOpenLesson, onSelfTest, onCheckup, onMistakes)
+            1 -> FormsTab(onStartForms, onOpenFormGuide)
+            else -> ReferenceTab(onOpenPoint, onPractice)
+        }
     }
 }
 

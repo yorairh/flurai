@@ -58,6 +58,8 @@ import com.flurai.app.ui.study.ReviewScreen
 import com.flurai.app.ui.tests.TestsHubScreen
 import com.flurai.app.ui.tests.QuizScreen
 import com.flurai.app.core.quiz.QuizKind
+import com.flurai.app.ui.forms.FormGuideScreen
+import com.flurai.app.ui.forms.FormRoundScreen
 import com.flurai.app.ui.grammar.CourseLessonScreen
 import com.flurai.app.ui.grammar.GrammarDetailScreen
 import com.flurai.app.ui.grammar.GrammarListScreen
@@ -101,6 +103,10 @@ import kotlin.reflect.KClass
 @Serializable data class MediaDetailRoute(val deckId: Int)
 @Serializable data class GrammarRoute(val id: Int)
 @Serializable data class CourseLessonRoute(val id: Int)
+@Serializable object FormRoundRoute
+
+/** [form] is a Form.id. */
+@Serializable data class FormGuideRoute(val form: String)
 
 /** [kind] is a QuizKind.encode() value. */
 @Serializable data class QuizRoute(val kind: String)
@@ -156,7 +162,7 @@ fun FluRaiAppShell(user: AuthUser, profile: StudyProfile, onSignOut: () -> Unit)
             // Reviews get the whole screen.
             if (currentDestination?.hasRoute(StudyRoute::class) == true || currentDestination?.hasRoute(QuizRoute::class) == true) return@bottomBar
             // Writing a note needs the room above the keyboard.
-            if (currentDestination?.hasRoute(NoteRoute::class) == true) return@bottomBar
+            if (currentDestination?.hasRoute(NoteRoute::class) == true || currentDestination?.hasRoute(FormRoundRoute::class) == true) return@bottomBar
             // A course lesson is read like a page: the whole screen, with its test in the top bar.
             if (currentDestination?.hasRoute(CourseLessonRoute::class) == true) return@bottomBar
             NavigationBar {
@@ -165,7 +171,7 @@ fun FluRaiAppShell(user: AuthUser, profile: StudyProfile, onSignOut: () -> Unit)
                         it.hasRoute(destination.routeClass) ||
                             (destination == TopLevelDestination.Profile && (it.hasRoute(EditProfileRoute::class) || it.hasRoute(LicencesRoute::class) || it.hasRoute(SettingsRoute::class) || (openedFromProfile && (it.hasRoute(ProgressRoute::class) || it.hasRoute(WordBrowserRoute::class))))) ||
                             (destination == TopLevelDestination.Home && !openedFromProfile && (it.hasRoute(ProgressRoute::class) || it.hasRoute(WordBrowserRoute::class))) ||
-                            (destination == TopLevelDestination.Learn && (it.hasRoute(LibraryRoute::class) || it.hasRoute(WordRoute::class) || it.hasRoute(VocabHubRoute::class) || it.hasRoute(DeckRoute::class) || it.hasRoute(AnkiImportRoute::class) || it.hasRoute(SourceDeckRoute::class) || it.hasRoute(TestsRoute::class) || it.hasRoute(GrammarListRoute::class) || it.hasRoute(GrammarRoute::class) || it.hasRoute(CourseLessonRoute::class))) ||
+                            (destination == TopLevelDestination.Learn && (it.hasRoute(LibraryRoute::class) || it.hasRoute(WordRoute::class) || it.hasRoute(VocabHubRoute::class) || it.hasRoute(DeckRoute::class) || it.hasRoute(AnkiImportRoute::class) || it.hasRoute(SourceDeckRoute::class) || it.hasRoute(TestsRoute::class) || it.hasRoute(GrammarListRoute::class) || it.hasRoute(GrammarRoute::class) || it.hasRoute(CourseLessonRoute::class) || it.hasRoute(FormGuideRoute::class))) ||
                             (destination == TopLevelDestination.Explore && (it.hasRoute(ReadingRoute::class) || it.hasRoute(StoryRoute::class) || it.hasRoute(VideosRoute::class) || it.hasRoute(MediaRoute::class) || it.hasRoute(MediaDetailRoute::class)))
                     } == true
                     NavigationBarItem(
@@ -285,6 +291,21 @@ fun FluRaiAppShell(user: AuthUser, profile: StudyProfile, onSignOut: () -> Unit)
                     onSelfTest = { navController.navigate(QuizRoute(QuizKind.CourseReview(it).encode())) },
                     onCheckup = { navController.navigate(QuizRoute(QuizKind.CourseCheckup(it).encode())) },
                     onMistakes = { navController.navigate(QuizRoute(QuizKind.CourseMistakes.encode())) },
+                    onStartForms = { navController.navigate(FormRoundRoute) },
+                    onOpenFormGuide = { navController.navigate(FormGuideRoute(it.id)) },
+                )
+            }
+            screen<FormRoundRoute> {
+                FormRoundScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenGuide = { navController.navigate(FormGuideRoute(it.id)) },
+                )
+            }
+            screen<FormGuideRoute> {
+                FormGuideScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenLesson = { navController.navigate(CourseLessonRoute(it)) },
+                    onOpenPoint = { navController.navigate(GrammarRoute(it)) },
                 )
             }
             screen<CourseLessonRoute> {
