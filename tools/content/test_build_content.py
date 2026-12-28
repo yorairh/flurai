@@ -153,6 +153,9 @@ class SentenceMatchingTest(unittest.TestCase):
         ten = word("十", "(〜を) とお", meanings="ten (~)")
         bc.fix_words([ten])
         self.assertEqual(("とお", "ten (when counting things)"), (ten.reading, ten.meanings))
+        bird = word("鳥", "とり", meanings="chicken (lit., bird)")
+        bc.fix_words([bird])
+        self.assertEqual("bird, chicken", bird.meanings)
 
     def test_affixes_get_no_examples(self):
         counter = word("～人", "～じん")
@@ -191,6 +194,13 @@ class GrammarExtrasTest(unittest.TestCase):
         s = self.sentence(5, "私は猫が好きです。", "私", "は", "猫", "が", "好き", "です")
         extras = bc.pick_grammar_extras([particle], [s[0]], {5: s[1]}, {1005: "t"}, {5: 5})
         self.assertEqual({}, extras)
+
+    def test_a_sentence_that_fits_several_answers_gets_the_longest(self):
+        answers = ["かわりに", "のかわりに", "のかわり", "かわり"]
+        point = {"id": 3, "jlpt": 3, "pattern": "〜かわりに", "examples": [{"jp": a, "en": "x", "answer": a} for a in answers]}
+        s = self.sentence(6, "上司のかわりに会議に出席した。", "上司", "の", "かわり", "に", "会議", "に", "出席", "為る{した}")
+        extras = bc.pick_grammar_extras([point], [s[0]], {6: s[1]}, {1006: "t"}, {6: 3})
+        self.assertEqual("のかわりに", extras[3][0]["answer"])
 
 
 class JmdictMatchTest(unittest.TestCase):

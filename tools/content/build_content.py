@@ -279,6 +279,7 @@ def attach_jmdict(words: list[Word], jmdict: dict) -> None:
 #: and meaning. 十 read とお is "ten" when counting things (ひとつ ... とお); the list carries a stray "(〜を)".
 WORD_FIXES: dict[tuple[str, str], tuple[str, str]] = {
     ("十", "(〜を) とお"): ("とお", "ten (when counting things)"),
+    ("鳥", "とり"): ("とり", "bird, chicken"),  # the deck has "chicken (lit., bird)"
 }
 
 
@@ -712,7 +713,8 @@ def pick_grammar_extras(
     not harder than the point's level. Returns {grammar id: [{"jp", "en", "answer"}]}."""
     owners: dict[str, list[dict]] = {}
     for point in grammar:
-        for answer in {e["answer"] for e in point["examples"]}:
+        # Longest first: a sentence that fits two answers (のかわりに, かわりに) gets the longer one in every build.
+        for answer in sorted({e["answer"] for e in point["examples"]}, key=lambda a: (-len(a), a)):
             if len(answer) >= MIN_EXTRA_ANSWER:
                 owners.setdefault(answer, []).append(point)
     own_text = {e["jp"] for point in grammar for e in point["examples"]}
