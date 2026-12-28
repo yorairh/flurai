@@ -170,6 +170,17 @@ class FormAnswersTest {
     }
 }
 
+class FormGapTest {
+    private fun gap(meaning: String) = FormQuestion(taberu.copy(meaning = meaning), setOf(Form.Past)).gap
+
+    @Test
+    fun theGapShowsTheFirstMeaningWithoutItsExplanation() {
+        assertEquals("to turn on", gap("to turn on (e.g., a light); to attach"))
+        assertEquals("to eat", gap("to eat"))
+        assertEquals("(humble) to be", gap("(humble) to be, to exist"))
+    }
+}
+
 class TypedRomajiTest {
     @Test
     fun syllablesTurnIntoKanaWhileTyping() {

@@ -51,7 +51,6 @@ import com.flurai.app.core.forms.FormQuestion
 import com.flurai.app.core.forms.FormRoundState
 import com.flurai.app.core.forms.Variant
 import com.flurai.app.core.forms.describe
-import com.flurai.app.core.quiz.firstGloss
 import com.flurai.app.core.reading.isKanji
 import com.flurai.app.core.reading.rubyParts
 import com.flurai.app.ui.components.BackTopAppBar
@@ -180,7 +179,7 @@ private fun WordPrompt(question: FormQuestion) {
 @Composable
 private fun SentencePrompt(question: FormQuestion, hinted: Boolean, answered: Boolean, onHint: () -> Unit) {
     val sentence = question.sentence ?: return
-    val gap = if (answered) null else "[${firstGloss(question.word.meaning)}]"
+    val gap = if (answered) null else "[${question.gap}]"
     val shown = if (answered) "**${markup(question.answer)}**" else " **$gap** "
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         FuriganaText(

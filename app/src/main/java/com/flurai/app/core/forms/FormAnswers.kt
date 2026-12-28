@@ -1,6 +1,7 @@
 package com.flurai.app.core.forms
 
 import com.flurai.app.core.content.Romaji
+import com.flurai.app.core.quiz.firstGloss
 import java.text.Normalizer
 
 /** A real sentence with one word taken out, from Tatoeba. [before] and [after] carry furigana markup. */
@@ -23,6 +24,9 @@ data class FormQuestion(val word: FormWord, val forms: Set<Form>, val sentence: 
         val said = sentence?.answer ?: return@lazy accepted.first()
         accepted.firstOrNull { it.written == said } ?: accepted.firstOrNull { it.kana == said }?.copy(written = said) ?: Variant(said, said)
     }
+
+    /** What stands in the gap of a sentence: the word's first meaning without its "(e.g., …)". Other brackets stay: "(humble)" tells おる from いる. */
+    val gap: String get() = firstGloss(word.meaning).replace(Regex("""\s*\(e\.g\.[^)]*\)"""), "").trim()
 
     /** What English cannot tell in a sentence: how polite the form is, and which "if" is meant. */
     val tags: List<String> get() = buildList {
