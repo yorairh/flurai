@@ -44,7 +44,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.flurai.app.core.content.Romaji
-import com.flurai.app.core.forms.Conjugator
 import com.flurai.app.core.forms.Form
 import com.flurai.app.core.forms.FormAnswer
 import com.flurai.app.core.forms.FormQuestion
@@ -231,11 +230,10 @@ private fun Feedback(answer: FormAnswer, onOpenGuide: (Form) -> Unit) {
     }
     FormText(question.answer, MaterialTheme.typography.headlineMedium.japanese())
     if (right) return
-    val steps = remember(question) { Conjugator.steps(question.word, question.forms) }
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Step by step", style = MaterialTheme.typography.labelLarge)
-            steps.forEach { step ->
+            question.steps.forEach { step ->
                 Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.fillMaxWidth()) {
                     FormText(step.variant, MaterialTheme.typography.titleMedium.japanese(), Modifier.weight(1f))
                     Text(step.form?.label ?: "Dictionary form", style = MaterialTheme.typography.bodySmall.japanese(), color = MaterialTheme.colorScheme.onSurfaceVariant)

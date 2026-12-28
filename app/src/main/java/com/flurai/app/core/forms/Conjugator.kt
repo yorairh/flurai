@@ -40,15 +40,23 @@ object Conjugator {
         return stages.flatMap { it.ending(Form.Polite in forms, Form.Negative in forms, finals.firstOrNull()) }.distinct()
     }
 
-    /** How the form is built, one helper at a time: 食べる, 食べたい, 食べたくない, 食べたくなかった. */
-    fun steps(word: FormWord, forms: Set<Form>): List<FormStep> {
-        val order = buildOrder(word, forms)
-        val steps = mutableListOf(FormStep(null, Variant(word.written, word.kana)))
-        for (n in 1..order.size) {
-            val variant = variants(word, order.take(n).toSet()).firstOrNull() ?: continue
-            if (variant != steps.last().variant) steps += FormStep(order[n - 1], variant)
+    /**
+     * How the form is built, one helper at a time: 食べる, 食べたい, 食べたくない, 食べたくなかった. It ends in [answer], one of the
+     * form's variants, and gets there by the spellings that lead to it (では for ではなかった, 飲まない for 飲まないです).
+     */
+    fun steps(word: FormWord, forms: Set<Form>, answer: Variant? = variants(word, forms).firstOrNull()): List<FormStep> {
+        val start = FormStep(null, Variant(word.written, word.kana))
+        if (answer == null || forms.isEmpty()) return listOf(start)
+        var order = buildOrder(word, forms)
+        // 飲まないです is 飲まない with です on it, unlike 飲みません.
+        if (Form.Negative in forms && answer.kana.endsWith("です")) order = order - Form.Polite + Form.Polite
+        val steps = mutableListOf(FormStep(order.last(), answer))
+        for (n in order.size - 1 downTo 1) {
+            val next = steps.first().variant
+            val variant = variants(word, order.take(n).toSet()).maxByOrNull { it.kana.commonPrefixWith(next.kana).length * 100 + it.written.commonPrefixWith(next.written).length } ?: continue
+            if (variant.kana == next.kana) steps[0] = steps[0].copy(form = order[n - 1]) else steps.add(0, FormStep(order[n - 1], variant))
         }
-        return steps
+        return listOf(start) + steps
     }
 
     /** The order the helpers are added in. です closes an adjective, while ます goes on a verb before its negative and past. */

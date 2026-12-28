@@ -44,6 +44,13 @@ class FormSentencesTest {
     }
 
     @Test
+    fun theStepsOfEverySentenceEndInItsAnswer() {
+        val questions = material.sentences.map { FormQuestion(it.word, it.forms, it.sentence) }
+        val wrong = questions.filter { q -> q.steps.last().variant.written != q.sentence!!.answer || q.steps.size < 2 }
+        assertEquals(emptyList<String>(), wrong.take(20).map { q -> q.steps.joinToString(" → ") { it.variant.written } })
+    }
+
+    @Test
     fun theAnswerIsNotShownAroundTheGap() {
         val shown = sentences.filter { s -> (parseRuby(s.before) + parseRuby(s.after)).joinToString("") { it.text }.contains(s.answer) }
         assertEquals(emptyList<String>(), shown.map { it.before + it.answer })

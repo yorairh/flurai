@@ -167,6 +167,28 @@ class FormAnswersTest {
         val naide = FormQuestion(formWord("止める", "とめる", "v1,vt"), setOf(Form.Negative, Form.Te), FormSentence(2, "「", "止めないで", "」", "Don't stop.", 5))
         assertTrue(checkForm(naide, "とめないで").right)
         assertFalse(checkForm(naide, "とめなくて").right)
+        assertTrue(checkForm(naide, "とめなくて").message!!.contains("needs ないで"))
+    }
+
+    private fun inSentence(word: FormWord, answer: String, vararg forms: Form) =
+        FormQuestion(word, forms.toSet(), FormSentence(1, "", answer, "。", "", 5))
+
+    @Test
+    fun theStepsLeadToTheAnswerShown() {
+        fun steps(word: FormWord, answer: String, vararg forms: Form) = inSentence(word, answer, *forms).steps.map { it.variant.written }
+        assertEquals(listOf("行く", "行かない", "行かないで"), steps(iku, "行かないで", Form.Negative, Form.Te))
+        assertEquals(listOf("静か", "静かではない", "静かではなかった"), steps(shizuka, "静かではなかった", Form.Negative, Form.Past))
+        assertEquals(listOf("飲む", "飲まない", "飲まないです"), steps(nomu, "飲まないです", Form.Polite, Form.Negative))
+        assertEquals(listOf("くる", "こない", "こなかった"), steps(kuru, "こなかった", Form.Negative, Form.Past))
+        assertEquals(listOf("食べる", "食べれる", "食べれない"), steps(taberu, "食べれない", Form.Potential, Form.Negative))
+    }
+
+    @Test
+    fun aSentenceSaysWhenItWantsTheTeFormAndWhyItIsNotPast() {
+        val question = inSentence(iku, "行かないで", Form.Negative, Form.Te)
+        assertEquals(listOf("casual", "use the て-form"), question.tags)
+        listOf("いかなかった", "いてくなかった").forEach { assertTrue(it, checkForm(question, it).message!!.contains("no past of its own")) }
+        assertNull(checkForm(question, "いかないて").message)
     }
 }
 

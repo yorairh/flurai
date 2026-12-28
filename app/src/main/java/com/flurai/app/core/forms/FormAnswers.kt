@@ -25,12 +25,22 @@ data class FormQuestion(val word: FormWord, val forms: Set<Form>, val sentence: 
         accepted.firstOrNull { it.written == said } ?: accepted.firstOrNull { it.kana == said }?.copy(written = said) ?: Variant(said, said)
     }
 
+    /** How [answer] is built, in the spelling it is shown in. */
+    val steps: List<FormStep> by lazy {
+        val spelled = (listOf(word) + word.otherWritten.map { word.copy(written = it) })
+            .firstOrNull { spelling -> Conjugator.variants(spelling, forms).any { it.written == answer.written } }
+        if (spelled != null) Conjugator.steps(spelled, forms, answer)
+        // The author wrote it in kana, so every step is in kana too.
+        else Conjugator.steps(word, forms, answer).map { it.copy(variant = it.variant.copy(written = it.variant.kana)) }
+    }
+
     /** What stands in the gap of a sentence: the word's first meaning without its "(e.g., …)". Other brackets stay: "(humble)" tells おる from いる. */
     val gap: String get() = firstGloss(word.meaning).replace(Regex("""\s*\(e\.g\.[^)]*\)"""), "").trim()
 
-    /** What English cannot tell in a sentence: how polite the form is, and which "if" is meant. */
+    /** What English cannot tell in a sentence: how polite the form is, that it links to what follows, and which "if" is meant. */
     val tags: List<String> get() = buildList {
         add(if (Form.Polite in forms) "polite" else "casual")
+        if (Form.Te in forms) add("use the て-form")
         if (Form.Tara in forms) add("use たら")
         if (Form.Ba in forms) add("use ば")
     }
@@ -61,6 +71,12 @@ fun checkForm(question: FormQuestion, input: String): FormCheck {
     if (Variant(word.written, word.kana).matches(typed)) {
         return FormCheck(false, "That's the dictionary form.", question.forms)
     }
+    // The other negative て-form: right on its own, not in this sentence.
+    if (Conjugator.variants(word, question.forms).any { it.matches(typed) }) {
+        val message = if (question.answer.kana.endsWith("ないで")) "なくて gives a reason (\"not …, and so\"). This sentence needs ないで: \"without …ing\", \"instead of …ing\" or \"don't …\"."
+        else "ないで means \"without …ing\" or \"don't …\". This sentence needs なくて: \"not …, and so\"."
+        return FormCheck(false, message, setOf(Form.Te))
+    }
     // Another real form of the word: name it, and blame only what differs.
     val other = Conjugator.possibleSets(word).filter { it != question.forms }
         .filter { set -> Conjugator.variants(word, set).any { it.matches(typed) } }
@@ -72,7 +88,7 @@ fun checkForm(question: FormQuestion, input: String): FormCheck {
             missing.isEmpty() -> " That's one form too many."
             extra.isEmpty() -> " Still missing: ${describe(missing)}."
             else -> ""
-        }
+        } + if (question.sentence != null && Form.Te in question.forms && Form.Past in other) " $TE_HAS_NO_TENSE" else ""
         return FormCheck(false, message, missing.ifEmpty { question.forms })
     }
     // The right form of the wrong verb group: 帰る taken for an ichidan verb (帰た).
@@ -89,8 +105,12 @@ fun checkForm(question: FormQuestion, input: String): FormCheck {
         }
         return FormCheck(false, message, question.forms)
     }
-    return FormCheck(false, null, question.forms)
+    val pastForTe = question.sentence != null && Form.Te in question.forms && (typed.endsWith("た") || typed.endsWith("だ"))
+    return FormCheck(false, if (pastForTe) TE_HAS_NO_TENSE else null, question.forms)
 }
+
+/** Why a past English sentence can have a て-form in its gap (行かないで、家にいた). */
+private const val TE_HAS_NO_TENSE = "The て-form has no past of its own: the end of the sentence says when it happened."
 
 /** "want to + negative + past" */
 fun describe(forms: Set<Form>): String = Form.entries.filter { it in forms }
