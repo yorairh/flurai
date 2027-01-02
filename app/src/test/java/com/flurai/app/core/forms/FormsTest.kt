@@ -317,6 +317,40 @@ class FormPickerTest {
     }
 
     @Test
+    fun recentSentencesAndWordsWait() {
+        val many = (1..10).map { SentenceItem(taberu, setOf(Form.Past), FormSentence(it, "", "食べた", "。", "", 5)) }
+        repeat(20) { seed ->
+            val sentence = FormPicker(
+                FormMaterial(words, many), FormSettings(forms = setOf(Form.Past), mode = FormMode.Sentences), emptyMap(), Random(seed),
+                RecentQuestions(sentences = (1..5).toList()),
+            ).pick(5)
+            assertEquals((6..10).toSet(), sentence.map { it.sentence!!.id }.toSet())
+            // Everything was asked already: the older half comes again.
+            val all = FormPicker(
+                FormMaterial(words, many), FormSettings(forms = setOf(Form.Past), mode = FormMode.Sentences), emptyMap(), Random(seed),
+                RecentQuestions(sentences = (1..10).toList()),
+            ).pick(5)
+            assertEquals((1..5).toSet(), all.map { it.sentence!!.id }.toSet())
+            val word = FormPicker(
+                FormMaterial(listOf(taberu, nomu, kaeru, iku), emptyList()), FormSettings(mode = FormMode.Words), emptyMap(), Random(seed),
+                RecentQuestions(words = listOf(taberu.id, nomu.id)),
+            ).pick(2)
+            assertEquals(setOf(kaeru.id, iku.id), word.map { it.word.id }.toSet())
+        }
+    }
+
+    @Test
+    fun recentQuestionsSurviveStorageAndMoveToTheEndWhenAskedAgain() {
+        val sentence = FormQuestion(taberu, setOf(Form.Past), sentences[0].sentence)
+        val recent = RecentQuestions(listOf(1, 9), listOf(taberu.id, 99)) + sentence
+        assertEquals(RecentQuestions(listOf(9, 1), listOf(99, taberu.id)), recent)
+        assertEquals(recent, RecentQuestions.decode(recent.encode()))
+        assertEquals(RecentQuestions(), RecentQuestions.decode(null))
+        assertEquals(RecentQuestions(), RecentQuestions.decode(RecentQuestions().encode()))
+        assertEquals(RecentQuestions.KEPT, (RecentQuestions(words = (1000..1400).toList()) + sentence).words.size)
+    }
+
+    @Test
     fun noQuestionsWhenNothingFits() {
         assertTrue(pick(FormSettings(kinds = setOf(WordKind.NaAdjective), forms = setOf(Form.Passive))).isEmpty())
     }

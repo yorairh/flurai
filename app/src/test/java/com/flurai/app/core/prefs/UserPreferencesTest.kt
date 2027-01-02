@@ -27,6 +27,7 @@ class UserPreferencesTest {
         seed("a"); seed("b", "N2")
         prefs.saveCursors("a", SyncCursors(5, 6))
         prefs.saveUploadedHash("a", "decks", 99)
+        store.edit { it[UserKeys.phoneString("a", "wordFormsRecent")] = "1;2" }
 
         assertEquals(mapOf("level" to "N5", "newCardsPerDay" to 12, "showFurigana" to false), prefs.export("a"))
     }

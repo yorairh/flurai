@@ -50,6 +50,28 @@ class FormSentencesTest {
         assertEquals(emptyList<String>(), wrong.take(20).map { q -> q.steps.joinToString(" → ") { it.variant.written } })
     }
 
+    /** 30 rounds in a row with the forms a beginner starts with. 行かないで is the only negative て-form up to N4. */
+    @Test
+    fun roundAfterRoundAsksAboutOtherSentencesAndWords() {
+        for (jlpt in listOf(5, 4, 3)) for (mode in FormMode.entries) {
+            val level = formMaterial(words, sentences, jlpt)
+            var recent = RecentQuestions()
+            val rounds = (1..30).map { seed ->
+                FormPicker(level, FormSettings(mode = mode), emptyMap(), kotlin.random.Random(seed), recent).pick(10)
+                    .onEach { recent += it }
+            }
+            val asked = rounds.flatten()
+            val ids = asked.mapNotNull { it.sentence?.id }
+            val most = ids.groupingBy { it }.eachCount().values.maxOrNull() ?: 0
+            assertEquals(300, asked.size)
+            assertTrue("N$jlpt $mode: a sentence $most times", most <= if (mode != FormMode.Sentences) 2 else if (jlpt == 5) 4 else 3) // N5 has 253 for 300 questions
+            rounds.windowed(3) { near ->
+                val close = near.flatten().mapNotNull { it.sentence?.id }
+                assertEquals("N$jlpt $mode", close.distinct(), close)
+            }
+        }
+    }
+
     @Test
     fun theAnswerIsNotShownAroundTheGap() {
         val shown = sentences.filter { s -> (parseRuby(s.before) + parseRuby(s.after)).joinToString("") { it.text }.contains(s.answer) }

@@ -41,13 +41,19 @@ class FormsRepository @Inject constructor(
 
     override suspend fun questions(uid: String): List<FormQuestion> = withContext(Dispatchers.Default) {
         val settings = settings(uid).first()
+        val recent = RecentQuestions.decode(dataStore.data.first()[recentKey(uid)])
         val material = formMaterial(content.allWords(), content.formSentences(), settings.jlpt ?: ownLevel(uid))
-        FormPicker(material, settings, progress(uid).first()).pick(settings.count)
+        FormPicker(material, settings, progress(uid).first(), recent = recent).pick(settings.count)
     }
 
     override suspend fun record(uid: String, wordId: Int, results: Map<Form, Boolean>) =
         dao.record(uid, wordId, results, Instant.now().toEpochMilli())
 
+    override suspend fun asked(uid: String, question: FormQuestion) {
+        dataStore.edit { prefs -> prefs[recentKey(uid)] = (RecentQuestions.decode(prefs[recentKey(uid)]) + question).encode() }
+    }
+
+    private fun recentKey(uid: String) = UserKeys.phoneString(uid, "wordFormsRecent")
     private fun key(uid: String) = UserKeys.string(uid, "wordForms")
 }
 
