@@ -24,11 +24,17 @@ object UserKeys {
     /** Sync cursors and hashes live under this name prefix and are never copied to the cloud. */
     private const val SYNC = "sync."
 
+    /** What only matters on this phone lives under this name prefix and is never copied to the cloud either. */
+    private const val PHONE = "phone."
+
     private fun name(uid: String, name: String) = "$uid.$name"
 
     fun boolean(uid: String, name: String) = booleanPreferencesKey(name(uid, name))
     fun int(uid: String, name: String) = intPreferencesKey(name(uid, name))
     fun string(uid: String, name: String) = stringPreferencesKey(name(uid, name))
+
+    /** A value that stays on this phone: not in the cloud copy, but moved and wiped with the account. */
+    fun phoneString(uid: String, name: String) = stringPreferencesKey(name(uid, "$PHONE$name"))
 
     /** The sync bookkeeping keys of [uid]. */
     internal fun sync(uid: String, name: String) = longPreferencesKey(name(uid, "$SYNC$name"))
@@ -37,6 +43,7 @@ object UserKeys {
 
     internal fun belongsTo(key: Preferences.Key<*>, uid: String) = key.name.startsWith("$uid.")
     internal fun isSync(key: Preferences.Key<*>, uid: String) = key.name.startsWith("$uid.$SYNC")
+    internal fun isPhoneOnly(key: Preferences.Key<*>, uid: String) = key.name.startsWith("$uid.$PHONE")
     internal fun shortName(key: Preferences.Key<*>, uid: String) = key.name.removePrefix("$uid.")
 
     /** The level key marks "has a profile" (see StudyProfileRepository). */
@@ -65,10 +72,10 @@ class UserPreferences @Inject constructor(private val dataStore: DataStore<Prefe
 
     // -- the cloud copy --------------------------------------------------------------------------
 
-    /** Profile and settings of [uid] by name (without the uid), for the cloud copy. Sync bookkeeping is left out. */
+    /** Profile and settings of [uid] by name (without the uid), for the cloud copy. Sync bookkeeping and what belongs to this phone are left out. */
     suspend fun export(uid: String): Map<String, Any> =
         dataStore.data.first().asMap().entries
-            .filter { UserKeys.belongsTo(it.key, uid) && !UserKeys.isSync(it.key, uid) }
+            .filter { UserKeys.belongsTo(it.key, uid) && !UserKeys.isSync(it.key, uid) && !UserKeys.isPhoneOnly(it.key, uid) }
             .associate { UserKeys.shortName(it.key, uid) to it.value }
 
     /**

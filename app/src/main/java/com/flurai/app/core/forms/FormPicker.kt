@@ -1,5 +1,6 @@
 package com.flurai.app.core.forms
 
+import kotlin.math.sqrt
 import kotlin.random.Random
 
 /** A mined sentence with the word and forms it asks for. */
@@ -8,17 +9,23 @@ data class SentenceItem(val word: FormWord, val forms: Set<Form>, val sentence: 
 /** Everything a round can be made of, already limited to the learner's level. */
 data class FormMaterial(val words: List<FormWord>, val sentences: List<SentenceItem>)
 
-/** Chooses the questions of a round: weak forms more often, no word twice while others are left. */
+/** Chooses the questions of a round: weak forms more often, no word twice while others are left, and what was asked lately waits. */
 class FormPicker(
     private val material: FormMaterial,
     private val settings: FormSettings,
     private val progress: Map<Form, FormProgressEntity>,
     private val random: Random = Random,
+    recent: RecentQuestions = RecentQuestions(),
 ) {
     private val words = material.words.filter { it.kind in settings.kinds }.groupBy { it.kind }
     private val sentences = material.sentences.filter { item ->
         item.word.kind in settings.kinds && settings.forms.containsAll(item.forms) && (settings.combine || item.forms.size == 1)
     }
+
+    private val waitingSentences = waiting(recent.sentences, sentences.map { it.sentence.id })
+    private val lastAsked = recent.sentences.withIndex().associate { (at, id) -> id to at }
+    private val waitingWords = words.values.flatMap { kind -> waiting(recent.words, kind.map { it.id }) }.toSet()
+    private val lastWords = recent.words.takeLast(LAST_WORDS).toSet()
 
     /** The sets of forms to ask for, by size, that hold each form. */
     private val sets: List<Set<Form>> = buildList {
@@ -49,32 +56,46 @@ class FormPicker(
 
     private fun question(target: Form, before: List<FormQuestion>): FormQuestion? {
         val usedWords = before.map { it.word.id }.toSet()
-        val inSentence = when (settings.mode) {
-            FormMode.Both -> random.nextBoolean()
-            FormMode.Words -> false
-            FormMode.Sentences -> true
+        fun fresh() = sentence(target, before, usedWords, repeat = false)
+        fun anySentence() = sentence(target, before, usedWords, repeat = true)
+        fun word() = word(target, usedWords)
+        return when (settings.mode) {
+            FormMode.Words -> word()
+            FormMode.Sentences -> fresh() ?: anySentence() ?: word()
+            // A word rather than a sentence seen a short while ago.
+            FormMode.Both -> if (random.nextBoolean()) fresh() ?: word() ?: anySentence() else word() ?: fresh() ?: anySentence()
         }
-        return if (inSentence) sentence(target, before, usedWords) ?: word(target, usedWords)
-        else word(target, usedWords) ?: if (settings.mode == FormMode.Both) sentence(target, before, usedWords) else null
     }
 
-    private fun sentence(target: Form, before: List<FormQuestion>, usedWords: Set<Int>): FormQuestion? {
+    /** A sentence that asks for [target]; with [repeat], one that should still wait, out of those seen longest ago. */
+    private fun sentence(target: Form, before: List<FormQuestion>, usedWords: Set<Int>, repeat: Boolean): FormQuestion? {
         val usedSentences = before.mapNotNull { it.sentence?.id }.toSet()
-        val fitting = sentences.filter { target in it.forms && it.sentence.id !in usedSentences }
-        val fresh = fitting.filter { it.word.id !in usedWords }.ifEmpty { fitting }
-        if (fresh.isEmpty()) return null
-        // First the forms, then a sentence: a common form (past) does not crowd out a rare one (past + want to).
-        val item = fresh.groupBy { it.forms }.values.random(random).random(random)
+        val all = sentences.filter { target in it.forms && it.sentence.id !in usedSentences }
+        val fitting = if (repeat) all.sortedBy { lastAsked[it.sentence.id] ?: -1 }.take((all.size + 3) / 4) else all.filter { it.sentence.id !in waitingSentences }
+        if (fitting.isEmpty()) return null
+        val fresh = fitting.filter { it.word.id !in usedWords && it.word.id !in lastWords }
+            .ifEmpty { fitting.filter { it.word.id !in usedWords } }.ifEmpty { fitting }
+        // First the forms, then a sentence, so that past does not crowd out past + want to. But forms with only a
+        // sentence or two (negative + て-form) come up that much less, or the same sentence would be asked all the time.
+        val group = weighted(fresh.groupBy { it.forms }.values.toList()) { minOf(it.size, COMMON).toDouble() }
+        // One never asked, else the one asked longest ago.
+        val item = group.shuffled(random).minBy { lastAsked[it.sentence.id] ?: -1 }
         return FormQuestion(item.word, item.forms, item.sentence)
     }
 
     private fun word(target: Form, usedWords: Set<Int>): FormQuestion? {
         val withTarget = sets.filter { target in it }.groupBy { it.size }
-        val kinds = words.values.toList().shuffled(random)
-        for (kind in kinds) {
-            repeat(TRIES) {
-                val word = kind.random(random)
-                if (word.id in usedWords && kind.size > usedWords.size) return@repeat
+        // There are far fewer adjectives than verbs, so an equal share would repeat them.
+        val left = words.values.toMutableList()
+        val kinds = List(left.size) { weighted(left) { sqrt(it.size.toDouble()) }.also { left -= it } }
+        // New words first, then the ones that should still wait, and words of this round only when nothing else is left.
+        val turns = listOf<(FormWord) -> Boolean>(
+            { it.id !in usedWords && it.id !in waitingWords },
+            { it.id !in usedWords && it.id in waitingWords },
+            { it.id in usedWords },
+        )
+        for (turn in turns) for (kind in kinds) {
+            for (word in kind.filter(turn).shuffled(random).take(TRIES)) {
                 // One, two or three forms about as often; the size may not exist for this word.
                 for (size in withTarget.keys.shuffled(random)) {
                     val fitting = withTarget.getValue(size).filter { askable(word, it) }
@@ -83,6 +104,12 @@ class FormPicker(
             }
         }
         return null
+    }
+
+    /** The ids of [recent] that wait before they are asked again: at most half of [all], so there is always a choice. */
+    private fun waiting(recent: List<Int>, all: Collection<Int>): Set<Int> {
+        val ids = all.toSet()
+        return recent.filter { it in ids }.takeLast(ids.size / 2).toSet()
     }
 
     private fun <T> weighted(items: List<T>, weight: (T) -> Double): T {
@@ -94,5 +121,13 @@ class FormPicker(
         return items.last()
     }
 
-    private companion object { const val TRIES = 40 }
+    private companion object {
+        const val TRIES = 40
+
+        /** From this many sentences on, a set of forms is as common as any other. */
+        const val COMMON = 20
+
+        /** A sentence about one of the last words waits too, when there are others. */
+        const val LAST_WORDS = 30
+    }
 }

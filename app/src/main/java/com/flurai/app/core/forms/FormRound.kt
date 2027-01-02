@@ -30,6 +30,9 @@ data class FormRoundState(
 interface FormBackend {
     suspend fun questions(uid: String): List<FormQuestion>
     suspend fun record(uid: String, wordId: Int, results: Map<Form, Boolean>)
+
+    /** [question] was asked and answered: it waits a while before it comes again. */
+    suspend fun asked(uid: String, question: FormQuestion)
 }
 
 /**
@@ -71,6 +74,7 @@ class FormRound(private val uid: String, private val backend: FormBackend, priva
         clock.tap(reviews = if (now.retry) 0 else 1)
         if (now.retry) return
         answers += answer
+        backend.asked(uid, question)
         val results = when {
             // The hint gave the form away: right, but no proof that the form is known.
             check.right -> if (now.hinted) emptyMap() else question.forms.associateWith { true }

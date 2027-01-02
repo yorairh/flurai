@@ -14,6 +14,8 @@ class FormRoundTest {
         val recorded = mutableListOf<Pair<Int, Map<Form, Boolean>>>()
         override suspend fun questions(uid: String) = questions
         override suspend fun record(uid: String, wordId: Int, results: Map<Form, Boolean>) { recorded += wordId to results }
+        val asked = mutableListOf<FormQuestion>()
+        override suspend fun asked(uid: String, question: FormQuestion) { asked += question }
     }
 
     private var now = Instant.ofEpochSecond(1_000_000)
@@ -61,6 +63,7 @@ class FormRoundTest {
         assertEquals(1, round.state.value.right)
         assertEquals(2, round.state.value.result!!.size)
         assertEquals(2, backend.recorded.size)
+        assertEquals(listOf(past, negativePast), backend.asked)
     }
 
     @Test
@@ -72,6 +75,7 @@ class FormRoundTest {
         round.answer("いきたい")
         assertTrue(round.state.value.answer!!.let { it.check.right && it.hinted })
         assertTrue(backend.recorded.isEmpty())
+        assertEquals(listOf(sentence), backend.asked)
         round.next()
         assertEquals(1, round.state.value.right)
     }
